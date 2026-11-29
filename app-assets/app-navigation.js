@@ -1,7 +1,23 @@
 (()=>{'use strict';if(window.__phgNavigationPolish)return;window.__phgNavigationPolish=true;
 let navigating=false,timer=null,whirl=null;const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function reset(){navigating=false;clearTimeout(timer);document.querySelector('.phg-portal')?.remove();document.documentElement.classList.remove('phg-arriving');}
+function addHomeEmergencyLink() {
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+  const menu = document.querySelector('.phg-compact-header #navlinks');
+  const toggle = document.querySelector('.phg-compact-header .cleanMenu');
+  if (!menu || !toggle || menu.querySelector('a[href="/emergency-preparation/"]')) return;
+
+  const link = document.createElement('a');
+  link.href = '/emergency-preparation/';
+  link.textContent = 'Emergency Preparation';
+  menu.prepend(link);
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(menu.classList.contains('open')));
+  });
+}
+
 function init(){
+ addHomeEmergencyLink();
  whirl=new Audio('/app-assets/audio/soft-whirl.wav');whirl.preload='auto';whirl.volume=.85;whirl.hidden=true;whirl.dataset.phgTransitionSound='';document.body.append(whirl);
  document.querySelectorAll('.phg-library-launches a[data-library-mode]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.phg-modebtn[data-mode="'+a.dataset.libraryMode+'"]')?.click();}));
  document.querySelectorAll('.phg-back').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;let internal=false;try{internal=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch{}if(internal&&history.length>1){e.preventDefault();history.back();}}));
