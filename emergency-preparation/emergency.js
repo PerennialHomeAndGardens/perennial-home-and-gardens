@@ -3,10 +3,22 @@
 const menu = document.querySelector('.cleanMenu');
 const menuLinks = document.getElementById('navlinks');
 
-window.toggleMenu = () => {
-  const open = menuLinks.classList.toggle('open');
+function setMenuOpen(open) {
+  menuLinks.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
-};
+}
+
+window.toggleMenu = () => setMenuOpen(!menuLinks.classList.contains('open'));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuLinks.classList.contains('open')) {
+    setMenuOpen(false);
+    menu.focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (menuLinks.classList.contains('open') && !menu.contains(event.target) &&
+      !menuLinks.contains(event.target)) setMenuOpen(false);
+});
 
 window.toggleShare = async () => {
   const url = window.location.href;

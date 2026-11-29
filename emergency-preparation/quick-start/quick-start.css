@@ -12,7 +12,7 @@
 .quick-hero p { max-width: 68ch; }
 .quick-paths, .quick-guides { display: grid; gap: 13px; }
 .quick-paths {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin-top: 20px;
 }
 .quick-paths a {
