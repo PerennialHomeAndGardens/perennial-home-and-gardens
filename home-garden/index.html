@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Home Garden Studio | Perennial Home & Gardens</title>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
 <script src="./garden-guides.js" defer></script>
 <script src="./original-jukebox.js" defer></script>
 <style>
@@ -46,6 +45,7 @@ header{grid-column:1/4;display:flex;align-items:center;gap:12px;background:#142c
 .unlockOnCanvas{position:absolute;left:50%;top:-33px;transform:translateX(-50%);z-index:13;white-space:nowrap;font-size:12px!important;background:#fee29d!important;color:#223320!important;border:1px solid #5c6c4c!important;padding:6px 9px!important;touch-action:manipulation}
 @media(pointer:coarse){.resizeHandle{width:23px;height:23px;border-radius:6px}}
 .sceneItem.locked{cursor:pointer}.sceneItem .fallback{font-size:46px;text-shadow:0 3px 3px #152c19}
+.sceneItem .bedFootprint{display:block;width:100%;height:100%;pointer-events:none}
 .sceneLabel{position:absolute;bottom:-22px;background:#103120e0;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;border-radius:8px;padding:3px 8px;max-width:160%;overflow:hidden;text-overflow:ellipsis}
 .floatBar{position:absolute;left:16px;top:14px;display:flex;gap:6px;align-items:center;z-index:5;max-width:calc(100% - 32px);flex-wrap:wrap;pointer-events:none}.floatBar>*{pointer-events:auto}
 .floatBar button{background:#152b22ed;box-shadow:0 3px 12px #0003;font-size:12px}
@@ -189,20 +189,11 @@ header{height:60px;gap:8px}#mobileToolsBtn{display:inline-flex;align-items:cente
 (()=>{'use strict';
 const base='phg-home-garden-v2',keys={layout:base+'-layout',prefs:base+'-prefs',reset:base+'-custom-reset'};
 const $=id=>document.getElementById(id), canvas=$('canvas'),stage=$('stage'),vp=$('viewport'), assetsEl=$('assets');
-const files=[
-{url:'../home_garden_master_assets.zip',category:'garden'},
-{url:'../home_garden_raised_beds.zip',category:'beds'},
-{url:'home_garden_vegetables.zip',category:'vegetables'},
-{url:'home_garden_additional_assets.zip',category:'extras'}
-];
 const prettify=n=>n.replace(/\.png$/i,'').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase()).replace('Crepe','Crape');
 const catalog=[],cache=new Map(), history=[],redoHistory=[];let items=[],seq=1,selected=null,selection=new Set(),multiMode=false,zoom=.8,showNames=false,grid=false,tab='all',drag=null,pan=null,customBackgroundUrl=null;
-const groupFor=(file,name)=>file.category==='beds'?'beds':file.category==='vegetables'?'vegetables':/gate/.test(name)?'beds':/blueberry|strawberr|raspberr|blackberr/.test(name)?'fruit':/rosemary|sage|mint|catnip|basil|parsley|chive|oregano|thyme/.test(name)?'herbs':/rose|peon|iris|salvia|lavender|echinacea|coneflower|allium|yarrow/.test(name)?'flowers':/shrub|juniper|euonymus/.test(name)?'shrubs':'trees';
 const status=s=>$('status').textContent=s;
-let sharedArtwork=false;
 const sharedGroups={beds:'Raised beds & structures',fruit:'Fruit & berries',trees:'Trees',shrubs:'Shrubs',herbs:'Herbs',flowers:'Flowers',vegetables:'Vegetables',soil:'Compost & soil',water:'Water & irrigation',landscape:'Landscaping & groundcover',vines:'Vines & climbers',wildlife:'Wildlife & habitats'};
 const sharedArtworkPath='/app-assets/garden-elements/';
-const legacyArtwork=new Map(), legacyRequests=new Map();
 // Resolve old catalog IDs at render time so saved layouts and backups keep their original data.
 const legacyReplacements={
   "garden/creeping_thyme": "landscape/creeping_thyme_flowering_mound_fe123247.webp",
@@ -299,34 +290,7 @@ function findSharedArtwork(o){
   }
   return best;
 }
-function requestLegacyArtwork(id){
-  const [category,file]=String(id||'').split('/');
-  const source=files.find(entry=>entry.category===category);
-  if(!source||!/\.png$/i.test(file||'')||!window.JSZip)return;
-  if(!legacyRequests.has(category)){
-    legacyRequests.set(category,fetch(source.url,{cache:'force-cache'}).then(response=>{
-      if(!response.ok)throw Error('Legacy artwork unavailable');
-      return response.arrayBuffer();
-    }).then(data=>JSZip.loadAsync(data)).catch(()=>null));
-  }
-  if(legacyArtwork.has(id))return;
-  legacyArtwork.set(id,null);
-  legacyRequests.get(category).then(async zip=>{
-    const entry=zip?.file(/\.png$/i).find(image=>image.name.split('/').pop()===file);
-    if(!entry)return;
-    const blob=await entry.async('uint8array');
-    legacyArtwork.set(id,URL.createObjectURL(new Blob([blob],{type:'image/png'})));
-    render();
-    if(selected!==null)inspector();
-  }).catch(()=>{});
-}
-function artworkFor(o){
-  if(!sharedArtwork)return cache.get(o.asset);
-  const url=cache.get(findSharedArtwork(o));
-  if(url)return url;
-  requestLegacyArtwork(o.asset);
-  return legacyArtwork.get(o.asset);
-}
+function artworkFor(o){return cache.get(findSharedArtwork(o));}
 function addSharedTabs(){
  const row=document.querySelector('.tabrow');
  for(const [id,label] of Object.entries(sharedGroups)){
@@ -350,19 +314,17 @@ async function loadSharedArtwork(){
      const id=group+'/'+file;
      if(urls.has(id))throw Error('Duplicate artwork entry');
      urls.set(id,sharedArtworkPath+id);
-     next.push({id,label:cleanArtworkName(label),group,source:group});
+     next.push({id,label:cleanArtworkName(label),group});
    }
  }
  cache.clear();
  for(const [id,url] of urls)cache.set(id,url);
  catalog.splice(0,catalog.length,...next.sort((a,b)=>a.label.localeCompare(b.label)));
- sharedArtwork=true;
  addSharedTabs();
  drawLibrary();
  render();
  if(selected!==null)inspector();
- const unmatched=items.filter(o=>!findSharedArtwork(o)).length;
- status('Garden ready • '+catalog.length+' new images'+(unmatched?' • '+unmatched+' placed items use legacy artwork where available':''));
+ status('Garden ready • '+catalog.length+' images');
 }
 
 const escapeText=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -385,12 +347,54 @@ one('beds/log_bed_overhead.png',2330,880,12,8,'Log garden bed');one('beds/metal_
 return a}
 try{let v=JSON.parse(localStorage.getItem(keys.layout));items=Array.isArray(v?.items)?v.items:startSample();seq=Math.max(v?.seq||1,...items.map(i=>(Number(i.id)||0)+1))}catch(e){items=startSample()}
 function toPX(item){const px=13;return {w:Math.max(55,item.w*px),h:Math.max(55,item.d*px)}}
+const bedFinishes={
+ metal:['#42504e','#c9d2ce','#889994'],
+ wood:['#3f2617','#bb8a57','#725135'],
+ masonry:['#45433e','#c6c1b3','#918c80'],
+ stone:['#504a37','#c3b390','#8b7d60'],
+ fabric:['#262b28','#827d6e','#50554e']
+};
+function bedFootprint(asset){
+ if(!String(asset||'').startsWith('beds/'))return null;
+ const id=asset.split('/')[1];
+ let finish;
+ if(/^(metal_|structures_galvanized_)/.test(id))finish='metal';
+ else if(/^(log_bed|structures_(heavy_wood_plank|rustic_(?:long_log|log|plank)|weathered_wooden)_bed)/.test(id))finish='wood';
+ else if(/^(cement_bed|structures_(cinder_block|brick)_raised_bed)/.test(id))finish='masonry';
+ else if(id.startsWith('structures_fieldstone_raised_bed'))finish='stone';
+ else if(id.startsWith('structures_rectangular_fabric_grow_bed'))finish='fabric';
+ return finish?{finish,oval:/\b(?:oval|circle)\b/.test(id.replace(/_/g,' '))}:null;
+}
+function drawBedFootprint(ctx,bed,width,height){
+ const rim=Math.min(9,Math.min(width,height)*.1);
+ const [edge,wall,highlight]=bedFinishes[bed.finish];
+ const surface=ctx.createLinearGradient(0,0,width,height);
+ surface.addColorStop(0,'#66503a');surface.addColorStop(1,'#33281e');
+ ctx.save();
+ ctx.beginPath();
+ if(bed.oval)ctx.ellipse(width/2,height/2,width/2-rim/2,height/2-rim/2,0,0,2*Math.PI);
+ else ctx.roundRect(rim/2,rim/2,width-rim,height-rim,bed.finish==='metal'?rim*1.5:rim/2);
+ ctx.fillStyle=surface;ctx.fill();
+ ctx.lineWidth=rim;ctx.strokeStyle=edge;ctx.stroke();
+ ctx.lineWidth=rim*.72;ctx.strokeStyle=wall;ctx.stroke();
+ ctx.lineWidth=rim*.26;ctx.strokeStyle=highlight;ctx.stroke();
+ ctx.restore();
+}
+function makeBedArtwork(o,bed,sz){
+ const art=document.createElement('canvas');
+ art.width=Math.ceil(sz.w);art.height=Math.ceil(sz.h);
+ art.className='bedFootprint';
+ art.setAttribute('aria-label',o.name);
+ drawBedFootprint(art.getContext('2d'),bed,art.width,art.height);
+ return art;
+}
 function itemNode(o){
  const el=document.createElement('div');el.className='sceneItem'+(selection.has(o.id)?' groupSelected':'')+(o.id===selected && selection.size===1?' selected':'')+(o.locked?' locked':'');el.dataset.id=o.id;el.title=o.name;
  const sz=toPX(o);el.style.left=o.x+'px';el.style.top=o.y+'px';el.style.width=sz.w+'px';el.style.height=sz.h+'px';el.style.transform='rotate('+o.rot+'deg)';
- const url=artworkFor(o);
- if(url){const img=document.createElement('img');img.src=url;img.alt=o.name;img.draggable=false;el.append(img)}
- else{const f=document.createElement('span');f.className='fallback';f.textContent=sharedArtwork?'◌':'🌿';f.title=o.name;el.append(f)}
+ const bed=bedFootprint(o.asset),url=artworkFor(o);
+ if(bed)el.append(makeBedArtwork(o,bed,sz));
+ else if(url){const img=document.createElement('img');img.src=url;img.alt=o.name;img.draggable=false;el.append(img)}
+ else{const f=document.createElement('span');f.className='fallback';f.textContent='◌';f.title=o.name;el.append(f)}
  if(showNames){const label=document.createElement('span');label.className='sceneLabel';label.textContent=o.name;el.append(label)}
  if(o.id===selected && selection.size===1){
    if(o.locked){
@@ -442,7 +446,10 @@ function inspector(force){
  }else if(o){
    for(const [field,v] of [['objectName',o.name],['objectNotes',o.notes],['objectUrl',o.url],['objectVideoUrl',o.videoUrl||''],['objectWidth',o.w],['objectDepth',o.d],['objectAngle',o.rot]])$(field).value=v;
    showGuide(o);
-   const url=artworkFor(o);$('preview').src=url||'';$('lockBtn').textContent=o.locked?'🔒 Unlock':'🔓 Lock';$('visitBtn').disabled=!o.url;
+   const bed=bedFootprint(o.asset),preview=$('preview');
+   const url=bed?makeBedArtwork(o,bed,toPX(o)).toDataURL():artworkFor(o);
+   preview.hidden=!url;
+   if(url)preview.src=url;else preview.removeAttribute('src');$('lockBtn').textContent=o.locked?'🔒 Unlock':'🔓 Lock';$('visitBtn').disabled=!o.url;
  }
  // A selection opens the reference panel; previously this was collapsed and hid all care cards.
  if(o || force){document.querySelector('.shell').classList.remove('rightClosed');$('inspector').classList.add('show');applyPanelState();}
@@ -582,15 +589,20 @@ vp.addEventListener('drop',e=>{e.preventDefault();const id=e.dataTransfer?.getDa
 function addItem(id,x,y){const kind=id.split('/')[0],file=id.split('/').pop();const entry=catalog.find(a=>a.id===id);const bed=kind==='beds',tree=['garden','trees','fruit'].includes(kind)&&/apple|pear|peach|plum|cherry|pine|dogwood|gum|myrtle/.test(file);const o={id:seq++,asset:id,x:x??(vp.scrollLeft+vp.clientWidth/2)/zoom,y:y??(vp.scrollTop+vp.clientHeight/2)/zoom,w:bed?(/log/.test(file)?12:/rectangle/.test(file)?5:4):tree?9:4,d:bed?(/log/.test(file)?8:4):tree?9:4,rot:0,name:entry?.label||prettify(file),notes:'',url:'',locked:false};snapshot();items.push(o);selected=o.id;selection=new Set([o.id]);refresh();status('Added '+o.name+' — drag it to the correct location.');}
 let lastTab='all';document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{lastTab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(k=>k.classList.toggle('active',k===b));drawLibrary()});
 $('search').addEventListener('input',drawLibrary);
-function drawLibrary(){const term=$('search').value.toLowerCase().trim();assetsEl.replaceChildren();const groupLabels=sharedArtwork?sharedGroups:{trees:'Trees',fruit:'Fruit & berries',flowers:'Flowers & groundcovers',shrubs:'Shrubs',herbs:'Herbs',vegetables:'Vegetables',beds:'Raised beds'};let shown=0;
-for(const group of (sharedArtwork?Object.keys(sharedGroups):['trees','fruit','shrubs','flowers','herbs','vegetables','beds'])){const list=catalog.filter(a=>a.group===group&&(lastTab==='all'||lastTab===group||(lastTab==='extras'&&a.source==='extras'))&&a.label.toLowerCase().includes(term));if(!list.length)continue;const head=document.createElement('div');head.className='catalog-group';head.textContent=groupLabels[group];assetsEl.append(head);
+function drawLibrary(){const term=$('search').value.toLowerCase().trim();assetsEl.replaceChildren();const groupLabels=sharedGroups;let shown=0;
+for(const group of Object.keys(sharedGroups)){const list=catalog.filter(a=>a.group===group&&(lastTab==='all'||lastTab===group)&&a.label.toLowerCase().includes(term));if(!list.length)continue;const head=document.createElement('div');head.className='catalog-group';head.textContent=groupLabels[group];assetsEl.append(head);
 for(const a of list){shown++;const b=document.createElement('button');b.className='asset';b.title=a.label+' • Click to add or drag onto garden';b.setAttribute('aria-label',a.label);b.draggable=true;const img=document.createElement('img');img.src=cache.get(a.id);img.loading='lazy';img.alt=a.label;const t=document.createElement('small');t.textContent=a.label;b.append(img);if(showNames)b.append(t);b.onclick=()=>{addItem(a.id);if(matchMedia('(max-width:620px)').matches)$('library').classList.remove('show')};b.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',a.id));assetsEl.append(b)}}
 if(!shown){const note=document.createElement('div');note.className='dim';note.textContent='No matching assets loaded.';assetsEl.append(note)}
 $('assetCount').textContent=catalog.length+' images'}
-async function loadAssets(){try{await loadSharedArtwork();return}catch(e){console.warn('New artwork unavailable; preserving existing garden:',e.message)}if(!window.JSZip){status('Image archive reader unavailable. Check your connection and reload.');return}
-let successes=0;const loadErrors=[];for(const source of files){try{status('Loading '+source.category+' collection…');const res=await fetch(source.url,{cache:'force-cache'});if(!res.ok)throw Error('HTTP '+res.status);const zip=await JSZip.loadAsync(await res.arrayBuffer());const entries=Object.keys(zip.files).filter(k=>/\.png$/i.test(k)&&!zip.files[k].dir);
-for(const path of entries){const name=path.split('/').pop(),id=source.category+'/'+name;if(cache.has(id))continue;const blob=await zip.files[path].async('blob');const url=URL.createObjectURL(new Blob([blob],{type:'image/png'}));cache.set(id,url);catalog.push({id,label:prettify(name),group:groupFor(source,name),source:source.category})}successes++}catch(e){loadErrors.push(source.url+': '+e.message);status('Could not load '+source.url+': '+e.message);}}
-catalog.sort((a,b)=>a.label.localeCompare(b.label));drawLibrary();render();status(loadErrors.length?'Some garden images did not load: '+loadErrors.join(' | '):'Garden ready');}
+async function loadAssets(){
+ try{await loadSharedArtwork();}
+ catch(error){
+   const note=document.createElement('div');note.className='dim';
+   note.textContent='Garden artwork could not load. Reload the page to try again.';
+   assetsEl.replaceChildren(note);
+   status(note.textContent);
+ }
+}
 $('zoomIn').onclick=()=>setZoom(zoom+.15);$('zoomOut').onclick=()=>setZoom(zoom-.15);$('centerBtn').onclick=scrollCenter;$('showGrid').onclick=()=>{grid=!grid;canvas.classList.toggle('grid',grid);$('showGrid').classList.toggle('active',grid)};$('showNames').onclick=()=>{showNames=!showNames;$('showNames').classList.toggle('active',showNames);render();drawLibrary()};
 
 $('setResetBtn').onclick=()=>{if(!confirm('Save your exact CURRENT garden positions as the reset layout? This will replace your previous saved reset, but will NOT move anything now.'))return;try{localStorage.setItem(keys.reset,JSON.stringify({version:2,items:JSON.parse(JSON.stringify(items)),seq,saved:new Date().toISOString()}));status('Current garden saved as your personal reset layout • '+items.length+' items. Keep a JSON export too.');}catch(e){alert('Could not save reset point: '+e.message)}};
@@ -610,20 +622,24 @@ async function downloadGardenImage(){
    ctx.fillStyle='#789b67';ctx.fillRect(0,0,width,height);
    ctx.drawImage(bg,0,0,width,height);
    const load=(url)=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=url;});
-   const unique=[...new Map(items.map(o=>[o.asset,artworkFor(o)]))].filter(([,url])=>url);
+   const unique=[...new Map(items.filter(o=>!bedFootprint(o.asset)).map(o=>[o.asset,artworkFor(o)]))].filter(([,url])=>url);
    const resolved=await Promise.all(unique.map(async ([id,url])=>{try{return [id,await load(url)]}catch(e){return [id,null]}}));
    const images=new Map(resolved);
    // Draw images in the same stacking order as the on-screen objects. No layout changes.
    for(const o of items){
-     const pic=images.get(o.asset),px=13,ow=Math.max(55,o.w*px),oh=Math.max(55,o.d*px);
+     const pic=images.get(o.asset),bed=bedFootprint(o.asset),{w:ow,h:oh}=toPX(o);
      const midX=o.x+ow/2,midY=o.y+oh/2;
      ctx.save();ctx.translate(midX,midY);ctx.rotate((Number(o.rot)||0)*Math.PI/180);
-     if(pic && pic.naturalWidth){
+     if(bed){
+       ctx.translate(-ow/2,-oh/2);
+       drawBedFootprint(ctx,bed,ow,oh);
+       ctx.translate(ow/2,oh/2);
+     } else if(pic && pic.naturalWidth){
        const factor=Math.min(ow/pic.naturalWidth,oh/pic.naturalHeight);
        const dw=pic.naturalWidth*factor,dh=pic.naturalHeight*factor;
        ctx.drawImage(pic,-dw/2,-dh/2,dw,dh);
      } else {
-       ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='48px sans-serif';ctx.fillText('🌿',0,0);
+       ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='48px sans-serif';ctx.fillStyle='#e9f6e7';ctx.fillText('◌',0,0);
      }
      if(showNames){
        ctx.save();ctx.font='bold 15px system-ui,sans-serif';
