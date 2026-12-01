@@ -1,0 +1,1609 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "group": "beds",
+      "count": 45,
+      "images": [
+        {
+          "file": "structures_galvanized_deep_bed_front_8624c993.webp",
+          "label": "structures galvanized deep bed front"
+        },
+        {
+          "file": "structures_galvanized_large_rectangle_bed_front_4584ae4b.webp",
+          "label": "structures galvanized large rectangle bed front"
+        },
+        {
+          "file": "structures_galvanized_oval_bed_front_1b6aa1fe.webp",
+          "label": "structures galvanized oval bed front"
+        },
+        {
+          "file": "structures_galvanized_rectangle_bed_front_73b8da4d.webp",
+          "label": "structures galvanized rectangle bed front"
+        },
+        {
+          "file": "structures_galvanized_square_bed_wood_rim_front_91186349.webp",
+          "label": "structures galvanized square bed wood rim front"
+        },
+        {
+          "file": "structures_heavy_wood_plank_bed_front_0f2fcd30.webp",
+          "label": "structures heavy wood plank bed front"
+        },
+        {
+          "file": "structures_rustic_log_bed_corner_posts_front_4d856c6a.webp",
+          "label": "structures rustic log bed corner posts front"
+        },
+        {
+          "file": "structures_rustic_long_log_bed_front_85679213.webp",
+          "label": "structures rustic long log bed front"
+        },
+        {
+          "file": "structures_rustic_plank_bed_front_43c51668.webp",
+          "label": "structures rustic plank bed front"
+        },
+        {
+          "file": "structures_weathered_wooden_bed_front_74406eeb.webp",
+          "label": "structures weathered wooden bed front"
+        },
+        {
+          "file": "structures_brick_raised_bed_front_dc77be81.webp",
+          "label": "structures brick raised bed front"
+        },
+        {
+          "file": "structures_cinder_block_raised_bed_front_84742c6d.webp",
+          "label": "structures cinder block raised bed front"
+        },
+        {
+          "file": "structures_elevated_wooden_planter_front_d50e2c88.webp",
+          "label": "structures elevated wooden planter front"
+        },
+        {
+          "file": "structures_fieldstone_raised_bed_front_277a537f.webp",
+          "label": "structures fieldstone raised bed front"
+        },
+        {
+          "file": "structures_rectangular_fabric_grow_bed_front_b81d6fc7.webp",
+          "label": "structures rectangular fabric grow bed front"
+        },
+        {
+          "file": "structures_boxwood_in_whiskey_half_barrel_front_1562e9ad.webp",
+          "label": "structures boxwood in whiskey half barrel front"
+        },
+        {
+          "file": "structures_ornamental_stone_urn_front_324a859d.webp",
+          "label": "structures ornamental stone urn front"
+        },
+        {
+          "file": "structures_rectangular_wooden_planter_box_front_ddb4794a.webp",
+          "label": "structures rectangular wooden planter box front"
+        },
+        {
+          "file": "structures_round_glazed_ceramic_pot_front_b89cd2c7.webp",
+          "label": "structures round glazed ceramic pot front"
+        },
+        {
+          "file": "structures_terracotta_planter_large_front_1cbb8be8.webp",
+          "label": "structures terracotta planter large front"
+        },
+        {
+          "file": "structures_terracotta_planter_standard_front_cd2ec2ef.webp",
+          "label": "structures terracotta planter standard front"
+        },
+        {
+          "file": "structures_whiskey_half_barrel_empty_front_19152ec4.webp",
+          "label": "structures whiskey half barrel empty front"
+        },
+        {
+          "file": "structures_bean_trellis_d7242b7b.webp",
+          "label": "structures bean trellis"
+        },
+        {
+          "file": "structures_cucumber_a_frame_trellis_e2e33312.webp",
+          "label": "structures cucumber a frame trellis"
+        },
+        {
+          "file": "structures_cucumber_teepee_trellis_973254f2.webp",
+          "label": "structures cucumber teepee trellis"
+        },
+        {
+          "file": "structures_espalier_support_c79213b0.webp",
+          "label": "structures espalier support"
+        },
+        {
+          "file": "structures_garden_arch_metal_28a93a3c.webp",
+          "label": "structures garden arch metal"
+        },
+        {
+          "file": "structures_obelisk_trellis_9c9a8aab.webp",
+          "label": "structures obelisk trellis"
+        },
+        {
+          "file": "structures_tomato_cage_ebeb6017.webp",
+          "label": "structures tomato cage"
+        },
+        {
+          "file": "structures_wooden_arbor_eb4e66d6.webp",
+          "label": "structures wooden arbor"
+        },
+        {
+          "file": "structures_black_chain_link_fence_bf2369d9.webp",
+          "label": "structures black chain link fence"
+        },
+        {
+          "file": "structures_black_chain_link_gate_76fe0598.webp",
+          "label": "structures black chain link gate"
+        },
+        {
+          "file": "structures_cold_frame_3517bec7.webp",
+          "label": "structures cold frame"
+        },
+        {
+          "file": "structures_garden_bench_4bbc8bf9.webp",
+          "label": "structures garden bench"
+        },
+        {
+          "file": "structures_pergola_fbde89e7.webp",
+          "label": "structures pergola"
+        },
+        {
+          "file": "structures_potting_bench_351739c3.webp",
+          "label": "structures potting bench"
+        },
+        {
+          "file": "structures_shed_3c9c0a85.webp",
+          "label": "structures shed"
+        },
+        {
+          "file": "structures_small_greenhouse_5bf7e16e.webp",
+          "label": "structures small greenhouse"
+        },
+        {
+          "file": "structures_wooden_fence_22f5c592.webp",
+          "label": "structures wooden fence"
+        },
+        {
+          "file": "structures_wooden_gate_d6cb4b39.webp",
+          "label": "structures wooden gate"
+        },
+        {
+          "file": "structures_birdbath_935ec4f9.webp",
+          "label": "structures birdbath"
+        },
+        {
+          "file": "structures_garden_light_b4c9a748.webp",
+          "label": "structures garden light"
+        },
+        {
+          "file": "structures_garden_statue_407acddd.webp",
+          "label": "structures garden statue"
+        },
+        {
+          "file": "structures_ornamental_urn_d6b5bf31.webp",
+          "label": "structures ornamental urn"
+        },
+        {
+          "file": "structures_stone_fountain_cd982dd5.webp",
+          "label": "structures stone fountain"
+        }
+      ]
+    },
+    {
+      "group": "flowers",
+      "count": 56,
+      "images": [
+        {
+          "file": "autumn_helenium_blooming_in_soil_42e2d72c.webp",
+          "label": "autumn helenium blooming in soil"
+        },
+        {
+          "file": "autumn_joy_sedum_blooming_clump_680eaf35.webp",
+          "label": "autumn joy sedum blooming clump"
+        },
+        {
+          "file": "bee_balm_botanical_cutout_e49eaf62.webp",
+          "label": "bee balm botanical cutout"
+        },
+        {
+          "file": "blooming_new_england_aster_cutout_9a43c36c.webp",
+          "label": "blooming new england aster cutout"
+        },
+        {
+          "file": "burgundy_coral_bells_in_bloom_618a6829.webp",
+          "label": "burgundy coral bells in bloom"
+        },
+        {
+          "file": "bushy_orange_marigold_plant_cutout_7bb97ea8.webp",
+          "label": "bushy orange marigold plant cutout"
+        },
+        {
+          "file": "flower_agapanthus_blue_lily_of_the_nile_07a1a6ad.webp",
+          "label": "flower agapanthus blue lily of the nile"
+        },
+        {
+          "file": "flower_astilbe_pink_3fbd69d9.webp",
+          "label": "flower astilbe pink"
+        },
+        {
+          "file": "flower_black_eyed_susan_749c44fe.webp",
+          "label": "flower black eyed susan"
+        },
+        {
+          "file": "flower_bleeding_heart_pink_b13b52b2.webp",
+          "label": "flower bleeding heart pink"
+        },
+        {
+          "file": "flower_campanula_purple_bellflower_9a107bb1.webp",
+          "label": "flower campanula purple bellflower"
+        },
+        {
+          "file": "flower_columbine_purple_white_424c8243.webp",
+          "label": "flower columbine purple white"
+        },
+        {
+          "file": "flower_creeping_dianthus_pink_77e28a1e.webp",
+          "label": "flower creeping dianthus pink"
+        },
+        {
+          "file": "flower_crocosmia_lucifer_red_ca21f863.webp",
+          "label": "flower crocosmia lucifer red"
+        },
+        {
+          "file": "flower_dianthus_pink_white_d34a25bc.webp",
+          "label": "flower dianthus pink white"
+        },
+        {
+          "file": "flower_foxglove_magenta_342a2a6e.webp",
+          "label": "flower foxglove magenta"
+        },
+        {
+          "file": "flower_gaura_white_pink_8e29417c.webp",
+          "label": "flower gaura white pink"
+        },
+        {
+          "file": "flower_hardy_geranium_violet_5f620935.webp",
+          "label": "flower hardy geranium violet"
+        },
+        {
+          "file": "flower_hellebore_rose_55432b46.webp",
+          "label": "flower hellebore rose"
+        },
+        {
+          "file": "flower_hollyhock_pink_67a71692.webp",
+          "label": "flower hollyhock pink"
+        },
+        {
+          "file": "flower_japanese_anemone_pink_b99aadce.webp",
+          "label": "flower japanese anemone pink"
+        },
+        {
+          "file": "flower_lupine_purple_65b50708.webp",
+          "label": "flower lupine purple"
+        },
+        {
+          "file": "flower_oriental_poppy_orange_red_9d7442ef.webp",
+          "label": "flower oriental poppy orange red"
+        },
+        {
+          "file": "flower_penstemon_magenta_violet_106cd865.webp",
+          "label": "flower penstemon magenta violet"
+        },
+        {
+          "file": "flower_russian_sage_lavender_blue_3055a573.webp",
+          "label": "flower russian sage lavender blue"
+        },
+        {
+          "file": "flower_scabiosa_lavender_08b76cec.webp",
+          "label": "flower scabiosa lavender"
+        },
+        {
+          "file": "flower_shasta_daisy_6fe8c493.webp",
+          "label": "flower shasta daisy"
+        },
+        {
+          "file": "flower_snapdragon_pink_yellow_b8f35707.webp",
+          "label": "flower snapdragon pink yellow"
+        },
+        {
+          "file": "golden_chrysanthemum_garden_mound_81a5802a.webp",
+          "label": "golden chrysanthemum garden mound"
+        },
+        {
+          "file": "golden_coreopsis_garden_mound_cf417a7e.webp",
+          "label": "golden coreopsis garden mound"
+        },
+        {
+          "file": "golden_yarrow_in_bloom_cb16bfcf.webp",
+          "label": "golden yarrow in bloom"
+        },
+        {
+          "file": "photorealistic_liatris_flower_clump_1bc4f036.webp",
+          "label": "photorealistic liatris flower clump"
+        },
+        {
+          "file": "pink_dahlia_plant_in_soil_a7398875.webp",
+          "label": "pink dahlia plant in soil"
+        },
+        {
+          "file": "pink_garden_phlox_blooming_clump_d6ac07c8.webp",
+          "label": "pink garden phlox blooming clump"
+        },
+        {
+          "file": "pink_tulip_cluster_with_soil_cf6ecc35.webp",
+          "label": "pink tulip cluster with soil"
+        },
+        {
+          "file": "purple_allium_flower_cluster_21c9c789.webp",
+          "label": "purple allium flower cluster"
+        },
+        {
+          "file": "purple_salvia_garden_mound_a4811487.webp",
+          "label": "purple salvia garden mound"
+        },
+        {
+          "file": "realistic_blue_violet_bearded_iris_clump_0b28ff74.webp",
+          "label": "realistic blue violet bearded iris clump"
+        },
+        {
+          "file": "realistic_crimson_rose_bush_cutout_bc64d803.webp",
+          "label": "realistic crimson rose bush cutout"
+        },
+        {
+          "file": "realistic_orange_daylily_clump_cutout_804f9eb5.webp",
+          "label": "realistic orange daylily clump cutout"
+        },
+        {
+          "file": "realistic_pink_hydrangea_shrub_cutout_b3ecbb53.webp",
+          "label": "realistic pink hydrangea shrub cutout"
+        },
+        {
+          "file": "realistic_pink_peony_plant_cutout_d1e7b1c3.webp",
+          "label": "realistic pink peony plant cutout"
+        },
+        {
+          "file": "realistic_purple_coneflower_cluster_e111ba28.webp",
+          "label": "realistic purple coneflower cluster"
+        },
+        {
+          "file": "realistic_purple_delphinium_in_bloom_a8e89d1f.webp",
+          "label": "realistic purple delphinium in bloom"
+        },
+        {
+          "file": "realistic_red_zinnia_plant_with_blooms_and_soil_8ec441f4.webp",
+          "label": "realistic red zinnia plant with blooms and soil"
+        },
+        {
+          "file": "realistic_white_coneflower_cluster_a08c53ca.webp",
+          "label": "realistic white coneflower cluster"
+        },
+        {
+          "file": "realistic_yellow_daffodil_clump_0a03363c.webp",
+          "label": "realistic yellow daffodil clump"
+        },
+        {
+          "file": "spiky_blue_globe_thistle_clump_46d0824d.webp",
+          "label": "spiky blue globe thistle clump"
+        },
+        {
+          "file": "spiky_blue_sea_holly_cluster_42518827.webp",
+          "label": "spiky blue sea holly cluster"
+        },
+        {
+          "file": "variegated_hosta_in_lavender_bloom_e35e41e7.webp",
+          "label": "variegated hosta in lavender bloom"
+        },
+        {
+          "file": "veronica_speedwell_botanical_cutout_73d86c09.webp",
+          "label": "veronica speedwell botanical cutout"
+        },
+        {
+          "file": "vibrant_gaillardia_blanket_flower_clump_1dd0c66d.webp",
+          "label": "vibrant gaillardia blanket flower clump"
+        },
+        {
+          "file": "vibrant_orange_gerbera_daisy_cutout_8096f289.webp",
+          "label": "vibrant orange gerbera daisy cutout"
+        },
+        {
+          "file": "vibrant_pink_hibiscus_plant_cutout_a65c6840.webp",
+          "label": "vibrant pink hibiscus plant cutout"
+        },
+        {
+          "file": "vibrant_red_canna_lily_clump_12a09f5d.webp",
+          "label": "vibrant red canna lily clump"
+        },
+        {
+          "file": "white_creeping_phlox_mound_b84ebb2d.webp",
+          "label": "white creeping phlox mound"
+        }
+      ]
+    },
+    {
+      "group": "fruit",
+      "count": 36,
+      "images": [
+        {
+          "file": "fruit_crabapple_tree_73604cc9.webp",
+          "label": "fruit crabapple tree"
+        },
+        {
+          "file": "fruit_dwarf_peach_tree_d11c8c21.webp",
+          "label": "fruit dwarf peach tree"
+        },
+        {
+          "file": "fruit_grafted_cherry_tree_03727064.webp",
+          "label": "fruit grafted cherry tree"
+        },
+        {
+          "file": "fruit_grafted_pear_tree_831165a3.webp",
+          "label": "fruit grafted pear tree"
+        },
+        {
+          "file": "fruit_peach_tree_86a645da.webp",
+          "label": "fruit peach tree"
+        },
+        {
+          "file": "fruit_blueberry_bush_compact_2f11627a.webp",
+          "label": "fruit blueberry bush compact"
+        },
+        {
+          "file": "fruit_blueberry_bush_highbush_640956fb.webp",
+          "label": "fruit blueberry bush highbush"
+        },
+        {
+          "file": "fruit_pink_lemonade_blueberry_0bbf98a0.webp",
+          "label": "fruit pink lemonade blueberry"
+        },
+        {
+          "file": "fruit_raspberry_bush_a5168022.webp",
+          "label": "fruit raspberry bush"
+        },
+        {
+          "file": "fruit_strawberry_plant_6899941d.webp",
+          "label": "fruit strawberry plant"
+        },
+        {
+          "file": "fruit_apricot_tree_cb74d132.webp",
+          "label": "fruit apricot tree"
+        },
+        {
+          "file": "fruit_black_currant_shrub_c67a8aa4.webp",
+          "label": "fruit black currant shrub"
+        },
+        {
+          "file": "fruit_blackberry_bush_58b2be1a.webp",
+          "label": "fruit blackberry bush"
+        },
+        {
+          "file": "fruit_cherry_tree_bbf49b26.webp",
+          "label": "fruit cherry tree"
+        },
+        {
+          "file": "fruit_elderberry_shrub_276dcece.webp",
+          "label": "fruit elderberry shrub"
+        },
+        {
+          "file": "fruit_fig_tree_332083cb.webp",
+          "label": "fruit fig tree"
+        },
+        {
+          "file": "fruit_gooseberry_bush_3c1a0b10.webp",
+          "label": "fruit gooseberry bush"
+        },
+        {
+          "file": "fruit_nectarine_tree_3e3b6096.webp",
+          "label": "fruit nectarine tree"
+        },
+        {
+          "file": "fruit_pear_tree_3cde11b1.webp",
+          "label": "fruit pear tree"
+        },
+        {
+          "file": "fruit_persimmon_tree_1dc2f81a.webp",
+          "label": "fruit persimmon tree"
+        },
+        {
+          "file": "fruit_red_currant_shrub_17130781.webp",
+          "label": "fruit red currant shrub"
+        },
+        {
+          "file": "fruit_dwarf_apple_tree_932b3f02.webp",
+          "label": "fruit dwarf apple tree"
+        },
+        {
+          "file": "fruit_grapevine_trellis_c4a5655a.webp",
+          "label": "fruit grapevine trellis"
+        },
+        {
+          "file": "fruit_hardy_kiwi_vine_fa54ca46.webp",
+          "label": "fruit hardy kiwi vine"
+        },
+        {
+          "file": "fruit_lemon_tree_284d04a3.webp",
+          "label": "fruit lemon tree"
+        },
+        {
+          "file": "fruit_lime_tree_686aa8ef.webp",
+          "label": "fruit lime tree"
+        },
+        {
+          "file": "fruit_mandarin_tree_934b9373.webp",
+          "label": "fruit mandarin tree"
+        },
+        {
+          "file": "fruit_muscadine_grapevine_a69f302b.webp",
+          "label": "fruit muscadine grapevine"
+        },
+        {
+          "file": "fruit_orange_tree_8f0fcd82.webp",
+          "label": "fruit orange tree"
+        },
+        {
+          "file": "fruit_passionfruit_vine_4d9fcf3a.webp",
+          "label": "fruit passionfruit vine"
+        },
+        {
+          "file": "fruit_pomegranate_tree_cf003b7b.webp",
+          "label": "fruit pomegranate tree"
+        },
+        {
+          "file": "fruit_gala_apple_tree_24e58c43.webp",
+          "label": "fruit gala apple tree"
+        },
+        {
+          "file": "fruit_liberty_apple_tree_398b7093.webp",
+          "label": "fruit liberty apple tree"
+        },
+        {
+          "file": "fruit_mature_plum_tree_90771e3c.webp",
+          "label": "fruit mature plum tree"
+        },
+        {
+          "file": "fruit_molly_apple_tree_62886551.webp",
+          "label": "fruit molly apple tree"
+        },
+        {
+          "file": "fruit_williams_pride_apple_tree_c41782de.webp",
+          "label": "fruit williams pride apple tree"
+        }
+      ]
+    },
+    {
+      "group": "herbs",
+      "count": 26,
+      "images": [
+        {
+          "file": "herb_bee_balm_40285ba1.webp",
+          "label": "herb bee balm"
+        },
+        {
+          "file": "herb_borage_7495933d.webp",
+          "label": "herb borage"
+        },
+        {
+          "file": "herb_calendula_720066f6.webp",
+          "label": "herb calendula"
+        },
+        {
+          "file": "herb_catnip_f01327c1.webp",
+          "label": "herb catnip"
+        },
+        {
+          "file": "herb_chamomile_b4a615d2.webp",
+          "label": "herb chamomile"
+        },
+        {
+          "file": "herb_chives_8e09afc7.webp",
+          "label": "herb chives"
+        },
+        {
+          "file": "herb_cilantro_be3edc23.webp",
+          "label": "herb cilantro"
+        },
+        {
+          "file": "herb_comfrey_8fc37129.webp",
+          "label": "herb comfrey"
+        },
+        {
+          "file": "herb_dill_23900801.webp",
+          "label": "herb dill"
+        },
+        {
+          "file": "herb_fennel_b3ab0801.webp",
+          "label": "herb fennel"
+        },
+        {
+          "file": "herb_flat_leaf_parsley_36061166.webp",
+          "label": "herb flat leaf parsley"
+        },
+        {
+          "file": "herb_french_tarragon_7d6777c6.webp",
+          "label": "herb french tarragon"
+        },
+        {
+          "file": "herb_hyssop_3f674d44.webp",
+          "label": "herb hyssop"
+        },
+        {
+          "file": "herb_lavender_069177c3.webp",
+          "label": "herb lavender"
+        },
+        {
+          "file": "herb_lemon_balm_5e46322e.webp",
+          "label": "herb lemon balm"
+        },
+        {
+          "file": "herb_lemon_verbena_7267428b.webp",
+          "label": "herb lemon verbena"
+        },
+        {
+          "file": "herb_lemongrass_cd7003d4.webp",
+          "label": "herb lemongrass"
+        },
+        {
+          "file": "herb_marjoram_2d4eec2e.webp",
+          "label": "herb marjoram"
+        },
+        {
+          "file": "herb_mint_116b294d.webp",
+          "label": "herb mint"
+        },
+        {
+          "file": "herb_nasturtium_f05ff9f8.webp",
+          "label": "herb nasturtium"
+        },
+        {
+          "file": "herb_oregano_029614f6.webp",
+          "label": "herb oregano"
+        },
+        {
+          "file": "herb_rosemary_b2488b89.webp",
+          "label": "herb rosemary"
+        },
+        {
+          "file": "herb_sage_4cd820fb.webp",
+          "label": "herb sage"
+        },
+        {
+          "file": "herb_stevia_a6625356.webp",
+          "label": "herb stevia"
+        },
+        {
+          "file": "herb_sweet_basil_741c5823.webp",
+          "label": "herb sweet basil"
+        },
+        {
+          "file": "herb_thyme_926fd630.webp",
+          "label": "herb thyme"
+        }
+      ]
+    },
+    {
+      "group": "landscape",
+      "count": 22,
+      "images": [
+        {
+          "file": "blue_fescue_grass_tuft_with_soil_patch_4018cb3a.webp",
+          "label": "blue fescue grass tuft with soil patch"
+        },
+        {
+          "file": "groundcover_green_moss_patch_1c974ac8.webp",
+          "label": "groundcover green moss patch"
+        },
+        {
+          "file": "groundcover_irish_moss_white_flowers_722ade57.webp",
+          "label": "groundcover irish moss white flowers"
+        },
+        {
+          "file": "groundcover_snow_in_summer_silver_white_f3897064.webp",
+          "label": "groundcover snow in summer silver white"
+        },
+        {
+          "file": "groundcover_turf_grass_patch_9ba0f4f4.webp",
+          "label": "groundcover turf grass patch"
+        },
+        {
+          "file": "lush_purple_flowering_liriope_plant_b093f2ee.webp",
+          "label": "lush purple flowering liriope plant"
+        },
+        {
+          "file": "velvety_lamb_s_ear_plant_clump_e1a7f9fe.webp",
+          "label": "velvety lamb s ear plant clump"
+        },
+        {
+          "file": "detailed_ajuga_bugleweed_blooming_clump_74f2ee37.webp",
+          "label": "detailed ajuga bugleweed blooming clump"
+        },
+        {
+          "file": "flowering_sedum_groundcover_on_soil_dca606fc.webp",
+          "label": "flowering sedum groundcover on soil"
+        },
+        {
+          "file": "glossy_pachysandra_groundcover_clump_f959087f.webp",
+          "label": "glossy pachysandra groundcover clump"
+        },
+        {
+          "file": "groundcover_bearberry_red_berries_6ac4de6a.webp",
+          "label": "groundcover bearberry red berries"
+        },
+        {
+          "file": "groundcover_creeping_mazus_purple_flowers_67816c08.webp",
+          "label": "groundcover creeping mazus purple flowers"
+        },
+        {
+          "file": "groundcover_sweet_woodruff_white_blooms_fdddaa9d.webp",
+          "label": "groundcover sweet woodruff white blooms"
+        },
+        {
+          "file": "groundcover_wintergreen_red_berries_bb3bfdb0.webp",
+          "label": "groundcover wintergreen red berries"
+        },
+        {
+          "file": "ornamental_grass_variegated_arching_clump_f5b5000b.webp",
+          "label": "ornamental grass variegated arching clump"
+        },
+        {
+          "file": "pink_creeping_phlox_soil_island_d771383a.webp",
+          "label": "pink creeping phlox soil island"
+        },
+        {
+          "file": "creeping_thyme_flowering_mound_fe123247.webp",
+          "label": "creeping thyme flowering mound"
+        },
+        {
+          "file": "groundcover_brass_buttons_yellow_1f363c64.webp",
+          "label": "groundcover brass buttons yellow"
+        },
+        {
+          "file": "groundcover_creeping_jenny_gold_995c6e8c.webp",
+          "label": "groundcover creeping jenny gold"
+        },
+        {
+          "file": "groundcover_wild_ginger_2b7a9ea4.webp",
+          "label": "groundcover wild ginger"
+        },
+        {
+          "file": "mondo_grass_tuft_on_soil_2d7aa779.webp",
+          "label": "mondo grass tuft on soil"
+        },
+        {
+          "file": "violet_periwinkle_groundcover_mound_e6fe6458.webp",
+          "label": "violet periwinkle groundcover mound"
+        }
+      ]
+    },
+    {
+      "group": "shrubs",
+      "count": 27,
+      "images": [
+        {
+          "file": "golden_euonymus_topiary_in_terracotta_urn_2424e11c.webp",
+          "label": "golden euonymus topiary in terracotta urn"
+        },
+        {
+          "file": "variegated_golden_euonymus_topiary_18ab3fc5.webp",
+          "label": "variegated golden euonymus topiary"
+        },
+        {
+          "file": "heart_shaped_variegated_shrub_8d1af149.webp",
+          "label": "heart shaped variegated shrub"
+        },
+        {
+          "file": "realistic_blue_green_juniper_topiary_0fdc4dd4.webp",
+          "label": "realistic blue green juniper topiary"
+        },
+        {
+          "file": "flat_topped_blue_green_evergreen_shrub_45d09fb2.webp",
+          "label": "flat topped blue green evergreen shrub"
+        },
+        {
+          "file": "mitten_shaped_blue_green_juniper_shrub_1a0e5cdd.webp",
+          "label": "mitten shaped blue green juniper shrub"
+        },
+        {
+          "file": "ornamental_boxwood_in_rustic_barrel_planter_17390412.webp",
+          "label": "ornamental boxwood in rustic barrel planter"
+        },
+        {
+          "file": "boxwood_ball_in_weathered_half_barrel_1b7aca22.webp",
+          "label": "boxwood ball in weathered half barrel"
+        },
+        {
+          "file": "realistic_round_boxwood_shrub_cutout_1b653212.webp",
+          "label": "realistic round boxwood shrub cutout"
+        },
+        {
+          "file": "conical_boxwood_shrub_cutout_273c5c35.webp",
+          "label": "conical boxwood shrub cutout"
+        },
+        {
+          "file": "vivid_pink_evergreen_azalea_shrub_3535671d.webp",
+          "label": "vivid pink evergreen azalea shrub"
+        },
+        {
+          "file": "crimson_azalea_shrub_cutout_4a49d90a.webp",
+          "label": "crimson azalea shrub cutout"
+        },
+        {
+          "file": "blue_hydrangea_shrub_cutout_e9afc2d2.webp",
+          "label": "blue hydrangea shrub cutout"
+        },
+        {
+          "file": "pink_mophead_hydrangea_shrub_d0de95f4.webp",
+          "label": "pink mophead hydrangea shrub"
+        },
+        {
+          "file": "white_mophead_hydrangea_shrub_81e20f4f.webp",
+          "label": "white mophead hydrangea shrub"
+        },
+        {
+          "file": "realistic_lilac_shrub_cutout_2827c723.webp",
+          "label": "realistic lilac shrub cutout"
+        },
+        {
+          "file": "white_lilac_shrub_botanical_cutout_2558fee3.webp",
+          "label": "white lilac shrub botanical cutout"
+        },
+        {
+          "file": "lush_purple_butterfly_bush_cutout_19bef6ca.webp",
+          "label": "lush purple butterfly bush cutout"
+        },
+        {
+          "file": "pink_butterfly_bush_botanical_cutout_82e29e5c.webp",
+          "label": "pink butterfly bush botanical cutout"
+        },
+        {
+          "file": "blooming_weigela_shrub_cutout_110e0baa.webp",
+          "label": "blooming weigela shrub cutout"
+        },
+        {
+          "file": "snowball_viburnum_blooming_shrub_248f8232.webp",
+          "label": "snowball viburnum blooming shrub"
+        },
+        {
+          "file": "flowering_pink_abelia_shrub_da9c251d.webp",
+          "label": "flowering pink abelia shrub"
+        },
+        {
+          "file": "blooming_yellow_forsythia_shrub_02d07995.webp",
+          "label": "blooming yellow forsythia shrub"
+        },
+        {
+          "file": "red_berried_nandina_shrub_1099316c.webp",
+          "label": "red berried nandina shrub"
+        },
+        {
+          "file": "vivid_crimson_burning_bush_shrub_c1e6737f.webp",
+          "label": "vivid crimson burning bush shrub"
+        },
+        {
+          "file": "lavender_hibiscus_shrub_cutout_559a21bf.webp",
+          "label": "lavender hibiscus shrub cutout"
+        },
+        {
+          "file": "bridal_wreath_spirea_in_full_bloom_a9d94964.webp",
+          "label": "bridal wreath spirea in full bloom"
+        }
+      ]
+    },
+    {
+      "group": "soil",
+      "count": 16,
+      "images": [
+        {
+          "file": "compost_bin_green_open_with_access_door_77bc7028.webp",
+          "label": "compost bin green open with access door"
+        },
+        {
+          "file": "compost_three_bay_pallet_station_d46ef690.webp",
+          "label": "compost three bay pallet station"
+        },
+        {
+          "file": "compost_tumbler_black_lime_open_446e9e52.webp",
+          "label": "compost tumbler black lime open"
+        },
+        {
+          "file": "compost_wire_mesh_cylinder_green_62ed73f7.webp",
+          "label": "compost wire mesh cylinder green"
+        },
+        {
+          "file": "compost_wooden_lidded_bin_open_49422f29.webp",
+          "label": "compost wooden lidded bin open"
+        },
+        {
+          "file": "soil_aged_manure_mound_44cc6487.webp",
+          "label": "soil aged manure mound"
+        },
+        {
+          "file": "soil_amendment_peat_moss_mound_fe4b7429.webp",
+          "label": "soil amendment peat moss mound"
+        },
+        {
+          "file": "soil_amendment_perlite_mound_7ca75bc6.webp",
+          "label": "soil amendment perlite mound"
+        },
+        {
+          "file": "soil_amendment_vermiculite_mound_873ade9a.webp",
+          "label": "soil amendment vermiculite mound"
+        },
+        {
+          "file": "soil_finished_compost_mound_d8a6647b.webp",
+          "label": "soil finished compost mound"
+        },
+        {
+          "file": "soil_leaf_mold_mound_1f7035c3.webp",
+          "label": "soil leaf mold mound"
+        },
+        {
+          "file": "soil_pine_bark_nuggets_mound_67d5e82a.webp",
+          "label": "soil pine bark nuggets mound"
+        },
+        {
+          "file": "soil_shredded_wood_mulch_mound_891db734.webp",
+          "label": "soil shredded wood mulch mound"
+        },
+        {
+          "file": "soil_washed_horticultural_sand_mound_aa0b350f.webp",
+          "label": "soil washed horticultural sand mound"
+        },
+        {
+          "file": "soil_worm_castings_mound_a40578f2.webp",
+          "label": "soil worm castings mound"
+        },
+        {
+          "file": "worm_composting_stackable_green_tower_5c794857.webp",
+          "label": "worm composting stackable green tower"
+        }
+      ]
+    },
+    {
+      "group": "trees",
+      "count": 23,
+      "images": [
+        {
+          "file": "eastern_white_pine_tree_cutout_8333db37.webp",
+          "label": "eastern white pine tree cutout"
+        },
+        {
+          "file": "twin_trunk_evergreen_pine_tree_f9eafad3.webp",
+          "label": "twin trunk evergreen pine tree"
+        },
+        {
+          "file": "flowering_dogwood_tree_on_transparent_background_c18d13ca.webp",
+          "label": "flowering dogwood tree on transparent background"
+        },
+        {
+          "file": "red_berried_ornamental_dogwood_tree_e95385d7.webp",
+          "label": "red berried ornamental dogwood tree"
+        },
+        {
+          "file": "vibrant_pink_crape_myrtle_tree_abeece57.webp",
+          "label": "vibrant pink crape myrtle tree"
+        },
+        {
+          "file": "sweetgum_tree_cutout_with_star_shaped_leaves_0be5495a.webp",
+          "label": "sweetgum tree cutout with star shaped leaves"
+        },
+        {
+          "file": "realistic_red_maple_tree_with_mulch_ring_ee93ecf6.webp",
+          "label": "realistic red maple tree with mulch ring"
+        },
+        {
+          "file": "mature_sugar_maple_tree_cutout_f391e652.webp",
+          "label": "mature sugar maple tree cutout"
+        },
+        {
+          "file": "white_oak_tree_with_mulch_base_97cd1680.webp",
+          "label": "white oak tree with mulch base"
+        },
+        {
+          "file": "photorealistic_red_oak_tree_cutout_e571d8d4.webp",
+          "label": "photorealistic red oak tree cutout"
+        },
+        {
+          "file": "isolated_river_birch_tree_with_mulch_bed_01dc9a6a.webp",
+          "label": "isolated river birch tree with mulch bed"
+        },
+        {
+          "file": "weeping_willow_with_circular_mulch_bed_65380356.webp",
+          "label": "weeping willow with circular mulch bed"
+        },
+        {
+          "file": "japanese_maple_in_crimson_splendor_bff9220f.webp",
+          "label": "japanese maple in crimson splendor"
+        },
+        {
+          "file": "blooming_eastern_redbud_tree_62a4ce39.webp",
+          "label": "blooming eastern redbud tree"
+        },
+        {
+          "file": "photorealistic_southern_magnolia_tree_aa88e5a7.webp",
+          "label": "photorealistic southern magnolia tree"
+        },
+        {
+          "file": "blooming_saucer_magnolia_tree_74a7d1c0.webp",
+          "label": "blooming saucer magnolia tree"
+        },
+        {
+          "file": "american_holly_1669a55b.webp",
+          "label": "american holly"
+        },
+        {
+          "file": "arborvitae_caa304e2.webp",
+          "label": "arborvitae"
+        },
+        {
+          "file": "bald_cypress_6333079d.webp",
+          "label": "bald cypress"
+        },
+        {
+          "file": "blue_spruce_0e2f73ac.webp",
+          "label": "blue spruce"
+        },
+        {
+          "file": "eastern_red_cedar_aa080b18.webp",
+          "label": "eastern red cedar"
+        },
+        {
+          "file": "ginkgo_tree_a24adda7.webp",
+          "label": "ginkgo tree"
+        },
+        {
+          "file": "serviceberry_tree_bead779c.webp",
+          "label": "serviceberry tree"
+        }
+      ]
+    },
+    {
+      "group": "vegetables",
+      "count": 53,
+      "images": [
+        {
+          "file": "blue_green_collard_greens_plant_0d0ce9cc.webp",
+          "label": "blue green collard greens plant"
+        },
+        {
+          "file": "bush_tomato_plant_with_colorful_fruit_clusters_3a336a52.webp",
+          "label": "bush tomato plant with colorful fruit clusters"
+        },
+        {
+          "file": "butternut_squash_vine_with_blossoms_9344e3d5.webp",
+          "label": "butternut squash vine with blossoms"
+        },
+        {
+          "file": "corn_stalk_clump_with_ears_and_tassels_6b93c2c5.webp",
+          "label": "corn stalk clump with ears and tassels"
+        },
+        {
+          "file": "curly_kale_plant_in_soil_79288675.webp",
+          "label": "curly kale plant in soil"
+        },
+        {
+          "file": "detailed_broccoli_plant_with_garden_soil_6496bfbf.webp",
+          "label": "detailed broccoli plant with garden soil"
+        },
+        {
+          "file": "detailed_yellow_summer_squash_plant_cutout_9e311f9c.webp",
+          "label": "detailed yellow summer squash plant cutout"
+        },
+        {
+          "file": "dewy_butterhead_lettuce_on_soil_7bd245dd.webp",
+          "label": "dewy butterhead lettuce on soil"
+        },
+        {
+          "file": "dewy_celery_plant_on_soil_a77f35ba.webp",
+          "label": "dewy celery plant on soil"
+        },
+        {
+          "file": "dewy_green_cabbage_plant_cutout_233f3d1d.webp",
+          "label": "dewy green cabbage plant cutout"
+        },
+        {
+          "file": "fresh_arugula_greens_in_soil_b121903e.webp",
+          "label": "fresh arugula greens in soil"
+        },
+        {
+          "file": "fresh_radishes_in_moist_soil_52892a46.webp",
+          "label": "fresh radishes in moist soil"
+        },
+        {
+          "file": "glossy_spinach_plant_in_rich_soil_232089fe.webp",
+          "label": "glossy spinach plant in rich soil"
+        },
+        {
+          "file": "goose_creek_heirloom_tomato_plant_d62cac05.webp",
+          "label": "goose creek heirloom tomato plant"
+        },
+        {
+          "file": "ground_cherry_plant_with_lantern_husks_7d294f7d.webp",
+          "label": "ground cherry plant with lantern husks"
+        },
+        {
+          "file": "isolated_cauliflower_plant_with_soil_020d208c.webp",
+          "label": "isolated cauliflower plant with soil"
+        },
+        {
+          "file": "lush_carrot_tops_in_soil_c3bc8f20.webp",
+          "label": "lush carrot tops in soil"
+        },
+        {
+          "file": "lush_green_bean_plant_with_pods_5588bae9.webp",
+          "label": "lush green bean plant with pods"
+        },
+        {
+          "file": "lush_mustard_greens_in_rich_soil_17e26931.webp",
+          "label": "lush mustard greens in rich soil"
+        },
+        {
+          "file": "luxurious_dewy_bok_choy_plant_30574a78.webp",
+          "label": "luxurious dewy bok choy plant"
+        },
+        {
+          "file": "multicolored_carrot_garden_clump_4468e9f1.webp",
+          "label": "multicolored carrot garden clump"
+        },
+        {
+          "file": "photorealistic_cherry_tomato_plant_af70679a.webp",
+          "label": "photorealistic cherry tomato plant"
+        },
+        {
+          "file": "photorealistic_eggplant_plant_cutout_299d972d.webp",
+          "label": "photorealistic eggplant plant cutout"
+        },
+        {
+          "file": "photorealistic_parsnip_plant_clump_b2c7a541.webp",
+          "label": "photorealistic parsnip plant clump"
+        },
+        {
+          "file": "photorealistic_roma_tomato_plant_40f6f745.webp",
+          "label": "photorealistic roma tomato plant"
+        },
+        {
+          "file": "photorealistic_watermelon_vine_garden_asset_46ff56fb.webp",
+          "label": "photorealistic watermelon vine garden asset"
+        },
+        {
+          "file": "pumpkin_vine_with_blossoms_and_squash_0e358093.webp",
+          "label": "pumpkin vine with blossoms and squash"
+        },
+        {
+          "file": "rainbow_swiss_chard_clump_8f75f6ee.webp",
+          "label": "rainbow swiss chard clump"
+        },
+        {
+          "file": "realistic_acorn_squash_plant_cutout_6c59ff8c.webp",
+          "label": "realistic acorn squash plant cutout"
+        },
+        {
+          "file": "realistic_asparagus_plant_clump_cutout_540fb190.webp",
+          "label": "realistic asparagus plant clump cutout"
+        },
+        {
+          "file": "realistic_beetroot_plant_with_exposed_bulbs_1cf7c910.webp",
+          "label": "realistic beetroot plant with exposed bulbs"
+        },
+        {
+          "file": "realistic_bell_pepper_plant_with_colorful_peppers_f5160b94.webp",
+          "label": "realistic bell pepper plant with colorful peppers"
+        },
+        {
+          "file": "realistic_brussels_sprouts_plant_cutout_3177f108.webp",
+          "label": "realistic brussels sprouts plant cutout"
+        },
+        {
+          "file": "realistic_cantaloupe_vine_with_blossoms_02cf13b2.webp",
+          "label": "realistic cantaloupe vine with blossoms"
+        },
+        {
+          "file": "realistic_cucumber_vine_with_blossoms_01a704f3.webp",
+          "label": "realistic cucumber vine with blossoms"
+        },
+        {
+          "file": "realistic_edamame_plant_on_soil_a127bf69.webp",
+          "label": "realistic edamame plant on soil"
+        },
+        {
+          "file": "realistic_fennel_plant_on_soil_c0a1cf4c.webp",
+          "label": "realistic fennel plant on soil"
+        },
+        {
+          "file": "realistic_garlic_plants_in_rich_soil_21b1ea02.webp",
+          "label": "realistic garlic plants in rich soil"
+        },
+        {
+          "file": "realistic_jalape_o_pepper_plant_cutout_cb41534c.webp",
+          "label": "realistic jalapeño pepper plant cutout"
+        },
+        {
+          "file": "realistic_kohlrabi_plant_with_soil_and_leaves_db0322a5.webp",
+          "label": "realistic kohlrabi plant with soil and leaves"
+        },
+        {
+          "file": "realistic_okra_plant_with_bloom_and_pods_6ab5f655.webp",
+          "label": "realistic okra plant with bloom and pods"
+        },
+        {
+          "file": "realistic_onion_bulb_cluster_e03b9773.webp",
+          "label": "realistic onion bulb cluster"
+        },
+        {
+          "file": "realistic_poblano_pepper_plant_cutout_79e36f6a.webp",
+          "label": "realistic poblano pepper plant cutout"
+        },
+        {
+          "file": "realistic_potato_plant_with_tubers_and_flowers_cf4bb3e9.webp",
+          "label": "realistic potato plant with tubers and flowers"
+        },
+        {
+          "file": "realistic_romaine_lettuce_with_soil_aa069a23.webp",
+          "label": "realistic romaine lettuce with soil"
+        },
+        {
+          "file": "realistic_scallion_clump_with_soil_86c1dac7.webp",
+          "label": "realistic scallion clump with soil"
+        },
+        {
+          "file": "realistic_sweet_potato_vine_cutout_19ca8045.webp",
+          "label": "realistic sweet potato vine cutout"
+        },
+        {
+          "file": "realistic_tomatillo_plant_with_husked_fruits_7a96d35b.webp",
+          "label": "realistic tomatillo plant with husked fruits"
+        },
+        {
+          "file": "realistic_turnip_plant_cutout_a8bd7e52.webp",
+          "label": "realistic turnip plant cutout"
+        },
+        {
+          "file": "sugar_snap_pea_vine_trellis_fe1ebad5.webp",
+          "label": "sugar snap pea vine trellis"
+        },
+        {
+          "file": "vegetable_artichoke_plant_cc1b18cd.webp",
+          "label": "vegetable artichoke plant"
+        },
+        {
+          "file": "vegetable_leeks_in_soil_67d3fb87.webp",
+          "label": "vegetable leeks in soil"
+        },
+        {
+          "file": "zucchini_plant_with_blossoms_and_fruit_0ce12652.webp",
+          "label": "zucchini plant with blossoms and fruit"
+        }
+      ]
+    },
+    {
+      "group": "vines",
+      "count": 16,
+      "images": [
+        {
+          "file": "vine_black_eyed_susan_yellow_trellis_979da74a.webp",
+          "label": "vine black eyed susan yellow trellis"
+        },
+        {
+          "file": "vine_bougainvillea_magenta_trellis_937e1d81.webp",
+          "label": "vine bougainvillea magenta trellis"
+        },
+        {
+          "file": "vine_climbing_fig_green_leaves_trellis_a0a471a2.webp",
+          "label": "vine climbing fig green leaves trellis"
+        },
+        {
+          "file": "vine_climbing_hydrangea_lacecap_white_c39a3676.webp",
+          "label": "vine climbing hydrangea lacecap white"
+        },
+        {
+          "file": "vine_english_ivy_green_trellis_53f82422.webp",
+          "label": "vine english ivy green trellis"
+        },
+        {
+          "file": "vine_grapevine_purple_grapes_wood_trellis_b36e531b.webp",
+          "label": "vine grapevine purple grapes wood trellis"
+        },
+        {
+          "file": "vine_honeysuckle_wood_post_cea77b6a.webp",
+          "label": "vine honeysuckle wood post"
+        },
+        {
+          "file": "vine_kiwi_fruit_wood_trellis_1189c8ba.webp",
+          "label": "vine kiwi fruit wood trellis"
+        },
+        {
+          "file": "vine_morning_glory_blue_trellis_c5cc7af7.webp",
+          "label": "vine morning glory blue trellis"
+        },
+        {
+          "file": "vine_passionflower_wood_trellis_cf6af001.webp",
+          "label": "vine passionflower wood trellis"
+        },
+        {
+          "file": "vine_pink_climbing_rose_trellis_ab1c869d.webp",
+          "label": "vine pink climbing rose trellis"
+        },
+        {
+          "file": "vine_purple_clematis_wood_trellis_3102154c.webp",
+          "label": "vine purple clematis wood trellis"
+        },
+        {
+          "file": "vine_scarlet_runner_beans_red_flowers_teepee_45a3cbc8.webp",
+          "label": "vine scarlet runner beans red flowers teepee"
+        },
+        {
+          "file": "vine_star_jasmine_white_trellis_222736bd.webp",
+          "label": "vine star jasmine white trellis"
+        },
+        {
+          "file": "vine_trumpet_vine_orange_trellis_fb8db02f.webp",
+          "label": "vine trumpet vine orange trellis"
+        },
+        {
+          "file": "vine_wisteria_wood_trellis_94684541.webp",
+          "label": "vine wisteria wood trellis"
+        }
+      ]
+    },
+    {
+      "group": "water",
+      "count": 18,
+      "images": [
+        {
+          "file": "irrigation_connector_four_way_cross_black_ba4a9fb8.webp",
+          "label": "irrigation connector four way cross black"
+        },
+        {
+          "file": "irrigation_connector_t_barbed_black_baa022bf.webp",
+          "label": "irrigation connector t barbed black"
+        },
+        {
+          "file": "irrigation_drip_emitter_red_adjustable_af59fc3a.webp",
+          "label": "irrigation drip emitter red adjustable"
+        },
+        {
+          "file": "irrigation_inline_shutoff_valve_red_handle_8f638eeb.webp",
+          "label": "irrigation inline shutoff valve red handle"
+        },
+        {
+          "file": "irrigation_tubing_hold_down_stake_black_76726016.webp",
+          "label": "irrigation tubing hold down stake black"
+        },
+        {
+          "file": "rain_barrel_rustic_oak_standalone_af9410b3.webp",
+          "label": "rain barrel rustic oak standalone"
+        },
+        {
+          "file": "rain_barrel_woodgrain_downspout_stone_base_389bbe20.webp",
+          "label": "rain barrel woodgrain downspout stone base"
+        },
+        {
+          "file": "rain_tank_slimline_olive_c4dcb657.webp",
+          "label": "rain tank slimline olive"
+        },
+        {
+          "file": "watering_wall_mounted_hose_reel_green_hose_b50b1bc8.webp",
+          "label": "watering wall mounted hose reel green hose"
+        },
+        {
+          "file": "irrigation_connector_elbow_90_degree_black_7873e69e.webp",
+          "label": "irrigation connector elbow 90 degree black"
+        },
+        {
+          "file": "irrigation_tubing_curved_black_blue_stripe_a70dcd76.webp",
+          "label": "irrigation tubing curved black blue stripe"
+        },
+        {
+          "file": "irrigation_tubing_straight_black_e13a70ff.webp",
+          "label": "irrigation tubing straight black"
+        },
+        {
+          "file": "rain_barrel_green_downspout_cinderblock_base_460a97fc.webp",
+          "label": "rain barrel green downspout cinderblock base"
+        },
+        {
+          "file": "rain_tank_large_green_pavers_f272948c.webp",
+          "label": "rain tank large green pavers"
+        },
+        {
+          "file": "watering_garden_hose_coiled_green_5baead29.webp",
+          "label": "watering garden hose coiled green"
+        },
+        {
+          "file": "watering_impact_sprinkler_brass_on_stake_69e566ef.webp",
+          "label": "watering impact sprinkler brass on stake"
+        },
+        {
+          "file": "watering_oscillating_sprinkler_green_856cd611.webp",
+          "label": "watering oscillating sprinkler green"
+        },
+        {
+          "file": "watering_soaker_hose_coiled_brown_cdc7e4d3.webp",
+          "label": "watering soaker hose coiled brown"
+        }
+      ]
+    },
+    {
+      "group": "wildlife",
+      "count": 45,
+      "images": [
+        {
+          "file": "alert_red_fox_on_forest_floor_76a91373.webp",
+          "label": "alert red fox on forest floor"
+        },
+        {
+          "file": "american_robin_on_garden_soil_67481ba8.webp",
+          "label": "american robin on garden soil"
+        },
+        {
+          "file": "american_toad_on_forest_floor_a6c6b8ea.webp",
+          "label": "american toad on forest floor"
+        },
+        {
+          "file": "black_vulture_on_weathered_fence_post_167c8bfd.webp",
+          "label": "black vulture on weathered fence post"
+        },
+        {
+          "file": "blue_jay_perched_on_lichen_covered_branch_ca749225.webp",
+          "label": "blue jay perched on lichen covered branch"
+        },
+        {
+          "file": "brown_vole_on_garden_ground_2dfa91ba.webp",
+          "label": "brown vole on garden ground"
+        },
+        {
+          "file": "bumblebee_on_purple_coneflower_7d5395cd.webp",
+          "label": "bumblebee on purple coneflower"
+        },
+        {
+          "file": "carolina_chickadee_on_a_twig_61c9bc9d.webp",
+          "label": "carolina chickadee on a twig"
+        },
+        {
+          "file": "chipmunk_on_a_mulch_stone_garden_patch_da7b7cf3.webp",
+          "label": "chipmunk on a mulch stone garden patch"
+        },
+        {
+          "file": "curious_raccoon_on_mulch_aaf84596.webp",
+          "label": "curious raccoon on mulch"
+        },
+        {
+          "file": "doe_standing_on_grass_patch_e1b64212.webp",
+          "label": "doe standing on grass patch"
+        },
+        {
+          "file": "dragonfly_perched_on_reed_127a8e44.webp",
+          "label": "dragonfly perched on reed"
+        },
+        {
+          "file": "eastern_bluebird_perched_on_lichen_covered_branch_0d3f9355.webp",
+          "label": "eastern bluebird perched on lichen covered branch"
+        },
+        {
+          "file": "eastern_box_turtle_on_forest_floor_6079b74b.webp",
+          "label": "eastern box turtle on forest floor"
+        },
+        {
+          "file": "eastern_cottontail_rabbit_on_grass_41f1f9cb.webp",
+          "label": "eastern cottontail rabbit on grass"
+        },
+        {
+          "file": "eastern_garter_snake_on_mulch_ad80b093.webp",
+          "label": "eastern garter snake on mulch"
+        },
+        {
+          "file": "goldfinch_on_dried_coneflower_seed_head_7c77a472.webp",
+          "label": "goldfinch on dried coneflower seed head"
+        },
+        {
+          "file": "green_praying_mantis_on_leafy_stem_f2d82a7e.webp",
+          "label": "green praying mantis on leafy stem"
+        },
+        {
+          "file": "habitat_hanging_seed_feeder_wooden_ed1a3bed.webp",
+          "label": "habitat hanging seed feeder wooden"
+        },
+        {
+          "file": "habitat_hummingbird_feeder_red_glass_30fa90bb.webp",
+          "label": "habitat hummingbird feeder red glass"
+        },
+        {
+          "file": "habitat_rustic_blue_birdhouse_94fac8b9.webp",
+          "label": "habitat rustic blue birdhouse"
+        },
+        {
+          "file": "habitat_wooden_bat_house_69244ac6.webp",
+          "label": "habitat wooden bat house"
+        },
+        {
+          "file": "habitat_wooden_insect_hotel_4f7a4bc3.webp",
+          "label": "habitat wooden insect hotel"
+        },
+        {
+          "file": "honeybee_on_lavender_blossoms_e1f87628.webp",
+          "label": "honeybee on lavender blossoms"
+        },
+        {
+          "file": "ladybug_on_a_fresh_green_leaf_248fd2eb.webp",
+          "label": "ladybug on a fresh green leaf"
+        },
+        {
+          "file": "monarch_butterfly_on_purple_coneflower_304c2707.webp",
+          "label": "monarch butterfly on purple coneflower"
+        },
+        {
+          "file": "photorealistic_white_tailed_buck_cutout_cd3d1f86.webp",
+          "label": "photorealistic white tailed buck cutout"
+        },
+        {
+          "file": "realistic_carolina_wren_on_branch_1291d4d5.webp",
+          "label": "realistic carolina wren on branch"
+        },
+        {
+          "file": "realistic_frog_on_woodland_mulch_16c1cb9b.webp",
+          "label": "realistic frog on woodland mulch"
+        },
+        {
+          "file": "realistic_groundhog_on_garden_soil_b8b4dff5.webp",
+          "label": "realistic groundhog on garden soil"
+        },
+        {
+          "file": "realistic_mourning_dove_on_grass_patch_1237045e.webp",
+          "label": "realistic mourning dove on grass patch"
+        },
+        {
+          "file": "red_tailed_hawk_on_weathered_post_c56a1ee0.webp",
+          "label": "red tailed hawk on weathered post"
+        },
+        {
+          "file": "ruby_throated_hummingbird_at_red_feeder_b52f8d14.webp",
+          "label": "ruby throated hummingbird at red feeder"
+        },
+        {
+          "file": "ruby_throated_hummingbird_feeding_on_red_flowers_97a2303d.webp",
+          "label": "ruby throated hummingbird feeding on red flowers"
+        },
+        {
+          "file": "singing_house_wren_on_twig_00ff519f.webp",
+          "label": "singing house wren on twig"
+        },
+        {
+          "file": "spotted_fawn_on_a_grass_patch_ae6d810c.webp",
+          "label": "spotted fawn on a grass patch"
+        },
+        {
+          "file": "squirrel_beneath_an_apple_tree_36e5fac2.webp",
+          "label": "squirrel beneath an apple tree"
+        },
+        {
+          "file": "squirrel_reaching_for_apples_69bf4e0c.webp",
+          "label": "squirrel reaching for apples"
+        },
+        {
+          "file": "tiger_swallowtail_on_purple_coneflower_574ca1f9.webp",
+          "label": "tiger swallowtail on purple coneflower"
+        },
+        {
+          "file": "turkey_vulture_on_weathered_stump_c7eaca8a.webp",
+          "label": "turkey vulture on weathered stump"
+        },
+        {
+          "file": "velvety_mole_emerging_from_soil_b03dad29.webp",
+          "label": "velvety mole emerging from soil"
+        },
+        {
+          "file": "virginia_opossum_on_leaf_littered_ground_7a713381.webp",
+          "label": "virginia opossum on leaf littered ground"
+        },
+        {
+          "file": "vivid_northern_cardinal_on_lichen_covered_branch_b7410b07.webp",
+          "label": "vivid northern cardinal on lichen covered branch"
+        },
+        {
+          "file": "white_breasted_nuthatch_on_bark_1fa66b0e.webp",
+          "label": "white breasted nuthatch on bark"
+        },
+        {
+          "file": "yellow_black_wasp_on_twig_261db532.webp",
+          "label": "yellow black wasp on twig"
+        }
+      ]
+    }
+  ]
+}

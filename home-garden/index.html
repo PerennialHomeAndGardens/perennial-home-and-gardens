@@ -1,4 +1,26 @@
-<!DOCTYPE html>
+ const response=await fetch(sharedArtworkPath+'manifest.json',{cache:'no-cache'});
+ if(!response.ok)throw Error('Shared artwork not published');
+ const manifest=await response.json(), groupIds=Object.keys(sharedGroups);
+ if(manifest.version!==1||!Array.isArray(manifest.groups)||manifest.groups.length!==groupIds.length)throw Error('Shared artwork incomplete');
+ const next=[], urls=new Map(), seenGroups=new Set();
+ for(const {group,count,images} of manifest.groups){
+   if(!Object.hasOwn(sharedGroups,group)||seenGroups.has(group)||!Array.isArray(images)||!images.length||images.length!==count)throw Error('Invalid artwork group');
+   seenGroups.add(group);
+   for(const {file,label} of images){
+     if(!/^[a-z0-9_]+\.webp$/.test(file)||typeof label!=='string'||!label.trim())throw Error('Invalid artwork entry');
+     const id=group+'/'+file;
+     if(urls.has(id))throw Error('Duplicate artwork entry');
+     urls.set(id,sharedArtworkPath+id);
+     next.push({id,label:cleanArtworkName(label),group,source:group});
+   }
+ }
+ cache.clear();
+ for(const [id,url] of urls)cache.set(id,url);
+ catalog.splice(0,catalog.length,...next.sort((a,b)=>a.label.localeCompare(b.label)));
+ sharedArtwork=true;
+ addSharedTabs();
+ drawLibrary();
+ render();<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Home Garden Studio | Perennial Home & Gardens</title>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
@@ -201,11 +223,80 @@ const groupFor=(file,name)=>file.category==='beds'?'beds':file.category==='veget
 const status=s=>$('status').textContent=s;
 let sharedArtwork=false;
 const sharedGroups={beds:'Raised beds & structures',fruit:'Fruit & berries',trees:'Trees',shrubs:'Shrubs',herbs:'Herbs',flowers:'Flowers',vegetables:'Vegetables',soil:'Compost & soil',water:'Water & irrigation',landscape:'Landscaping & groundcover',vines:'Vines & climbers',wildlife:'Wildlife & habitats'};
-const cleanArtworkName=n=>String(n||'').replace(/\.(png|webp|jpe?g)$/i,'').replace(/^[0-9]+[_ -]+/,'').replace(/^(structures?|fruit_trees?|fruits?|trees?|shrubs?|herbs?|flowers?|vegetables?|wildlife|landscap(?:e|ing)|irrigation|compost|soil|vines?)[_ -]+/i,'').replace(/(?:[_ -]+(?:front|overhead|top_view|transparent|no_label|isolated|[a-f0-9]{8}))+$/gi,'').replace(/[_-]+/g,' ').trim().replace(/\b\w/g,c=>c.toUpperCase());
+const sharedArtworkPath='/app-assets/garden-elements/';
+const legacyArtwork=new Map(), legacyRequests=new Map();
+// Resolve old catalog IDs at render time so saved layouts and backups keep their original data.
+const legacyReplacements={
+  "garden/creeping_thyme": "landscape/creeping_thyme_flowering_mound_fe123247.webp",
+  "garden/dwarf_pear": "fruit/fruit_grafted_pear_tree_831165a3.webp",
+  "garden/old_cherry_tree": "fruit/fruit_grafted_cherry_tree_03727064.webp",
+  "garden/molly_apple": "fruit/fruit_molly_apple_tree_62886551.webp",
+  "garden/dogwood_green": "trees/flowering_dogwood_tree_on_transparent_background_c18d13ca.webp",
+  "garden/purple_salvia": "flowers/purple_salvia_garden_mound_a4811487.webp",
+  "garden/liberty_apple": "fruit/fruit_liberty_apple_tree_398b7093.webp",
+  "garden/crabapple": "fruit/fruit_crabapple_tree_73604cc9.webp",
+  "garden/regular_peach": "fruit/fruit_peach_tree_86a645da.webp",
+  "garden/williams_pride_apple": "fruit/fruit_williams_pride_apple_tree_c41782de.webp",
+  "garden/blue_irises": "flowers/realistic_blue_violet_bearded_iris_clump_0b28ff74.webp",
+  "garden/dogwood_red": "trees/red_berried_ornamental_dogwood_tree_e95385d7.webp",
+  "garden/rose_hot_pink": "flowers/realistic_crimson_rose_bush_cutout_bc64d803.webp",
+  "garden/hot_pink_rose": "flowers/realistic_crimson_rose_bush_cutout_bc64d803.webp",
+  "garden/sweetgum_tree": "trees/sweetgum_tree_cutout_with_star_shaped_leaves_0be5495a.webp",
+  "garden/crepe_myrtle_hot_pink": "trees/vibrant_pink_crape_myrtle_tree_abeece57.webp",
+  "garden/rose_soft_pink_1": "flowers/realistic_crimson_rose_bush_cutout_bc64d803.webp",
+  "garden/rose_soft_pink_2": "flowers/realistic_crimson_rose_bush_cutout_bc64d803.webp",
+  "garden/flat_top_juniper": "shrubs/flat_topped_blue_green_evergreen_shrub_45d09fb2.webp",
+  "garden/large_plum": "fruit/fruit_mature_plum_tree_90771e3c.webp",
+  "garden/dwarf_peach": "fruit/fruit_dwarf_peach_tree_d11c8c21.webp",
+  "garden/white_peonies": "flowers/realistic_pink_peony_plant_cutout_d1e7b1c3.webp",
+  "garden/golden_euonymus": "shrubs/variegated_golden_euonymus_topiary_18ab3fc5.webp",
+  "garden/gala_apple": "fruit/fruit_gala_apple_tree_24e58c43.webp",
+  "garden/eastern_pine": "trees/eastern_white_pine_tree_cutout_8333db37.webp",
+  "beds/metal_square": "beds/structures_galvanized_square_bed_wood_rim_front_91186349.webp",
+  "beds/metal_rectangle": "beds/structures_galvanized_rectangle_bed_front_73b8da4d.webp",
+  "beds/metal_circle": "beds/structures_galvanized_oval_bed_front_1b6aa1fe.webp",
+  "beds/metal_oval": "beds/structures_galvanized_oval_bed_front_1b6aa1fe.webp",
+  "beds/log_bed": "beds/structures_rustic_long_log_bed_front_85679213.webp",
+  "beds/cement_bed": "beds/structures_cinder_block_raised_bed_front_84742c6d.webp",
+  "extras/black_chain_link_gate": "beds/structures_black_chain_link_gate_76fe0598.webp",
+  "extras/blueberry": "fruit/fruit_blueberry_bush_highbush_640956fb.webp",
+  "extras/echinacea_purple_coneflower": "flowers/realistic_purple_coneflower_cluster_e111ba28.webp",
+  "extras/green_thyme": "herbs/herb_thyme_926fd630.webp",
+  "extras/mint": "herbs/herb_mint_116b294d.webp",
+  "extras/pink_lemonade_blueberry": "fruit/fruit_pink_lemonade_blueberry_0bbf98a0.webp",
+  "extras/regular_cherry_tree": "fruit/fruit_cherry_tree_bbf49b26.webp",
+  "extras/rosemary": "herbs/herb_rosemary_b2488b89.webp",
+  "extras/sage": "herbs/herb_sage_4cd820fb.webp",
+  "extras/strawberries": "fruit/fruit_strawberry_plant_6899941d.webp",
+  "vegetables/asparagus": "vegetables/realistic_asparagus_plant_clump_cutout_540fb190.webp",
+  "vegetables/butternut_squash": "vegetables/butternut_squash_vine_with_blossoms_9344e3d5.webp",
+  "vegetables/cabbage": "vegetables/dewy_green_cabbage_plant_cutout_233f3d1d.webp",
+  "vegetables/carrots": "vegetables/lush_carrot_tops_in_soil_c3bc8f20.webp",
+  "vegetables/collard_greens": "vegetables/blue_green_collard_greens_plant_0d0ce9cc.webp",
+  "vegetables/corn": "vegetables/corn_stalk_clump_with_ears_and_tassels_6b93c2c5.webp",
+  "vegetables/cucumbers_maryland_type": "vegetables/realistic_cucumber_vine_with_blossoms_01a704f3.webp",
+  "vegetables/cucumbers_space_saver": "vegetables/realistic_cucumber_vine_with_blossoms_01a704f3.webp",
+  "vegetables/garlic": "vegetables/realistic_garlic_plants_in_rich_soil_21b1ea02.webp",
+  "vegetables/kale": "vegetables/curly_kale_plant_in_soil_79288675.webp",
+  "vegetables/lettuce_red_leaf": "vegetables/dewy_butterhead_lettuce_on_soil_7bd245dd.webp",
+  "vegetables/lettuce_romaine": "vegetables/realistic_romaine_lettuce_with_soil_aa069a23.webp",
+  "vegetables/onions": "vegetables/realistic_onion_bulb_cluster_e03b9773.webp",
+  "vegetables/pole_beans_climbing": "vegetables/lush_green_bean_plant_with_pods_5588bae9.webp",
+  "vegetables/russet_potatoes": "vegetables/realistic_potato_plant_with_tubers_and_flowers_cf4bb3e9.webp",
+  "vegetables/snap_peas": "vegetables/sugar_snap_pea_vine_trellis_fe1ebad5.webp",
+  "vegetables/sugar_baby_pumpkins": "vegetables/pumpkin_vine_with_blossoms_and_squash_0e358093.webp",
+  "vegetables/sweet_potatoes": "vegetables/realistic_sweet_potato_vine_cutout_19ca8045.webp",
+  "vegetables/tomatoes_goose_creek": "vegetables/goose_creek_heirloom_tomato_plant_d62cac05.webp",
+  "vegetables/turnips": "vegetables/realistic_turnip_plant_cutout_a8bd7e52.webp",
+  "vegetables/watermelon": "vegetables/photorealistic_watermelon_vine_garden_asset_46ff56fb.webp"
+};
+const cleanArtworkName=n=>String(n||'').replace(/\.(png|webp|jpe?g)$/i,'').replace(/^[0-9]+[_ -]+/,'').replace(/^(structures?|groundcover|habitat|watering|fruit_trees?|fruits?|trees?|shrubs?|herbs?|flowers?|vegetables?|wildlife|landscap(?:e|ing)|irrigation|compost|soil|vines?)[_ -]+/i,'').replace(/(?:[_ -]+(?:front|overhead|top[ _]view|transparent|no[ _]label|isolated|[a-f0-9]{8}))+$/gi,'').replace(/[_-]+/g,' ').trim().replace(/\b\w/g,c=>c.toUpperCase());
 const artworkWords=n=>cleanArtworkName(n).toLowerCase().replace(/\b(?:multi graft|multi-graft|grafted)\b/g,' ').replace(/\b(?:galvanised|galvanized|metal)\b/g,' metal ').replace(/\b(?:crepe|crape)\b/g,' crape ').replace(/\b(?:peonies)\b/g,' peony ').replace(/\b(?:roses)\b/g,' rose ').replace(/\b(?:blueberries)\b/g,' blueberry ').replace(/\b(?:strawberries)\b/g,' strawberry ').replace(/\b(?:tree|plant|garden|front|overhead|top|view|transparent|isolated|no|label)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);
 const species=['crabapple','apple','pear','peach','plum','cherry','blueberry','strawberry','raspberry','blackberry','pine','dogwood','myrtle','juniper','euonymus','rose','peony','iris','salvia','lavender','comfrey','catnip','thyme','yarrow','allium','rosemary','sage','mint','cucumber','tomato','squash','asparagus','holly','thistle'];
 function findSharedArtwork(o){
   if(cache.has(o.asset))return o.asset;
+  const legacyId=String(o.asset||'').replace(/\.png$/i,'').replace(/_(?:overhead|angled)$/i,'');
+  if(Object.hasOwn(legacyReplacements,legacyId))return legacyReplacements[legacyId];
   const original=String(o.asset||'').split('/').pop(), queries=[artworkWords(original),artworkWords(o.name)].filter(w=>w.length);
   if(!queries.length)return null;
   const oldKind=String(o.asset||'').split('/')[0], isBed=oldKind==='beds'||queries.some(w=>w.includes('bed'));
@@ -230,7 +321,34 @@ function findSharedArtwork(o){
   }
   return best;
 }
-function artworkFor(o){return sharedArtwork?cache.get(findSharedArtwork(o)):cache.get(o.asset);}
+function requestLegacyArtwork(id){
+  const [category,file]=String(id||'').split('/');
+  const source=files.find(entry=>entry.category===category);
+  if(!source||!/\.png$/i.test(file||'')||!window.JSZip)return;
+  if(!legacyRequests.has(category)){
+    legacyRequests.set(category,fetch(source.url,{cache:'force-cache'}).then(response=>{
+      if(!response.ok)throw Error('Legacy artwork unavailable');
+      return response.arrayBuffer();
+    }).then(data=>JSZip.loadAsync(data)).catch(()=>null));
+  }
+  if(legacyArtwork.has(id))return;
+  legacyArtwork.set(id,null);
+  legacyRequests.get(category).then(async zip=>{
+    const entry=zip?.file(/\.png$/i).find(image=>image.name.split('/').pop()===file);
+    if(!entry)return;
+    const blob=await entry.async('uint8array');
+    legacyArtwork.set(id,URL.createObjectURL(new Blob([blob],{type:'image/png'})));
+    render();
+    if(selected!==null)inspector();
+  }).catch(()=>{});
+}
+function artworkFor(o){
+  if(!sharedArtwork)return cache.get(o.asset);
+  const url=cache.get(findSharedArtwork(o));
+  if(url)return url;
+  requestLegacyArtwork(o.asset);
+  return legacyArtwork.get(o.asset);
+}
 function addSharedTabs(){
  const row=document.querySelector('.tabrow');
  for(const [id,label] of Object.entries(sharedGroups)){
@@ -266,8 +384,8 @@ async function loadSharedArtwork(){
  }catch(e){urls.forEach(v=>URL.revokeObjectURL(v));throw e}
  cache.clear();urls.forEach((v,k)=>cache.set(k,v));catalog.splice(0,catalog.length,...next.sort((a,b)=>a.label.localeCompare(b.label)));sharedArtwork=true;addSharedTabs();drawLibrary();render();
  if(selected!==null)inspector();
- const unmatched=items.filter(o=>!artworkFor(o)).length;
- status('Garden ready • '+catalog.length+' new images'+(unmatched?' • '+unmatched+' placed items need artwork matching':''));
+ const unmatched=items.filter(o=>!findSharedArtwork(o)).length;
+ status('Garden ready • '+catalog.length+' new images'+(unmatched?' • '+unmatched+' placed items use legacy artwork where available':''));
 }
 
 const escapeText=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -288,8 +406,7 @@ function startSample(){const a=[];function one(id,x,y,w,d,n){a.push({id:seq++,as
 one('garden/large_plum.png',2050,430,14,14,'Large plum');one('garden/crabapple.png',1590,420,9,9,'Crabapple');one('garden/molly_apple.png',2520,430,10,10,'Molly apple');one('garden/gala_apple.png',3000,420,10,10,'Gala apple');one('garden/liberty_apple.png',3440,420,10,10,'Liberty apple');one('garden/dwarf_pear.png',890,440,7,7,'Multi-graft pear');one('garden/dwarf_peach.png',1130,440,7,7,'Dwarf peach');one('garden/hot_pink_rose.png',480,850,7,7,'Hot pink rose');one('garden/white_peonies.png',670,830,5,5,'White peonies');
 one('beds/log_bed_overhead.png',2330,880,12,8,'Log garden bed');one('beds/metal_square_overhead.png',2880,865,4,4,'Square metal bed');one('beds/metal_oval_overhead.png',3230,860,3.5,2.5,'Oval metal bed');
 return a}
-try{let v=JSON.parse(localStorage.getItem(keys.layout));items=Array.isArray(v?.items)?v.items:startSample();items.forEach(o=>o.locked=false);seq=Math.max(v?.seq||1,...items.map(i=>(Number(i.id)||0)+1))}catch(e){items=startSample()}
-save();
+try{let v=JSON.parse(localStorage.getItem(keys.layout));items=Array.isArray(v?.items)?v.items:startSample();seq=Math.max(v?.seq||1,...items.map(i=>(Number(i.id)||0)+1))}catch(e){items=startSample()}
 function toPX(item){const px=13;return {w:Math.max(55,item.w*px),h:Math.max(55,item.d*px)}}
 function itemNode(o){
  const el=document.createElement('div');el.className='sceneItem'+(selection.has(o.id)?' groupSelected':'')+(o.id===selected && selection.size===1?' selected':'')+(o.locked?' locked':'');el.dataset.id=o.id;el.title=o.name;
@@ -490,14 +607,14 @@ let lastTab='all';document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=(
 $('search').addEventListener('input',drawLibrary);
 function drawLibrary(){const term=$('search').value.toLowerCase().trim();assetsEl.replaceChildren();const groupLabels=sharedArtwork?sharedGroups:{trees:'Trees',fruit:'Fruit & berries',flowers:'Flowers & groundcovers',shrubs:'Shrubs',herbs:'Herbs',vegetables:'Vegetables',beds:'Raised beds'};let shown=0;
 for(const group of (sharedArtwork?Object.keys(sharedGroups):['trees','fruit','shrubs','flowers','herbs','vegetables','beds'])){const list=catalog.filter(a=>a.group===group&&(lastTab==='all'||lastTab===group||(lastTab==='extras'&&a.source==='extras'))&&a.label.toLowerCase().includes(term));if(!list.length)continue;const head=document.createElement('div');head.className='catalog-group';head.textContent=groupLabels[group];assetsEl.append(head);
-for(const a of list){shown++;const b=document.createElement('button');b.className='asset';b.title=a.label+' • Click to add or drag onto garden';b.setAttribute('aria-label',a.label);b.draggable=true;const img=document.createElement('img');img.src=cache.get(a.id);img.loading='lazy';img.alt=a.label;const t=document.createElement('small');t.textContent=a.label;b.append(img);if(!sharedArtwork||showNames)b.append(t);b.onclick=()=>{addItem(a.id);if(matchMedia('(max-width:620px)').matches)$('library').classList.remove('show')};b.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',a.id));assetsEl.append(b)}}
+for(const a of list){shown++;const b=document.createElement('button');b.className='asset';b.title=a.label+' • Click to add or drag onto garden';b.setAttribute('aria-label',a.label);b.draggable=true;const img=document.createElement('img');img.src=cache.get(a.id);img.loading='lazy';img.alt=a.label;const t=document.createElement('small');t.textContent=a.label;b.append(img);if(showNames)b.append(t);b.onclick=()=>{addItem(a.id);if(matchMedia('(max-width:620px)').matches)$('library').classList.remove('show')};b.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',a.id));assetsEl.append(b)}}
 if(!shown){const note=document.createElement('div');note.className='dim';note.textContent='No matching assets loaded.';assetsEl.append(note)}
 $('assetCount').textContent=catalog.length+' images'}
 async function loadAssets(){try{await loadSharedArtwork();return}catch(e){console.warn('New artwork unavailable; preserving existing garden:',e.message)}if(!window.JSZip){status('Image archive reader unavailable. Check your connection and reload.');return}
 let successes=0;const loadErrors=[];for(const source of files){try{status('Loading '+source.category+' collection…');const res=await fetch(source.url,{cache:'force-cache'});if(!res.ok)throw Error('HTTP '+res.status);const zip=await JSZip.loadAsync(await res.arrayBuffer());const entries=Object.keys(zip.files).filter(k=>/\.png$/i.test(k)&&!zip.files[k].dir);
 for(const path of entries){const name=path.split('/').pop(),id=source.category+'/'+name;if(cache.has(id))continue;const blob=await zip.files[path].async('blob');const url=URL.createObjectURL(new Blob([blob],{type:'image/png'}));cache.set(id,url);catalog.push({id,label:prettify(name),group:groupFor(source,name),source:source.category})}successes++}catch(e){loadErrors.push(source.url+': '+e.message);status('Could not load '+source.url+': '+e.message);}}
 catalog.sort((a,b)=>a.label.localeCompare(b.label));drawLibrary();render();status(loadErrors.length?'Some garden images did not load: '+loadErrors.join(' | '):'Garden ready');}
-$('zoomIn').onclick=()=>setZoom(zoom+.15);$('zoomOut').onclick=()=>setZoom(zoom-.15);$('centerBtn').onclick=scrollCenter;$('showGrid').onclick=()=>{grid=!grid;canvas.classList.toggle('grid',grid);$('showGrid').classList.toggle('active',grid)};$('showNames').onclick=()=>{showNames=!showNames;$('showNames').classList.toggle('active',showNames);render();if(sharedArtwork)drawLibrary()};
+$('zoomIn').onclick=()=>setZoom(zoom+.15);$('zoomOut').onclick=()=>setZoom(zoom-.15);$('centerBtn').onclick=scrollCenter;$('showGrid').onclick=()=>{grid=!grid;canvas.classList.toggle('grid',grid);$('showGrid').classList.toggle('active',grid)};$('showNames').onclick=()=>{showNames=!showNames;$('showNames').classList.toggle('active',showNames);render();drawLibrary()};
 
 $('setResetBtn').onclick=()=>{if(!confirm('Save your exact CURRENT garden positions as the reset layout? This will replace your previous saved reset, but will NOT move anything now.'))return;try{localStorage.setItem(keys.reset,JSON.stringify({version:2,items:JSON.parse(JSON.stringify(items)),seq,saved:new Date().toISOString()}));status('Current garden saved as your personal reset layout • '+items.length+' items. Keep a JSON export too.');}catch(e){alert('Could not save reset point: '+e.message)}};
 $('resetBtn').onclick=()=>{const v=localStorage.getItem(keys.reset);if(!v){alert('No personal reset has been saved yet. Click "Save current as reset" first. Nothing has been moved.');return;}if(!confirm('Restore the layout you last saved as your personal reset point? Your current arrangement will be replaced. Export a backup first if needed.'))return;try{const saved=JSON.parse(v);if(!Array.isArray(saved.items))throw Error('Invalid reset layout');snapshot();items=JSON.parse(JSON.stringify(saved.items));seq=Math.max(saved.seq||1,...items.map(i=>(Number(i.id)||0)+1));selected=null;selection.clear();refresh();scrollCenter();status('Restored your saved personal reset layout.');}catch(e){alert('Unable to restore reset: '+e.message)}};
