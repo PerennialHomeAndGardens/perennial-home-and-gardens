@@ -1,26 +1,4 @@
- const response=await fetch(sharedArtworkPath+'manifest.json',{cache:'no-cache'});
- if(!response.ok)throw Error('Shared artwork not published');
- const manifest=await response.json(), groupIds=Object.keys(sharedGroups);
- if(manifest.version!==1||!Array.isArray(manifest.groups)||manifest.groups.length!==groupIds.length)throw Error('Shared artwork incomplete');
- const next=[], urls=new Map(), seenGroups=new Set();
- for(const {group,count,images} of manifest.groups){
-   if(!Object.hasOwn(sharedGroups,group)||seenGroups.has(group)||!Array.isArray(images)||!images.length||images.length!==count)throw Error('Invalid artwork group');
-   seenGroups.add(group);
-   for(const {file,label} of images){
-     if(!/^[a-z0-9_]+\.webp$/.test(file)||typeof label!=='string'||!label.trim())throw Error('Invalid artwork entry');
-     const id=group+'/'+file;
-     if(urls.has(id))throw Error('Duplicate artwork entry');
-     urls.set(id,sharedArtworkPath+id);
-     next.push({id,label:cleanArtworkName(label),group,source:group});
-   }
- }
- cache.clear();
- for(const [id,url] of urls)cache.set(id,url);
- catalog.splice(0,catalog.length,...next.sort((a,b)=>a.label.localeCompare(b.label)));
- sharedArtwork=true;
- addSharedTabs();
- drawLibrary();
- render();<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Home Garden Studio | Perennial Home & Gardens</title>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
@@ -359,30 +337,29 @@ function addSharedTabs(){
  }
 }
 async function loadSharedArtwork(){
- const response=await fetch('/app-assets/garden-elements/manifest.json',{cache:'no-cache'});
+ const response=await fetch(sharedArtworkPath+'manifest.json',{cache:'no-cache'});
  if(!response.ok)throw Error('Shared artwork not published');
- const manifest=await response.json();
- if(!Array.isArray(manifest.groups)||manifest.groups.length!==12||!window.JSZip)throw Error('Shared artwork incomplete');
- const next=[], urls=new Map();
- try{
-  for(const group of manifest.groups){
-   if(!Object.hasOwn(sharedGroups,group.group))throw Error('Unknown category');
-   status('Loading '+sharedGroups[group.group]+'…');
-   const res=await fetch('/app-assets/garden-elements/'+group.group+'.zip',{cache:'force-cache'});
-   if(!res.ok)throw Error('Missing '+group.group);
-   const zip=await JSZip.loadAsync(await res.arrayBuffer());
-   const list=JSON.parse(await zip.file('manifest.json').async('string'));
-   if(list.length!==group.count||!list.length)throw Error('Invalid '+group.group+' catalog');
-   for(const entry of list){
-    if(!/^[a-z0-9_]+\.webp$/.test(entry.file))throw Error('Invalid image name');
-    const id=group.group+'/'+entry.file;
-    const blob=await zip.file(entry.file).async('blob');
-    urls.set(id,URL.createObjectURL(new Blob([blob],{type:'image/webp'})));
-    next.push({id,label:cleanArtworkName(entry.label),group:group.group,source:group.group});
+ const manifest=await response.json(), groupIds=Object.keys(sharedGroups);
+ if(manifest.version!==1||!Array.isArray(manifest.groups)||manifest.groups.length!==groupIds.length)throw Error('Shared artwork incomplete');
+ const next=[], urls=new Map(), seenGroups=new Set();
+ for(const {group,count,images} of manifest.groups){
+   if(!Object.hasOwn(sharedGroups,group)||seenGroups.has(group)||!Array.isArray(images)||!images.length||images.length!==count)throw Error('Invalid artwork group');
+   seenGroups.add(group);
+   for(const {file,label} of images){
+     if(!/^[a-z0-9_]+\.webp$/.test(file)||typeof label!=='string'||!label.trim())throw Error('Invalid artwork entry');
+     const id=group+'/'+file;
+     if(urls.has(id))throw Error('Duplicate artwork entry');
+     urls.set(id,sharedArtworkPath+id);
+     next.push({id,label:cleanArtworkName(label),group,source:group});
    }
-  }
- }catch(e){urls.forEach(v=>URL.revokeObjectURL(v));throw e}
- cache.clear();urls.forEach((v,k)=>cache.set(k,v));catalog.splice(0,catalog.length,...next.sort((a,b)=>a.label.localeCompare(b.label)));sharedArtwork=true;addSharedTabs();drawLibrary();render();
+ }
+ cache.clear();
+ for(const [id,url] of urls)cache.set(id,url);
+ catalog.splice(0,catalog.length,...next.sort((a,b)=>a.label.localeCompare(b.label)));
+ sharedArtwork=true;
+ addSharedTabs();
+ drawLibrary();
+ render();
  if(selected!==null)inspector();
  const unmatched=items.filter(o=>!findSharedArtwork(o)).length;
  status('Garden ready • '+catalog.length+' new images'+(unmatched?' • '+unmatched+' placed items use legacy artwork where available':''));
