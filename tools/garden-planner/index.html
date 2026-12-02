@@ -191,7 +191,14 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 #coachVideo[hidden]{display:none}
 .video-heading{display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:7px}
 .video-heading h3{margin:0;font-size:13px}
-#coachVideoExternal{display:inline-block;margin-top:7px}
+#coachVideoExternal{display:inline-block}
+.video-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.video-actions [hidden]{display:none}
+.coach-guide .regional-calendar{padding-bottom:6px}
+.regional-calendar dl{margin:7px 8px}
+.regional-calendar dt{font-weight:bold;margin-top:8px;color:#35543a;font-size:11px}
+.regional-calendar dd{margin:2px 0;font-size:11px;line-height:1.45}
+.regional-calendar .calendar-links{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
 .library-tabs .tab:nth-child(4n+1):not(.active){background:var(--sage)}
 .library-tabs .tab:nth-child(4n+2):not(.active){background:var(--sand)}
 .library-tabs .tab:nth-child(4n+3):not(.active){background:var(--clay)}
@@ -288,7 +295,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 <div class="north" id="mapCompass" aria-label="North at top"><span id="compassFacing">N</span></div>
 <section id="coachVideo" aria-labelledby="coachVideoTitle" hidden>
 <div class="video-heading"><h3 id="coachVideoTitle">Garden video</h3><button class="pill" id="closeCoachVideo" type="button">Close video</button></div>
-<div id="coachPlayer"></div><a id="coachVideoExternal" class="mini" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+<div id="coachPlayer"></div><div class="video-actions"><button class="mini" id="coachVideoBackup" type="button" hidden>Play related tutorial</button><a id="coachVideoExternal" class="mini" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div>
 </section>
 <div class="teach" id="teachBar" role="status">Drag the graph paper or use the scrollbars. Each small square is 1 ft × 1 ft.</div>
 </main>
@@ -731,7 +738,7 @@ itemGuideData.then(data=>{
  if(data&&item&&(!$("inspectBody").contains(document.activeElement)||document.activeElement===document.body))inspect(item);
 });
 const coachVideo=$("coachVideo");
-function playCoachVideo(label,id){
+function playCoachVideo(label,id,backup){
  const frame=document.createElement("iframe");
  frame.title=label;
  frame.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0";
@@ -741,6 +748,9 @@ function playCoachVideo(label,id){
  $("coachVideoTitle").textContent=label;
  $("coachVideoExternal").href="https://www.youtube.com/watch?v="+id;
  $("coachPlayer").replaceChildren(frame);
+ const alternate=$("coachVideoBackup");
+ alternate.hidden=!backup||backup.id===id;
+ alternate.onclick=alternate.hidden?null:()=>playCoachVideo(backup.title,backup.id);
  if(panelSettings.inspector.overlay.matches)showPanel("inspector",false);
  coachVideo.hidden=false;
  $("closeCoachVideo").focus({preventScroll:true});
@@ -757,6 +767,16 @@ const externalLink=(url,label)=>{
    return '<a class="mini" href="'+href.href.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'" target="_blank" rel="noopener noreferrer">'+safePlanName(label)+'</a>';
  }catch{return ""}
 };
+function calendarMarkup(calendar,sourceList,type){
+ if(!calendar)return "";
+ const title=type==="plant"?"Mid-Atlantic timing and scouting":type==="asset"&&/wildlife|bird|insect|hummingbird|habitat/i.test(calendar.title)?"Mid-Atlantic seasonal observations":"Mid-Atlantic seasonal checklist";
+ const seasons=[["Spring","spring"],["Summer","summer"],["Fall","fall"],["Winter","winter"]];
+ const details=seasons.map(([label,key])=>'<dt>'+label+'</dt><dd>'+safePlanName(calendar[key])+'</dd>').join("");
+ const links=calendar.sources.map(key=>sourceList?.[key]).filter(Boolean).map(([label,url])=>externalLink(url,label+' ↗')).join("");
+ return '<details class="regional-calendar"><summary>'+title+'</summary>'+
+   '<p><b>'+safePlanName(calendar.title)+'</b></p><p class="meta">Central Maryland reference. Check your local weather, growing season and the plant’s stage before using these windows.</p>'+
+   '<dl>'+details+'</dl><p><b>When to check</b> '+safePlanName(calendar.scout)+'</p><div class="calendar-links">'+links+'</div></details>';
+}
 function inspect(o){
  const box=$("inspectBody");
  if(!o){
@@ -777,6 +797,10 @@ function inspect(o){
  const entry=itemGuides?.items?.[art?.artworkId];
  const fallbackTopic={bed:"beds",container:"containers",plant:"flowers",structure:"structures",water:"water",path:"structures",sun:"structures"};
  const support=itemGuides?.topics?.[entry?.topic||fallbackTopic[o.type]];
+ const regionalKeys={bed:"bed",container:"container",plant:"perennial",structure:"bed",water:"water",path:"bed",sun:"bed"};
+ const regional=itemGuides?.calendars?.[entry?.calendar||regionalKeys[o.type]];
+ const localCalendar=calendarMarkup(regional,itemGuides?.calendarSources,o.type);
+ const backupVideo=itemGuides?.videos?.[support?.video];
  const specialty=entry?.source||support?.source||guide?.source||"https://extension.org/find-cooperative-extension-in-my-state/";
  const curatedVideo=itemGuides?.videos?.[entry?.video||support?.video];
  const primaryVideo=curatedVideo?.id||guide?.verifiedVideoId;
@@ -820,7 +844,7 @@ function inspect(o){
    '</div>'+rowInputs+(proportional?'<label class="meta"><input type="checkbox" id="keepProportions" checked> Keep proportions when resizing</label>':"")+
    '<p class="meta">'+(isRows?'Use the spacing recommended for your crop. Each mark represents one planting spot.':'Dimensions change the size on the map. Enter your own measurements if you have them.')+'</p>'+
    '<div class="ins-actions"><button class="mini" type="submit">Apply dimensions</button><button class="mini danger" id="deleteObj" type="button">Remove item</button></div></form></details>'+
-   enjoy+conditions+seasons+context+
+   enjoy+localCalendar+conditions+seasons+context+
    '<details><summary>References &amp; videos</summary><div class="ins-actions">'+reference+videoLink+shop+'</div>'+
    (primaryVideo?'<p class="meta"><b>'+safePlanName(entry?.video?"Featured video":"Related topic")+'</b> '+safePlanName(videoLabel)+'</p>':"")+
    '<button class="mini" id="coachPlay" type="button">'+(primaryVideo?"Watch here":"Play from link")+'</button>'+
@@ -875,7 +899,7 @@ function inspect(o){
  function watch(useCustom){
    const custom=useCustom?videoInput.value.trim():"";
    const video=custom?youtubeId(custom):youtubeId("https://youtu.be/"+(primaryVideo||""));
-   if(video){playCoachVideo(custom?name+" video":videoLabel,video);return}
+   if(video){playCoachVideo(custom?name+" video":videoLabel,video,backupVideo);return}
    videoStatus.textContent=custom?"Enter a valid HTTPS YouTube video link.":"Use Search YouTube, then paste a video link to watch it here.";
  }
  $("coachPlay").onclick=()=>watch(!primaryVideo);
