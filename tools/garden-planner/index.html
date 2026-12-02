@@ -170,6 +170,34 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
  #rowsCount{font-size:11px}
 }
 </style>
+<style>
+.workspace{--sage:#e2ebdb;--sand:#f2e9d8;--clay:#eee1d8;--sky:#e2ecf3;--ink:#263f2b}
+.palette-letter{grid-column:1/-1;margin:8px 0 2px;padding:3px 5px;border-bottom:1px solid #ccd8c8;font-size:13px;color:var(--ink)}
+.map-directions>details:nth-of-type(4n+1)>summary,.coach-guide>details:nth-of-type(4n+1)>summary,.map-tools .pill:nth-of-type(4n+1),.map-tools .toggle:nth-child(4n+1){background:var(--sage)}
+.map-directions>details:nth-of-type(4n+2)>summary,.coach-guide>details:nth-of-type(4n+2)>summary,.map-tools .pill:nth-of-type(4n+2),.map-tools .toggle:nth-child(4n+2){background:var(--sand)}
+.map-directions>details:nth-of-type(4n+3)>summary,.coach-guide>details:nth-of-type(4n+3)>summary,.map-tools .pill:nth-of-type(4n+3),.map-tools .toggle:nth-child(4n+3){background:var(--clay)}
+.map-directions>details:nth-of-type(4n)>summary,.coach-guide>details:nth-of-type(4n)>summary,.map-tools .pill:nth-of-type(4n),.map-tools .toggle:nth-child(4n){background:var(--sky)}
+.map-tools>.pill,.map-tools .ins-actions>.pill,.map-tools .toggle{color:var(--ink);border-color:#9db098}
+.map-tools .ins-actions{gap:9px;margin:9px 0 12px}
+.map-tools .toggles{gap:8px;margin-bottom:9px}
+.map-tools .toggle.on{box-shadow:inset 0 0 0 1px #577557;border-color:#577557;font-weight:bold}
+.map-tools .toggle.on::before{content:"✓ ";color:#355e38}
+.coach-guide>details{padding:0;background:#fff;overflow:hidden}
+.coach-guide>details>summary{padding:8px;color:var(--ink)}
+.coach-guide>details>summary~*{margin-left:8px;margin-right:8px}
+.coach-guide .enjoy-section p{margin-top:7px;margin-bottom:7px}
+.coach-guide .enjoy-section a{display:inline-block;margin:0 8px 8px}
+#coachVideo{position:absolute;z-index:18;right:12px;top:62px;width:min(540px,calc(100% - 24px));max-height:calc(100% - 78px);overflow:auto;box-shadow:0 7px 25px #30433540;padding:10px;background:#fffdf8;border-radius:12px}
+#coachVideo[hidden]{display:none}
+.video-heading{display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:7px}
+.video-heading h3{margin:0;font-size:13px}
+#coachVideoExternal{display:inline-block;margin-top:7px}
+.library-tabs .tab:nth-child(4n+1):not(.active){background:var(--sage)}
+.library-tabs .tab:nth-child(4n+2):not(.active){background:var(--sand)}
+.library-tabs .tab:nth-child(4n+3):not(.active){background:var(--clay)}
+.library-tabs .tab:nth-child(4n):not(.active){background:var(--sky)}
+@media(max-width:720px){#coachVideo{top:8px;right:5px;width:calc(100% - 10px);max-height:calc(100% - 16px)}.coach-guide>details>summary{min-height:34px}.map-tools .toggle{min-height:40px}}
+</style>
 </head>
 <body data-site-slug="perennial-home-and-gardens"><style id="phg-shared-header-build3">.b21StickyBrand{position:sticky;top:0;z-index:100;background:#302015}.b20WoodBar{display:flex;align-items:center;justify-content:center;background:url("/app-assets/header-wood.webp") center/cover}.b20Logo{display:flex;align-items:center;justify-content:center;height:100%}.b20Logo img{width:auto;object-fit:contain}.b21StickyBrand .nav{display:none}.b21StickyBrand .cleanMenu span{display:block}</style><div class="b21StickyBrand phg-compact-header"><div class="b20WoodBar"><a aria-label="Go back" class="phg-back" data-phg-tooltip="Back" href="/#tools"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"></path></svg></a>
 <a aria-label="Perennial Home &amp; Gardens home" class="b20Logo" href="/#top">
@@ -227,7 +255,8 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 <p class="meta">Choose which compass direction is at the top of your real garden sketch. This turns the compass and changes the estimated shadow direction. Season and time tint the paper.</p>
 <h3>Planning layers</h3>
 <div class="toggles"><button class="toggle" id="togSpacing" type="button">Spacing rings</button><button class="toggle" id="togComp" type="button">Companion links</button><button class="toggle" id="togWater" type="button">Water coverage</button><button class="toggle" id="togShade" type="button">Estimated shadows</button></div>
-<p class="meta">Spacing shows plant footprints. Companion links mark supported nearby pairs. Water shows reach and routes. Shadows use the height of mapped objects.</p>
+<p class="meta">Spacing shows plant footprints. Water shows reach and routes. Shadows use the height of mapped objects.</p>
+<p class="meta" id="companionStatus" role="status"></p>
 </details>
 <details class="section panel-details map-directions" id="mapDirections">
 <summary>Directions</summary>
@@ -257,6 +286,10 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 <g id="sunLayer"></g><g id="shadowLayer"></g><g id="waterLayer"></g><g id="companionLayer"></g><g id="spacingLayer"></g><g id="objectLayer"></g><g id="measureLayer"></g>
 </svg></div></div>
 <div class="north" id="mapCompass" aria-label="North at top"><span id="compassFacing">N</span></div>
+<section id="coachVideo" aria-labelledby="coachVideoTitle" hidden>
+<div class="video-heading"><h3 id="coachVideoTitle">Garden video</h3><button class="pill" id="closeCoachVideo" type="button">Close video</button></div>
+<div id="coachPlayer"></div><a id="coachVideoExternal" class="mini" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+</section>
 <div class="teach" id="teachBar" role="status">Drag the graph paper or use the scrollbars. Each small square is 1 ft × 1 ft.</div>
 </main>
 <aside class="panel right" id="inspector">
@@ -269,7 +302,6 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 <dialog class="map-dialog" id="layoutsDialog" aria-labelledby="layoutsTitle"><form method="dialog"><button class="close" aria-label="Close layouts">×</button></form><h2 id="layoutsTitle">Saved layouts</h2><p class="meta">Layouts are saved in this browser on this device. Use Export for a portable backup.</p><div class="saved-list" id="savedList"></div></dialog>
 <dialog class="map-dialog" id="exportDialog" aria-labelledby="exportTitle"><form method="dialog"><button class="close" aria-label="Close export">×</button></form><h2 id="exportTitle">Export garden map</h2><p class="meta">Keep an editable backup, or print the visual map.</p><div class="field"><label for="printScope">Print area</label><select id="printScope"><option value="full">Whole map</option><option value="view" selected>Area in view</option></select></div><div class="ins-actions"><button class="pill" id="downloadJson">Download JSON backup</button><button class="pill primary" id="printButton">Print / Save PDF</button></div><p class="meta">For large gardens, zoom to a section and choose Area in view to make labels and details easier to read. Choose Save as PDF in your browser’s print dialog.</p></dialog>
 <section id="printMap" aria-hidden="true"><h1>Garden Map</h1><p id="printLegend"></p><div id="printDrawing"></div></section>
-<dialog id="coachVideo" aria-labelledby="coachVideoTitle"><form method="dialog"><button class="close" aria-label="Close video">×</button></form><h3 id="coachVideoTitle">Garden tutorial</h3><div id="coachPlayer"></div></dialog>
 <script>
 const STATIC={
  "Beds & Containers":[
@@ -347,10 +379,23 @@ function toolCard(item){
  button.addEventListener("dragend",()=>{draggedCard=null});
  return button;
 }
+const itemNameOrder=new Intl.Collator("en",{sensitivity:"base",numeric:true});
 function renderPalette(){
  const palette=$("palette"), count=$("plantSearchCount"), query=$("plantSearch").value.trim().toLowerCase();
  const matches=Array.from(artwork.values()).filter(item=>(currentCat==="all"||currentCat===item.group)&&(!query||item.search.includes(query)));
- palette.replaceChildren(...matches.map(toolCard));
+ matches.sort((a,b)=>itemNameOrder.compare(a.name,b.name)||itemNameOrder.compare(a.artworkId,b.artworkId));
+ const cards=document.createDocumentFragment();
+ let section="";
+ for(const item of matches){
+   const initial=item.name.charAt(0).toUpperCase();
+   if(initial!==section){
+     const heading=document.createElement("h3");
+     heading.className="palette-letter";heading.textContent=initial;
+     cards.append(heading);section=initial;
+   }
+   cards.append(toolCard(item));
+ }
+ palette.replaceChildren(cards);
  count.textContent=artwork.size?matches.length+" garden images"+(query?" matching your search":""):artworkStatus;
 }
 function artworkEntry(group,file,label){
@@ -573,7 +618,24 @@ function pairRel(a,b){
  if(guidance?.avoid.includes(other))return "bad";
  return null;
 }
-function renderCompanions(){compLayer.innerHTML="";if(!layers.companions)return;const plants=garden.objects.filter(o=>o.type==="plant");for(let i=0;i<plants.length;i++)for(let j=i+1;j<plants.length;j++){const a=plants[i],b=plants[j],rel=pairRel(a,b)||pairRel(b,a);if(!rel)continue;const dist=Math.hypot((a.x+a.w/2)-(b.x+b.w/2),(a.y+a.h/2)-(b.y+b.h/2));if(dist>8)continue;compLayer.appendChild(el("line",{x1:a.x+a.w/2,y1:a.y+a.h/2,x2:b.x+b.w/2,y2:b.y+b.h/2,class:rel==="good"?"comp-good":"comp-bad"}))}}
+
+function renderCompanions(){
+ compLayer.replaceChildren();
+ const status=$("companionStatus");
+ if(!layers.companions){
+   status.textContent="Companion links off.";
+   return;
+ }
+ const plants=garden.objects.filter(o=>o.type==="plant");
+ for(let i=0;i<plants.length;i++)for(let j=i+1;j<plants.length;j++){
+   const a=plants[i],b=plants[j],relation=pairRel(a,b)||pairRel(b,a);
+   const ax=a.x+a.w/2,ay=a.y+a.h/2,bx=b.x+b.w/2,by=b.y+b.h/2;
+   if(relation&&Math.hypot(ax-bx,ay-by)<=8)compLayer.append(el("line",{x1:ax,y1:ay,x2:bx,y2:by,class:relation==="good"?"comp-good":"comp-bad"}));
+ }
+ const count=compLayer.childElementCount;
+ status.textContent=count?count+" nearby "+(count===1?"pair":"pairs")+". Green marks a match. Red marks a pair to space apart.":
+   "No matching pairs within 8 ft. Try placing tomato and basil near each other.";
+}
 function renderWater(){waterLayer.innerHTML="";if(!layers.water)return;garden.objects.filter(o=>o.type==="water").forEach(o=>{if(o.reach)waterLayer.appendChild(el("circle",{cx:o.x+o.w/2,cy:o.y+o.h/2,r:o.reach,class:"water-range"}));if(["drip","hose","swale"].includes(o.kind))waterLayer.appendChild(el("line",{x1:o.x,y1:o.y+o.h/2,x2:o.x+o.w,y2:o.y+o.h/2,class:"water-line"}))})}
 
 const viewport=$("mapViewport");
@@ -657,19 +719,44 @@ function youtubeId(value){
    return /^[A-Za-z0-9_-]{11}$/.test(video||"")?video:"";
  }catch{return ""}
 }
+
+const itemGuideData=fetch("./item-guides.json").then(response=>{
+ if(!response.ok)throw new Error("Item guides unavailable");
+ return response.json();
+}).catch(()=>null);
+let itemGuides=null;
+itemGuideData.then(data=>{
+ itemGuides=data;
+ const item=garden.objects.find(o=>o.id===selected);
+ if(data&&item&&(!$("inspectBody").contains(document.activeElement)||document.activeElement===document.body))inspect(item);
+});
 const coachVideo=$("coachVideo");
 function playCoachVideo(label,id){
  const frame=document.createElement("iframe");
- frame.title=label+" tutorial";
+ frame.title=label;
  frame.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0";
- frame.allow="encrypted-media; picture-in-picture";
+ frame.allow="encrypted-media; picture-in-picture; fullscreen";
  frame.allowFullscreen=true;
  frame.referrerPolicy="strict-origin-when-cross-origin";
- $("coachVideoTitle").textContent=frame.title;
+ $("coachVideoTitle").textContent=label;
+ $("coachVideoExternal").href="https://www.youtube.com/watch?v="+id;
  $("coachPlayer").replaceChildren(frame);
- coachVideo.showModal();
+ if(panelSettings.inspector.overlay.matches)showPanel("inspector",false);
+ coachVideo.hidden=false;
+ $("closeCoachVideo").focus({preventScroll:true});
 }
-coachVideo.addEventListener("close",()=>$("coachPlayer").replaceChildren());
+$("closeCoachVideo").onclick=()=>{
+ coachVideo.hidden=true;
+ $("coachPlayer").replaceChildren();
+ if(panelSettings.inspector.overlay.matches)showPanel("inspector",true);
+};
+const externalLink=(url,label)=>{
+ try{
+   const href=new URL(url);
+   if(href.protocol!=="https:")return "";
+   return '<a class="mini" href="'+href.href.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'" target="_blank" rel="noopener noreferrer">'+safePlanName(label)+'</a>';
+ }catch{return ""}
+};
 function inspect(o){
  const box=$("inspectBody");
  if(!o){
@@ -685,13 +772,32 @@ function inspect(o){
  const guide=profile?.key==="tree"&&group!=="trees"&&!/\btree\b/i.test(name)?null:profile;
  const itemName=safePlanName(art&&/\b(?:on transparent background|cutout|front)$/i.test(o.name)?name:o.name);
  const query=encodeURIComponent(name+(o.type==="plant"?" care university extension":o.type==="bed"?" raised bed garden setup":" garden guide"));
- const specialty=guide?.source||"https://extension.org/find-cooperative-extension-in-my-state/";
+
  const search="https://www.youtube.com/results?search_query="+query;
+ const entry=itemGuides?.items?.[art?.artworkId];
+ const fallbackTopic={bed:"beds",container:"containers",plant:"flowers",structure:"structures",water:"water",path:"structures",sun:"structures"};
+ const support=itemGuides?.topics?.[entry?.topic||fallbackTopic[o.type]];
+ const specialty=entry?.source||support?.source||guide?.source||"https://extension.org/find-cooperative-extension-in-my-state/";
+ const curatedVideo=itemGuides?.videos?.[entry?.video||support?.video];
+ const primaryVideo=curatedVideo?.id||guide?.verifiedVideoId;
+ const extraVideo=itemGuides?.videos?.[entry?.extraVideo];
+ const videoLabel=curatedVideo?.title||name+" tutorial";
+ const enjoyDetails=isRows?"Watch the crop fill out the rows. Use Notes for sowing and harvest dates.":
+   entry?.enjoy||support?.enjoy||"Use this item to plan how the space will look and work through the year.";
+ const enjoy= '<details class="enjoy-section" open><summary>What to enjoy and expect</summary><p>'+safePlanName(enjoyDetails)+'</p>'+
+   (entry?.timing?'<p><b>On the calendar</b> '+safePlanName(entry.timing)+'</p>':"")+
+   (entry?.source?externalLink(entry.source,entry.sourceLabel||"Seasonal reference ↗"):"")+
+   (extraVideo?'<button class="mini" id="coachExtraVideo" type="button">Watch goldfinches on seed heads</button>':"")+'</details>';
+ const shop=entry?.shop?externalLink(entry.shop,entry.shopLabel||"Shop for this item ↗"):
+   art&&(group!=="wildlife"||entry?.topic==="habitat")&&!entry?.noShop?externalLink("https://www.google.com/search?tbm=shop&q="+encodeURIComponent(entry?.shopping||name),"Compare sellers ↗"):"";
+
  const reference='<a class="mini" href="'+safePlanName(specialty)+'" target="_blank" rel="noopener noreferrer">Extension reference ↗</a>';
  const videoLink='<a class="mini" href="'+search+'" target="_blank" rel="noopener noreferrer">Search YouTube ↗</a>';
  const preview=art?'<img class="coach-art" alt="" src="'+sharedPath+art.artworkId+'">':"";
  const conditions=guide?'<details><summary>General care</summary><div class="coach-conditions">'+[["Sunlight","sun"],["Soil","soil"],["Water","water"]].map(([label,key])=>'<div><b>'+label+'</b><p>'+safePlanName(guide[key])+'</p></div>').join("")+'</div><p>'+safePlanName(guide.overview)+'</p></details>':o.type==="plant"?'<details><summary>General care</summary><p>Confirm the plant’s species and local growing conditions with a regional extension guide.</p></details>':"";
- const seasons=guide?'<details><summary>Seasonal care</summary>'+["Spring","Summer","Fall","Winter"].map(label=>'<p><b>'+label+'</b> '+safePlanName(guide[label.toLowerCase()])+'</p>').join("")+'</details><details><summary>Pests &amp; problems</summary><p>'+safePlanName(guide.pests)+'</p></details>':"";
+ const seasonSpecific=entry?.care;
+ const seasons=guide||seasonSpecific?'<details><summary>Seasonal care</summary>'+["Spring","Summer","Fall","Winter"].map(label=>'<p><b>'+label+'</b> '+safePlanName(seasonSpecific?.[label.toLowerCase()]||guide?.[label.toLowerCase()]||"Check conditions and local timing.")+'</p>').join("")+'</details><details><summary>Pests &amp; problems</summary><p>'+safePlanName(entry?.pests||guide?.pests||"Watch for changes in leaves, flowers, and fruit. Check a local extension reference for diagnosis.")+'</p>'+
+   (entry?.careSource?externalLink(entry.careSource,"Pest and disease guidance ↗"):"")+'</details>':"";
  const related=o.type==="plant"?nearPlants(o).map(p=>[p,pairRel(o,p)||pairRel(p,o)]).filter(([,relation])=>relation):[];
  const zone=o.type==="plant"?zoneAt(o.x+o.w/2,o.y+o.h/2):null;
  const context=o.type==="plant"&&(related.length||zone||garden.objects.some(item=>item.type==="water"&&item.reach))?
@@ -714,10 +820,12 @@ function inspect(o){
    '</div>'+rowInputs+(proportional?'<label class="meta"><input type="checkbox" id="keepProportions" checked> Keep proportions when resizing</label>':"")+
    '<p class="meta">'+(isRows?'Use the spacing recommended for your crop. Each mark represents one planting spot.':'Dimensions change the size on the map. Enter your own measurements if you have them.')+'</p>'+
    '<div class="ins-actions"><button class="mini" type="submit">Apply dimensions</button><button class="mini danger" id="deleteObj" type="button">Remove item</button></div></form></details>'+
-   conditions+seasons+context+
-   '<details><summary>References &amp; videos</summary><div class="ins-actions">'+reference+videoLink+'</div>'+
-   '<div class="field"><label for="coachVideoUrl">YouTube link (optional)</label><input id="coachVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=…"></div>'+
-   '<button class="mini" id="coachPlay" type="button">Watch here</button><p id="coachVideoStatus" class="meta" role="status"></p></details>'+
+   enjoy+conditions+seasons+context+
+   '<details><summary>References &amp; videos</summary><div class="ins-actions">'+reference+videoLink+shop+'</div>'+
+   (primaryVideo?'<p class="meta"><b>'+safePlanName(entry?.video?"Featured video":"Related topic")+'</b> '+safePlanName(videoLabel)+'</p>':"")+
+   '<button class="mini" id="coachPlay" type="button">'+(primaryVideo?"Watch here":"Play from link")+'</button>'+
+   '<details><summary>Use a different YouTube link</summary><div class="field"><label for="coachVideoUrl">YouTube link</label><input id="coachVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=…"></div>'+
+   '<button class="mini" id="coachPlayCustom" type="button">Play this link</button><p id="coachVideoStatus" class="meta" role="status"></p></details></details>'+
    '<details><summary>Notes for this item</summary><div class="field"><label for="coachNotes">Garden notes</label><textarea id="coachNotes"></textarea></div></details>';
  const width=$("iw"),depth=$("ih"),rotation=$("irot"),height=$("iheight");
  const rowSpacingInput=$("rowSpacing"),plantSpacingInput=$("plantSpacing");
@@ -764,13 +872,15 @@ function inspect(o){
  notes.value=o.notes||"";
  notes.oninput=()=>{o.notes=notes.value;saveDraft()};
  videoInput.oninput=()=>{o.videoUrl=videoInput.value.trim();videoStatus.textContent="";saveDraft()};
- function watch(){
-   const custom=videoInput.value.trim();
-   const video=custom?youtubeId(custom):youtubeId("https://youtu.be/"+(guide?.verifiedVideoId||""));
-   if(video){playCoachVideo(name,video);return}
+ function watch(useCustom){
+   const custom=useCustom?videoInput.value.trim():"";
+   const video=custom?youtubeId(custom):youtubeId("https://youtu.be/"+(primaryVideo||""));
+   if(video){playCoachVideo(custom?name+" video":videoLabel,video);return}
    videoStatus.textContent=custom?"Enter a valid HTTPS YouTube video link.":"Use Search YouTube, then paste a video link to watch it here.";
  }
- $("coachPlay").onclick=watch;
+ $("coachPlay").onclick=()=>watch(!primaryVideo);
+ $("coachPlayCustom").onclick=()=>watch(true);
+ if(extraVideo)$("coachExtraVideo").onclick=()=>playCoachVideo(extraVideo.title,extraVideo.id);
  showSize();
 }
 function renderAlerts(){const a=[];const plants=garden.objects.filter(o=>o.type==="plant");plants.forEach(p=>{if(p.x<0||p.y<0||p.x+p.w>garden.w||p.y+p.h>garden.h)a.push(["bad",p.name+" extends outside the garden boundary."]);if(!waterCovered(p)&&garden.objects.some(w=>w.type==="water"&&w.reach))a.push(["warn",p.name+" sits outside mapped water-source reach."]);const z=zoneAt(p.x+p.w/2,p.y+p.h/2);if(z&&z.kind==="shade"&&/full sun/i.test(p.sun||""))a.push(["warn",p.name+" prefers full sun but is centered in a mapped Shade Zone."])});const box=$("alerts");box.innerHTML=a.length?a.slice(0,12).map(x=>'<div class="alert '+x[0]+'">'+x[1]+'</div>').join(""):'<div class="alert good">No major planning alerts detected from the current map.</div>'}

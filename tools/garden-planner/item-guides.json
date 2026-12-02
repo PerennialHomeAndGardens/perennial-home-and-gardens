@@ -1,0 +1,3080 @@
+{
+  "version": 1,
+  "topics": {
+    "beds": {
+      "enjoy": "A defined bed makes the growing area and paths easier to see.",
+      "timing": "Plan in the quieter season and check access and drainage before planting.",
+      "video": "beds",
+      "source": "https://extension.umd.edu/resource/growing-vegetables-raised-beds"
+    },
+    "containers": {
+      "enjoy": "A container brings a focal point to a porch, path or corner and lets you plan around its mature plant.",
+      "timing": "Check how quickly the pot dries after watering, especially during hot or windy weather.",
+      "video": "containers",
+      "source": "https://extension.umd.edu/resource/growing-vegetables-containers"
+    },
+    "trellis": {
+      "enjoy": "The support adds a vertical layer and lets you reserve room for harvesting and tying in shoots.",
+      "timing": "Set the support before shoots get long, then revisit it as the canopy fills.",
+      "video": "trellis",
+      "source": "https://extension.umd.edu/resource/growing-vegetables-raised-beds"
+    },
+    "structures": {
+      "enjoy": "See how the feature changes the way you enter, use or view the garden.",
+      "timing": "Lay out access before installation and revisit shade and reach as the seasons change.",
+      "video": "structures"
+    },
+    "flowers": {
+      "enjoy": "Watch the buds open, see which insects visit, and note how long the flower holds its color.",
+      "timing": "Use the nursery tag for your cultivar’s bloom window and record your first local flower date.",
+      "video": "flowers",
+      "source": "https://www.extension.umd.edu/resource/pollinator-gardens"
+    },
+    "fruit": {
+      "enjoy": "Follow the tree from blossom to fruit set, then watch fruit size and color change toward harvest.",
+      "timing": "Bloom is a spring observation for temperate deciduous fruit trees. Ripening depends on cultivar, climate and year.",
+      "video": "fruit",
+      "source": "https://www.extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    "berries": {
+      "enjoy": "Watch the flowers give way to green fruit, then check for color and ripeness before picking.",
+      "timing": "Record flower and first-pick dates for your cultivar. Use the fruit’s ripeness cues along with color.",
+      "video": "berries",
+      "source": "https://www.extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    "herbs": {
+      "enjoy": "Notice how the aroma and flavor change from young growth to flowering and seed set.",
+      "timing": "Taste leaves during active growth. If you want flowers or seeds, let part of the plant keep growing.",
+      "video": "herbs",
+      "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-herbs"
+    },
+    "landscape": {
+      "enjoy": "Watch the edges fill in and note the contrast in color and texture from the path.",
+      "timing": "Compare the patch at spring growth, midsummer and at the end of the season.",
+      "video": "landscape",
+      "source": "https://plants.ces.ncsu.edu/"
+    },
+    "shrubs": {
+      "enjoy": "A shrub adds a layer between groundcovers and trees. Watch for the strongest display of bloom, foliage or structure.",
+      "timing": "Record the first bloom and fall appearance. Compare the cultivar’s bloom habit before scheduling pruning.",
+      "video": "shrubs",
+      "source": "https://plants.ces.ncsu.edu/"
+    },
+    "soil": {
+      "enjoy": "Compare how the material changes the texture, moisture or surface of a small test area.",
+      "timing": "Check the bed before amending and again after watering. Add material based on what your soil needs.",
+      "video": "soil",
+      "source": "https://extension.umd.edu/resource/growing-vegetables-raised-beds"
+    },
+    "compost": {
+      "enjoy": "The satisfying change is seeing recognizable scraps turn into dark, crumbly material.",
+      "timing": "Look for a finished, earthy texture after active decomposition settles.",
+      "video": "compost"
+    },
+    "trees": {
+      "enjoy": "Watch the shape of the canopy and the way its changing shade affects the ground beneath it.",
+      "timing": "Take a look at budbreak, midseason shade and the leaf or branch structure late in the year.",
+      "video": "trees",
+      "source": "https://plants.ces.ncsu.edu/"
+    },
+    "vegetables": {
+      "enjoy": "Track the crop from establishment to the first useful harvest, then note how long it keeps producing.",
+      "timing": "Schedule planting using local frost dates and the variety’s days to maturity.",
+      "video": "vegetables",
+      "source": "https://extension.umd.edu/sites/extension.umd.edu/files/2026-04/UME%20Planting%20Calendar%20-%20final%20version%20Mar%202026.pdf"
+    },
+    "vines": {
+      "enjoy": "Watch the shoots take up their support and trace where flowers or fruit are easiest to see and reach.",
+      "timing": "Keep supports accessible as shoots fill the framework and check reach once the foliage thickens.",
+      "video": "vines",
+      "source": "https://plants.ces.ncsu.edu/"
+    },
+    "water": {
+      "enjoy": "Watch a test run and check where water actually reaches before planting the whole area.",
+      "timing": "Test before the peak watering season and revisit joints, reach and flow after changing the layout.",
+      "video": "water"
+    },
+    "barrel": {
+      "enjoy": "The first rain gives you a chance to see the collection, overflow and access to the outlet in action.",
+      "timing": "Check the screen, joints and overflow path during the first rain.",
+      "video": "barrel"
+    },
+    "wildlife": {
+      "enjoy": "Watch from a quiet spot and record where and when you saw the animal in the garden.",
+      "timing": "Observations vary with region, habitat, season and time of day.",
+      "video": "wildlife",
+      "source": "https://www.nwf.org/Garden-for-Wildlife"
+    },
+    "habitat": {
+      "enjoy": "Observe who actually visits or uses the feature and keep an unobstructed view for watching.",
+      "timing": "Observe use over several visits. A feeder, shelter or nest box may be used at different times of year.",
+      "video": "wildlife",
+      "source": "https://www.nwf.org/Garden-for-Wildlife"
+    },
+    "birds": {
+      "enjoy": "Look for the bird’s posture, markings and feeding habits, and listen before you look.",
+      "timing": "Note season and time of day. Local populations and migration timing affect your chances.",
+      "video": "birds",
+      "source": "https://www.allaboutbirds.org/guide/"
+    },
+    "insects": {
+      "enjoy": "Watch which flowers or leaves attract the visitor and what it does while it is there.",
+      "timing": "Observe during active growing weather and revisit as plants come into flower.",
+      "video": "insects",
+      "source": "https://www.extension.umd.edu/resource/pollinator-gardens"
+    },
+    "pond": {
+      "enjoy": "Watch the margins of water and nearby vegetation for movement.",
+      "timing": "Try a quiet visit on a mild day during the growing season.",
+      "video": "pond"
+    },
+    "apples": {
+      "enjoy": "Enjoy the spring blossom, the first small apples after petal fall and the color of mature fruit near harvest.",
+      "timing": "Watch for fruit set after petal fall, then use a local cultivar harvest calendar and taste to guide picking.",
+      "video": "apples",
+      "source": "https://extension.purdue.edu/county/vigo/_docs/ho-165-Indiana-apple-Cultivars-1.pdf"
+    }
+  },
+  "videos": {
+    "beds": {
+      "id": "gIG2_r-Eo4I",
+      "title": "How to build a raised garden bed"
+    },
+    "containers": {
+      "id": "CSnU2mT6Lss",
+      "title": "Make and plant a bucket garden"
+    },
+    "trellis": {
+      "id": "T4-pw50vG0w",
+      "title": "Vegetable garden trellis designs"
+    },
+    "structures": {
+      "id": "-TV3eXo91eE",
+      "title": "Planning garden structures"
+    },
+    "flowers": {
+      "id": "PnWJA7GjJBU",
+      "title": "How to design a pollinator garden"
+    },
+    "fruit": {
+      "id": "u4nAKRZNMUo",
+      "title": "How to start a backyard orchard"
+    },
+    "berries": {
+      "id": "po4cHn4lmw0",
+      "title": "Growing berries in containers"
+    },
+    "herbs": {
+      "id": "9K8w02g5bBs",
+      "title": "Oklahoma Gardening: herbs and microgreens"
+    },
+    "landscape": {
+      "id": "sK4FGEo_KiY",
+      "title": "Using ground covers in garden beds"
+    },
+    "shrubs": {
+      "id": "VjqfSJO2jPA",
+      "title": "Selecting landscape shrubs"
+    },
+    "soil": {
+      "id": "0t5TNZ8NqeM",
+      "title": "Layering soil in a raised bed"
+    },
+    "compost": {
+      "id": "4t59BrzTpJg",
+      "title": "How to build a compost bin"
+    },
+    "trees": {
+      "id": "MC5x_tgvoBs",
+      "title": "Planting a tree from a container"
+    },
+    "vegetables": {
+      "id": "5ZqXSlu7-Pc",
+      "title": "Preparing a bed for planting vegetables"
+    },
+    "vines": {
+      "id": "sy6VLDpZ-G0",
+      "title": "Flowering vines for walls and trellises"
+    },
+    "water": {
+      "id": "MQNdGFI9wiQ",
+      "title": "Installing drip irrigation"
+    },
+    "barrel": {
+      "id": "kM4RSc2zqiE",
+      "title": "How to install a rain barrel"
+    },
+    "wildlife": {
+      "id": "omyFNYqd3MI",
+      "title": "Garden for Wildlife with the National Wildlife Federation"
+    },
+    "birds": {
+      "id": "pEXX6Oyuj4k",
+      "title": "Identify your backyard birds"
+    },
+    "insects": {
+      "id": "B7pSLymRSNI",
+      "title": "Identifying beneficial garden insects"
+    },
+    "roses": {
+      "id": "u_NoHZFVJMw",
+      "title": "Growing roses"
+    },
+    "peony": {
+      "id": "B4u1m06uclU",
+      "title": "Oklahoma Gardening: Itoh peony"
+    },
+    "hydrangea": {
+      "id": "zaQ4AkhQZBI",
+      "title": "Pruning hydrangeas"
+    },
+    "cucumber": {
+      "id": "mhInw8HuoYw",
+      "title": "Growing cucumbers on trellises"
+    },
+    "squash": {
+      "id": "Iu4W2dGU3rI",
+      "title": "Planting squash and zucchini"
+    },
+    "strawberry": {
+      "id": "qFftEtn37ZU",
+      "title": "Growing strawberries"
+    },
+    "butterfly": {
+      "id": "ddNRAt8d-4k",
+      "title": "Native plants for butterflies"
+    },
+    "japanesemaple": {
+      "id": "j5s_MZ4EY7Q",
+      "title": "Coral bark Japanese maple"
+    },
+    "peach": {
+      "id": "Zb8qTeInRqA",
+      "title": "Peach thinning"
+    },
+    "lavender": {
+      "id": "1CwXkn5LMW8",
+      "title": "Growing and using lavender"
+    },
+    "hummingbird": {
+      "id": "uMdBToFqJNA",
+      "title": "Male ruby-throated hummingbird"
+    },
+    "blueberry": {
+      "id": "oWTaNUIhyWM",
+      "title": "Growing blueberries"
+    },
+    "deer": {
+      "id": "qv06NfwD_18",
+      "title": "Identifying antlerless deer"
+    },
+    "apples": {
+      "id": "dR8XRA8uGCo",
+      "title": "Pruning apple trees"
+    },
+    "iris": {
+      "id": "K9ETHoFSuXQ",
+      "title": "Dividing iris"
+    },
+    "cone": {
+      "id": "wACIAwIk3RY",
+      "title": "How to grow purple coneflower from seed"
+    },
+    "goldfinch": {
+      "id": "yDjDdpRZFc0",
+      "title": "Cornell Lab: American goldfinch"
+    },
+    "crab": {
+      "id": "P2qgPjsgYNs",
+      "title": "Oklahoma Gardening: flowering crabapple"
+    },
+    "williams": {
+      "id": "HwrZdY6MQbI",
+      "title": "William’s Pride apple ripening and summer harvest"
+    },
+    "daylily": {
+      "id": "C4VeONjHUFA",
+      "title": "Oklahoma Gardening: daylily research"
+    },
+    "dogwood": {
+      "id": "rgbS_t7AxV8",
+      "title": "Flowering dogwood"
+    },
+    "tomato": {
+      "id": "BCs8uOdUWUc",
+      "title": "Planting tomatoes and peppers"
+    },
+    "pond": {
+      "id": "lK1qTLwq2E4",
+      "title": "How to build a wildlife pond"
+    },
+    "whiteCone": {
+      "id": "wACIAwIk3RY",
+      "title": "Growing Echinacea from seed"
+    },
+    "coneBirds": {
+      "id": "zjL_T9QR7S8",
+      "title": "American goldfinch feeding on purple coneflower seeds"
+    },
+    "black eyed susan rudbeckia": {
+      "id": "Pd6wqncklTM",
+      "title": "How to Grow Rudbeckia (Black-Eyed Susans) from Seed to Bouquet"
+    },
+    "coral bells heuchera": {
+      "id": "vKET9GL5XbY",
+      "title": "Native North American Heucheras or Coral Bells"
+    },
+    "sedum autumn joy": {
+      "id": "HvuZt_5gCF8",
+      "title": "Autumn Joy Sedum (Sedum 'Autumn Joy')"
+    },
+    "bee balm monarda": {
+      "id": "Z7zPYc_yvEo",
+      "title": "Bee Balm - Monarda Didyma - Complete Grow and Care Guide"
+    },
+    "columbine aquilegia": {
+      "id": "AhXeBLHX5D8",
+      "title": "How to Grow Columbine, Germinate Seed, Care for"
+    },
+    "gaura": {
+      "id": "FnFnF8baADM",
+      "title": "Gaura"
+    },
+    "campanula bellflower": {
+      "id": "TZstEL33YTg",
+      "title": "Bellflowers in the Shade Garden"
+    },
+    "hellebore": {
+      "id": "4rqc5KWCejE",
+      "title": "Hellebores 🌸 The Winter Blooming Perennial Every Garden Needs!"
+    },
+    "shasta daisy": {
+      "id": "MVfaZKS6y1I",
+      "title": "Shasta Daisy Lovers: Grow Bigger, Healthier Plants with These Shasta Daisy Care Tips 🌼#garden"
+    },
+    "chrysanthemum": {
+      "id": "TtVWfRoGM2M",
+      "title": "A Variety of Chrysanthemums at King's Mums"
+    },
+    "yarrow": {
+      "id": "1IucXm1x658",
+      "title": "Extension Explains - Yarrow"
+    },
+    "allium ornamental": {
+      "id": "xe2Vp-Z6buQ",
+      "title": "Dividing Alliums"
+    },
+    "dahlia": {
+      "id": "vW0PtEMfFHA",
+      "title": "Dahlias - Digging, Dividing, and Diseases: Four Seasons Gardening Webinar"
+    },
+    "daffodil": {
+      "id": "0za01297QPg",
+      "title": "How to Plant Fall Bulbs for a Stunning Spring Garden (and a Big Surprise!)"
+    },
+    "tulip bulbs": {
+      "id": "wh0YOYhJHHU",
+      "title": "Selecting Tulip Bulbs"
+    },
+    "canna lily": {
+      "id": "eqN50zyT5ZM",
+      "title": "Cannas in the Garden"
+    },
+    "creeping phlox": {
+      "id": "V53MVSEivfQ",
+      "title": "Creeping Phlox"
+    },
+    "elderberry": {
+      "id": "81YdL43oybE",
+      "title": "Planting an Elderberry Plant"
+    },
+    "persimmon tree": {
+      "id": "uPHQcz_IfD0",
+      "title": "Persimmons"
+    },
+    "fig tree": {
+      "id": "47zkdQU72TI",
+      "title": "Growing Figs in Central Oklahoma"
+    },
+    "growing grapes": {
+      "id": "wpSMPZzy57M",
+      "title": "Planting Grapes"
+    },
+    "green beans": {
+      "id": "6EvQZ8BkKL4",
+      "title": "Planting Beans"
+    },
+    "growing garlic": {
+      "id": "JfwQKoWVxfo",
+      "title": "Planting Garlic and Shallots"
+    },
+    "sweet potatoes": {
+      "id": "TYQaR9pseyo",
+      "title": "Sweet Potatoes in the Garden"
+    },
+    "beets garden": {
+      "id": "eLlTtU7uLc4",
+      "title": "Harvesting & Cooking with Beets"
+    },
+    "okra garden": {
+      "id": "q98HlC8T7rY",
+      "title": "Planting Okra"
+    },
+    "growing basil": {
+      "id": "K6doc45wFUQ",
+      "title": "Planting Basil"
+    },
+    "watermelon garden": {
+      "id": "_2jQrN3NuM0",
+      "title": "Growing Watermelon in Oklahoma"
+    },
+    "growing mint": {
+      "id": "OTrND5ul0Xw",
+      "title": "Mint Garden at TBG"
+    },
+    "sweet corn": {
+      "id": "6EPC7dY5x1Y",
+      "title": "Growing Sweet Corn"
+    },
+    "garden birdbath": {
+      "id": "aJfI3IkizOc",
+      "title": "Simple Garden Birdbath and Wildlife Water Feature"
+    },
+    "hummingbird feeder cleaning": {
+      "id": "zxouf1pNn58",
+      "title": "Preparing Hummingbird Feeders"
+    },
+    "peas trellis": {
+      "id": "YfmGVMf64bU",
+      "title": "Trellising Peas"
+    },
+    "bat house installation": {
+      "id": "ybpq1pdaHmE",
+      "title": "Bat House | Build It | Ask This Old House"
+    },
+    "birdhouse nest box": {
+      "id": "SVKErPf3gjE",
+      "title": "Lending a Helping Hand- Nesting Boxes for Birds"
+    },
+    "eastern box turtle": {
+      "id": "Mhz8UhfwW40",
+      "title": "Eastern Box Turtle"
+    },
+    "helenium": {
+      "id": "_3-j6YF79vc",
+      "title": "Growing Helenium for a Year (2025-16)"
+    },
+    "agapanthus": {
+      "id": "FXNgph-WBsg",
+      "title": "AGAPANTHUS - How to Plant & Grow Lots of Flowers - Winter Hardy!"
+    },
+    "hollyhock": {
+      "id": "tnr6cx2BmS0",
+      "title": "Every Googled Question About Hollyhocks ANSWERED"
+    },
+    "foxglove": {
+      "id": "XKOweg5zzsg",
+      "title": "FOXGLOVES: From Seed to Harvest (Even in Hot Climates)"
+    },
+    "astilbe": {
+      "id": "N-4TkouV7ik",
+      "title": "Astilbe: Growing, Care, and Propagation"
+    },
+    "oriental poppy": {
+      "id": "0MlpDhSKD1M",
+      "title": "[You may think you know it, but you don't] Tips on how to grow and propagate Oriental Poppies"
+    },
+    "dianthus": {
+      "id": "rJ_Pbo6MEV8",
+      "title": "Growing Dianthus: plant care"
+    },
+    "lupine": {
+      "id": "vwSgQcSpfaE",
+      "title": "Garden Lupine: Care and Growing Guide for This Beautiful Perennial from Our Grandmothers' Gardens"
+    },
+    "marigold": {
+      "id": "6stdoZAQ78w",
+      "title": "How to Grow Marigold from Seed to Flower"
+    },
+    "crocosmia": {
+      "id": "H-cMJlou2bc",
+      "title": "Planting, Dividing, and Transplanting Crocosmia Bulbs ✨"
+    },
+    "bleeding heart": {
+      "id": "xyEygn5NW84",
+      "title": "The Heart of Mary, a Bleeding Heart - Planting and Care"
+    },
+    "hardy geranium": {
+      "id": "mN642avCYcE",
+      "title": "Hardy Geranium Varieties 🌸 Best Perennial Geraniums (Cranesbill) for Every Garden"
+    },
+    "japanese anemone": {
+      "id": "Xrjnzy3b9Cs",
+      "title": "☘132: How to Grow Japanese Anemones | How do you overwinter them? Daily care tips like watering a..."
+    },
+    "liatris": {
+      "id": "MscQVThEqHw",
+      "title": "How to Grow Liatris"
+    },
+    "coreopsis": {
+      "id": "Gme35pmHUgs",
+      "title": "Coreopsis - Complete Grow and Care Guide"
+    },
+    "penstemon": {
+      "id": "_HeTqzEm_Sc",
+      "title": "Perfect PENSTEMON | David's penstemon grow and care guide"
+    },
+    "garden phlox": {
+      "id": "IQe3abG0OIg",
+      "title": "Garden Phlox (Phlox paniculata)- Plant Identification"
+    },
+    "salvia perennial": {
+      "id": "PsPtKtyfNno",
+      "title": "How to Propagate SALVIA, Deadhead Salvia (Salvia nemorosa), and Prune Salvia"
+    },
+    "delphinium": {
+      "id": "jl9ZMfSzDtI",
+      "title": "Delphiniums – How to Sow, Grow, and Care for Them? Discover the Secret to Beautiful Flowers #gard..."
+    },
+    "snapdragon": {
+      "id": "o8feCdyhvQ8",
+      "title": "How to Grow Snapdragon from Seed to Bouquet, Cut Flower Garden"
+    },
+    "gaillardia": {
+      "id": "NIQkAeTBMXc",
+      "title": "🌼 Gaillardia (Blanket Flower) Up Close | Everything You Need to Know"
+    },
+    "sea holly": {
+      "id": "pb0sekkNiEw",
+      "title": "How to plant Sea Holly (Eryngium) from bare root"
+    },
+    "forsythia": {
+      "id": "vGogUtBucNI",
+      "title": "Forsythia Care : Planting, Pruning, & Growing Tips!"
+    },
+    "hibiscus garden": {
+      "id": "hWLV4ErVk-Q",
+      "title": "EXPERT HIBISCUS CARE  GUIDE FOR ALL VARIETIES: Tropical, Hardy, Marsh, & Rose Mallow"
+    },
+    "gerbera daisy": {
+      "id": "n3HvgvyPBVc",
+      "title": "How to grow and care for Gerbera daisy? Propagation, re-potting, fertilization, care tips."
+    },
+    "globe thistle echinops": {
+      "id": "_KrKW2I06bE",
+      "title": "Echinops ritro - Globe Thistle - Growing Echinops - pollinator party"
+    },
+    "weigela": {
+      "id": "jCucFNFDsbM",
+      "title": "WEIGELA 🌺 Care and Growing Features/Garden Guide"
+    },
+    "veronica speedwell": {
+      "id": "BugF-bXaE88",
+      "title": "Speedwell – Requirements, cultivation, and care (A low-maintenance perennial with arrowhead-like ..."
+    },
+    "raspberry": {
+      "id": "csc6lbf-4hA",
+      "title": "Raspberry Planting Guide | Soil, Sun, pH, Fertilizing, Growing & Caring"
+    },
+    "lilac shrub": {
+      "id": "i7-InAb1iAM",
+      "title": "Lilac – All About Growing It. Fragrant Flowers for Every Garden"
+    },
+    "azalea": {
+      "id": "4np8iqGMxJk",
+      "title": "How to Grow & Care for Potted Azaleas (Beginner's Complete Guide)"
+    },
+    "blackberry": {
+      "id": "aXqePfGTiPk",
+      "title": "How to Plant New Blackberries & Care For Old Blackberry Plants (Growing Blackberries)"
+    },
+    "hardy kiwi": {
+      "id": "iXZKRlBN8Jk",
+      "title": "How to Grow Hardy Kiwis: Protecting from Early Frosts & Identifying Flower Buds"
+    },
+    "zinnia": {
+      "id": "fwEPl6Odzg0",
+      "title": "Zinnia: From Seed to Gorgeous Bloom! A Spectacular Flower for Your Garden"
+    },
+    "bok choy": {
+      "id": "H3IgM8ihJfk",
+      "title": "Grow The Best Bok Choy At Home! How To Grow Bok Choy aka Pak Choi From Seed To Harvest"
+    },
+    "kale garden": {
+      "id": "Dc5Arp9-R2g",
+      "title": "How and When to Plant Kale - Needs, Care and Watering || Toni's Little Garden"
+    },
+    "citrus tree": {
+      "id": "_KnbD2ni0PI",
+      "title": "How to Plant, Grow, & Care for Citrus Trees (COMPLETE GUIDE)"
+    },
+    "collard greens": {
+      "id": "cnnhDIX-hbc",
+      "title": "Growing Collard Greens | Things to Know + Bonus Tip"
+    },
+    "gooseberry": {
+      "id": "VaV89sx7xFU",
+      "title": "How to grow gooseberry, blackcurrant & redcurrant plants | RHS"
+    },
+    "parsnips": {
+      "id": "DupREIsRriA",
+      "title": "How to Grow Perfect Parsnips, from Seed to Harvest"
+    },
+    "leeks": {
+      "id": "KEYkAWWNy0s",
+      "title": "Leeks: A Complete Growing Guide - Tips, Tricks, and Techniques"
+    },
+    "thyme": {
+      "id": "aKw6aeDb8r8",
+      "title": "Thyme: How to Grow & Use This Amazing Herb (COMPLETE GUIDE)"
+    },
+    "american robin": {
+      "id": "bUgWy741Nhc",
+      "title": "American Robin: Bird In The Spotlight"
+    },
+    "ladybug": {
+      "id": "NQQFT2xgOvU",
+      "title": "Make Your Garden a Ladybug Paradise"
+    },
+    "bumblebee": {
+      "id": "m0Vm0ZhbFpU",
+      "title": "How to  Help BumbleBees in Your Garden - Goat Willow"
+    },
+    "eastern bluebird": {
+      "id": "BGumMwgKvU0",
+      "title": "Eastern Bluebirds: The One Thing You Need to Do Right Now!"
+    },
+    "boxwood": {
+      "id": "yXbtU_7o_2s",
+      "title": "Boxwood Done Right: My Favorite Types and Care Tips | Linda Vater 🌿"
+    },
+    "spring planted lettuce": {
+      "id": "L7RqRQMtS3k",
+      "title": "Lettuce growing guide: from sowing to harvesting || Toni's Garden"
+    },
+    "snowball viburnum": {
+      "id": "13UOArZHMMw",
+      "title": "How to Grow and Care for Snowball Bush Viburnum"
+    },
+    "cauliflower": {
+      "id": "PEC1CtqBOYI",
+      "title": "Growing Cauliflower | Sowing, Spacing & Harvest Timing | No Dig Gardening"
+    },
+    "asparagus": {
+      "id": "RZviFsPvO1A",
+      "title": "How to Grow Asparagus | From Seed or Crowns No-Dig Advice"
+    },
+    "celery": {
+      "id": "svxav1vbQe4",
+      "title": "Grow Tender Celery, Watering, Blanching & No Dig"
+    },
+    "cabbage": {
+      "id": "z2DhzcrAm5Y",
+      "title": "Cabbage in summer and how to grow all year"
+    },
+    "eggplant": {
+      "id": "qyDmE9l_kRo",
+      "title": "How to Grow Eggplant Successfully in Your Garden (Keys to Proper Planting & Pest Management)"
+    },
+    "spinach": {
+      "id": "sICQRt-3u44",
+      "title": "Growing Spinach, the Cold-Loving SUPER Green"
+    },
+    "arugula": {
+      "id": "dZAGzKvxYg4",
+      "title": "How to Grow Arugula • From Seed to Harvest"
+    },
+    "ground cherry": {
+      "id": "bN3A8qiKkrE",
+      "title": "Ground Cherries: Plant Once, Harvest Forever! Abundant Fruit Grown Like a Vegetable"
+    },
+    "carrots": {
+      "id": "n_-NQxK2keE",
+      "title": "Watch This BEFORE You Plant Carrots 🥕"
+    },
+    "broccoli": {
+      "id": "vQGHtClEv1w",
+      "title": "BEST TIps for GROWING Broccoli: Growing in the Garden"
+    },
+    "onions": {
+      "id": "PofS2W8hx60",
+      "title": "This Is, Seriously, The BEST Way To Grow Onions!"
+    },
+    "radish": {
+      "id": "NERKqs42cuw",
+      "title": "Radish Growing Guide: From Sowing to Harvest, Step by Step"
+    },
+    "fennel": {
+      "id": "1KZ9FR4R6R4",
+      "title": "Grow Early Fennel 🌱 From Sowing to Harvest | No Dig Gardening"
+    },
+    "kohlrabi": {
+      "id": "2KlnGcQDnJA",
+      "title": "When and How to Sow and Grow Kohlrabi"
+    },
+    "romaine": {
+      "id": "EDgdSgomdsM",
+      "title": "How I grow romaine lettuce"
+    },
+    "edamame": {
+      "id": "uy5d3uZA5xg",
+      "title": "Easy for Beginners! How to Grow Edamame | Step-by-Step Illustrated Guide"
+    },
+    "scallions": {
+      "id": "Q7Cl4gzUnzE",
+      "title": "Growing Perfect Scallions: Expert Guide Revealed"
+    },
+    "turnips": {
+      "id": "4zUn290VwRU",
+      "title": "How to Grow Turnips Early & Late | Sowing, Transplanting & Harvest Tips | No Dig"
+    },
+    "tomatillo": {
+      "id": "sFwWXRFnSBw",
+      "title": "TOMATILLO GROWING SECRETS: What I Wish I Knew Sooner"
+    },
+    "potatoes": {
+      "id": "BV6-PsToR6w",
+      "title": "Watch This BEFORE You Plant Potatoes 🥔"
+    },
+    "swiss chard": {
+      "id": "WZJKm-4RHiE",
+      "title": "How to GROW Swiss Chard: From Sowing to Harvest"
+    },
+    "artichoke": {
+      "id": "DoJuanMdWDk",
+      "title": "Artichoke cultivation and care | A delicacy that anyone can grow | Artichoke in your garden"
+    },
+    "acorn squash": {
+      "id": "u1eKXILpy18",
+      "title": "How to grow acorn squash"
+    },
+    "butternut squash": {
+      "id": "G_jLWSRJrOc",
+      "title": "Gardening Tips: Pruning Butternut Squash: Seeding, planting, growing, harvesting: annual"
+    },
+    "pumpkin": {
+      "id": "GI3Aohutmzk",
+      "title": "How to Care for Pumpkin Plants - Get More Pumpkins! (Watering, Fertilizing, Pest & Disease Care)"
+    },
+    "cantaloupe": {
+      "id": "8EQPDoBfjWg",
+      "title": "BEST TIPS for growing CANTALOUPE: Grow SWEET, FLAVORFUL cantaloupe with these tips."
+    },
+    "brussels sprouts": {
+      "id": "TioJd76SIJg",
+      "title": "How to grow Brussels sprouts"
+    },
+    "red currant": {
+      "id": "VaV89sx7xFU",
+      "title": "How to grow gooseberry, blackcurrant & redcurrant plants | RHS"
+    },
+    "nectarine": {
+      "id": "gKZl_RC5Kvg",
+      "title": "All the Secrets to Planting a Nectarine || Toni's Little Garden"
+    },
+    "pear tree": {
+      "id": "SJJyhReNAxw",
+      "title": "Growing Pear Trees"
+    },
+    "black currant": {
+      "id": "VaV89sx7xFU",
+      "title": "How to grow gooseberry, blackcurrant & redcurrant plants | RHS"
+    },
+    "plum tree": {
+      "id": "lfaREtRj_qY",
+      "title": "🍑 Growing Plum Trees: The Complete Guide from Planting to Harvest! 🍑"
+    },
+    "borage": {
+      "id": "2lkvr4dkcYQ",
+      "title": "How to GROW & USE BORAGE"
+    },
+    "cucumber trellis": {
+      "id": "mhInw8HuoYw",
+      "title": "Growing Cucumbers on Trellises"
+    },
+    "catnip": {
+      "id": "YMNJCN-RZfY",
+      "title": "Catnip Basics: How to Identify and Use"
+    },
+    "calendula": {
+      "id": "X_QnZIYcpdY",
+      "title": "Calendula - Growth and Care"
+    },
+    "chamomile": {
+      "id": "ibXazvct4KI",
+      "title": "How to Grow Chamomile From Seed (And Make Your Own Tea)"
+    },
+    "lemon verbena": {
+      "id": "Th59qftpMFw",
+      "title": "You MUST know THESE lemon verbena care tips! (Lemon verbena) 🍋 | Aloysia citrodora"
+    },
+    "lemon balm": {
+      "id": "1tZFCU4IHMw",
+      "title": "Tips for Growing Lemon Balm and Mint (Care and Propagation)"
+    },
+    "french tarragon": {
+      "id": "5PDnKLEvQ6A",
+      "title": "How to Grow French Tarragon"
+    },
+    "cilantro": {
+      "id": "C4p3zsqPWkI",
+      "title": "How to Grow Cilantro...And Stop It From BOLTING!"
+    },
+    "pomegranate tree": {
+      "id": "jTgS4YTHbNY",
+      "title": "Growing Pomegranates, the Fruit Of The Gods"
+    },
+    "lemongrass": {
+      "id": "q_1W9U6YHrw",
+      "title": "How to Grow Lemongrass (Regrow Store Stalks, Harvest, Divide)"
+    },
+    "marjoram": {
+      "id": "yR5pZnle6Yg",
+      "title": "Marjoram or Oregano? How to Tell the Difference"
+    },
+    "dill": {
+      "id": "XUvLkOF0WZg",
+      "title": "Why every garden needs dill, even if you don't cook with it!"
+    },
+    "chives": {
+      "id": "a22PImLE3_0",
+      "title": "HOW TO PLANT CHIVES IN A POT IN YOUR GARDEN"
+    },
+    "nasturtium": {
+      "id": "cRNgl6DnE60",
+      "title": "Growing Nasturtiums: Sowing, Care, and Edible Flowers"
+    },
+    "oregano": {
+      "id": "bbXLOV--qx4",
+      "title": "OREGANO GROWING GUIDE: From Transplant to Endless Harvest"
+    },
+    "stevia": {
+      "id": "11pjvGIC2dY",
+      "title": "Caring for Stevia rebaudiana: Location, Pruning, and Overwintering"
+    },
+    "sage herb": {
+      "id": "bKp2M1aV05g",
+      "title": "Growing Sage Made Simple: Full Sun, Well-Drained Soil Tips"
+    }
+  },
+  "items": {
+    "beds/structures_galvanized_deep_bed_front_8624c993.webp": {
+      "topic": "beds",
+      "enjoy": "The metal finish and rim make the shape legible in the plan. Compare access along the long edges and near the corners.",
+      "timing": "Measure the actual bed before purchase and check reach before filling it."
+    },
+    "beds/structures_galvanized_large_rectangle_bed_front_4584ae4b.webp": {
+      "topic": "beds",
+      "enjoy": "The metal finish and rim make the shape legible in the plan. Compare access along the long edges and near the corners. Check that the center stays within easy reach from both long sides.",
+      "timing": "Measure the actual bed before purchase and check reach before filling it."
+    },
+    "beds/structures_galvanized_oval_bed_front_1b6aa1fe.webp": {
+      "topic": "beds",
+      "enjoy": "The metal finish and rim make the shape legible in the plan. Compare access along the long edges and near the corners. The rounded ends leave a softer turning point at the path.",
+      "timing": "Measure the actual bed before purchase and check reach before filling it."
+    },
+    "beds/structures_galvanized_rectangle_bed_front_73b8da4d.webp": {
+      "topic": "beds",
+      "enjoy": "The metal finish and rim make the shape legible in the plan. Compare access along the long edges and near the corners. Use the straight long side to align it with a path.",
+      "timing": "Measure the actual bed before purchase and check reach before filling it."
+    },
+    "beds/structures_galvanized_square_bed_wood_rim_front_91186349.webp": {
+      "topic": "beds",
+      "enjoy": "The metal finish and rim make the shape legible in the plan. Compare access along the long edges and near the corners. A short square footprint works as a distinct module in the layout.",
+      "timing": "Measure the actual bed before purchase and check reach before filling it."
+    },
+    "beds/structures_heavy_wood_plank_bed_front_0f2fcd30.webp": {
+      "topic": "beds",
+      "enjoy": "Watch the wooden outline warm up the design. Check access to the back and the clearance for plants spilling over.",
+      "timing": "Measure and place the bed before adding soil."
+    },
+    "beds/structures_rustic_log_bed_corner_posts_front_4d856c6a.webp": {
+      "topic": "beds",
+      "enjoy": "Enjoy the natural timber edge and low profile. Check the length of the planting strip against your walking route.",
+      "timing": "Mark corners on the ground before assembling."
+    },
+    "beds/structures_rustic_long_log_bed_front_85679213.webp": {
+      "topic": "beds",
+      "enjoy": "Enjoy the natural timber edge and low profile. Check the length of the planting strip against your walking route.",
+      "timing": "Mark corners on the ground before assembling."
+    },
+    "beds/structures_rustic_plank_bed_front_43c51668.webp": {
+      "topic": "beds",
+      "enjoy": "The planks give the bed a straight edge you can align with a path.",
+      "timing": "Set the edge before filling and check access at each side."
+    },
+    "beds/structures_weathered_wooden_bed_front_74406eeb.webp": {
+      "topic": "beds",
+      "enjoy": "Watch the wooden outline warm up the design. Check access to the back and the clearance for plants spilling over.",
+      "timing": "Measure and place the bed before adding soil."
+    },
+    "beds/structures_brick_raised_bed_front_dc77be81.webp": {
+      "topic": "beds",
+      "enjoy": "Use the brick edge where you want a stable, clearly defined border.",
+      "timing": "Lay out the footprint first and compare it with paths and neighboring structures."
+    },
+    "beds/structures_cinder_block_raised_bed_front_84742c6d.webp": {
+      "topic": "beds",
+      "enjoy": "The modular block shape makes it easy to check corners and visualize the bed’s footprint.",
+      "timing": "Dry-fit the layout before committing to the build."
+    },
+    "beds/structures_elevated_wooden_planter_front_d50e2c88.webp": {
+      "topic": "containers",
+      "enjoy": "The raised surface gives standing access for viewing or picking. Leave room underneath and on the approach side.",
+      "timing": "Confirm work height and how much space your knees and tools need."
+    },
+    "beds/structures_fieldstone_raised_bed_front_277a537f.webp": {
+      "topic": "beds",
+      "enjoy": "Enjoy the broken texture of stone and the contrast with soft foliage along the edge.",
+      "timing": "Mock up the curves and check access before installation."
+    },
+    "beds/structures_rectangular_fabric_grow_bed_front_b81d6fc7.webp": {
+      "topic": "beds",
+      "enjoy": "The soft sides suit a bed where you want to test layout and access before committing to a permanent structure.",
+      "timing": "Check its actual filled dimensions and drainage before planting."
+    },
+    "beds/structures_boxwood_in_whiskey_half_barrel_front_1562e9ad.webp": {
+      "topic": "containers",
+      "enjoy": "The circular rim gives a focal point, especially near walkways. Leave room for the plant’s eventual width.",
+      "timing": "Check drainage, full weight and the final placement before filling.",
+      "video": "boxwood"
+    },
+    "beds/structures_ornamental_stone_urn_front_324a859d.webp": {
+      "topic": "containers",
+      "enjoy": "The tapered shape draws attention to an entrance or view axis.",
+      "timing": "Check stability and clearance before filling or placing."
+    },
+    "beds/structures_rectangular_wooden_planter_box_front_ddb4794a.webp": {
+      "topic": "containers",
+      "enjoy": "A long planter box can make a low boundary. Consider whether all sides can be watered and reached.",
+      "timing": "Measure the container and plant spread before placement."
+    },
+    "beds/structures_round_glazed_ceramic_pot_front_b89cd2c7.webp": {
+      "topic": "containers",
+      "enjoy": "The glazed pot is a color accent and a focal point at path level.",
+      "timing": "Check drainage and winter storage needs before placement."
+    },
+    "beds/structures_terracotta_planter_large_front_1cbb8be8.webp": {
+      "topic": "containers",
+      "enjoy": "Enjoy the warm clay color and the contrast with fresh leaves. Observe how the pot dries in its final location.",
+      "timing": "Test moisture after watering in the selected light and wind exposure."
+    },
+    "beds/structures_terracotta_planter_standard_front_cd2ec2ef.webp": {
+      "topic": "containers",
+      "enjoy": "Enjoy the warm clay color and the contrast with fresh leaves. Observe how the pot dries in its final location.",
+      "timing": "Test moisture after watering in the selected light and wind exposure."
+    },
+    "beds/structures_whiskey_half_barrel_empty_front_19152ec4.webp": {
+      "topic": "containers",
+      "enjoy": "The circular rim gives a focal point, especially near walkways. Leave room for the plant’s eventual width.",
+      "timing": "Check drainage, full weight and the final placement before filling."
+    },
+    "beds/structures_bean_trellis_d7242b7b.webp": {
+      "topic": "trellis",
+      "enjoy": "Watch the leaves climb the frame and flowers or pods appear at reachable heights.",
+      "timing": "Set up the support before growth needs tying in."
+    },
+    "beds/structures_cucumber_a_frame_trellis_e2e33312.webp": {
+      "topic": "trellis",
+      "enjoy": "Watch the leaves climb the frame and flowers or pods appear at reachable heights.",
+      "timing": "Set up the support before growth needs tying in.",
+      "video": "cucumber trellis"
+    },
+    "beds/structures_cucumber_teepee_trellis_973254f2.webp": {
+      "topic": "trellis",
+      "enjoy": "Watch the leaves climb the frame and flowers or pods appear at reachable heights.",
+      "timing": "Set up the support before growth needs tying in.",
+      "video": "cucumber trellis"
+    },
+    "beds/structures_espalier_support_c79213b0.webp": {
+      "topic": "trellis",
+      "enjoy": "The trained branches make a design pattern you can see from the path.",
+      "timing": "Plan supports and viewing space before branches fill."
+    },
+    "beds/structures_garden_arch_metal_28a93a3c.webp": {
+      "topic": "structures",
+      "enjoy": "The arch frames a view and leads you through to the next part of the garden.",
+      "timing": "Walk through the marked opening before installing it."
+    },
+    "beds/structures_obelisk_trellis_9c9a8aab.webp": {
+      "topic": "trellis",
+      "enjoy": "Watch the leaves climb the frame and flowers or pods appear at reachable heights.",
+      "timing": "Set up the support before growth needs tying in."
+    },
+    "beds/structures_tomato_cage_ebeb6017.webp": {
+      "topic": "trellis",
+      "enjoy": "The cage keeps the growing footprint legible and shows where to leave harvest access.",
+      "timing": "Set up as plants are establishing, before stems make placement awkward."
+    },
+    "beds/structures_wooden_arbor_eb4e66d6.webp": {
+      "topic": "structures",
+      "enjoy": "Enjoy the view framed from both sides, then imagine how foliage will change the amount of shade.",
+      "timing": "Check the opening and approach before placing it."
+    },
+    "beds/structures_black_chain_link_fence_bf2369d9.webp": {
+      "topic": "structures",
+      "enjoy": "Compare how the dividing line guides movement and sight lines across the garden.",
+      "timing": "Trace it on the ground and check permission and clearances before installation."
+    },
+    "beds/structures_black_chain_link_gate_76fe0598.webp": {
+      "topic": "structures",
+      "enjoy": "Watch how the opening lines up with paths. Leave room to swing the gate and pass with tools.",
+      "timing": "Check full opening and approach width before fastening posts."
+    },
+    "beds/structures_cold_frame_3517bec7.webp": {
+      "topic": "structures",
+      "enjoy": "Watch a small sheltered pocket respond differently from an open bed.",
+      "timing": "Compare actual temperatures and leave space to open the lid and ventilate."
+    },
+    "beds/structures_garden_bench_4bbc8bf9.webp": {
+      "topic": "structures",
+      "enjoy": "The bench is an invitation to stop and look. Test the view and shade from where someone will sit.",
+      "timing": "Try the spot at the time of day you expect to use it."
+    },
+    "beds/structures_pergola_fbde89e7.webp": {
+      "topic": "structures",
+      "enjoy": "Enjoy the overhead structure and changing shade patterns beneath it.",
+      "timing": "Check the viewpoint and shade at different hours before building."
+    },
+    "beds/structures_potting_bench_351739c3.webp": {
+      "topic": "structures",
+      "enjoy": "Plan enough space to set tools and move around the bench as you pot or clean up.",
+      "timing": "Check the working height and standing clearance before placing it."
+    },
+    "beds/structures_shed_3c9c0a85.webp": {
+      "topic": "structures",
+      "enjoy": "Place equipment access where it makes the garden easier to work. Allow for doors and tool clearance.",
+      "timing": "Walk the route with the largest tool or cart you expect to use."
+    },
+    "beds/structures_small_greenhouse_5bf7e16e.webp": {
+      "topic": "structures",
+      "enjoy": "The enclosure gives a distinct growing zone and a focal point. Plan access to vents, water and doors.",
+      "timing": "Compare actual sunlight and ventilation before choosing the footprint."
+    },
+    "beds/structures_wooden_fence_22f5c592.webp": {
+      "topic": "structures",
+      "enjoy": "Compare how the dividing line guides movement and sight lines across the garden.",
+      "timing": "Trace it on the ground and check permission and clearances before installation."
+    },
+    "beds/structures_wooden_gate_d6cb4b39.webp": {
+      "topic": "structures",
+      "enjoy": "Watch how the opening lines up with paths. Leave room to swing the gate and pass with tools.",
+      "timing": "Check full opening and approach width before fastening posts."
+    },
+    "beds/structures_birdbath_935ec4f9.webp": {
+      "topic": "structures",
+      "enjoy": "Watch which birds use the water and where they land on approach.",
+      "timing": "Observe in daylight and follow a regular refill and cleaning routine.",
+      "video": "garden birdbath"
+    },
+    "beds/structures_garden_light_b4c9a748.webp": {
+      "topic": "structures",
+      "enjoy": "Map what the light lets you see along a path and how far the beam reaches.",
+      "timing": "Check the effect after dusk before fixing the final position."
+    },
+    "beds/structures_garden_statue_407acddd.webp": {
+      "topic": "structures",
+      "enjoy": "A statue reads differently along a path than it does straight on. Try the view from several approaches.",
+      "timing": "Test visibility as neighboring foliage changes height."
+    },
+    "beds/structures_ornamental_urn_d6b5bf31.webp": {
+      "topic": "containers",
+      "enjoy": "The tapered shape draws attention to an entrance or view axis.",
+      "timing": "Check stability and clearance before filling or placing."
+    },
+    "beds/structures_stone_fountain_cd982dd5.webp": {
+      "topic": "structures",
+      "enjoy": "Notice the water movement and sound from the places people will sit or pass.",
+      "timing": "Check access for maintenance and compare the effect when the garden is quiet."
+    },
+    "flowers/autumn_helenium_blooming_in_soil_42e2d72c.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for daisy-like flowers with raised centers. Their warm colors are a late-season focal point.",
+      "timing": "Late summer into fall is the window to watch.",
+      "video": "helenium"
+    },
+    "flowers/autumn_joy_sedum_blooming_clump_680eaf35.webp": {
+      "topic": "flowers",
+      "enjoy": "Watch broad green flower clusters take on pink, then deeper rusty tones. The dry heads can add winter texture.",
+      "timing": "Late summer into fall, with the dry heads visible after bloom.",
+      "video": "sedum autumn joy"
+    },
+    "flowers/bee_balm_botanical_cutout_e49eaf62.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for the tubular florets opening around each head. Bees and hummingbirds may visit.",
+      "timing": "Midsummer is a good time to watch for blooms and visitors.",
+      "video": "bee balm monarda",
+      "shop": "https://www.prairiemoon.com/monarda-didyma.scarlet-bee-balm",
+      "shopLabel": "Prairie Moon scarlet bee balm example ↗"
+    },
+    "flowers/blooming_new_england_aster_cutout_9a43c36c.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for a mass of daisy-like purple flowers among other plants that are winding down.",
+      "timing": "Late summer into fall.",
+      "shop": "https://www.prairiemoon.com/symphyotrichum-novae-angliae-new-england-aster",
+      "shopLabel": "Prairie Moon New England aster ↗"
+    },
+    "flowers/burgundy_coral_bells_in_bloom_618a6829.webp": {
+      "topic": "flowers",
+      "enjoy": "The burgundy leaves are the main show. Look for fine flower stalks above the foliage.",
+      "timing": "Compare leaf color through the growing season and watch for flower stems.",
+      "video": "coral bells heuchera"
+    },
+    "flowers/bushy_orange_marigold_plant_cutout_7bb97ea8.webp": {
+      "topic": "flowers",
+      "enjoy": "Watch the orange flower heads stand out over the foliage. Mark a few heads if you want to watch them dry.",
+      "timing": "From warm-weather growth into the first cold weather.",
+      "video": "marigold"
+    },
+    "flowers/flower_agapanthus_blue_lily_of_the_nile_07a1a6ad.webp": {
+      "topic": "flowers",
+      "enjoy": "The globes of blue flowers stand above straplike leaves and are easiest to appreciate from the side.",
+      "timing": "Watch flower stalks in the warm growing season. Timing depends on the variety and local winter conditions.",
+      "video": "agapanthus"
+    },
+    "flowers/flower_astilbe_pink_3fbd69d9.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for the soft pink plumes in shade. The dried plumes have a different texture later.",
+      "timing": "Watch for flower stems from late spring into summer, depending on the variety.",
+      "video": "astilbe"
+    },
+    "flowers/flower_black_eyed_susan_749c44fe.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for yellow rays around a dark center. Leave a few dry heads standing if you enjoy their fall silhouette.",
+      "timing": "Summer blooms and dry seed heads later in the season.",
+      "video": "black eyed susan rudbeckia",
+      "shop": "https://www.prairiemoon.com/rudbeckia-hirta-black-eyed-susan",
+      "shopLabel": "Prairie Moon black-eyed Susan ↗"
+    },
+    "flowers/flower_bleeding_heart_pink_b13b52b2.webp": {
+      "topic": "flowers",
+      "enjoy": "Watch pink hearts hang along arching stems. The fine foliage is also part of the spring display.",
+      "timing": "Spring, before summer heat changes the appearance of the clump.",
+      "video": "bleeding heart"
+    },
+    "flowers/flower_campanula_purple_bellflower_9a107bb1.webp": {
+      "topic": "flowers",
+      "enjoy": "Look closely at the purple bell-shaped flowers and where the bells point.",
+      "timing": "Use the tag to pin down the flowering period for the species or cultivar.",
+      "video": "campanula bellflower"
+    },
+    "flowers/flower_columbine_purple_white_424c8243.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for the flower’s backward-pointing spurs on an upright or nodding stem.",
+      "timing": "Spring into early summer is a useful observation window.",
+      "video": "columbine aquilegia"
+    },
+    "flowers/flower_creeping_dianthus_pink_77e28a1e.webp": {
+      "topic": "flowers",
+      "enjoy": "Enjoy the small fringed pink or white flowers close to the edge where you can see them.",
+      "timing": "Check the variety for whether flowers return after the first flush.",
+      "video": "dianthus"
+    },
+    "flowers/flower_crocosmia_lucifer_red_ca21f863.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for red flowers opening along an arching stem above the swordlike leaves.",
+      "timing": "Summer into early fall, depending on local conditions.",
+      "video": "crocosmia"
+    },
+    "flowers/flower_dianthus_pink_white_d34a25bc.webp": {
+      "topic": "flowers",
+      "enjoy": "Enjoy the small fringed pink or white flowers close to the edge where you can see them.",
+      "timing": "Check the variety for whether flowers return after the first flush.",
+      "video": "dianthus"
+    },
+    "flowers/flower_foxglove_magenta_342a2a6e.webp": {
+      "topic": "flowers",
+      "enjoy": "Watch the tubular flowers open along a tall spike. Note whether the plant was sold as a biennial or perennial.",
+      "timing": "Watch the growing season after the leaf rosette has established.",
+      "video": "foxglove"
+    },
+    "flowers/flower_gaura_white_pink_8e29417c.webp": {
+      "topic": "flowers",
+      "enjoy": "The soft flowers are held on wiry stems and move easily in a breeze.",
+      "timing": "Look during the warm part of the growing season for new flowers along the stems.",
+      "video": "gaura"
+    },
+    "flowers/flower_hardy_geranium_violet_5f620935.webp": {
+      "topic": "flowers",
+      "enjoy": "Enjoy the violet flowers and the way the low foliage softens the edge of a bed.",
+      "timing": "The timing and any repeat bloom depend on the cultivar.",
+      "video": "hardy geranium"
+    },
+    "flowers/flower_hellebore_rose_55432b46.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for nodding flowers at a time when many other garden plants are still quiet.",
+      "timing": "Late winter through spring, depending on the cultivar and climate.",
+      "video": "hellebore"
+    },
+    "flowers/flower_hollyhock_pink_67a71692.webp": {
+      "topic": "flowers",
+      "enjoy": "Flowers open along tall stems, so look for the display to climb as the season advances.",
+      "timing": "Watch the stems as they develop into their summer display.",
+      "video": "hollyhock"
+    },
+    "flowers/flower_japanese_anemone_pink_b99aadce.webp": {
+      "topic": "flowers",
+      "enjoy": "The pink flowers sit above the leaves on tall, moving stems.",
+      "timing": "Late summer into fall is a useful window to watch.",
+      "video": "japanese anemone"
+    },
+    "flowers/flower_lupine_purple_65b50708.webp": {
+      "topic": "flowers",
+      "enjoy": "Showy flower spikes give the planting a strong vertical line.",
+      "timing": "Watch in late spring and early summer, then note the seed pods.",
+      "video": "lupine"
+    },
+    "flowers/flower_oriental_poppy_orange_red_9d7442ef.webp": {
+      "topic": "flowers",
+      "enjoy": "The papery petals make each short-lived flower worth catching. The seed capsules offer a second shape afterward.",
+      "timing": "Late spring into early summer for the display.",
+      "video": "oriental poppy"
+    },
+    "flowers/flower_penstemon_magenta_violet_106cd865.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for tubular florets on the upright flower stalks and visitors investigating the openings.",
+      "timing": "Use the species or cultivar label to time the bloom.",
+      "video": "penstemon"
+    },
+    "flowers/flower_russian_sage_lavender_blue_3055a573.webp": {
+      "topic": "flowers",
+      "enjoy": "Enjoy the hazy blue-lavender color over silvery foliage and the movement of the soft stems.",
+      "timing": "Look for the strongest color during the warm part of the growing season.",
+      "video": "lavender"
+    },
+    "flowers/flower_scabiosa_lavender_08b76cec.webp": {
+      "topic": "flowers",
+      "enjoy": "The center resembles a pincushion. Look for flowers on individual stems above the leaves.",
+      "timing": "Watch for repeated flowers during the growing season if your cultivar has that habit.",
+      "video": "lavender"
+    },
+    "flowers/flower_shasta_daisy_6fe8c493.webp": {
+      "topic": "flowers",
+      "enjoy": "The white petals and bright yellow button centers are easy to see from a path.",
+      "timing": "Watch for summer bloom and note when the first heads fade.",
+      "video": "shasta daisy"
+    },
+    "flowers/flower_snapdragon_pink_yellow_b8f35707.webp": {
+      "topic": "flowers",
+      "enjoy": "Follow the upright spikes as flowers open upward from the base.",
+      "timing": "Check during cool growing weather, especially spring or fall.",
+      "video": "snapdragon"
+    },
+    "flowers/golden_chrysanthemum_garden_mound_81a5802a.webp": {
+      "topic": "flowers",
+      "enjoy": "Watch the mound fill with yellow flowers as the summer display fades.",
+      "timing": "Fall color depends on the variety and how it was grown.",
+      "video": "chrysanthemum"
+    },
+    "flowers/golden_coreopsis_garden_mound_cf417a7e.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for bright yellow heads over the foliage, then follow how long new buds continue.",
+      "timing": "Summer is a useful window to monitor flower turnover.",
+      "video": "coreopsis"
+    },
+    "flowers/golden_yarrow_in_bloom_cb16bfcf.webp": {
+      "topic": "flowers",
+      "enjoy": "Look across the flat-topped clusters. Small insects can be easier to see on this broad landing surface.",
+      "timing": "Watch the summer flower clusters, then compare their dry form.",
+      "video": "yarrow"
+    },
+    "flowers/photorealistic_liatris_flower_clump_1bc4f036.webp": {
+      "topic": "flowers",
+      "enjoy": "The bottlebrush spikes are a vertical accent. Look for florets opening from the top down.",
+      "timing": "Watch during summer.",
+      "video": "liatris",
+      "shop": "https://www.prairiemoon.com/liatris-spicata-dense-blazing-star",
+      "shopLabel": "Prairie Moon blazing star example ↗"
+    },
+    "flowers/pink_dahlia_plant_in_soil_a7398875.webp": {
+      "topic": "flowers",
+      "enjoy": "Enjoy the layered petals and compare the shape of the earliest and later flowers.",
+      "timing": "After warm-season growth, often late summer into fall until frost.",
+      "video": "dahlia"
+    },
+    "flowers/pink_garden_phlox_blooming_clump_d6ac07c8.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for pink clusters at the top of stems and compare their scent at different times of day.",
+      "timing": "Watch in summer, with cultivar and site affecting the exact window.",
+      "video": "garden phlox",
+      "shop": "https://www.prairiemoon.com/phlox-paniculata-garden-phlox",
+      "shopLabel": "Prairie Moon garden phlox example ↗"
+    },
+    "flowers/pink_tulip_cluster_with_soil_cf6ecc35.webp": {
+      "topic": "flowers",
+      "enjoy": "Notice how the cups open and close in changing light. The foliage is still part of the bulb’s cycle after bloom.",
+      "timing": "Spring, with early and late varieties flowering at different times.",
+      "video": "tulip bulbs"
+    },
+    "flowers/purple_allium_flower_cluster_21c9c789.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for globe-shaped clusters on tall stems. The dry globes can add structure after color fades.",
+      "timing": "Check the bulb label for the spring or summer bloom window.",
+      "video": "allium ornamental"
+    },
+    "flowers/purple_salvia_garden_mound_a4811487.webp": {
+      "topic": "flowers",
+      "enjoy": "The purple flower spikes give a layered look above the foliage.",
+      "timing": "Track the first flush and watch for repeat bloom where the cultivar allows.",
+      "video": "salvia perennial"
+    },
+    "flowers/realistic_blue_violet_bearded_iris_clump_0b28ff74.webp": {
+      "topic": "flowers",
+      "enjoy": "The upright petals and downward falls make the flowers easy to identify. Compare individual stalks at peak bloom.",
+      "timing": "Watch in spring and early summer, with cultivar differences.",
+      "video": "iris"
+    },
+    "flowers/realistic_crimson_rose_bush_cutout_bc64d803.webp": {
+      "topic": "flowers",
+      "enjoy": "Enjoy the crimson petals at close range and check for fragrance. Watch for hips if the cultivar sets them and you leave spent blooms.",
+      "timing": "Watch the first late-spring or early-summer flush. Repeat bloom depends on the rose.",
+      "video": "roses",
+      "source": "https://plants.ces.ncsu.edu/plants/rosa/",
+      "shop": "https://www.monrovia.com/flower-carpet-scarlet-rose.html",
+      "shopLabel": "Monrovia scarlet rose example ↗"
+    },
+    "flowers/realistic_orange_daylily_clump_cutout_804f9eb5.webp": {
+      "topic": "flowers",
+      "enjoy": "Look in the morning for fresh flowers. An individual bloom typically lasts a day, while new buds extend the clump’s display.",
+      "timing": "Mostly summer, with early, midseason and late cultivars.",
+      "video": "daylily",
+      "source": "https://plants.ces.ncsu.edu/plants/hemerocallis/",
+      "shop": "https://www.monrovia.com/endlessily-orange-daylily.html",
+      "shopLabel": "Monrovia orange daylily example ↗"
+    },
+    "flowers/realistic_pink_hydrangea_shrub_cutout_b3ecbb53.webp": {
+      "topic": "flowers",
+      "enjoy": "The flower clusters give the strongest display, and some heads change color as they age.",
+      "timing": "Check your cultivar for bloom season and whether it blooms on old wood, new wood or both.",
+      "video": "hydrangea"
+    },
+    "flowers/realistic_pink_peony_plant_cutout_d1e7b1c3.webp": {
+      "topic": "flowers",
+      "enjoy": "Watch the round buds open into large, layered flowers. Enjoy fragrance where the cultivar has it.",
+      "timing": "Late spring into early summer is the usual window to watch.",
+      "video": "peony"
+    },
+    "flowers/realistic_purple_coneflower_cluster_e111ba28.webp": {
+      "topic": "flowers",
+      "enjoy": "Watch the daisy-like flowers open around the raised cones. Bees and butterflies can use the blooms. Once the cones dry, American goldfinches may perch on the stems and pick out the seeds.",
+      "timing": "Purple coneflower typically blooms in June–August. Look for firm, drying seed heads from late summer into fall. Leaving some standing can offer seeds into winter. Visits vary with local birds and seed availability.",
+      "video": "cone",
+      "source": "https://extension.psu.edu/rain-garden-plants-purple-coneflower",
+      "sourceLabel": "Penn State Extension coneflower profile ↗",
+      "careSource": "https://hgic.clemson.edu/aster-yellows/",
+      "care": {
+        "spring": "Look for new shoots and remove last year’s remaining stems as desired after winter interest. Give young growth time to establish.",
+        "summer": "Watch the blooms from June to August. Monitor for green or distorted flowers during bloom, and leave a few healthy blooms to develop seed.",
+        "fall": "Look for dry cones and watch for goldfinches. Collect a few fully dry heads if you want to save seed, or leave them on the plant.",
+        "winter": "Standing seed heads can keep their silhouette and provide food while seeds remain."
+      },
+      "pests": "During summer flowering, look for green or distorted blooms. Aster yellows and coneflower mite damage can look similar. Ask a local extension office to identify the problem before removing a plant.",
+      "shopping": "Echinacea purpurea purple coneflower native nursery",
+      "shop": "https://www.prairiemoon.com/echinacea-purpurea-purple-coneflower",
+      "shopLabel": "Prairie Moon coneflower listing ↗",
+      "extraVideo": "coneBirds"
+    },
+    "flowers/realistic_purple_delphinium_in_bloom_a8e89d1f.webp": {
+      "topic": "flowers",
+      "enjoy": "Enjoy the height and color of the flower spikes and the change as more florets open.",
+      "timing": "Check during the main summer bloom window.",
+      "video": "delphinium"
+    },
+    "flowers/realistic_red_zinnia_plant_with_blooms_and_soil_8ec441f4.webp": {
+      "topic": "flowers",
+      "enjoy": "Watch the layered red flower heads and see which butterflies visit. Save seed only from healthy, mature dry heads.",
+      "timing": "Summer through the warm season until frost.",
+      "video": "zinnia"
+    },
+    "flowers/realistic_white_coneflower_cluster_a08c53ca.webp": {
+      "topic": "flowers",
+      "enjoy": "Watch the daisy-like flowers open around the raised cones. Bees and butterflies can use the blooms. Once the cones dry, American goldfinches may perch on the stems and pick out the seeds.",
+      "timing": "Watch for summer flowers, then look for dry cones later in the season. The source describes purple coneflower as a species reference. Check the white cultivar’s tag for its exact bloom window.",
+      "video": "whiteCone",
+      "source": "https://extension.psu.edu/rain-garden-plants-purple-coneflower",
+      "sourceLabel": "Penn State Extension coneflower profile ↗",
+      "careSource": "https://hgic.clemson.edu/aster-yellows/",
+      "care": {
+        "spring": "Look for new shoots and remove last year’s remaining stems as desired after winter interest. Give young growth time to establish.",
+        "summer": "Watch the blooms from June to August. Monitor for green or distorted flowers during bloom, and leave a few healthy blooms to develop seed.",
+        "fall": "Look for dry cones and watch for goldfinches. Collect a few fully dry heads if you want to save seed, or leave them on the plant.",
+        "winter": "Standing seed heads can keep their silhouette and provide food while seeds remain."
+      },
+      "pests": "During summer flowering, look for green or distorted blooms. Aster yellows and coneflower mite damage can look similar. Ask a local extension office to identify the problem before removing a plant.",
+      "shopping": "white Echinacea coneflower plant"
+    },
+    "flowers/realistic_yellow_daffodil_clump_0a03363c.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for the trumpet and surrounding petals at the start of the spring display.",
+      "timing": "Spring. Early and late cultivars can extend the viewing period.",
+      "video": "daffodil"
+    },
+    "flowers/spiky_blue_globe_thistle_clump_46d0824d.webp": {
+      "topic": "flowers",
+      "enjoy": "The spherical flower heads give a strong shape among softer flowers. Watch insects work across the globes.",
+      "timing": "Summer flowers, followed by dry heads if you leave them.",
+      "video": "globe thistle echinops"
+    },
+    "flowers/spiky_blue_sea_holly_cluster_42518827.webp": {
+      "topic": "flowers",
+      "enjoy": "The blue flower heads and spiny bracts make a dry-looking accent in the border.",
+      "timing": "Look in summer and compare the dry structure later.",
+      "video": "sea holly"
+    },
+    "flowers/variegated_hosta_in_lavender_bloom_e35e41e7.webp": {
+      "topic": "flowers",
+      "enjoy": "The variegated leaves are the longest display. Look for the lavender flowers above them during the growing season.",
+      "timing": "Watch spring leaf emergence, then flower stalks later in the season.",
+      "video": "lavender"
+    },
+    "flowers/veronica_speedwell_botanical_cutout_73d86c09.webp": {
+      "topic": "flowers",
+      "enjoy": "Enjoy the slender spikes and the way the florets open along the stalk.",
+      "timing": "Check the exact cultivar for its spring or summer bloom period.",
+      "video": "veronica speedwell"
+    },
+    "flowers/vibrant_gaillardia_blanket_flower_clump_1dd0c66d.webp": {
+      "topic": "flowers",
+      "enjoy": "Look for warm bands of color across individual flower heads.",
+      "timing": "Watch during the warm growing season and take note of repeat flowers.",
+      "video": "gaillardia"
+    },
+    "flowers/vibrant_orange_gerbera_daisy_cutout_8096f289.webp": {
+      "topic": "flowers",
+      "enjoy": "The large daisy-shaped flowers make a bright focal point in a pot or front edge.",
+      "timing": "Look for new flowers during active growth in mild or warm conditions.",
+      "video": "gerbera daisy"
+    },
+    "flowers/vibrant_pink_hibiscus_plant_cutout_a65c6840.webp": {
+      "topic": "flowers",
+      "enjoy": "A large individual flower gives a short-lived focal point. Look for new buds behind the open flowers.",
+      "timing": "Warm-season display. Species determines frost tolerance and timing.",
+      "video": "hibiscus garden"
+    },
+    "flowers/vibrant_red_canna_lily_clump_12a09f5d.webp": {
+      "topic": "flowers",
+      "enjoy": "Enjoy the bold leaves as well as the red flowers. Both can carry a tropical-looking display.",
+      "timing": "Watch through summer while growth is vigorous.",
+      "video": "canna lily"
+    },
+    "flowers/white_creeping_phlox_mound_b84ebb2d.webp": {
+      "topic": "flowers",
+      "enjoy": "A spreading white carpet can make the edge of a path or rock bed look continuous.",
+      "timing": "Look for its main display in spring.",
+      "video": "creeping phlox"
+    },
+    "fruit/fruit_crabapple_tree_73604cc9.webp": {
+      "topic": "fruit",
+      "enjoy": "Enjoy spring blossoms and the change from small developing fruits to colorful crabapples. Some cultivars hold fruit into winter.",
+      "timing": "Spring flowers. Small fruit after petal fall. Color from late summer into fall, sometimes persisting into winter.",
+      "video": "crab",
+      "source": "https://web.extension.illinois.edu/hortanswers/plantdetail.cfm?PlantID=230&PlantTypeID=7",
+      "sourceLabel": "Illinois Extension crabapple profile ↗",
+      "careSource": "https://extension.umd.edu/resource/apple-scab-disease",
+      "care": {
+        "spring": "April–May is a useful Mid-Atlantic watching window, with bloom varying by cultivar. In wet weather, check emerging leaves for olive scab spots and look for rust signs as juniper galls swell.",
+        "summer": "Check for yellow-orange rust spots, early leaf drop and scabby fruit. Water young trees in dry spells.",
+        "fall": "Enjoy fruit color. Remove infected fallen leaves to reduce scab carryover.",
+        "winter": "Compare the branch structure and check whether the cultivar still holds fruit."
+      },
+      "pests": "Start watching expanding leaves in April and May during cool, wet weather. Apple scab starts with olive-green spots that can darken. Cedar-apple rust risk rises during spring rains when orange galls on nearby junipers release spores. Cultivar and weather affect severity.",
+      "shopping": "ornamental flowering crabapple scab resistant tree Malus",
+      "shop": "https://www.monrovia.com/royal-raindrops-flowering-crabapple.html",
+      "shopLabel": "Monrovia flowering crabapple example ↗"
+    },
+    "fruit/fruit_dwarf_peach_tree_d11c8c21.webp": {
+      "topic": "fruit",
+      "enjoy": "Enjoy the pink spring flowers at a height you can see easily, then watch the young peaches swell.",
+      "timing": "Spring bloom, followed by fruit development. Pick based on cultivar timing and ripeness.",
+      "video": "peach"
+    },
+    "fruit/fruit_grafted_cherry_tree_03727064.webp": {
+      "topic": "fruit",
+      "enjoy": "Look for differences in flowers and fruit between labeled branches. Keep the graft tags so you can compare each one.",
+      "timing": "Compare bloom in spring and each cultivar’s crop as it ripens."
+    },
+    "fruit/fruit_grafted_pear_tree_831165a3.webp": {
+      "topic": "fruit",
+      "enjoy": "Track each named branch separately, since it may flower or ripen at a different time.",
+      "timing": "Spring bloom, then a separate harvest and ripening check for each cultivar.",
+      "video": "pear tree"
+    },
+    "fruit/fruit_peach_tree_86a645da.webp": {
+      "topic": "fruit",
+      "enjoy": "Watch the pink spring bloom and the young fuzzy fruit growing after blossoms drop.",
+      "timing": "Spring bloom and cultivar-dependent summer or later harvest.",
+      "video": "peach"
+    },
+    "fruit/fruit_blueberry_bush_compact_2f11627a.webp": {
+      "topic": "berries",
+      "enjoy": "Watch small bell-shaped flowers give way to green berries. The display continues as clusters ripen at different rates. A compact form can make the fruiting display easier to see in a small space.",
+      "timing": "Observe spring bloom and summer picking, with cultivar and region affecting both.",
+      "video": "blueberry"
+    },
+    "fruit/fruit_blueberry_bush_highbush_640956fb.webp": {
+      "topic": "berries",
+      "enjoy": "Watch small bell-shaped flowers give way to green berries. The display continues as clusters ripen at different rates. Check clusters at different heights as the crop colors.",
+      "timing": "Observe spring bloom and summer picking, with cultivar and region affecting both.",
+      "video": "blueberry"
+    },
+    "fruit/fruit_pink_lemonade_blueberry_0bbf98a0.webp": {
+      "topic": "berries",
+      "enjoy": "Follow the berries as they turn pink rather than waiting for the blue color typical of many blueberries.",
+      "timing": "Watch spring flowers and use ripeness, taste and the cultivar label to guide picking.",
+      "video": "blueberry",
+      "shop": "https://www.starkbros.com/products/berry-plants/blueberry-plants/pink-lemonade-blueberry",
+      "shopLabel": "Stark Bro’s Pink Lemonade listing ↗"
+    },
+    "fruit/fruit_raspberry_bush_a5168022.webp": {
+      "topic": "berries",
+      "enjoy": "Lift the leaves and look for the first ripe berries along the canes. Note which canes are fruiting before pruning.",
+      "timing": "Summer or later-season crops depend on whether the variety fruits on first- or second-year canes.",
+      "video": "raspberry"
+    },
+    "fruit/fruit_strawberry_plant_6899941d.webp": {
+      "topic": "berries",
+      "enjoy": "Keep an eye on white flowers, green berries and the first fully colored berries near the ground.",
+      "timing": "First and repeat crops depend on whether it is June-bearing, everbearing or day-neutral.",
+      "video": "strawberry"
+    },
+    "fruit/fruit_apricot_tree_cb74d132.webp": {
+      "topic": "fruit",
+      "enjoy": "Enjoy early blossoms and follow the developing fruit from green to gold.",
+      "timing": "Early spring blossom can coincide with frost. Harvest date depends on cultivar and location."
+    },
+    "fruit/fruit_black_currant_shrub_c67a8aa4.webp": {
+      "topic": "berries",
+      "enjoy": "Look for strings of small fruit hanging beneath the leaves, and note the final color of your variety.",
+      "timing": "Watch the clusters after spring flowers and check the variety’s harvest window.",
+      "video": "black currant"
+    },
+    "fruit/fruit_blackberry_bush_58b2be1a.webp": {
+      "topic": "berries",
+      "enjoy": "Watch the individual fruits fill out and darken on the canes. Observe ripeness as well as color before picking.",
+      "timing": "The harvest window depends on cultivar and cane type.",
+      "video": "blackberry"
+    },
+    "fruit/fruit_cherry_tree_bbf49b26.webp": {
+      "topic": "fruit",
+      "enjoy": "Watch the spring flowers and the stems of small cherries that follow. Observe fruit color changes as ripening approaches.",
+      "timing": "Spring bloom, then cultivar-dependent fruit ripening."
+    },
+    "fruit/fruit_elderberry_shrub_276dcece.webp": {
+      "topic": "berries",
+      "enjoy": "Enjoy the broad flower clusters and later clusters of berries. Check food preparation guidance before using the fruit.",
+      "timing": "Flowers first, then berries later in the growing season, with location and cultivar affecting timing.",
+      "video": "elderberry"
+    },
+    "fruit/fruit_fig_tree_332083cb.webp": {
+      "topic": "fruit",
+      "enjoy": "The broad leaves are visually striking. Check the fruit for softening and drooping at ripeness.",
+      "timing": "Fruit timing depends on cultivar, growing season and whether you get more than one crop.",
+      "video": "fig tree"
+    },
+    "fruit/fruit_gooseberry_bush_3c1a0b10.webp": {
+      "topic": "berries",
+      "enjoy": "Look under the branches for individual berries and compare color and flavor before picking.",
+      "timing": "Check during the cultivar’s harvest window after spring growth.",
+      "video": "gooseberry"
+    },
+    "fruit/fruit_nectarine_tree_3e3b6096.webp": {
+      "topic": "fruit",
+      "enjoy": "Follow spring blossoms and later smooth-skinned fruit as it begins to show ripe color.",
+      "timing": "Spring bloom, then cultivar-dependent summer or later picking.",
+      "video": "nectarine"
+    },
+    "fruit/fruit_pear_tree_3cde11b1.webp": {
+      "topic": "fruit",
+      "enjoy": "Watch the white flowers and developing pears, then confirm the correct picking and ripening cues for your pear type.",
+      "timing": "Spring bloom. Pick and ripen according to cultivar and whether it is an Asian or European pear.",
+      "video": "pear tree"
+    },
+    "fruit/fruit_persimmon_tree_1dc2f81a.webp": {
+      "topic": "fruit",
+      "enjoy": "The orange fruit can be a late-season highlight. Know whether the cultivar is astringent before judging ripeness.",
+      "timing": "Fall is the key observation period for many hardy persimmons.",
+      "video": "persimmon tree"
+    },
+    "fruit/fruit_red_currant_shrub_17130781.webp": {
+      "topic": "berries",
+      "enjoy": "Look for strings of small fruit hanging beneath the leaves, and note the final color of your variety.",
+      "timing": "Watch the clusters after spring flowers and check the variety’s harvest window.",
+      "video": "red currant"
+    },
+    "fruit/fruit_dwarf_apple_tree_932b3f02.webp": {
+      "topic": "apples",
+      "enjoy": "Observe blossoms and fruit without assuming the rootstock tells you the harvest date. The named fruit cultivar is the key.",
+      "timing": "Spring bloom, then cultivar-specific harvest.",
+      "video": "apples"
+    },
+    "fruit/fruit_grapevine_trellis_c4a5655a.webp": {
+      "topic": "vines",
+      "enjoy": "Follow tiny blossoms into bunches and check berry color and taste as the grapes mature.",
+      "timing": "Track flowering and ripening through the growing season.",
+      "video": "growing grapes"
+    },
+    "fruit/fruit_hardy_kiwi_vine_fa54ca46.webp": {
+      "topic": "vines",
+      "enjoy": "Check for flowers and later small smooth-skinned fruits. Confirm the pollination requirements for your variety.",
+      "timing": "Observe once the vine is established, and check the cultivar’s harvest schedule.",
+      "video": "hardy kiwi"
+    },
+    "fruit/fruit_lemon_tree_284d04a3.webp": {
+      "topic": "fruit",
+      "enjoy": "Enjoy the scent of citrus blossom and watch green fruit develop toward ripe color.",
+      "timing": "Bloom and harvest vary by cultivar and warmth. In frost-prone areas, track the indoor and outdoor growing periods.",
+      "video": "citrus tree"
+    },
+    "fruit/fruit_lime_tree_686aa8ef.webp": {
+      "topic": "fruit",
+      "enjoy": "Enjoy the fragrant flowers and the small green fruit as they develop.",
+      "timing": "Timing varies with cultivar and warmth, especially when grown in containers.",
+      "video": "citrus tree"
+    },
+    "fruit/fruit_mandarin_tree_934b9373.webp": {
+      "topic": "fruit",
+      "enjoy": "Watch fragrant flowers give way to small fruit and check for sweetness at harvest.",
+      "timing": "Ripening depends on the variety and local conditions.",
+      "video": "citrus tree"
+    },
+    "fruit/fruit_muscadine_grapevine_a69f302b.webp": {
+      "topic": "vines",
+      "enjoy": "Follow tiny blossoms into bunches and check berry color and taste as the grapes mature.",
+      "timing": "Track flowering and ripening through the growing season.",
+      "video": "growing grapes"
+    },
+    "fruit/fruit_orange_tree_8f0fcd82.webp": {
+      "topic": "fruit",
+      "enjoy": "Look for fragrant flowers and enjoy watching the fruit change from green to orange.",
+      "timing": "Bloom and ripening vary with cultivar and climate.",
+      "video": "citrus tree"
+    },
+    "fruit/fruit_passionfruit_vine_4d9fcf3a.webp": {
+      "topic": "vines",
+      "enjoy": "Enjoy the intricate flowers first, then watch for fruit developing on the vine where conditions suit it.",
+      "timing": "Warm-season timing depends on species, cultivar and frost exposure."
+    },
+    "fruit/fruit_pomegranate_tree_cf003b7b.webp": {
+      "topic": "fruit",
+      "enjoy": "Look for bright flowers and later round fruit with a crown at the end.",
+      "timing": "Watch in warm weather and confirm the cultivar’s harvest cues.",
+      "video": "pomegranate tree"
+    },
+    "fruit/fruit_gala_apple_tree_24e58c43.webp": {
+      "topic": "apples",
+      "enjoy": "Enjoy spring blossom and watch the striped apples develop color as they approach picking.",
+      "timing": "Spring bloom. Compare local Gala harvest dates and use taste and maturity cues.",
+      "video": "apples",
+      "shop": "https://www.starkbros.com/products/fruit-trees/apple-trees/gala-apple",
+      "shopLabel": "Stark Bro’s Gala listing ↗"
+    },
+    "fruit/fruit_liberty_apple_tree_398b7093.webp": {
+      "topic": "apples",
+      "enjoy": "Watch the blossom clusters, the steady growth of young apples and the red fruit later in the season.",
+      "timing": "Spring bloom. Use your local orchard or extension calendar for Liberty picking dates.",
+      "video": "apples",
+      "shop": "https://www.starkbros.com/products/fruit-trees/apple-trees/liberty-apple",
+      "shopLabel": "Stark Bro’s Liberty listing ↗"
+    },
+    "fruit/fruit_mature_plum_tree_90771e3c.webp": {
+      "topic": "fruit",
+      "enjoy": "Enjoy spring bloom, then look for small fruit filling out toward harvest. A mature canopy also changes the shade below it.",
+      "timing": "Check the plum cultivar and its local harvest window.",
+      "video": "plum tree"
+    },
+    "fruit/fruit_molly_apple_tree_62886551.webp": {
+      "topic": "apples",
+      "enjoy": "Watch blossom, fruit set and red color on the apples. Use your nursery tag to confirm the exact Molly cultivar.",
+      "timing": "Record spring bloom and use the confirmed cultivar’s harvest calendar.",
+      "video": "apples"
+    },
+    "fruit/fruit_williams_pride_apple_tree_c41782de.webp": {
+      "topic": "apples",
+      "enjoy": "Spring flowers are the first show. After petal fall, look for small apples, then watch the dark red fruit ripen in early picks over several weeks.",
+      "timing": "In the Mid-Atlantic, April–May is a useful bloom window and May–June is a guide for small fruit. William’s Pride is an early apple, often ready in late July or August. Use your local orchard calendar, weather and the fruit itself to guide picking.",
+      "video": "williams",
+      "source": "https://www.uvm.edu/sites/default/files/UVM-Extension-Cultivating-Healthy-Communities/horticulture/commercial/tree-fruit/fact-sheets/Scab-Resistant-Apples.pdf",
+      "sourceLabel": "UVM cultivar and harvest guide ↗",
+      "careSource": "https://www.extension.purdue.edu/extmedia/BP/BP-132-W.pdf",
+      "shop": "https://onegreenworld.com/product/williams-pride-apple-tree/",
+      "shopLabel": "One Green World cultivar listing ↗",
+      "care": {
+        "spring": "In April–May, watch blossom clusters and note the date of petal fall. Look for new fruitlets during May–June as bloom ends.",
+        "summer": "Check fruit for insect damage as it develops. In late July or August start checking color, taste and how easily fruit releases. Pick in passes as it ripens.",
+        "fall": "Record how the tree cropped and clear fallen fruit and visibly diseased leaves.",
+        "winter": "Review dormant branch structure and confirm a compatible apple pollinizer for the next season."
+      },
+      "pests": "William’s Pride is rated very resistant to apple scab and cedar-apple rust. Use spring leaf expansion and petal fall as monitoring cues. Examine leaves in wet April–May weather and look for feeding, stings or frass on young fruit from May through summer. Local pest activity varies."
+    },
+    "herbs/herb_bee_balm_40285ba1.webp": {
+      "topic": "herbs",
+      "enjoy": "Enjoy the aromatic foliage and the flower heads above it. Pause at the patch to see which pollinators arrive.",
+      "timing": "Look for the warm-season flower display after the spring shoots grow.",
+      "video": "bee balm monarda",
+      "shop": "https://www.prairiemoon.com/monarda-didyma.scarlet-bee-balm",
+      "shopLabel": "Prairie Moon scarlet bee balm example ↗"
+    },
+    "herbs/herb_borage_7495933d.webp": {
+      "topic": "herbs",
+      "enjoy": "Look for blue star-shaped flowers and note the visitors that use them.",
+      "timing": "Check once the plant is actively flowering in warm weather.",
+      "video": "borage"
+    },
+    "herbs/herb_calendula_720066f6.webp": {
+      "topic": "herbs",
+      "enjoy": "Enjoy orange or yellow daisy-shaped flowers near the path.",
+      "timing": "Record how flowering changes with cooler and hotter spells.",
+      "video": "calendula"
+    },
+    "herbs/herb_catnip_f01327c1.webp": {
+      "topic": "herbs",
+      "enjoy": "Compare the aroma of fresh leaves and note the small flower spikes if you leave some stems uncut.",
+      "timing": "Watch the leafy flush first, then the flowering stems.",
+      "video": "catnip"
+    },
+    "herbs/herb_chamomile_b4a615d2.webp": {
+      "topic": "herbs",
+      "enjoy": "Watch the small white daisies open and compare their scent to the foliage.",
+      "timing": "Check flowers during the growing season, and confirm German versus Roman chamomile before relying on its habit.",
+      "video": "chamomile"
+    },
+    "herbs/herb_chives_8e09afc7.webp": {
+      "topic": "herbs",
+      "enjoy": "Enjoy the slender leaves and round purple flower heads. Leave some blooms for interest.",
+      "timing": "Look for spring growth and flower stalks later in the growth cycle.",
+      "video": "chives"
+    },
+    "herbs/herb_cilantro_be3edc23.webp": {
+      "topic": "herbs",
+      "enjoy": "Enjoy the leafy phase and, if you let a stem flower, watch it form coriander seed.",
+      "timing": "Mark the date when the stem begins to elongate so you can compare cool- and warm-weather sowings.",
+      "video": "cilantro"
+    },
+    "herbs/herb_comfrey_8fc37129.webp": {
+      "topic": "herbs",
+      "enjoy": "Observe the large leaves and nodding flowers. Leave room to see where the clump fills in.",
+      "timing": "Watch spring leaf growth and observe the flowers as the clump establishes."
+    },
+    "herbs/herb_dill_23900801.webp": {
+      "topic": "herbs",
+      "enjoy": "Compare feathery foliage with broad, yellow flower umbels. Check for swallowtail caterpillars among the leaves.",
+      "timing": "Watch for flower umbels and later dry seed after active leaf growth.",
+      "video": "dill"
+    },
+    "herbs/herb_fennel_b3ab0801.webp": {
+      "topic": "herbs",
+      "enjoy": "Enjoy the fine foliage and tall flower umbels. Check whether you have a leaf or bulb variety.",
+      "timing": "Inspect flowers and later seed in a plant left to mature."
+    },
+    "herbs/herb_flat_leaf_parsley_36061166.webp": {
+      "topic": "herbs",
+      "enjoy": "Pick small amounts of leaves and observe the dense leafy growth. If a plant winters over, note the flower stalks.",
+      "timing": "Leaf production comes first. Flowering often follows the next growing cycle in a biennial plant."
+    },
+    "herbs/herb_french_tarragon_7d6777c6.webp": {
+      "topic": "herbs",
+      "enjoy": "The narrow leaves have an anise-like aroma. Compare a fresh sprig before deciding how it fits your herb bed.",
+      "timing": "Look for new stems from spring growth through the active growing season.",
+      "video": "french tarragon"
+    },
+    "herbs/herb_hyssop_3f674d44.webp": {
+      "topic": "herbs",
+      "enjoy": "Look for upright spikes above fragrant foliage and watch the insects that visit.",
+      "timing": "Check in the warm part of the growing season, with species and cultivar affecting timing."
+    },
+    "herbs/herb_lavender_069177c3.webp": {
+      "topic": "herbs",
+      "enjoy": "Enjoy the scent and narrow flower stems. Watch for bees working around the patch.",
+      "timing": "Look for bloom in summer and check the cultivar’s own bloom window.",
+      "video": "lavender"
+    },
+    "herbs/herb_lemon_balm_5e46322e.webp": {
+      "topic": "herbs",
+      "enjoy": "Brush a leaf to notice the lemon scent and see how quickly a clump fills the space.",
+      "timing": "Watch young leafy shoots early in the growing season and flowers later.",
+      "video": "lemon balm"
+    },
+    "herbs/herb_lemon_verbena_7267428b.webp": {
+      "topic": "herbs",
+      "enjoy": "Enjoy the lemon aroma released by a leaf. A pot makes it easier to observe and move in frost-prone places.",
+      "timing": "Look for fresh growth in warm weather.",
+      "video": "lemon verbena"
+    },
+    "herbs/herb_lemongrass_cd7003d4.webp": {
+      "topic": "herbs",
+      "enjoy": "Notice the upright blades and citrus scent. Look at how much room the clump takes as it thickens.",
+      "timing": "Active growth is easiest to observe in warm weather.",
+      "video": "lemongrass"
+    },
+    "herbs/herb_marjoram_2d4eec2e.webp": {
+      "topic": "herbs",
+      "enjoy": "Compare the fragrance of fresh leaves and notice the compact growth at the edge of a bed.",
+      "timing": "Watch active growth before the foliage ages.",
+      "video": "marjoram"
+    },
+    "herbs/herb_mint_116b294d.webp": {
+      "topic": "herbs",
+      "enjoy": "Enjoy the scent of fresh leaves. A container also makes the spread of runners easier to observe.",
+      "timing": "Watch leaf flushes through the growing season.",
+      "video": "growing mint"
+    },
+    "herbs/herb_nasturtium_f05ff9f8.webp": {
+      "topic": "herbs",
+      "enjoy": "Watch the round leaves and colorful flowers trail from containers or bed edges.",
+      "timing": "Look during active growth and take note of how heat affects the display.",
+      "video": "nasturtium"
+    },
+    "herbs/herb_oregano_029614f6.webp": {
+      "topic": "herbs",
+      "enjoy": "Enjoy the fragrance of the leaves and look for small flowers if some stems stay uncut.",
+      "timing": "Track the leaf and flower stages separately.",
+      "video": "oregano"
+    },
+    "herbs/herb_rosemary_b2488b89.webp": {
+      "topic": "herbs",
+      "enjoy": "Notice the needle-like foliage and resinous aroma. Small flowers are a bonus when they appear.",
+      "timing": "Bloom timing and winter survival depend on climate and cultivar."
+    },
+    "herbs/herb_sage_4cd820fb.webp": {
+      "topic": "herbs",
+      "enjoy": "Notice the soft leaf texture and fragrance. If spikes appear, see how they change the shape of the clump.",
+      "timing": "Watch spring shoots and any later flowers.",
+      "video": "sage herb"
+    },
+    "herbs/herb_stevia_a6625356.webp": {
+      "topic": "herbs",
+      "enjoy": "Observe the fresh leaf growth and the small flowering stems if you let the plant mature.",
+      "timing": "Watch in warm growing weather and record when the plant begins to flower.",
+      "video": "stevia"
+    },
+    "herbs/herb_sweet_basil_741c5823.webp": {
+      "topic": "herbs",
+      "enjoy": "Enjoy the aroma of new leaves. Compare a tip left to bloom with a tip kept for leaf harvest.",
+      "timing": "Warm-season growth after cold nights have passed.",
+      "video": "growing basil"
+    },
+    "herbs/herb_thyme_926fd630.webp": {
+      "topic": "herbs",
+      "enjoy": "Enjoy the fragrance close to the soil and the small flowers that gather around the leaves.",
+      "timing": "Look for active spring growth and check the variety’s bloom period.",
+      "video": "thyme"
+    },
+    "landscape/blue_fescue_grass_tuft_with_soil_patch_4018cb3a.webp": {
+      "topic": "landscape",
+      "enjoy": "Look for a blue, fine-textured tuft that contrasts with broader leaves.",
+      "timing": "Compare its shape in spring and late summer."
+    },
+    "landscape/groundcover_green_moss_patch_1c974ac8.webp": {
+      "topic": "landscape",
+      "enjoy": "The texture and subtle shifts in green are the highlight. Look again after a rain.",
+      "timing": "Compare the same patch wet and dry."
+    },
+    "landscape/groundcover_irish_moss_white_flowers_722ade57.webp": {
+      "topic": "landscape",
+      "enjoy": "Enjoy the low, fine carpet and small white flowers when they appear.",
+      "timing": "Look closely during active growth and use the label to confirm identity."
+    },
+    "landscape/groundcover_snow_in_summer_silver_white_f3897064.webp": {
+      "topic": "landscape",
+      "enjoy": "The silvery foliage shows even outside bloom. Look for white flowers across the patch.",
+      "timing": "Watch from late spring into early summer."
+    },
+    "landscape/groundcover_turf_grass_patch_9ba0f4f4.webp": {
+      "topic": "landscape",
+      "enjoy": "Watch how the surface knits together and where shade keeps it thinner.",
+      "timing": "Mark coverage during the grass’s active growth season."
+    },
+    "landscape/lush_purple_flowering_liriope_plant_b093f2ee.webp": {
+      "topic": "landscape",
+      "enjoy": "Enjoy the grassy leaves and purple flower spikes above the clump.",
+      "timing": "Check later in the growing season and confirm spread for the species."
+    },
+    "landscape/velvety_lamb_s_ear_plant_clump_e1a7f9fe.webp": {
+      "topic": "landscape",
+      "enjoy": "The fuzzy silver leaves are the main feature and stand out against dark mulch.",
+      "timing": "Check spring growth and the outline of the clump after summer."
+    },
+    "landscape/detailed_ajuga_bugleweed_blooming_clump_74f2ee37.webp": {
+      "topic": "landscape",
+      "enjoy": "Look for spikes above the mat and notice how the runners cover bare spots.",
+      "timing": "Spring bloom is a useful viewing window."
+    },
+    "landscape/flowering_sedum_groundcover_on_soil_dca606fc.webp": {
+      "topic": "landscape",
+      "enjoy": "Watch the low surface fill in and compare the foliage and flower color.",
+      "timing": "Use the plant tag for the specific bloom time."
+    },
+    "landscape/glossy_pachysandra_groundcover_clump_f959087f.webp": {
+      "topic": "landscape",
+      "enjoy": "Look for an even glossy surface under shade and note any gaps where the patch is still spreading.",
+      "timing": "Watch existing leaves and fresh growth as their colors contrast."
+    },
+    "landscape/groundcover_bearberry_red_berries_6ac4de6a.webp": {
+      "topic": "landscape",
+      "enjoy": "Enjoy the low evergreen mat and look for red fruit where the site supports it.",
+      "timing": "Check for berries later in the season."
+    },
+    "landscape/groundcover_creeping_mazus_purple_flowers_67816c08.webp": {
+      "topic": "landscape",
+      "enjoy": "The small purple flowers are best seen at close range along a low edge.",
+      "timing": "Watch in spring and through warm growth for any repeat flowers."
+    },
+    "landscape/groundcover_sweet_woodruff_white_blooms_fdddaa9d.webp": {
+      "topic": "landscape",
+      "enjoy": "Enjoy the white flowers and the rings of small leaves along the stems.",
+      "timing": "Look during spring growth and flowering."
+    },
+    "landscape/groundcover_wintergreen_red_berries_bb3bfdb0.webp": {
+      "topic": "landscape",
+      "enjoy": "Compare shiny evergreen foliage with red berries when present.",
+      "timing": "Berries and foliage can give cooler-season interest."
+    },
+    "landscape/ornamental_grass_variegated_arching_clump_f5b5000b.webp": {
+      "topic": "landscape",
+      "enjoy": "The striped leaves add motion and soften the edges of a bed.",
+      "timing": "Compare the shape of the clump as it fills in."
+    },
+    "landscape/pink_creeping_phlox_soil_island_d771383a.webp": {
+      "topic": "landscape",
+      "enjoy": "Enjoy the pink carpet when the patch flowers and see how it spills over the edge.",
+      "timing": "Watch for the main spring display.",
+      "video": "creeping phlox"
+    },
+    "landscape/creeping_thyme_flowering_mound_fe123247.webp": {
+      "topic": "landscape",
+      "enjoy": "Lean in for fragrance and look for tiny flowers close to the ground.",
+      "timing": "Check bloom as the low mat fills during the growing season."
+    },
+    "landscape/groundcover_brass_buttons_yellow_1f363c64.webp": {
+      "topic": "landscape",
+      "enjoy": "The finely divided leaves and small yellow flowers reward an up-close look.",
+      "timing": "Watch the spread of the carpet and check for flowers during active growth."
+    },
+    "landscape/groundcover_creeping_jenny_gold_995c6e8c.webp": {
+      "topic": "landscape",
+      "enjoy": "The gold foliage is the main display. Check whether the plant can spread beyond its intended edge.",
+      "timing": "Monitor during active growth. Check local invasive-plant guidance before choosing it.",
+      "noShop": true
+    },
+    "landscape/groundcover_wild_ginger_2b7a9ea4.webp": {
+      "topic": "landscape",
+      "enjoy": "Look under the leaves for low flowers that are easy to miss from a path.",
+      "timing": "Inspect beneath new spring foliage."
+    },
+    "landscape/mondo_grass_tuft_on_soil_2d7aa779.webp": {
+      "topic": "landscape",
+      "enjoy": "Enjoy the dark grassy tufts and contrast with pale stone or nearby foliage.",
+      "timing": "Watch how the small clumps join as they establish."
+    },
+    "landscape/violet_periwinkle_groundcover_mound_e6fe6458.webp": {
+      "topic": "landscape",
+      "enjoy": "The illustration shows violet flowers over a low mat. Consider local alternatives where the plant spreads invasively.",
+      "timing": "Watch for spring flowers and check local invasive-plant guidance.",
+      "noShop": true
+    },
+    "shrubs/golden_euonymus_topiary_in_terracotta_urn_2424e11c.webp": {
+      "topic": "shrubs",
+      "enjoy": "Enjoy the variegated golden leaves and compare them against the greens around them.",
+      "timing": "A foliage feature. Confirm the species and local invasive-plant guidance before selecting it.",
+      "noShop": true
+    },
+    "shrubs/variegated_golden_euonymus_topiary_18ab3fc5.webp": {
+      "topic": "shrubs",
+      "enjoy": "Enjoy the variegated golden leaves and compare them against the greens around them.",
+      "timing": "A foliage feature. Confirm the species and local invasive-plant guidance before selecting it.",
+      "noShop": true
+    },
+    "shrubs/heart_shaped_variegated_shrub_8d1af149.webp": {
+      "topic": "shrubs",
+      "enjoy": "The clipped heart is an architectural focal point. Examine how fresh shoots soften the outline.",
+      "timing": "Check the outline after a flush of growth."
+    },
+    "shrubs/realistic_blue_green_juniper_topiary_0fdc4dd4.webp": {
+      "topic": "shrubs",
+      "enjoy": "The blue-green foliage and layered or clipped silhouette do much of the work.",
+      "timing": "Year-round structure, with new tips visible during active growth."
+    },
+    "shrubs/flat_topped_blue_green_evergreen_shrub_45d09fb2.webp": {
+      "topic": "shrubs",
+      "enjoy": "A low, horizontal evergreen gives shape under taller plants.",
+      "timing": "Look at the silhouette in winter, when surrounding plants are bare."
+    },
+    "shrubs/mitten_shaped_blue_green_juniper_shrub_1a0e5cdd.webp": {
+      "topic": "shrubs",
+      "enjoy": "The blue-green foliage and layered or clipped silhouette do much of the work.",
+      "timing": "Year-round structure, with new tips visible during active growth."
+    },
+    "shrubs/ornamental_boxwood_in_rustic_barrel_planter_17390412.webp": {
+      "topic": "shrubs",
+      "enjoy": "Enjoy the tight evergreen shape and note how it frames containers or a path.",
+      "timing": "Watch new tips during active growth and outline in winter.",
+      "video": "boxwood"
+    },
+    "shrubs/boxwood_ball_in_weathered_half_barrel_1b7aca22.webp": {
+      "topic": "shrubs",
+      "enjoy": "Enjoy the tight evergreen shape and note how it frames containers or a path.",
+      "timing": "Watch new tips during active growth and outline in winter.",
+      "video": "boxwood"
+    },
+    "shrubs/realistic_round_boxwood_shrub_cutout_1b653212.webp": {
+      "topic": "shrubs",
+      "enjoy": "Enjoy the tight evergreen shape and note how it frames containers or a path.",
+      "timing": "Watch new tips during active growth and outline in winter.",
+      "video": "boxwood"
+    },
+    "shrubs/conical_boxwood_shrub_cutout_273c5c35.webp": {
+      "topic": "shrubs",
+      "enjoy": "Enjoy the tight evergreen shape and note how it frames containers or a path.",
+      "timing": "Watch new tips during active growth and outline in winter.",
+      "video": "boxwood"
+    },
+    "shrubs/vivid_pink_evergreen_azalea_shrub_3535671d.webp": {
+      "topic": "shrubs",
+      "enjoy": "The spring flower clusters can cover the shrub. Look at how bloom color reads in dappled shade.",
+      "timing": "Spring display for many varieties, with reblooming types following a different schedule.",
+      "video": "azalea"
+    },
+    "shrubs/crimson_azalea_shrub_cutout_4a49d90a.webp": {
+      "topic": "shrubs",
+      "enjoy": "The spring flower clusters can cover the shrub. Look at how bloom color reads in dappled shade.",
+      "timing": "Spring display for many varieties, with reblooming types following a different schedule.",
+      "video": "azalea"
+    },
+    "shrubs/blue_hydrangea_shrub_cutout_e9afc2d2.webp": {
+      "topic": "shrubs",
+      "enjoy": "Enjoy the rounded flower heads as they open and age. Confirm which species and cultivar you have before pruning.",
+      "timing": "Summer is common, with species and cultivar affecting exact timing.",
+      "video": "hydrangea"
+    },
+    "shrubs/pink_mophead_hydrangea_shrub_d0de95f4.webp": {
+      "topic": "shrubs",
+      "enjoy": "Enjoy the rounded flower heads as they open and age. Confirm which species and cultivar you have before pruning.",
+      "timing": "Summer is common, with species and cultivar affecting exact timing.",
+      "video": "hydrangea",
+      "shop": "https://www.monrovia.com/hi-meadow-hydrangea-49196.html",
+      "shopLabel": "Monrovia pink mophead example ↗"
+    },
+    "shrubs/white_mophead_hydrangea_shrub_81e20f4f.webp": {
+      "topic": "shrubs",
+      "enjoy": "Enjoy the rounded flower heads as they open and age. Confirm which species and cultivar you have before pruning.",
+      "timing": "Summer is common, with species and cultivar affecting exact timing.",
+      "video": "hydrangea"
+    },
+    "shrubs/realistic_lilac_shrub_cutout_2827c723.webp": {
+      "topic": "shrubs",
+      "enjoy": "Enjoy the spring flower clusters and fragrance at close range.",
+      "timing": "Watch during spring as the small buds open in each cluster.",
+      "video": "lilac shrub"
+    },
+    "shrubs/white_lilac_shrub_botanical_cutout_2558fee3.webp": {
+      "topic": "shrubs",
+      "enjoy": "Enjoy the spring flower clusters and fragrance at close range.",
+      "timing": "Watch during spring as the small buds open in each cluster.",
+      "video": "lilac shrub"
+    },
+    "shrubs/lush_purple_butterfly_bush_cutout_19bef6ca.webp": {
+      "topic": "shrubs",
+      "enjoy": "Watch the flower spikes and see which butterflies or other insects use them.",
+      "timing": "Warm-season bloom. Check local invasive-plant guidance for the exact cultivar.",
+      "noShop": true
+    },
+    "shrubs/pink_butterfly_bush_botanical_cutout_82e29e5c.webp": {
+      "topic": "shrubs",
+      "enjoy": "Watch the flower spikes and see which butterflies or other insects use them.",
+      "timing": "Warm-season bloom. Check local invasive-plant guidance for the exact cultivar.",
+      "noShop": true
+    },
+    "shrubs/blooming_weigela_shrub_cutout_110e0baa.webp": {
+      "topic": "shrubs",
+      "enjoy": "Look for trumpet-shaped flowers against its arching stems.",
+      "timing": "Watch the first flush in spring or early summer and compare any repeat bloom.",
+      "video": "weigela"
+    },
+    "shrubs/snowball_viburnum_blooming_shrub_248f8232.webp": {
+      "topic": "shrubs",
+      "enjoy": "The spherical flower clusters create a rounded, bright display above the leaves.",
+      "timing": "Check in spring as the flower heads fill and change color.",
+      "video": "snowball viburnum"
+    },
+    "shrubs/flowering_pink_abelia_shrub_da9c251d.webp": {
+      "topic": "shrubs",
+      "enjoy": "Enjoy the small flowers on arching stems and notice whether their colored bases persist afterward.",
+      "timing": "Look during warm-season growth and note how cultivar affects blooming."
+    },
+    "shrubs/blooming_yellow_forsythia_shrub_02d07995.webp": {
+      "topic": "shrubs",
+      "enjoy": "Catch the yellow flowers before the green leaves fill in.",
+      "timing": "Early spring is the main visual event.",
+      "video": "forsythia"
+    },
+    "shrubs/red_berried_nandina_shrub_1099316c.webp": {
+      "topic": "shrubs",
+      "enjoy": "The illustration highlights red berries and foliage. Consider a local alternative where nandina is invasive.",
+      "timing": "Berry and foliage display can extend into the cooler season.",
+      "noShop": true
+    },
+    "shrubs/vivid_crimson_burning_bush_shrub_c1e6737f.webp": {
+      "topic": "shrubs",
+      "enjoy": "The most striking feature is crimson fall foliage. Consider a locally appropriate alternative where it is invasive.",
+      "timing": "Fall is the season to compare color.",
+      "noShop": true
+    },
+    "shrubs/lavender_hibiscus_shrub_cutout_559a21bf.webp": {
+      "topic": "shrubs",
+      "enjoy": "Look for lavender flowers opening against the green shrub, then check for the next unopened buds.",
+      "timing": "Watch during the warm part of the growing season.",
+      "video": "lavender"
+    },
+    "shrubs/bridal_wreath_spirea_in_full_bloom_a9d94964.webp": {
+      "topic": "shrubs",
+      "enjoy": "The arching branches create long trails of small white flowers.",
+      "timing": "Watch in spring before the flower clusters fade."
+    },
+    "soil/compost_bin_green_open_with_access_door_77bc7028.webp": {
+      "topic": "compost",
+      "enjoy": "Put the access door on a side where you can easily add material and remove finished compost.",
+      "timing": "Check material changes through the active season."
+    },
+    "soil/compost_three_bay_pallet_station_d46ef690.webp": {
+      "topic": "compost",
+      "enjoy": "Compare the contents at successive stages and plan a clear route for moving material between bays.",
+      "timing": "Observe how each bay changes over time rather than turning all material at the same stage."
+    },
+    "soil/compost_tumbler_black_lime_open_446e9e52.webp": {
+      "topic": "compost",
+      "enjoy": "Watch different ingredients blend as the drum turns. Leave a clear space underneath to unload.",
+      "timing": "Check access and balance before filling heavily."
+    },
+    "soil/compost_wire_mesh_cylinder_green_62ed73f7.webp": {
+      "topic": "compost",
+      "enjoy": "A mesh cylinder lets you see the outside of the material and leaves room for airflow.",
+      "timing": "Check its moisture during dry and hot weather."
+    },
+    "soil/compost_wooden_lidded_bin_open_49422f29.webp": {
+      "topic": "compost",
+      "enjoy": "Compare how the lid affects access, wetting and ease of mixing.",
+      "timing": "Try opening and unloading from the planned approach before filling it."
+    },
+    "soil/soil_aged_manure_mound_44cc6487.webp": {
+      "topic": "soil",
+      "enjoy": "Watch for the even incorporation of a well-aged material. Check source and food-garden handling guidance first.",
+      "timing": "Plan ahead of the growing season with local extension guidance for edible crops."
+    },
+    "soil/soil_amendment_peat_moss_mound_fe4b7429.webp": {
+      "topic": "soil",
+      "enjoy": "Use the mound to represent a planned amendment area and decide where to stage materials.",
+      "timing": "Compare your mix’s moisture behavior before using it more widely."
+    },
+    "soil/soil_amendment_perlite_mound_7ca75bc6.webp": {
+      "topic": "soil",
+      "enjoy": "The white particles make it easy to see how evenly the material is distributed through a mix.",
+      "timing": "Observe texture when the test mix is wet and dry."
+    },
+    "soil/soil_amendment_vermiculite_mound_873ade9a.webp": {
+      "topic": "soil",
+      "enjoy": "The flakes are easy to spot in a test mix. Compare moisture retention across containers.",
+      "timing": "Test a small batch before filling multiple pots."
+    },
+    "soil/soil_finished_compost_mound_d8a6647b.webp": {
+      "topic": "soil",
+      "enjoy": "Look for dark, crumbly material and fewer recognizable ingredients in finished compost.",
+      "timing": "Check texture when the pile has settled and check where the bed actually needs it."
+    },
+    "soil/soil_leaf_mold_mound_1f7035c3.webp": {
+      "topic": "soil",
+      "enjoy": "The change from recognizable leaves to a soft, crumbly layer is the main observation.",
+      "timing": "Compare after the leaves have had time to break down."
+    },
+    "soil/soil_pine_bark_nuggets_mound_67d5e82a.webp": {
+      "topic": "soil",
+      "enjoy": "The bark gives the surface a different texture. See how well it stays in place along paths and slopes.",
+      "timing": "Check after hard rain and when neighboring plants start to cover it."
+    },
+    "soil/soil_shredded_wood_mulch_mound_891db734.webp": {
+      "topic": "soil",
+      "enjoy": "Watch the mulch settle and observe the edges after rain, especially where runoff might move it.",
+      "timing": "Recheck through the season and keep tree trunks visible."
+    },
+    "soil/soil_washed_horticultural_sand_mound_aa0b350f.webp": {
+      "topic": "soil",
+      "enjoy": "A small test helps you see how this material changes your particular mix.",
+      "timing": "Check texture and drainage before deciding whether to add it at scale."
+    },
+    "soil/soil_worm_castings_mound_a40578f2.webp": {
+      "topic": "soil",
+      "enjoy": "Use this as a quantity and staging marker when comparing a small amended area with another unamended area.",
+      "timing": "Observe the plants over the growing season before making larger changes."
+    },
+    "soil/worm_composting_stackable_green_tower_5c794857.webp": {
+      "topic": "compost",
+      "enjoy": "Look for the contrast between fresh material and the more uniform bedding and castings below.",
+      "timing": "Follow the bin guide and check moisture regularly."
+    },
+    "trees/eastern_white_pine_tree_cutout_8333db37.webp": {
+      "topic": "trees",
+      "enjoy": "Watch the long, soft needle clusters and notice how much canopy it develops with room to grow.",
+      "timing": "Evergreen interest year-round. Compare new growth with older needle clusters."
+    },
+    "trees/twin_trunk_evergreen_pine_tree_f9eafad3.webp": {
+      "topic": "trees",
+      "enjoy": "Use the paired trunks as a design focal point and track how the evergreen canopy shades the area.",
+      "timing": "Compare its silhouette in winter and fuller canopy in the growing season."
+    },
+    "trees/flowering_dogwood_tree_on_transparent_background_c18d13ca.webp": {
+      "topic": "trees",
+      "enjoy": "Flowering dogwood can offer showy spring bracts, a layered canopy and red fruit later where it sets fruit.",
+      "timing": "Watch in spring for bracts and revisit in fall for fruit and leaf color.",
+      "video": "dogwood",
+      "source": "https://plants.ces.ncsu.edu/plants/cornus-florida/",
+      "care": {
+        "spring": "Look for bracts opening before or as leaves emerge. Examine foliage during wet periods.",
+        "summer": "Protect the shallow roots and check soil moisture during dry stretches. Watch for leaf spots or powdery coating.",
+        "fall": "Look for the red fruit where it sets and leaf color as temperatures cool.",
+        "winter": "Take in the layered bare branches. Look for damage before spring growth."
+      }
+    },
+    "trees/red_berried_ornamental_dogwood_tree_e95385d7.webp": {
+      "topic": "trees",
+      "enjoy": "Flowering dogwood can offer showy spring bracts, a layered canopy and red fruit later where it sets fruit.",
+      "timing": "Watch in spring for bracts and revisit in fall for fruit and leaf color."
+    },
+    "trees/vibrant_pink_crape_myrtle_tree_abeece57.webp": {
+      "topic": "trees",
+      "enjoy": "Enjoy summer flowers and look at the bark after leaves fall.",
+      "timing": "Flowering is a warm-season display, with local variation."
+    },
+    "trees/sweetgum_tree_cutout_with_star_shaped_leaves_0be5495a.webp": {
+      "topic": "trees",
+      "enjoy": "Look for star-shaped leaves, fall color and the spiky fruit that may collect underneath.",
+      "timing": "Watch for foliage changes in autumn and check paths for hard fruit."
+    },
+    "trees/realistic_red_maple_tree_with_mulch_ring_ee93ecf6.webp": {
+      "topic": "trees",
+      "enjoy": "Watch new leaves unfold and compare autumn color on sunlit and shaded parts of the crown.",
+      "timing": "Spring emergence and autumn color are the main comparisons."
+    },
+    "trees/mature_sugar_maple_tree_cutout_f391e652.webp": {
+      "topic": "trees",
+      "enjoy": "Follow the changing canopy shade and enjoy the fall color around the whole crown.",
+      "timing": "Summer for shade and autumn for the leaf display."
+    },
+    "trees/white_oak_tree_with_mulch_base_97cd1680.webp": {
+      "topic": "trees",
+      "enjoy": "Enjoy the broad canopy and note whether the tree sets acorns visited by wildlife.",
+      "timing": "Watch acorns and leaf change toward the end of the season."
+    },
+    "trees/photorealistic_red_oak_tree_cutout_e571d8d4.webp": {
+      "topic": "trees",
+      "enjoy": "Look at the pointed leaf lobes, broad shade and acorns when the tree sets them.",
+      "timing": "The late-season canopy and acorn drop are useful observations."
+    },
+    "trees/isolated_river_birch_tree_with_mulch_bed_01dc9a6a.webp": {
+      "topic": "trees",
+      "enjoy": "The peeling bark gives interest even after the leaves drop. Compare shaded trunk faces with brighter ones.",
+      "timing": "Especially easy to see during the leafless season."
+    },
+    "trees/weeping_willow_with_circular_mulch_bed_65380356.webp": {
+      "topic": "trees",
+      "enjoy": "Enjoy the hanging branches and the way the silhouette moves in wind.",
+      "timing": "Compare spring leafing with the bare winter outline."
+    },
+    "trees/japanese_maple_in_crimson_splendor_bff9220f.webp": {
+      "topic": "trees",
+      "enjoy": "Watch the finely shaped foliage and compare color through the season.",
+      "timing": "Check new leaves in spring and color change in autumn.",
+      "video": "japanesemaple"
+    },
+    "trees/blooming_eastern_redbud_tree_62a4ce39.webp": {
+      "topic": "trees",
+      "enjoy": "Look for the flowers along bare branches before the heart-shaped leaves fill in.",
+      "timing": "Early spring is the key viewing window."
+    },
+    "trees/photorealistic_southern_magnolia_tree_aa88e5a7.webp": {
+      "topic": "trees",
+      "enjoy": "Enjoy the glossy foliage and large white blooms. Look for the changing seed structure afterward.",
+      "timing": "Check from late spring into the warm season, depending on climate."
+    },
+    "trees/blooming_saucer_magnolia_tree_74a7d1c0.webp": {
+      "topic": "trees",
+      "enjoy": "Catch the large cup-shaped flowers while the branches are still bare or just leafing out.",
+      "timing": "Early spring, when frost can shorten the display."
+    },
+    "trees/american_holly_1669a55b.webp": {
+      "topic": "trees",
+      "enjoy": "Enjoy evergreen leaves in winter and berries on fruiting plants when a compatible pollinator is nearby.",
+      "timing": "Look for fruit and leaf contrast in fall and winter."
+    },
+    "trees/arborvitae_caa304e2.webp": {
+      "topic": "trees",
+      "enjoy": "The fine evergreen texture changes how a boundary feels through the whole year.",
+      "timing": "Compare the outline after deciduous neighbors lose their leaves."
+    },
+    "trees/bald_cypress_6333079d.webp": {
+      "topic": "trees",
+      "enjoy": "Notice the feathery foliage, then watch it bronze and drop late in the year.",
+      "timing": "Watch it green up in spring and change color in fall."
+    },
+    "trees/blue_spruce_0e2f73ac.webp": {
+      "topic": "trees",
+      "enjoy": "Enjoy the cool needle color and the silhouette against warmer colors nearby.",
+      "timing": "Year-round. Check the amount of space the lower branches will need."
+    },
+    "trees/eastern_red_cedar_aa080b18.webp": {
+      "topic": "trees",
+      "enjoy": "Watch the evergreen structure and look for blue, berry-like cones on plants that produce them.",
+      "timing": "Fall and winter are useful viewing periods."
+    },
+    "trees/ginkgo_tree_a24adda7.webp": {
+      "topic": "trees",
+      "enjoy": "The fan-shaped leaves and yellow fall canopy are the main attractions.",
+      "timing": "Observe leaf color and the timing of leaf drop in autumn."
+    },
+    "trees/serviceberry_tree_bead779c.webp": {
+      "topic": "trees",
+      "enjoy": "Look for spring flowers, summer berries where they set and fall color later.",
+      "timing": "Visit the same branch in spring, early summer and autumn.",
+      "shop": "https://www.prairiemoon.com/amelanchier-arborea-downy-serviceberry",
+      "shopLabel": "Prairie Moon serviceberry example ↗"
+    },
+    "vegetables/blue_green_collard_greens_plant_0d0ce9cc.webp": {
+      "topic": "vegetables",
+      "enjoy": "Enjoy the broad blue-green leaves and watch new leaves emerge from the center after an outer-leaf harvest.",
+      "timing": "Look during cool-weather growth and note which leaves stay tender.",
+      "video": "collard greens"
+    },
+    "vegetables/bush_tomato_plant_with_colorful_fruit_clusters_3a336a52.webp": {
+      "topic": "vegetables",
+      "enjoy": "Follow the flowers into heavy clusters. Check how the ripe colors vary with the type you planted.",
+      "timing": "Warm-season growth after frost, with timing dependent on the cultivar.",
+      "video": "tomato"
+    },
+    "vegetables/butternut_squash_vine_with_blossoms_9344e3d5.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the vine fill its space and the fruit turn from green to the mature tan color.",
+      "timing": "Long warm growing season, with mature fruit usually harvested toward the end.",
+      "video": "butternut squash"
+    },
+    "vegetables/corn_stalk_clump_with_ears_and_tassels_6b93c2c5.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look for tassels above the patch and silks on the ears. Track when the ears begin to fill.",
+      "timing": "Use silk date and the cultivar’s harvest guidance to time checks.",
+      "video": "sweet corn"
+    },
+    "vegetables/curly_kale_plant_in_soil_79288675.webp": {
+      "topic": "vegetables",
+      "enjoy": "Enjoy the curled leaf texture and check the new center growth after harvesting outer leaves.",
+      "timing": "Watch the patch in cooler parts of the growing season.",
+      "video": "kale garden"
+    },
+    "vegetables/detailed_broccoli_plant_with_garden_soil_6496bfbf.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look for the tight central head and any later side shoots. Check before individual buds open.",
+      "timing": "Monitor as the head develops in suitable cool growing weather.",
+      "video": "broccoli"
+    },
+    "vegetables/detailed_yellow_summer_squash_plant_cutout_9e311f9c.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look near the plant base for young yellow fruits. Compare how quickly they change size.",
+      "timing": "Check regularly once the first squash starts forming.",
+      "video": "squash"
+    },
+    "vegetables/dewy_butterhead_lettuce_on_soil_7bd245dd.webp": {
+      "topic": "vegetables",
+      "enjoy": "Enjoy the rounded, looser head and harvest texture. Watch for an elongating center stalk in heat.",
+      "timing": "Cool growing periods are the main window.",
+      "video": "spring planted lettuce"
+    },
+    "vegetables/dewy_celery_plant_on_soil_a77f35ba.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the stalks thicken and compare inner and outer stalks at harvest.",
+      "timing": "Track progress on the variety’s calendar in mild or cool growing weather.",
+      "video": "celery"
+    },
+    "vegetables/dewy_green_cabbage_plant_cutout_233f3d1d.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the open outer leaves develop into a compact head and feel for firmness at harvest.",
+      "timing": "Check head development in cooler growing conditions.",
+      "video": "cabbage"
+    },
+    "vegetables/fresh_arugula_greens_in_soil_b121903e.webp": {
+      "topic": "vegetables",
+      "enjoy": "Notice the peppery flavor of the leaves and the change when the plant flowers.",
+      "timing": "Track during cool growing stretches and mark bolting in heat.",
+      "video": "arugula"
+    },
+    "vegetables/fresh_radishes_in_moist_soil_52892a46.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look for developing shoulders at the soil line. Pull one at the variety’s maturity point to check size.",
+      "timing": "Cool weather, with harvest timing depending on the variety.",
+      "video": "radish"
+    },
+    "vegetables/glossy_spinach_plant_in_rich_soil_232089fe.webp": {
+      "topic": "vegetables",
+      "enjoy": "Track new leaves at the center and the move from low rosette to a tall flowering stem.",
+      "timing": "Cool weather for leafy growth. Watch for bolting as conditions warm.",
+      "video": "spinach"
+    },
+    "vegetables/goose_creek_heirloom_tomato_plant_d62cac05.webp": {
+      "topic": "vegetables",
+      "enjoy": "Compare its heirloom tomatoes at their ripe color and harvest texture. Record your first and best-tasting fruit.",
+      "timing": "Watch from the first yellow flowers through warm-season ripening.",
+      "video": "tomato",
+      "shop": "https://www.tomatofest.com/ProductDetails.php?ProductCode=TF0213F",
+      "shopLabel": "TomatoFest Goose Creek seeds ↗"
+    },
+    "vegetables/ground_cherry_plant_with_lantern_husks_7d294f7d.webp": {
+      "topic": "vegetables",
+      "enjoy": "The little lantern husks are a distinctive sight. Inspect mature fruit using the variety’s ripeness guidance.",
+      "timing": "Follow flowers and fruit through the warm growing season.",
+      "video": "ground cherry"
+    },
+    "vegetables/isolated_cauliflower_plant_with_soil_020d208c.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look between the leaves for the developing central head.",
+      "timing": "Check the head often as it approaches harvest size in cool weather.",
+      "video": "cauliflower"
+    },
+    "vegetables/lush_carrot_tops_in_soil_c3bc8f20.webp": {
+      "topic": "vegetables",
+      "enjoy": "Enjoy the feathery tops, then harvest a sample to see the color and length below the surface.",
+      "timing": "Use the variety’s days to maturity and look for shoulders near the surface.",
+      "video": "carrots"
+    },
+    "vegetables/lush_green_bean_plant_with_pods_5588bae9.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the flowers turn into pods, then compare the texture of young and older pods.",
+      "timing": "Check frequently once pods start to size up.",
+      "video": "green beans"
+    },
+    "vegetables/lush_mustard_greens_in_rich_soil_17e26931.webp": {
+      "topic": "vegetables",
+      "enjoy": "Enjoy the peppery leaves and notice how their texture and flavor change with age.",
+      "timing": "Check tender leaves during cool growing weather."
+    },
+    "vegetables/luxurious_dewy_bok_choy_plant_30574a78.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look for white or pale stems supporting deep green leaves. Watch the center for bolting.",
+      "timing": "Track the leaf and stalk development during cool weather.",
+      "video": "bok choy"
+    },
+    "vegetables/multicolored_carrot_garden_clump_4468e9f1.webp": {
+      "topic": "vegetables",
+      "enjoy": "Enjoy the feathery tops, then harvest a sample to see the color and length below the surface.",
+      "timing": "Use the variety’s days to maturity and look for shoulders near the surface.",
+      "video": "carrots"
+    },
+    "vegetables/photorealistic_cherry_tomato_plant_af70679a.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the many small fruits turn color along their trusses. Pick a ripe one for taste as a check.",
+      "timing": "From flower through repeated harvests in warm weather.",
+      "video": "tomato"
+    },
+    "vegetables/photorealistic_eggplant_plant_cutout_299d972d.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the flowers give way to glossy fruit, and check the variety’s ripe size and texture.",
+      "timing": "Warm-season flower and fruit development.",
+      "video": "eggplant"
+    },
+    "vegetables/photorealistic_parsnip_plant_clump_b2c7a541.webp": {
+      "topic": "vegetables",
+      "enjoy": "Follow the leafy tops and compare the roots after a long growing season.",
+      "timing": "Use the variety’s harvest guidance and note how cooling weather affects the crop.",
+      "video": "parsnips"
+    },
+    "vegetables/photorealistic_roma_tomato_plant_40f6f745.webp": {
+      "topic": "vegetables",
+      "enjoy": "Enjoy the elongated fruit as clusters develop. Mark when fruits begin reaching their ripe color.",
+      "timing": "Use the warm-season harvest and the variety’s maturity information.",
+      "video": "tomato"
+    },
+    "vegetables/photorealistic_watermelon_vine_garden_asset_46ff56fb.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the vine spread, then track the fruit as it fills. Use more than one ripeness cue rather than color alone.",
+      "timing": "Warm-season growth with harvest after the fruits have had time to mature.",
+      "video": "watermelon garden"
+    },
+    "vegetables/pumpkin_vine_with_blossoms_and_squash_0e358093.webp": {
+      "topic": "vegetables",
+      "enjoy": "Follow the blossoms into young pumpkins and watch fruit color and rind change.",
+      "timing": "Warm growing season. Check full maturity before fall harvest or storage.",
+      "video": "pumpkin"
+    },
+    "vegetables/rainbow_swiss_chard_clump_8f75f6ee.webp": {
+      "topic": "vegetables",
+      "enjoy": "The rainbow stalks are the show as well as the harvest. Note which colors keep producing after a cut.",
+      "timing": "Observe the leafy patch through active growth.",
+      "video": "swiss chard"
+    },
+    "vegetables/realistic_acorn_squash_plant_cutout_6c59ff8c.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look for the ridged fruit along the vine. Check the variety for mature rind color and picking cues.",
+      "timing": "Watch fruit develop through warm weather and mature later in the season.",
+      "video": "acorn squash"
+    },
+    "vegetables/realistic_asparagus_plant_clump_cutout_540fb190.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the spears rise from an established crown, then notice the airy fern-like growth that follows.",
+      "timing": "Spring spears. Allow young crowns time to establish before regular harvesting.",
+      "video": "asparagus"
+    },
+    "vegetables/realistic_beetroot_plant_with_exposed_bulbs_1cf7c910.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look for roots starting to show above the soil. Harvest a sample to check size and color.",
+      "timing": "Observe roots in cooler weather and check the variety’s harvest size.",
+      "video": "beets garden"
+    },
+    "vegetables/realistic_bell_pepper_plant_with_colorful_peppers_f5160b94.webp": {
+      "topic": "vegetables",
+      "enjoy": "Notice where the first fruits develop and how green fruits change color when allowed to ripen.",
+      "timing": "Warm weather from flower to fruit. Cultivar determines ripe color.",
+      "video": "tomato"
+    },
+    "vegetables/realistic_brussels_sprouts_plant_cutout_3177f108.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the sprouts form along the stem between leaves, starting lower down.",
+      "timing": "Check shoots and sprouts as the crop matures in cool weather.",
+      "video": "brussels sprouts"
+    },
+    "vegetables/realistic_cantaloupe_vine_with_blossoms_02cf13b2.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch vines and blossoms develop, then follow netting and scent as the fruit matures.",
+      "timing": "Give it warm growing weather and check cultivar-specific maturity signs.",
+      "video": "cantaloupe"
+    },
+    "vegetables/realistic_cucumber_vine_with_blossoms_01a704f3.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look for flowers and then small fruit on the vine. Check often once picking begins.",
+      "timing": "Warm-season growth, with frequent observation during fruiting.",
+      "video": "cucumber"
+    },
+    "vegetables/realistic_edamame_plant_on_soil_a127bf69.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look for plump green pods and watch for the crop reaching its picking stage before pods dry.",
+      "timing": "Warm-season growth, with a relatively focused picking window.",
+      "video": "edamame"
+    },
+    "vegetables/realistic_fennel_plant_on_soil_c0a1cf4c.webp": {
+      "topic": "vegetables",
+      "enjoy": "Identify a bulb or leaf cultivar. Look for a swelling bulb on Florence fennel or the foliage on herb types.",
+      "timing": "Follow the cultivar’s harvest window and watch for an elongating flower stalk.",
+      "video": "fennel"
+    },
+    "vegetables/realistic_garlic_plants_in_rich_soil_21b1ea02.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the leaves grow, then compare the lower leaves drying with the still-green upper leaves as harvest approaches.",
+      "timing": "Local planting timing varies. Check bulb maturity as foliage begins to dry.",
+      "video": "growing garlic"
+    },
+    "vegetables/realistic_jalape_o_pepper_plant_cutout_cb41534c.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch pods follow the flowers and compare green and ripe-colored fruits from the same plant.",
+      "timing": "Warm-season fruiting, with ripe color depending on the variety."
+    },
+    "vegetables/realistic_kohlrabi_plant_with_soil_and_leaves_db0322a5.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look for the swollen stem sitting above the soil. Compare smaller tender sizes with larger ones.",
+      "timing": "Track swelling in cooler weather and use the cultivar’s harvest size.",
+      "video": "kohlrabi"
+    },
+    "vegetables/realistic_okra_plant_with_bloom_and_pods_6ab5f655.webp": {
+      "topic": "vegetables",
+      "enjoy": "Enjoy the large blossoms and check for young pods soon after they close.",
+      "timing": "Watch closely in hot weather once it starts producing.",
+      "video": "okra garden"
+    },
+    "vegetables/realistic_onion_bulb_cluster_e03b9773.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the base bulb up and note when the tops begin to weaken and fall over.",
+      "timing": "Use the variety’s day-length suitability and harvest cues for your location.",
+      "video": "onions"
+    },
+    "vegetables/realistic_poblano_pepper_plant_cutout_79e36f6a.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the hanging fruits reach their full size and compare color and flavor at different stages.",
+      "timing": "Warm-season peppers develop after the plant begins flowering."
+    },
+    "vegetables/realistic_potato_plant_with_tubers_and_flowers_cf4bb3e9.webp": {
+      "topic": "vegetables",
+      "enjoy": "Track the canopy and compare the condition of the plants with a test harvest. The yield is hidden until digging.",
+      "timing": "Harvest timing varies for new potatoes versus fully mature storage potatoes.",
+      "video": "potatoes"
+    },
+    "vegetables/realistic_romaine_lettuce_with_soil_aa069a23.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look for upright leaves and a firm center. Track any stretching of the center as the plant begins to bolt.",
+      "timing": "Enjoy leafy growth in cooler weather.",
+      "video": "romaine"
+    },
+    "vegetables/realistic_scallion_clump_with_soil_86c1dac7.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look for upright tubular leaves, and harvest a sample to see the usable white stem length.",
+      "timing": "Check throughout active growth rather than waiting for a large bulb.",
+      "video": "scallions"
+    },
+    "vegetables/realistic_sweet_potato_vine_cutout_19ca8045.webp": {
+      "topic": "vegetables",
+      "enjoy": "Notice how quickly the vines cover the ground. The main harvest is hidden until you lift the roots.",
+      "timing": "Plant for warm weather and check maturity before cold conditions.",
+      "video": "sweet potatoes"
+    },
+    "vegetables/realistic_tomatillo_plant_with_husked_fruits_7a96d35b.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the paper husk swell around the fruit. Compare several fruits before deciding when to pick.",
+      "timing": "Warm-season growth, with husk fit and cultivar guidance helping time harvest.",
+      "video": "tomatillo"
+    },
+    "vegetables/realistic_turnip_plant_cutout_a8bd7e52.webp": {
+      "topic": "vegetables",
+      "enjoy": "Enjoy the young leaves or watch for firm roots forming near the surface.",
+      "timing": "Look in cool growing weather and harvest at the size you prefer.",
+      "video": "turnips"
+    },
+    "vegetables/sugar_snap_pea_vine_trellis_fe1ebad5.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch tendrils clasp the support, then track the flowers becoming sweet, plump pods.",
+      "timing": "Cool-season vine growth and picking.",
+      "video": "peas trellis"
+    },
+    "vegetables/vegetable_artichoke_plant_cc1b18cd.webp": {
+      "topic": "vegetables",
+      "enjoy": "The sculptural leaves and rounded buds are both features. The edible harvest is the unopened bud.",
+      "timing": "Watch the crown mature, with bud timing depending on cultivar and climate.",
+      "video": "artichoke"
+    },
+    "vegetables/vegetable_leeks_in_soil_67d3fb87.webp": {
+      "topic": "vegetables",
+      "enjoy": "Look for upright blue-green leaves and check the thickening white shank at harvest.",
+      "timing": "A long growing crop. Check when the variety approaches your preferred size.",
+      "video": "leeks"
+    },
+    "vegetables/zucchini_plant_with_blossoms_and_fruit_0ce12652.webp": {
+      "topic": "vegetables",
+      "enjoy": "Watch the blossoms and check under large leaves for young fruits that are easy to miss.",
+      "timing": "Look often once warm-weather fruiting begins.",
+      "video": "squash"
+    },
+    "vines/vine_black_eyed_susan_yellow_trellis_979da74a.webp": {
+      "topic": "vines",
+      "enjoy": "Enjoy the yellow flowers against the support and look for vines slipping free before directing them back.",
+      "timing": "Watch in warm growing weather."
+    },
+    "vines/vine_bougainvillea_magenta_trellis_937e1d81.webp": {
+      "topic": "vines",
+      "enjoy": "The magenta bracts make the display around small flowers. Notice the difference between bract and flower up close.",
+      "timing": "Check during active growth in warm and bright conditions."
+    },
+    "vines/vine_climbing_fig_green_leaves_trellis_a0a471a2.webp": {
+      "topic": "vines",
+      "enjoy": "Watch the young leaves form a tight layer over a surface. Plan for where you can reach and trim it.",
+      "timing": "Observe the coverage during warm growing weather."
+    },
+    "vines/vine_climbing_hydrangea_lacecap_white_c39a3676.webp": {
+      "topic": "vines",
+      "enjoy": "The white lacecap flowers look very different from the leaf canopy. Leave room to see a mature section.",
+      "timing": "Watch when a well-established vine reaches its flowering season.",
+      "video": "hydrangea"
+    },
+    "vines/vine_english_ivy_green_trellis_53f82422.webp": {
+      "topic": "vines",
+      "enjoy": "The evergreen texture changes how a fence looks year-round. Consider local alternatives where English ivy is invasive.",
+      "timing": "Check local guidance before choosing it, especially near natural areas.",
+      "noShop": true
+    },
+    "vines/vine_grapevine_purple_grapes_wood_trellis_b36e531b.webp": {
+      "topic": "vines",
+      "enjoy": "Watch bunches fill and darken, then check flavor as well as appearance.",
+      "timing": "Follow flowering, fruit set and cultivar-dependent harvest.",
+      "video": "growing grapes"
+    },
+    "vines/vine_honeysuckle_wood_post_cea77b6a.webp": {
+      "topic": "vines",
+      "enjoy": "Watch the flowers and any visitors. Identify the species before planting it, since some honeysuckles are invasive.",
+      "timing": "Use the species label to judge flowering and spreading habit.",
+      "noShop": true
+    },
+    "vines/vine_kiwi_fruit_wood_trellis_1189c8ba.webp": {
+      "topic": "vines",
+      "enjoy": "Notice the vigorous shoots and watch for flowers and fruit on a mature vine.",
+      "timing": "Confirm pollination and harvest timing for your cultivar."
+    },
+    "vines/vine_morning_glory_blue_trellis_c5cc7af7.webp": {
+      "topic": "vines",
+      "enjoy": "Look early in the day for the freshest blue flowers and watch shoots wind around the support.",
+      "timing": "Warm weather once the vine has established."
+    },
+    "vines/vine_passionflower_wood_trellis_cf6af001.webp": {
+      "topic": "vines",
+      "enjoy": "Look closely at the starburst-like center of the flower and watch for buds elsewhere on the vine.",
+      "timing": "Check species and climate for bloom and winter behavior."
+    },
+    "vines/vine_pink_climbing_rose_trellis_ab1c869d.webp": {
+      "topic": "vines",
+      "enjoy": "Enjoy the blooms at eye level and see how horizontal stems change the display along a trellis.",
+      "timing": "First and repeat bloom depend on the cultivar.",
+      "video": "roses"
+    },
+    "vines/vine_purple_clematis_wood_trellis_3102154c.webp": {
+      "topic": "vines",
+      "enjoy": "Look for large purple flowers against the support, followed by seed heads when retained.",
+      "timing": "Confirm pruning group and bloom window before cutting stems back."
+    },
+    "vines/vine_scarlet_runner_beans_red_flowers_teepee_45a3cbc8.webp": {
+      "topic": "vines",
+      "enjoy": "The red flowers stand out on a teepee. Watch the change from flowers to long pods.",
+      "timing": "Warm-season flowering and pod development."
+    },
+    "vines/vine_star_jasmine_white_trellis_222736bd.webp": {
+      "topic": "vines",
+      "enjoy": "Enjoy fragrant star-shaped flowers near a path where you can notice them.",
+      "timing": "Watch for flowers in mild, suitable growing conditions."
+    },
+    "vines/vine_trumpet_vine_orange_trellis_fb8db02f.webp": {
+      "topic": "vines",
+      "enjoy": "Look for orange tubes and watch for hummingbirds from a distance. Leave room to manage vigorous spread.",
+      "timing": "Warm-season bloom under suitable conditions."
+    },
+    "vines/vine_wisteria_wood_trellis_94684541.webp": {
+      "topic": "vines",
+      "enjoy": "Catch the hanging flower clusters and confirm the species before planting. Some wisterias spread invasively.",
+      "timing": "Spring bloom is the main display for many types.",
+      "noShop": true
+    },
+    "water/irrigation_connector_four_way_cross_black_ba4a9fb8.webp": {
+      "topic": "water",
+      "enjoy": "The cross represents a four-way split. Mark nearby endpoints so you can test each branch separately.",
+      "timing": "Test the joints and compare the actual flow before burying or covering lines."
+    },
+    "water/irrigation_connector_t_barbed_black_baa022bf.webp": {
+      "topic": "water",
+      "enjoy": "Use this piece where the line needs a branch, then trace where each branch feeds.",
+      "timing": "Check connector diameter and seals before running a full cycle."
+    },
+    "water/irrigation_drip_emitter_red_adjustable_af59fc3a.webp": {
+      "topic": "water",
+      "enjoy": "Watch the wet spot form near a plant and compare it with where the roots actually are.",
+      "timing": "Run an early test cycle and revise placement as plants grow."
+    },
+    "water/irrigation_inline_shutoff_valve_red_handle_8f638eeb.webp": {
+      "topic": "water",
+      "enjoy": "Place the valve where it can be reached without stepping into planted areas.",
+      "timing": "Try opening and closing the branch during a test run."
+    },
+    "water/irrigation_tubing_hold_down_stake_black_76726016.webp": {
+      "topic": "water",
+      "enjoy": "Use the segment to trace your real route. Check where it must bend or connect to other lines.",
+      "timing": "Test pressure and moisture coverage before covering the tubing."
+    },
+    "water/rain_barrel_rustic_oak_standalone_af9410b3.webp": {
+      "topic": "barrel",
+      "enjoy": "Look for where collected water can be drawn off and where excess water will go.",
+      "timing": "Check support, screened openings and overflow when the first rain arrives."
+    },
+    "water/rain_barrel_woodgrain_downspout_stone_base_389bbe20.webp": {
+      "topic": "barrel",
+      "enjoy": "Look for where collected water can be drawn off and where excess water will go.",
+      "timing": "Check support, screened openings and overflow when the first rain arrives."
+    },
+    "water/rain_tank_slimline_olive_c4dcb657.webp": {
+      "topic": "barrel",
+      "enjoy": "Use the footprint to check the space needed for the tank and access to outlets.",
+      "timing": "Plan a stable base and an overflow route before first use."
+    },
+    "water/watering_wall_mounted_hose_reel_green_hose_b50b1bc8.webp": {
+      "topic": "water",
+      "enjoy": "Test the route from the reel to the farthest corner while keeping the hose out of the path.",
+      "timing": "Walk the route and check access before mounting it."
+    },
+    "water/irrigation_connector_elbow_90_degree_black_7873e69e.webp": {
+      "topic": "water",
+      "enjoy": "Use the turn to avoid a path or sharp bend in the line itself.",
+      "timing": "Test the connection early and check again after changing the route."
+    },
+    "water/irrigation_tubing_curved_black_blue_stripe_a70dcd76.webp": {
+      "topic": "water",
+      "enjoy": "Use the segment to trace your real route. Check where it must bend or connect to other lines.",
+      "timing": "Test pressure and moisture coverage before covering the tubing."
+    },
+    "water/irrigation_tubing_straight_black_e13a70ff.webp": {
+      "topic": "water",
+      "enjoy": "Use the segment to trace your real route. Check where it must bend or connect to other lines.",
+      "timing": "Test pressure and moisture coverage before covering the tubing."
+    },
+    "water/rain_barrel_green_downspout_cinderblock_base_460a97fc.webp": {
+      "topic": "barrel",
+      "enjoy": "Look for where collected water can be drawn off and where excess water will go.",
+      "timing": "Check support, screened openings and overflow when the first rain arrives."
+    },
+    "water/rain_tank_large_green_pavers_f272948c.webp": {
+      "topic": "barrel",
+      "enjoy": "Use the footprint to check the space needed for the tank and access to outlets.",
+      "timing": "Plan a stable base and an overflow route before first use."
+    },
+    "water/watering_garden_hose_coiled_green_5baead29.webp": {
+      "topic": "water",
+      "enjoy": "Plan enough length to reach the farthest bed with room to turn around structures.",
+      "timing": "Check the actual reach and water pressure at the planned endpoint."
+    },
+    "water/watering_impact_sprinkler_brass_on_stake_69e566ef.webp": {
+      "topic": "water",
+      "enjoy": "Look for overlapping or dry patches rather than assuming the full spray pattern reaches evenly.",
+      "timing": "Test on a calm day and adjust the position after checking coverage."
+    },
+    "water/watering_oscillating_sprinkler_green_856cd611.webp": {
+      "topic": "water",
+      "enjoy": "Look for overlapping or dry patches rather than assuming the full spray pattern reaches evenly.",
+      "timing": "Test on a calm day and adjust the position after checking coverage."
+    },
+    "water/watering_soaker_hose_coiled_brown_cdc7e4d3.webp": {
+      "topic": "water",
+      "enjoy": "Watch where soil wets along the line. Shape the route around crops so the path stays accessible.",
+      "timing": "Run a test and inspect how deeply moisture reaches before adding mulch."
+    },
+    "wildlife/alert_red_fox_on_forest_floor_76a91373.webp": {
+      "topic": "wildlife",
+      "enjoy": "Look at the long brushy tail and the way a fox moves along an edge. Leave it a quiet route out of the garden.",
+      "timing": "Watch at a distance, especially around quiet periods near dawn and dusk."
+    },
+    "wildlife/american_robin_on_garden_soil_67481ba8.webp": {
+      "topic": "birds",
+      "enjoy": "Notice the robin’s upright pauses and the way it searches patches of lawn or soil.",
+      "timing": "Look after rain or when the ground is moist and birds are active.",
+      "video": "american robin"
+    },
+    "wildlife/american_toad_on_forest_floor_a6c6b8ea.webp": {
+      "topic": "pond",
+      "enjoy": "Look for a low, warty amphibian near cover and observe from a distance.",
+      "timing": "Watch on mild, damp evenings when conditions are suitable.",
+      "video": "pond"
+    },
+    "wildlife/black_vulture_on_weathered_fence_post_167c8bfd.webp": {
+      "topic": "birds",
+      "enjoy": "Look for a dark head, broad wings and pale patches near the wingtips in flight.",
+      "timing": "Check high perches and the sky on suitable soaring days."
+    },
+    "wildlife/blue_jay_perched_on_lichen_covered_branch_ca749225.webp": {
+      "topic": "birds",
+      "enjoy": "Watch for the blue crest and white wing markings. Listen for calls before looking up.",
+      "timing": "Watch near trees or feeders during daylight."
+    },
+    "wildlife/brown_vole_on_garden_ground_2dfa91ba.webp": {
+      "topic": "wildlife",
+      "enjoy": "Look for narrow runways close to plant cover and record where you see movement.",
+      "timing": "Signs can be more obvious when vegetation dies back."
+    },
+    "wildlife/bumblebee_on_purple_coneflower_7d5395cd.webp": {
+      "topic": "insects",
+      "enjoy": "Watch how the bee works around the coneflower’s center, and compare the insects using neighboring plants.",
+      "timing": "Choose a warm period with open flowers.",
+      "video": "bumblebee"
+    },
+    "wildlife/carolina_chickadee_on_a_twig_61c9bc9d.webp": {
+      "topic": "birds",
+      "enjoy": "Watch for the tiny bird’s pale cheeks and quick movements from twig to twig.",
+      "timing": "Listen from a quiet point near trees before scanning branches."
+    },
+    "wildlife/chipmunk_on_a_mulch_stone_garden_patch_da7b7cf3.webp": {
+      "topic": "wildlife",
+      "enjoy": "Watch the striped back and stop-and-start movements along rocks or woody edges.",
+      "timing": "Look during daytime activity in warmer weather."
+    },
+    "wildlife/curious_raccoon_on_mulch_aaf84596.webp": {
+      "topic": "wildlife",
+      "enjoy": "The black mask, ringed tail and handlike tracks help tell it apart.",
+      "timing": "Observe from indoors or use a camera around evening activity."
+    },
+    "wildlife/doe_standing_on_grass_patch_e1b64212.webp": {
+      "topic": "wildlife",
+      "enjoy": "Use the doe symbol to note where a deer was seen or where your planting needs protection.",
+      "timing": "Watch from cover near quiet hours, and keep a safe distance.",
+      "video": "deer"
+    },
+    "wildlife/dragonfly_perched_on_reed_127a8e44.webp": {
+      "topic": "pond",
+      "enjoy": "Watch a dragonfly return to the tip of a stem and take short hunting flights.",
+      "timing": "Try a warm, calm day near water or a sunny opening.",
+      "video": "pond"
+    },
+    "wildlife/eastern_bluebird_perched_on_lichen_covered_branch_0d3f9355.webp": {
+      "topic": "birds",
+      "enjoy": "Look for blue on the wings and a warm-colored chest. Track whether the bird uses an open perch or a nest box.",
+      "timing": "Observe over several visits and record what the birds are doing.",
+      "video": "eastern bluebird"
+    },
+    "wildlife/eastern_box_turtle_on_forest_floor_6079b74b.webp": {
+      "topic": "wildlife",
+      "enjoy": "Look for a high, patterned shell moving slowly through leaf litter. Observe without moving it.",
+      "timing": "Watch on mild or damp days when conditions suit it.",
+      "video": "eastern box turtle"
+    },
+    "wildlife/eastern_cottontail_rabbit_on_grass_41f1f9cb.webp": {
+      "topic": "wildlife",
+      "enjoy": "Notice the rounded body, quiet pauses and pale tail as the rabbit moves into cover.",
+      "timing": "Look during quieter periods with vegetation nearby."
+    },
+    "wildlife/eastern_garter_snake_on_mulch_ad80b093.webp": {
+      "topic": "wildlife",
+      "enjoy": "Observe from a safe distance and look for lengthwise stripes when you can see them.",
+      "timing": "Watch the edge of cover in suitable warm conditions."
+    },
+    "wildlife/goldfinch_on_dried_coneflower_seed_head_7c77a472.webp": {
+      "topic": "birds",
+      "enjoy": "Watch for the small finch balancing on a dry coneflower head. Bright yellow summer males are easier to spot, while birds are less showy outside that plumage.",
+      "timing": "Look once seed heads are dry in late summer and fall. Standing heads can remain attractive into winter.",
+      "video": "goldfinch",
+      "source": "https://www.allaboutbirds.org/guide/American_Goldfinch",
+      "sourceLabel": "Cornell Lab field guide ↗"
+    },
+    "wildlife/green_praying_mantis_on_leafy_stem_f2d82a7e.webp": {
+      "topic": "insects",
+      "enjoy": "Notice the folded front legs and the way the insect holds still among foliage.",
+      "timing": "Check leafy stems when insects are active."
+    },
+    "wildlife/habitat_hanging_seed_feeder_wooden_ed1a3bed.webp": {
+      "topic": "habitat",
+      "enjoy": "The feeder makes repeated visits easier to watch. Record which species use it and how they feed.",
+      "timing": "Look during calm parts of the day and set a schedule for cleaning and checking it."
+    },
+    "wildlife/habitat_hummingbird_feeder_red_glass_30fa90bb.webp": {
+      "topic": "habitat",
+      "enjoy": "Watch how a hummingbird approaches the feeder, hovers and returns to a perch.",
+      "timing": "Observe during your local hummingbird season, and follow a regular cleaning schedule.",
+      "video": "hummingbird feeder cleaning"
+    },
+    "wildlife/habitat_rustic_blue_birdhouse_94fac8b9.webp": {
+      "topic": "habitat",
+      "enjoy": "Observe which bird uses the entrance. Record the species from a distance and keep the approach clear.",
+      "timing": "Watch during the local nesting period without disturbing active nests.",
+      "video": "birdhouse nest box"
+    },
+    "wildlife/habitat_wooden_bat_house_69244ac6.webp": {
+      "topic": "habitat",
+      "enjoy": "Use the symbol to plan a visible observation point. An occupied bat house may be easiest to notice at emergence.",
+      "timing": "Watch from a distance after dusk during suitable weather.",
+      "video": "bat house installation"
+    },
+    "wildlife/habitat_wooden_insect_hotel_4f7a4bc3.webp": {
+      "topic": "habitat",
+      "enjoy": "Look for narrow entrances that get sealed and keep track of the activity you actually see.",
+      "timing": "Check during active insect weather and revisit as the season changes."
+    },
+    "wildlife/honeybee_on_lavender_blossoms_e1f87628.webp": {
+      "topic": "insects",
+      "enjoy": "Watch the bee move among lavender florets and note which neighboring flowers it visits.",
+      "timing": "Observe during the lavender bloom, on a suitable day.",
+      "video": "lavender"
+    },
+    "wildlife/ladybug_on_a_fresh_green_leaf_248fd2eb.webp": {
+      "topic": "insects",
+      "enjoy": "Look closely at the round beetle and inspect the surrounding leaves for other stages and insects.",
+      "timing": "Watch during active growing weather.",
+      "video": "ladybug"
+    },
+    "wildlife/monarch_butterfly_on_purple_coneflower_304c2707.webp": {
+      "topic": "insects",
+      "enjoy": "Watch for the orange-and-black butterfly on nectar flowers. Observe milkweed separately if you want to look for caterpillars.",
+      "timing": "Timing depends on region and migration. Record your sightings and plant stage.",
+      "video": "butterfly"
+    },
+    "wildlife/photorealistic_white_tailed_buck_cutout_cd3d1f86.webp": {
+      "topic": "wildlife",
+      "enjoy": "Look for the outline of a deer and antlers when present. Keep observation positions well separated from the animal.",
+      "timing": "Note season and time. Antlers change through the year."
+    },
+    "wildlife/realistic_carolina_wren_on_branch_1291d4d5.webp": {
+      "topic": "birds",
+      "enjoy": "Listen for its call and look for a warm-brown bird with a strong pale eyebrow.",
+      "timing": "Check dense cover and edges during daylight."
+    },
+    "wildlife/realistic_frog_on_woodland_mulch_16c1cb9b.webp": {
+      "topic": "pond",
+      "enjoy": "Look near damp cover and listen before you try to find it visually.",
+      "timing": "Damp evenings or warm weather near water can be useful observation windows.",
+      "video": "pond"
+    },
+    "wildlife/realistic_groundhog_on_garden_soil_b8b4dff5.webp": {
+      "topic": "wildlife",
+      "enjoy": "Watch for a chunky animal near a burrow or grazing at the garden boundary.",
+      "timing": "Look during daylight and record the paths it uses."
+    },
+    "wildlife/realistic_mourning_dove_on_grass_patch_1237045e.webp": {
+      "topic": "birds",
+      "enjoy": "Listen for the soft coo and look for a slim bird with a long tapered tail on the ground or a perch.",
+      "timing": "Watch quiet open areas in daytime."
+    },
+    "wildlife/red_tailed_hawk_on_weathered_post_c56a1ee0.webp": {
+      "topic": "birds",
+      "enjoy": "Check open perches and watch how it holds its wings while soaring. Not every age shows a red tail clearly.",
+      "timing": "Clear days can make flight and perching easier to observe."
+    },
+    "wildlife/ruby_throated_hummingbird_at_red_feeder_b52f8d14.webp": {
+      "topic": "birds",
+      "enjoy": "Observe the hovering approach and look for the flash of color when the light catches a male’s throat.",
+      "timing": "Use your local migration and feeder season as a guide.",
+      "video": "hummingbird"
+    },
+    "wildlife/ruby_throated_hummingbird_feeding_on_red_flowers_97a2303d.webp": {
+      "topic": "birds",
+      "enjoy": "Observe the hovering approach and look for the flash of color when the light catches a male’s throat.",
+      "timing": "Use your local migration and feeder season as a guide.",
+      "video": "hummingbird"
+    },
+    "wildlife/singing_house_wren_on_twig_00ff519f.webp": {
+      "topic": "birds",
+      "enjoy": "Listen first and watch for a small brown bird investigating openings and tucked-in perches.",
+      "timing": "Observe during your local breeding and migration season."
+    },
+    "wildlife/spotted_fawn_on_a_grass_patch_ae6d810c.webp": {
+      "topic": "wildlife",
+      "enjoy": "Look for the spotted coat. If a fawn is resting alone, give it a wide berth and leave it undisturbed.",
+      "timing": "Observe from a distance in the seasons when young deer are present.",
+      "video": "deer"
+    },
+    "wildlife/squirrel_beneath_an_apple_tree_36e5fac2.webp": {
+      "topic": "wildlife",
+      "enjoy": "Watch how it moves through the branches and whether it feeds, carries away food or pauses to look around.",
+      "timing": "Record the tree and the time of day across several visits."
+    },
+    "wildlife/squirrel_reaching_for_apples_69bf4e0c.webp": {
+      "topic": "wildlife",
+      "enjoy": "Watch how it moves through the branches and whether it feeds, carries away food or pauses to look around.",
+      "timing": "Record the tree and the time of day across several visits."
+    },
+    "wildlife/tiger_swallowtail_on_purple_coneflower_574ca1f9.webp": {
+      "topic": "insects",
+      "enjoy": "Watch for the large wings, tail-like tips and the butterfly moving from flower to flower.",
+      "timing": "Try sunny bloom periods in the warm part of the year.",
+      "video": "butterfly",
+      "source": "https://www.nwf.org/Garden-for-Wildlife"
+    },
+    "wildlife/turkey_vulture_on_weathered_stump_c7eaca8a.webp": {
+      "topic": "birds",
+      "enjoy": "Look for the rocking flight and long wings held in a shallow V when it is soaring.",
+      "timing": "Watch overhead in suitable daytime weather."
+    },
+    "wildlife/velvety_mole_emerging_from_soil_b03dad29.webp": {
+      "topic": "wildlife",
+      "enjoy": "Raised soil ridges can be easier to find than the animal itself.",
+      "timing": "Inspect after signs of new tunneling."
+    },
+    "wildlife/virginia_opossum_on_leaf_littered_ground_7a713381.webp": {
+      "topic": "wildlife",
+      "enjoy": "Notice the pale face and long tail. Watch quietly from a window or camera if one passes.",
+      "timing": "Look for evening activity from a distance."
+    },
+    "wildlife/vivid_northern_cardinal_on_lichen_covered_branch_b7410b07.webp": {
+      "topic": "birds",
+      "enjoy": "Look for the crest and stout bill. The vivid red male and browner female may use the same corner of the garden.",
+      "timing": "Listen from shelter and make repeat observations through the year."
+    },
+    "wildlife/white_breasted_nuthatch_on_bark_1fa66b0e.webp": {
+      "topic": "birds",
+      "enjoy": "Watch a small bird climb or descend a trunk headfirst while inspecting the bark.",
+      "timing": "Scan tree trunks near a quiet perch during daytime."
+    },
+    "wildlife/yellow_black_wasp_on_twig_261db532.webp": {
+      "topic": "insects",
+      "enjoy": "Watch where the insect lands and what it is doing. Give any nest a wide berth.",
+      "timing": "Observe visitors during warm weather without disturbing them."
+    }
+  }
+}
