@@ -154,6 +154,22 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="../../app-assets/icon-64-large-20261015.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../app-assets/icon-180-large-20261015.png">
+<style>
+.map-directions details{padding:0;margin:7px 0 7px 13px;border:1px solid #b7c6b1;border-radius:8px;overflow:hidden;color:#2f4c34}
+.map-directions details>summary{min-height:36px;padding:9px;background:#e7eee1;font-size:12px}
+.map-directions details[open]>summary{background:#dfe9d9;border-bottom:1px solid #b7c6b1}
+.map-directions .direction-copy{background:#fff;padding:8px 10px}
+.map-directions .direction-copy p{font-size:12px;line-height:1.5}
+.coach-guide .coach-conditions{margin-top:8px}
+#addRows,#addPlanningItem{font-size:11px;min-height:34px}
+@media(max-width:720px){
+ .map-directions details>summary{min-height:42px}
+ .coach-guide .coach-conditions{grid-template-columns:minmax(0,1fr)}
+ .coach-guide .coach-conditions>div{padding:7px 9px}
+ #addRows,#addPlanningItem{min-height:42px}
+ #rowsCount{font-size:11px}
+}
+</style>
 </head>
 <body data-site-slug="perennial-home-and-gardens"><style id="phg-shared-header-build3">.b21StickyBrand{position:sticky;top:0;z-index:100;background:#302015}.b20WoodBar{display:flex;align-items:center;justify-content:center;background:url("/app-assets/header-wood.webp") center/cover}.b20Logo{display:flex;align-items:center;justify-content:center;height:100%}.b20Logo img{width:auto;object-fit:contain}.b21StickyBrand .nav{display:none}.b21StickyBrand .cleanMenu span{display:block}</style><div class="b21StickyBrand phg-compact-header"><div class="b20WoodBar"><a aria-label="Go back" class="phg-back" data-phg-tooltip="Back" href="/#tools"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"></path></svg></a>
 <a aria-label="Perennial Home &amp; Gardens home" class="b20Logo" href="/#top">
@@ -201,7 +217,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 </div>
 <button class="pill primary" id="applySize" type="button">Set map size</button>
 <div class="field"><label for="planningItem">Add a measured bed, path, sun zone or water source</label><select id="planningItem"></select></div>
-<button class="pill primary" id="addPlanningItem" type="button">Place selected item</button>
+<div class="ins-actions"><button class="pill primary" id="addPlanningItem" type="button">Place selected item</button><button class="pill" id="addRows" type="button">Add planting rows</button></div>
 <h3 class="sun-heading">Sun &amp; season</h3>
 <div class="planning-grid">
 <div class="field"><label for="orientation">Map compass</label><select id="orientation"><option value="0">North</option><option value="90">East</option><option value="180">South</option><option value="270">West</option></select></div>
@@ -213,19 +229,20 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 <div class="toggles"><button class="toggle" id="togSpacing" type="button">Spacing rings</button><button class="toggle" id="togComp" type="button">Companion links</button><button class="toggle" id="togWater" type="button">Water coverage</button><button class="toggle" id="togShade" type="button">Estimated shadows</button></div>
 <p class="meta">Spacing shows plant footprints. Companion links mark supported nearby pairs. Water shows reach and routes. Shadows use the height of mapped objects.</p>
 </details>
+<details class="section panel-details map-directions" id="mapDirections">
+<summary>Directions</summary>
+<details><summary>Set up the grid</summary><div class="direction-copy"><p>Open Planning tools, enter the width and depth of your space in feet, and choose Set map size. The starting sheet is 352 × 120 feet. Each small square is 1 ft × 1 ft, and darker lines mark 5-foot intervals.</p></div></details>
+<details><summary>Move around and measure</summary><div class="direction-copy"><p>Drag empty graph paper or use the scrollbars. Use + and − to zoom, Center map to return to the middle, and the side arrows to make more room. Select Measure and pick two points. Use Cancel measure, select Measure again, or press Escape to leave measuring mode.</p></div></details>
+<details><summary>Add items and use Garden Coach</summary><div class="direction-copy"><p>Click or drag an image from Garden Items. Select a placed item to open Garden Coach. Width and depth set its footprint in feet. Rotation turns it. Keep proportions makes the other dimension follow when you resize an image. Use Labels to show or hide item names.</p><p>The coach includes care guides where available, a place for notes, and links to find or watch a tutorial.</p></div></details>
+<details><summary>Use sun, season and planning layers</summary><div class="direction-copy"><p>Choose the real direction at the top of your sketch to adjust the compass and shadow direction. Time and season tint the sheet. Estimated shadows need an item with a height. Spacing rings show plant footprints, companion links show known nearby pairings, and water coverage shows mapped reach and routes.</p></div></details>
+<details><summary>Lay out planting rows</summary><div class="direction-copy"><p>Open Planning tools and choose Add planting rows. Set row length, patch depth, and spacing in Garden Coach. The map draws the rows and marks each planting spot.</p></div></details>
+<details><summary>Save, reopen and export</summary><div class="direction-copy"><p>Your working map resumes in this browser. Use Save to keep a named snapshot and Layouts to reopen one. Export offers an editable JSON backup or a printable map that you can save as a PDF.</p></div></details>
+</details>
 <details class="section panel-details" open>
 <summary>Garden Items</summary>
 <p class="meta">Click or drag an item onto the map. Each small square is 1 ft × 1 ft.</p>
 <div class="field searchbox"><label for="plantSearch">Search garden items</label><input id="plantSearch" placeholder="Name, variety or structure…"/><div class="searchCount" id="plantSearchCount">Loading garden images…</div></div>
 <div class="library-tabs" id="tabs"></div><div class="palette" id="palette"></div>
-</details>
-<details class="section panel-details map-directions" id="mapDirections">
-<summary>Directions</summary>
-<details><summary>Set up the grid</summary><p>Open Planning tools, enter the width and depth of your space in feet, and choose Set map size. The starting sheet is 352 × 120 feet. Each small square is 1 ft × 1 ft, and darker lines mark 5-foot intervals.</p></details>
-<details><summary>Move around and measure</summary><p>Drag empty graph paper or use the scrollbars. Use + and − to zoom, Center map to return to the middle, and the side arrows to make more room. Select Measure and pick two points. Use Cancel measure, select Measure again, or press Escape to leave measuring mode.</p></details>
-<details><summary>Add items and use Garden Coach</summary><p>Click or drag an image from Garden Items. Select a placed item to open Garden Coach. Width and depth set its footprint in feet. Rotation turns it. Keep proportions makes the other dimension follow when you resize an image. Use Labels to show or hide item names.</p><p>The coach includes care guides where available, a place for notes, and links to find or watch a tutorial.</p></details>
-<details><summary>Use sun, season and planning layers</summary><p>Choose the real direction at the top of your sketch to adjust the compass and shadow direction. Time and season tint the sheet. Estimated shadows need an item with a height. Spacing rings show plant footprints, companion links show known nearby pairings, and water coverage shows mapped reach and routes.</p></details>
-<details><summary>Save, reopen and export</summary><p>Your working map resumes in this browser. Use Save to keep a named snapshot and Layouts to reopen one. Export offers an editable JSON backup or a printable map that you can save as a PDF.</p></details>
 </details>
 </aside>
 <main class="canvas-wrap" id="canvasWrap">
@@ -249,8 +266,8 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 </aside>
 </div>
 </div>
-<dialog class="map-dialog" id="layoutsDialog" aria-labelledby="layoutsTitle"><form method="dialog"><button class="close" aria-label="Close layouts">×</button></form><h2 id="layoutsTitle">Saved layouts</h2><p class="meta">Open a named layout saved in this browser.</p><div class="saved-list" id="savedList"></div></dialog>
-<dialog class="map-dialog" id="exportDialog" aria-labelledby="exportTitle"><form method="dialog"><button class="close" aria-label="Close export">×</button></form><h2 id="exportTitle">Export garden map</h2><p class="meta">Keep an editable backup, or print the visual map.</p><div class="field"><label for="printScope">Print area</label><select id="printScope"><option value="full">Whole map</option><option value="view">Area in view</option></select></div><div class="ins-actions"><button class="pill" id="downloadJson">Download JSON backup</button><button class="pill primary" id="printButton">Print / Save PDF</button></div><p class="meta">Choose Save as PDF, paper size, and scale in your browser’s print dialog.</p></dialog>
+<dialog class="map-dialog" id="layoutsDialog" aria-labelledby="layoutsTitle"><form method="dialog"><button class="close" aria-label="Close layouts">×</button></form><h2 id="layoutsTitle">Saved layouts</h2><p class="meta">Layouts are saved in this browser on this device. Use Export for a portable backup.</p><div class="saved-list" id="savedList"></div></dialog>
+<dialog class="map-dialog" id="exportDialog" aria-labelledby="exportTitle"><form method="dialog"><button class="close" aria-label="Close export">×</button></form><h2 id="exportTitle">Export garden map</h2><p class="meta">Keep an editable backup, or print the visual map.</p><div class="field"><label for="printScope">Print area</label><select id="printScope"><option value="full">Whole map</option><option value="view" selected>Area in view</option></select></div><div class="ins-actions"><button class="pill" id="downloadJson">Download JSON backup</button><button class="pill primary" id="printButton">Print / Save PDF</button></div><p class="meta">For large gardens, zoom to a section and choose Area in view to make labels and details easier to read. Choose Save as PDF in your browser’s print dialog.</p></dialog>
 <section id="printMap" aria-hidden="true"><h1>Garden Map</h1><p id="printLegend"></p><div id="printDrawing"></div></section>
 <dialog id="coachVideo" aria-labelledby="coachVideoTitle"><form method="dialog"><button class="close" aria-label="Close video">×</button></form><h3 id="coachVideoTitle">Garden tutorial</h3><div id="coachPlayer"></div></dialog>
 <script>
@@ -388,6 +405,7 @@ for(const [group,entries] of Object.entries(STATIC)){
  $("planningItem").append(options);
 }
 $("addPlanningItem").onclick=()=>addItem(planningItems[+$("planningItem").value]);
+$("addRows").onclick=()=>addItem({type:"bed",kind:"planting-rows",name:"Planting rows",w:12,h:8,rowSpacing:2,plantSpacing:1});
 
 function addItem(template,point){
  const {search,group,...item}=template;
@@ -408,6 +426,26 @@ function appendBed(g,o){
    return o.oval?el("ellipse",{cx:o.w/2,cy:o.h/2,rx:w/2,ry:h/2,fill}):el("rect",{x:inset,y:inset,width:w,height:h,rx:Math.min(.24,w/4,h/4),fill});
  };
  g.append(shape(0,edge),shape(thickness*.32,rim),shape(thickness,"#604534"));
+}
+function rowGrid(o){
+ const between=Math.max(.25,Number(o.rowSpacing)||2);
+ const along=Math.max(1/12,Number(o.plantSpacing)||1);
+ const rows=Math.floor((o.h+1e-9)/between), perRow=Math.floor((o.w+1e-9)/along);
+ return {between,along,rows,perRow};
+}
+function appendPlantingRows(g,o){
+ const {between,along,rows,perRow}=rowGrid(o);
+ g.append(el("rect",{x:0,y:0,width:o.w,height:o.h,fill:"#805a3d",stroke:"#5b3d27","stroke-width":.06,rx:Math.min(.18,o.w/5,o.h/5)}));
+ if(!rows)return;
+ const id="planting-rows-"+objLayer.childElementCount;
+ const top=(o.h-rows*between)/2, left=(o.w-perRow*along)/2;
+ const furrow=el("pattern",{id:id+"-furrow",patternUnits:"userSpaceOnUse",y:top,width:1,height:between});
+ furrow.append(el("line",{x1:0,y1:between/2,x2:1,y2:between/2,stroke:"#e5c198","stroke-width":Math.min(.12,between/7)}));
+ g.append(furrow,el("rect",{x:0,y:top,width:o.w,height:rows*between,fill:"url(#"+id+"-furrow)","data-row-count":rows}));
+ if(!perRow)return;
+ const spots=el("pattern",{id:id+"-spots",patternUnits:"userSpaceOnUse",x:left,y:top,width:along,height:between});
+ spots.append(el("circle",{cx:along/2,cy:between/2,r:Math.min(.18,along*.34,between*.25),fill:"#dbe7b9",stroke:"#354a2f","stroke-width":Math.min(.035,along*.15)}));
+ g.append(spots,el("rect",{x:left,y:top,width:perRow*along,height:rows*between,fill:"url(#"+id+"-spots)","data-plant-count":rows*perRow}));
 }
 function objectLabel(g,o){
  const text=el("text",{x:o.w/2,y:o.h,"text-anchor":"middle",dy:".95em",fill:"#29462e",class:"obj-label"});
@@ -465,7 +503,8 @@ function render(){
    const g=el("g",{class:"obj"+(selected===o.id?" selected":""),"data-id":o.id,transform:"translate("+o.x+" "+o.y+") rotate("+(o.rot||0)+" "+o.w/2+" "+o.h/2+")"});
    const title=el("title");title.textContent=o.name;g.append(title);
    const art=artworkFor(o);
-   if(o.type==="bed")appendBed(g,o);
+   if(o.kind==="planting-rows")appendPlantingRows(g,o);
+   else if(o.type==="bed")appendBed(g,o);
    else if(art){
      g.append(el("image",{x:0,y:0,width:o.w,height:o.h,href:sharedPath+art.artworkId,class:"plant-canopy","pointer-events":"none"}));
    }else if(o.kind==="pond"||o.type==="plant"){
@@ -641,7 +680,8 @@ function inspect(o){
  box.className="section coach-guide";
  const art=artworkFor(o), group=art?.group||(o.type==="bed"?"beds":"");
  const name=art?.name||o.name;
- const profile=o.type==="plant"||o.type==="bed"?window.PHG_GUIDES?.forAsset?.(group+"/"+name,name):null;
+ const isRows=o.kind==="planting-rows";
+ const profile=(o.type==="plant"||o.type==="bed")&&!isRows?window.PHG_GUIDES?.forAsset?.(group+"/"+name,name):null;
  const guide=profile?.key==="tree"&&group!=="trees"&&!/\btree\b/i.test(name)?null:profile;
  const itemName=safePlanName(art&&/\b(?:on transparent background|cutout|front)$/i.test(o.name)?name:o.name);
  const query=encodeURIComponent(name+(o.type==="plant"?" care university extension":o.type==="bed"?" raised bed garden setup":" garden guide"));
@@ -650,7 +690,7 @@ function inspect(o){
  const reference='<a class="mini" href="'+safePlanName(specialty)+'" target="_blank" rel="noopener noreferrer">Extension reference ↗</a>';
  const videoLink='<a class="mini" href="'+search+'" target="_blank" rel="noopener noreferrer">Search YouTube ↗</a>';
  const preview=art?'<img class="coach-art" alt="" src="'+sharedPath+art.artworkId+'">':"";
- const conditions=guide?'<div class="coach-conditions">'+[["Sunlight","sun"],["Soil","soil"],["Water","water"]].map(([label,key])=>'<div><b>'+label+'</b><p>'+safePlanName(guide[key])+'</p></div>').join("")+'</div><p>'+safePlanName(guide.overview)+'</p>':o.type==="plant"?'<p>Confirm the plant’s species and local growing conditions with a regional extension guide.</p>':"";
+ const conditions=guide?'<details><summary>General care</summary><div class="coach-conditions">'+[["Sunlight","sun"],["Soil","soil"],["Water","water"]].map(([label,key])=>'<div><b>'+label+'</b><p>'+safePlanName(guide[key])+'</p></div>').join("")+'</div><p>'+safePlanName(guide.overview)+'</p></details>':o.type==="plant"?'<details><summary>General care</summary><p>Confirm the plant’s species and local growing conditions with a regional extension guide.</p></details>':"";
  const seasons=guide?'<details><summary>Seasonal care</summary>'+["Spring","Summer","Fall","Winter"].map(label=>'<p><b>'+label+'</b> '+safePlanName(guide[label.toLowerCase()])+'</p>').join("")+'</details><details><summary>Pests &amp; problems</summary><p>'+safePlanName(guide.pests)+'</p></details>':"";
  const related=o.type==="plant"?nearPlants(o).map(p=>[p,pairRel(o,p)||pairRel(p,o)]).filter(([,relation])=>relation):[];
  const zone=o.type==="plant"?zoneAt(o.x+o.w/2,o.y+o.h/2):null;
@@ -658,15 +698,21 @@ function inspect(o){
    '<details><summary>On this plan</summary>'+related.map(([p,relation])=>'<p>'+safePlanName(p.name)+' • '+(relation==="good"?"companion match":"consider separating")+'</p>').join("")+
    (zone?'<p>Sun zone: '+safePlanName(zone.name)+'</p>':"")+'<p>'+(waterCovered(o)?"Within mapped water reach.":"Outside mapped water reach.")+'</p></details>':"";
  const proportional=Boolean(art&&o.type!=="bed");
+ const spacing=isRows?rowGrid(o):null;
+ const rowInputs=spacing?
+   '<div class="measure-fields"><div class="field"><label for="rowSpacing">Between rows (ft)</label><input id="rowSpacing" required type="number" min=".25" step="any" value="'+formatFeet(spacing.between)+'"></div>'+
+   '<div class="field"><label for="plantSpacing">Between plants (in)</label><input id="plantSpacing" required type="number" min="1" step="any" value="'+formatFeet(spacing.along*12)+'"></div></div>'+
+   '<output class="meta" id="rowsCount" aria-live="polite"></output>':"";
+
  box.innerHTML='<h3 class="inspect-title">'+itemName+'</h3>'+preview+
    '<div class="meta" id="coachDimensions"></div>'+
    '<details open><summary>Dimensions on the map</summary><form id="coachSize">'+
-   '<div class="measure-fields"><div class="field"><label for="iw">Width (ft)</label><input required id="iw" type="number" step="any" min=".2" value="'+formatFeet(o.w)+'"></div>'+
-   '<div class="field"><label for="ih">Depth (ft)</label><input required id="ih" type="number" step="any" min=".2" value="'+formatFeet(o.h)+'"></div>'+
+   '<div class="measure-fields"><div class="field"><label for="iw">'+(isRows?"Row length":"Width")+' (ft)</label><input required id="iw" type="number" step="any" min=".2" value="'+formatFeet(o.w)+'"></div>'+
+   '<div class="field"><label for="ih">'+(isRows?"Patch depth":"Depth")+' (ft)</label><input required id="ih" type="number" step="any" min=".2" value="'+formatFeet(o.h)+'"></div>'+
    '<div class="field"><label for="irot">Rotation (°)</label><input id="irot" type="number" step="any" value="'+formatFeet(o.rot||0)+'"></div>'+
    ((o.type==="plant"||o.type==="structure")?'<div class="field"><label for="iheight">Shadow height (ft)</label><input id="iheight" type="number" min="0" step="any" value="'+(o.height?formatFeet(o.height):"")+'"></div>':"")+
-   '</div>'+(proportional?'<label class="meta"><input type="checkbox" id="keepProportions" checked> Keep proportions when resizing</label>':"")+
-   '<p class="meta">Dimensions change the size on the map. Enter your own measurements if you have them.</p>'+
+   '</div>'+rowInputs+(proportional?'<label class="meta"><input type="checkbox" id="keepProportions" checked> Keep proportions when resizing</label>':"")+
+   '<p class="meta">'+(isRows?'Use the spacing recommended for your crop. Each mark represents one planting spot.':'Dimensions change the size on the map. Enter your own measurements if you have them.')+'</p>'+
    '<div class="ins-actions"><button class="mini" type="submit">Apply dimensions</button><button class="mini danger" id="deleteObj" type="button">Remove item</button></div></form></details>'+
    conditions+seasons+context+
    '<details><summary>References &amp; videos</summary><div class="ins-actions">'+reference+videoLink+'</div>'+
@@ -674,7 +720,15 @@ function inspect(o){
    '<button class="mini" id="coachPlay" type="button">Watch here</button><p id="coachVideoStatus" class="meta" role="status"></p></details>'+
    '<details><summary>Notes for this item</summary><div class="field"><label for="coachNotes">Garden notes</label><textarea id="coachNotes"></textarea></div></details>';
  const width=$("iw"),depth=$("ih"),rotation=$("irot"),height=$("iheight");
- const showSize=()=>$("coachDimensions").textContent=formatFeet(o.w)+" ft wide × "+formatFeet(o.h)+" ft deep";
+ const rowSpacingInput=$("rowSpacing"),plantSpacingInput=$("plantSpacing");
+ const showSize=()=>{
+   $("coachDimensions").textContent=formatFeet(o.w)+" ft "+(isRows?"long":"wide")+" × "+formatFeet(o.h)+" ft deep";
+   if(isRows){
+     const {rows,perRow}=rowGrid(o);
+     $("rowsCount").textContent=rows&&perRow?rows+" "+(rows===1?"row":"rows")+" × "+perRow+" per row · "+rows*perRow+" planting spots":"This spacing leaves no planting spots in the patch.";
+   }
+ };
+
  function resize(changed){
    const factor=o.w/o.h;
    if(changed===width||changed===depth){
@@ -691,11 +745,15 @@ function inspect(o){
      if(+width.value!==+formatFeet(o.w))o.w=+width.value;
      if(+depth.value!==+formatFeet(o.h))o.h=+depth.value;
    }
+   if(isRows){
+     if(rowSpacingInput.checkValidity()&&+rowSpacingInput.value!==+formatFeet(rowGrid(o).between))o.rowSpacing=+rowSpacingInput.value;
+     if(plantSpacingInput.checkValidity()&&+plantSpacingInput.value!==+formatFeet(rowGrid(o).along*12))o.plantSpacing=+plantSpacingInput.value/12;
+   }
    o.rot=+rotation.value||0;
    if(height&&height.checkValidity())o.height=+height.value||0;
    showSize();render();saveDraft();
  }
- for(const input of [width,depth,rotation,height].filter(Boolean))input.addEventListener("change",()=>resize(input));
+ for(const input of [width,depth,rotation,height,rowSpacingInput,plantSpacingInput].filter(Boolean))input.addEventListener("change",()=>resize(input));
  $("coachSize").onsubmit=event=>{event.preventDefault();resize()};
  $("deleteObj").onclick=()=>{
    garden.objects=garden.objects.filter(item=>item.id!==o.id);
@@ -864,7 +922,7 @@ function savePlan(){
  try{
    localStorage.setItem(layoutsKey,JSON.stringify(plans.slice(0,30)));
    saveDraft();
-   teach.textContent="Saved "+name+". Open it anytime from Layouts.";
+   teach.textContent="Saved "+name+" on this device. Reopen it from Layouts in the top bar.";
  }catch{teach.textContent="The named layout could not be saved. Use Export to make a backup."}
 }
 function safePlanName(value){
