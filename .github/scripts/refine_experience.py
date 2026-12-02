@@ -60,4 +60,20 @@ elif slug=='examine-the-past-home':
   s=s.replace('<button type="button" class="etp-playlist-open" data-view="playlist">My Playlist · ', '<details class="x-playlists"><summary>My playlists</summary><button type="button" class="etp-playlist-open" data-view="playlist">Open My Playlist · ')
   s=s.replace("+playlist.length+'</button><p>Your playlist", "+playlist.length+'</button></details><p>Your playlist")
   p.write_text(s)
+if slug=='perennial-home-and-gardens':
+ # Keep the homepage entry aligned with the public map while retaining its URL.
+ p=root/'index.html'
+ source=p.read_text()
+ updated=source
+ for old,new in (
+  ('<h3>Map Garden Space</h3>','<h3>Garden Map</h3>'),
+  ('aria-label="Garden Planner and Map My Garden Space"','aria-label="Garden Map"'),
+  ('<h2>Garden Planner &amp; Map My Garden Space</h2>','<h2>Garden Map</h2>'),
+  ('Build a true-to-scale garden map with an expanded Garden Library plant catalog, mature-spread plant visuals, companion overlays, seasonal sun and shade, irrigation reach, structures, beds and saved layouts.','Map your garden on a one-foot grid. Place realistic plants and structures, measure distances, and save or print a layout.'),
+  ('<span>2,700+ Plant Search</span><span>Mature-Spread Visuals</span>','<span>383 Garden Images</span><span>One-Foot Grid</span>'),
+  ('Use Save for a named layout; Export creates a portable copy.','Use Save to name a layout. Export offers an editable backup and a printable map.'),
+  ('OPEN GARDEN PLANNER GEN 2 →','OPEN GARDEN MAP →'),
+ ):
+  updated=updated.replace(old,new,1)
+ if updated!=source:p.write_text(updated)
 print(slug+': site-specific refinements complete')
