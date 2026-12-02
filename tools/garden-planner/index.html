@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" name="viewport"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Garden Planner Generation 2 | Perennial Home &amp; Gardens</title>
 <meta content="A full-screen, true-to-scale 2D garden planner with an expanded plant catalog, mature-spread visuals, companion overlays, seasonal sun and shade, water planning, beds, structures and saved layouts." name="description"/>
 <style>
@@ -45,6 +45,35 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 <link data-phg-polish="" href="/app-assets/site-experience.css?v=20261021-organized" rel="stylesheet"/><link data-phg-polish="" href="/app-assets/app-navigation.css?v=20261021-soft-whirl" rel="stylesheet"/><script data-phg-polish="">(()=>{try{const a=JSON.parse(sessionStorage.getItem('phg-app-arrival')||'null');sessionStorage.removeItem('phg-app-arrival');if(a&&a.path===location.pathname&&Date.now()-a.at<10000&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('phg-arriving');setTimeout(()=>document.documentElement.classList.remove('phg-arriving'),1400)}}catch{}})();</script><script data-phg-polish="" defer="" src="/app-assets/app-navigation.js?v=20261021-soft-whirl"></script>
 <link rel="icon" type="image/png" sizes="64x64" href="../../app-assets/icon-64-large-20261015.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../app-assets/icon-180-large-20261015.png">
+<style>
+.workspace{grid-template-columns:var(--panel) minmax(0,1fr) var(--panel)}
+.canvas-wrap{min-width:0;min-height:0;touch-action:auto}
+.map-viewport{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:none;background:#dfe7da;cursor:grab;scrollbar-color:#738970 #e6ece1}
+.map-viewport.panning,.map-viewport.panning .obj{cursor:grabbing}
+.map-sheet{display:grid;place-items:center;min-width:100%;min-height:100%;width:max-content;height:max-content;padding:24px;box-sizing:border-box}
+#gardenSvg{width:auto;height:auto;display:block;overflow:hidden;background:#f8f3e8;box-shadow:0 2px 15px #263a2633;user-select:none}
+#gardenSvg .grid-minor{stroke:#566a51;stroke-opacity:.5}
+#gardenSvg .grid-major{stroke:#344f37;stroke-opacity:.68}
+#gardenSvg .footprint{fill:transparent;pointer-events:all}
+#gardenSvg .size-handle{r:var(--handle-radius,.23px);fill:#fff;stroke:#395541;stroke-width:1.5px;vector-effect:non-scaling-stroke;cursor:nwse-resize}
+#gardenSvg .obj-label{pointer-events:none;font-weight:bold}
+.floatbar{max-width:calc(100% - 12px);justify-content:center;flex-wrap:wrap;border-radius:16px;width:max-content}
+.floatbar button{white-space:nowrap}
+.shared-card .ico{height:56px}
+.shared-card img{width:100%;height:56px;object-fit:contain;pointer-events:none}
+.shared-card b{overflow-wrap:anywhere;white-space:normal;line-height:1.15}
+.library-tabs .tab{font-size:10px}
+#tabs button[data-category^="art:"]{background:#eaeedf;border-color:#bcc9ae}
+#tabs button[data-category^="art:"].active{background:#315936;color:#fff;border-color:#315936}
+@media(min-width:981px){
+ .header .panel-control{display:inline-flex}
+ .workspace.library-closed{grid-template-columns:0 minmax(0,1fr) var(--panel)}
+ .workspace.coach-closed{grid-template-columns:var(--panel) minmax(0,1fr) 0}
+ .workspace.library-closed.coach-closed{grid-template-columns:0 minmax(0,1fr) 0}
+ .workspace.library-closed .left,.workspace.coach-closed .right{visibility:hidden}
+}
+@media(min-width:721px) and (max-width:980px){.workspace{grid-template-columns:var(--panel) minmax(0,1fr)}.workspace.library-closed{grid-template-columns:0 minmax(0,1fr)}.workspace.library-closed .left{visibility:hidden}}
+</style>
 </head>
 <body data-site-slug="perennial-home-and-gardens"><style id="phg-shared-header-build3">.b21StickyBrand{position:sticky;top:0;z-index:100;background:#302015}.b20WoodBar{display:flex;align-items:center;justify-content:center;background:url("/app-assets/header-wood.webp") center/cover}.b20Logo{display:flex;align-items:center;justify-content:center;height:100%}.b20Logo img{width:auto;object-fit:contain}.b21StickyBrand .nav{display:none}.b21StickyBrand .cleanMenu span{display:block}</style><div class="b21StickyBrand phg-compact-header"><div class="b20WoodBar"><a aria-label="Go back" class="phg-back" data-phg-tooltip="Back" href="/#tools"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"></path></svg></a>
 <a aria-label="Perennial Home &amp; Gardens home" class="b20Logo" href="/#top">
@@ -67,22 +96,22 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 <a href="/help/">Help &amp; Tutorials</a></div></div></div><script>if(window.top!==window.self)document.querySelector(".b21StickyBrand")?.remove();</script>
 <div id="app">
 <div class="top">Perennial Home &amp; Gardens • Garden Planner Generation 2</div><header class="header phg-planner-controls">
-<button class="pill mobile-toggle" id="openLibrary">☰ Add</button>
+<button class="pill mobile-toggle panel-control" id="openLibrary" aria-controls="libraryPanel">Library</button>
 <div class="brand"><strong>Garden Planner Gen 2</strong><span>Map My Garden Space · Intelligent 2D Planning</span></div>
 <div class="header-actions">
-<a class="pill" href="/tools/my-garden/" style="text-decoration:none">My Garden</a><button class="pill" id="newPlan">New</button><button class="pill" id="savePlan">Save</button><button class="pill" id="loadPlan">Layouts</button><button class="pill" id="exportPlan">Export</button><button class="pill" id="helpBtn">How it works</button><button class="pill primary" id="fitBtn">Fit Garden</button><button class="pill mobile-toggle" id="openInspector">Coach</button>
+<a class="pill" href="/tools/my-garden/" style="text-decoration:none">My Garden</a><button class="pill" id="newPlan">New</button><button class="pill" id="savePlan">Save</button><button class="pill" id="loadPlan">Layouts</button><button class="pill" id="exportPlan">Export</button><button class="pill" id="helpBtn">How it works</button><button class="pill primary" id="fitBtn">Fit Garden</button><button class="pill mobile-toggle panel-control" id="openInspector" aria-controls="inspector">Coach</button>
 </div>
 </header>
 <div class="workspace">
 <aside class="panel left" id="libraryPanel">
-<div class="panel-head"><h2>Add to Your Garden</h2><p>Choose a category or search the Garden Library catalog. Every placed item uses feet as the scale.</p></div>
+<div class="panel-head"><h2>Garden Library</h2><p>Click or drag an item onto the map. Every grid square is 1 ft × 1 ft.</p></div>
 <div class="section">
 <div class="field"><label>Garden width (ft)</label><input id="gardenW" max="400" min="4" type="number" value="40"/></div>
 <div class="field"><label>Garden depth (ft)</label><input id="gardenH" max="400" min="4" type="number" value="30"/></div>
 <button class="mini" id="applySize">Apply Garden Size</button>
 </div>
 <div class="section">
-<div class="field searchbox"><label>Search 2,700+ Library plants</label><input id="plantSearch" placeholder="Common or scientific name…"/><div class="searchCount" id="plantSearchCount">Loading Garden Library plant catalog…</div></div>
+<div class="field searchbox"><label for="plantSearch">Search garden items</label><input id="plantSearch" placeholder="Name, variety or structure…"/><div class="searchCount" id="plantSearchCount">Loading Garden Library plant catalog…</div></div>
 <div class="library-tabs" id="tabs"></div><div class="palette" id="palette"></div>
 </div>
 <div class="section">
@@ -98,18 +127,20 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 </div>
 </aside>
 <main class="canvas-wrap" id="canvasWrap"><a class="phg-context-help" href="/help/#garden-planner">Need a hand? Open this tool’s step-by-step guide →</a>
+<div class="map-viewport" id="mapViewport" tabindex="0" aria-label="Scrollable garden map"><div class="map-sheet">
 <svg aria-label="True-to-scale 2D garden design canvas" id="gardenSvg" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <pattern height="1" id="minorGrid" patternunits="userSpaceOnUse" width="1"><path class="grid-minor" d="M 1 0 L 0 0 0 1" fill="none"></path></pattern>
 <pattern height="5" id="majorGrid" patternunits="userSpaceOnUse" width="5"><rect fill="url(#minorGrid)" height="5" width="5"></rect><path class="grid-major" d="M 5 0 L 0 0 0 5" fill="none"></path></pattern>
 </defs>
 <rect class="garden-boundary" height="30" id="boundary" width="40" x="0" y="0"></rect>
+<image id="mapPanorama" opacity=".24" preserveAspectRatio="xMidYMid slice" pointer-events="none"></image>
 <rect fill="url(#majorGrid)" height="30" id="grid" pointer-events="none" width="40" x="0" y="0"></rect>
 <g id="sunLayer"></g><g id="shadowLayer"></g><g id="waterLayer"></g><g id="companionLayer"></g><g id="spacingLayer"></g><g id="objectLayer"></g>
-</svg>
-<div class="floatbar"><button id="zoomOut">−</button><span class="zoomtxt" id="zoomLabel">100%</span><button id="zoomIn">+</button><button id="centerView">⌂</button><button class="on" id="quickComp">Comp</button><button class="on" id="quickWater">Water</button></div>
+</svg></div></div>
+<div class="floatbar"><button id="zoomOut">−</button><span class="zoomtxt" id="zoomLabel">100%</span><button id="zoomIn">+</button><button id="centerView" aria-label="Center garden">⌂</button><button id="photoToggle" class="on" aria-pressed="true">Landscape</button><button id="labelsToggle" aria-pressed="false">Labels</button><button class="on" id="quickComp">Comp</button><button class="on" id="quickWater">Water</button></div>
 <div class="north"><span>N</span></div>
-<div class="teach" id="teachBar">Search a plant or choose an object. Mature plant canopies are drawn to scale; one small grid square equals 1 foot.</div>
+<div class="teach" id="teachBar">Drag the background to pan. One square is 1 ft × 1 ft.</div>
 </main>
 <aside class="panel right" id="inspector">
 <div class="panel-head"><h2>Garden Coach</h2><p>Spacing, sunlight, companion relationships, water reach and teaching notes for the selected item.</p></div>
@@ -121,8 +152,9 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 </div>
 <div class="modal" id="helpModal"><div class="modalbox"><button class="close" id="closeHelp">×</button><h2>Garden Planner Generation 2</h2>
 <p><b>True scale:</b> the garden, beds, structures and plant canopy circles all use feet. A plant with a 3-foot mature spread occupies a 3-foot-diameter footprint.</p>
+<p><b>Map controls:</b> drag empty space to pan. Use Landscape to switch between the backdrop and plain graph paper. Use Labels to show names on the map.</p>
 <p><b>Expanded plant catalog:</b> use search to pull plant names from the Perennial Garden Library. When detailed mature-spread data is not available, the planner uses a conservative planning footprint that you can edit in Garden Coach.</p>
-<p><b>Plant visuals:</b> plant symbols are top-down botanical vector canopies rather than identical circles. Their diameter still represents mature spread.</p>
+<p><b>Plant visuals:</b> choose realistic artwork from Garden Images or planning symbols from the plant catalog. Use Garden Coach to set the exact footprint.</p>
 <p><b>Companion overlay:</b> green lines show nearby pairings in the curated companion set; red lines flag pairings generally better separated. Companion planting is secondary to light, airflow, soil, rotation and spacing.</p>
 <p><b>Seasonal shade:</b> trees, sheds, fences and greenhouses project estimated shadows that change with season, time and orientation.</p>
 <p><b>Water planning:</b> add spigots, rain barrels, sprinklers, drip lines and hose routes. Water sources display approximate reach so you can see which beds and plants may be inconvenient to irrigate.</p>
@@ -131,6 +163,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 const STATIC={
  "Beds & Containers":[
   {type:"bed",name:"4×8 Raised Bed",w:8,h:4,icon:"▭",kind:"bed"},{type:"bed",name:"4×4 Raised Bed",w:4,h:4,icon:"□",kind:"bed"},{type:"bed",name:"3×6 Raised Bed",w:6,h:3,icon:"▭",kind:"bed"},
+  {type:"bed",name:"3×5 Raised Bed",w:3,h:5,icon:"▯",kind:"bed"},
   {type:"container",name:"Large Pot",w:2,h:2,icon:"◉",kind:"container"},{type:"container",name:"Grow Bag",w:1.5,h:1.5,icon:"●",kind:"container"},{type:"container",name:"Half Barrel",w:2.5,h:2.5,icon:"◉",kind:"container"}
  ],
  "Structures":[
@@ -177,7 +210,11 @@ Cucumber:{good:["Beans","Radish","Dill","Marigold"],avoid:["Potato"]},Onion:{goo
 Peas:{good:["Carrot","Radish","Lettuce","Cucumber"],avoid:["Onion","Garlic"]},Radish:{good:["Lettuce","Carrot","Cucumber","Peas"],avoid:[]},Cabbage:{good:["Dill","Onion","Lettuce","Marigold"],avoid:["Strawberry"]},
 Strawberry:{good:["Onion","Garlic","Marigold"],avoid:["Cabbage","Mint"]},Marigold:{good:["Tomato","Pepper","Cucumber","Beans"],avoid:[]},Dill:{good:["Cucumber","Cabbage","Lettuce","Onion"],avoid:["Carrot"]},Mint:{good:[],avoid:["Strawberry"]}
 };
-let libraryPlants=[],catalogReady=false,currentCat="Featured Plants",garden={w:40,h:30,objects:[]},selected=null,zoom=1,idn=1;
+let libraryPlants=[],catalogReady=false,currentCat="art:all",garden={w:40,h:30,objects:[]},selected=null,zoom=1,idn=1;
+const sharedPath="/app-assets/garden-elements/";
+const artworkGroups={beds:"Raised beds & structures",fruit:"Fruit & berries",trees:"Trees",shrubs:"Shrubs",herbs:"Herbs",flowers:"Flowers",vegetables:"Vegetables",soil:"Compost & soil",water:"Water & irrigation",landscape:"Landscaping & groundcover",vines:"Vines & climbers",wildlife:"Wildlife & habitats"};
+const artwork=new Map();
+let artworkStatus="Loading garden images…",photoOn=true,labelsOn=false;
 let layers={spacing:true,companions:true,water:true,shade:true};
 const svg=document.getElementById("gardenSvg"),svgNS="http://www.w3.org/2000/svg";
 const objLayer=document.getElementById("objectLayer"),shadowLayer=document.getElementById("shadowLayer"),sunLayer=document.getElementById("sunLayer"),waterLayer=document.getElementById("waterLayer"),compLayer=document.getElementById("companionLayer"),spacingLayer=document.getElementById("spacingLayer"),teach=document.getElementById("teachBar");
@@ -187,51 +224,347 @@ function plantSVG(kind="leaf"){const palettes={tomato:["#4f8b45","#69a858","#b94
 function dataUri(svgText){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgText)}
 function guessIcon(name,family){const n=(name+" "+(family||"")).toLowerCase();if(/tomato/.test(n))return"tomato";if(/pepper|capsicum/.test(n))return"pepper";if(/thyme|mint|salvia|basil|lamiaceae/.test(n))return"herb";if(/sunflower|echinacea|yarrow|asteraceae|tagetes/.test(n))return"flower";if(/allium|onion|garlic/.test(n))return"grass";if(/cucumber|squash|melon|cucurbit/.test(n))return"vine";if(/carrot|dill|apiaceae/.test(n))return"fine";if(/strawberry|fragaria/.test(n))return"trifoliate";if(/lettuce|cabbage|radish|brassic/.test(n))return"rosette";return"leaf"}
 function guessSpread(p){const n=((p.displayName||"")+" "+(p.scientificName||"")+" "+(p.family||"")).toLowerCase();if(/tree|oak|maple|quercus|acer|malus|prunus|magnolia/.test(n))return 12;if(/shrub|hydrangea|viburnum|rosa /.test(n))return 5;if(/vine|cucumis|phaseolus|pisum/.test(n))return 3;if(/groundcover|thyme|sedum/.test(n))return 1.5;if(/lettuce|radish|allium|carrot/.test(n))return .75;return 2}
-function renderTabs(){const cats=["Featured Plants","Library Plants",...Object.keys(STATIC)];$("tabs").innerHTML="";cats.forEach((c,i)=>{const b=document.createElement("button");b.className="tab"+(c===currentCat?" active":"");b.textContent=c;b.onclick=()=>{currentCat=c;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));renderPalette()};$("tabs").appendChild(b)});renderPalette()}
-function toolCard(item){const b=document.createElement("button");b.className="tool";const icon=item.type==="plant"?'<span class="ico"><img style="width:34px;height:34px" src="'+dataUri(plantSVG(item.icon||guessIcon(item.name,item.family)))+'" alt=""></span>':'<span class="ico">'+item.icon+'</span>';b.innerHTML=icon+'<b title="'+item.name+'">'+item.name+'</b><small>'+(item.type==="plant"?(item.spread+" ft mature spread"):(item.w+"×"+item.h+" ft"))+'</small>';b.onclick=()=>addItem(item);return b}
-function renderPalette(){const p=$("palette");p.innerHTML="";let items=currentCat==="Featured Plants"?FEATURED:currentCat==="Library Plants"?searchLibrary($("plantSearch").value):STATIC[currentCat]||[];items.slice(0,30).forEach(x=>p.appendChild(toolCard(x)));$("plantSearchCount").textContent=currentCat==="Library Plants"?(catalogReady?(items.length+" matching Library plants; showing first 30."):"Loading Garden Library plant catalog…"):(catalogReady?libraryPlants.length.toLocaleString()+" Library plants available.":"Loading Garden Library plant catalog…")}
+
+function renderTabs(){
+ const cats=[["art:all","Garden Images"],...Object.entries(artworkGroups).map(([id,label])=>["art:"+id,label]),...["Featured Plants","Library Plants",...Object.keys(STATIC)].map(label=>[label,label])];
+ $("tabs").replaceChildren();
+ for(const [id,label] of cats){
+   const button=document.createElement("button");
+   button.className="tab"+(id===currentCat?" active":"");
+   button.dataset.category=id;
+   button.textContent=label;
+   button.onclick=()=>{currentCat=id;renderTabs()};
+   $("tabs").append(button);
+ }
+ renderPalette();
+}
+let draggedCard;
+function toolCard(item){
+ const button=document.createElement("button"), icon=document.createElement("span");
+ const label=document.createElement("b"), size=document.createElement("small");
+ button.className=item.artworkId?"tool shared-card":"tool";
+ button.title=item.name;
+ button.draggable=true;
+ icon.className="ico";
+ if(item.artworkId||item.type==="plant"){
+   const img=document.createElement("img");
+   img.alt="";
+   img.loading="lazy";
+   img.draggable=false;
+   img.src=item.artworkId?sharedPath+item.artworkId:dataUri(plantSVG(item.icon||guessIcon(item.name,item.family)));
+   if(!item.artworkId){img.width=34;img.height=34}
+   icon.append(img);
+ }else icon.textContent=item.icon;
+ label.textContent=item.name;
+ size.textContent=item.artworkId?"Adjust size on map":item.type==="plant"?item.spread+" ft mature spread":item.w+" × "+item.h+" ft";
+ button.append(icon,label,size);
+ button.onclick=()=>addItem(item);
+ button.addEventListener("dragstart",event=>{
+   draggedCard=item;
+   event.dataTransfer.effectAllowed="copy";
+   event.dataTransfer.setData("text/plain",item.name);
+ });
+ button.addEventListener("dragend",()=>{draggedCard=null});
+ return button;
+}
+function renderPalette(){
+ const palette=$("palette"), count=$("plantSearchCount"), query=$("plantSearch").value.trim().toLowerCase();
+ palette.replaceChildren();
+ if(currentCat.startsWith("art:")){
+   const group=currentCat.slice(4);
+   const matches=Array.from(artwork.values()).filter(item=>(group==="all"||group===item.group)&&(!query||item.search.includes(query)));
+   palette.append(...matches.map(toolCard));
+   count.textContent=artwork.size?matches.length+" garden images"+(query?" matching your search":""):artworkStatus;
+   return;
+ }
+ const entries=currentCat==="Featured Plants"?FEATURED:currentCat==="Library Plants"?searchLibrary(query):STATIC[currentCat]||[];
+ palette.append(...entries.slice(0,30).map(toolCard));
+ count.textContent=catalogReady?(currentCat==="Library Plants"?entries.length+" matching Library plants. "+(entries.length>30?"Showing the first 30.":""):libraryPlants.length.toLocaleString()+" Library plants available."):"Loading Garden Library plant catalog…";
+}
+function artworkEntry(group,file,label){
+ const name=label.trim().replace(/^(structures?|fruit|herb|flower|vegetable|vine|irrigation|watering|soil|habitat|groundcover)\s+/i,"").replace(/\s+front$/i,"").replace(/^\w/,c=>c.toUpperCase());
+ const artworkId=group+"/"+file, search=(name+" "+label+" "+file.replace(/_/g," ")).toLowerCase();
+ const bed=group==="beds"&&/\b(?:raised bed|grow bed|galvanized .*bed|(?:log|plank|wooden) bed)\b/i.test(name);
+ if(bed){
+   const material=/galvanized/i.test(name)?"metal":/cinder|brick|stone/i.test(name)?"masonry":/fabric/i.test(name)?"fabric":"wood";
+   const w=/square|oval/i.test(name)?4:5;
+   return {name,artworkId,group,search,type:"bed",kind:"bed",material,oval:/oval|round/i.test(name),w,h:4};
+ }
+ if(group==="water")return {name,artworkId,group,search,type:"water",w:2,h:2};
+ if(group==="beds")return {name,artworkId,group,search,type:"structure",w:4,h:3};
+ if(["soil","wildlife"].includes(group))return {name,artworkId,group,search,type:"asset",w:2,h:2};
+ const spread=group==="trees"?12:group==="shrubs"?5:group==="fruit"&&/tree/i.test(name)?8:group==="vines"?3:2;
+ return {name,artworkId,group,search,type:"plant",spread};
+}
+async function loadArtwork(){
+ try{
+   const response=await fetch(sharedPath+"manifest.json",{cache:"no-cache"});
+   if(!response.ok)throw new Error("Artwork manifest unavailable");
+   const data=await response.json(), approved=new Map();
+   if(data.version!==1||!Array.isArray(data.groups))throw new Error("Invalid artwork manifest");
+   for(const {group,count,images} of data.groups){
+     if(!Object.hasOwn(artworkGroups,group)||!Array.isArray(images)||images.length!==count)throw new Error("Invalid artwork category");
+     for(const {file,label} of images){
+       if(!/^[a-z0-9_]+\.webp$/.test(file)||typeof label!=="string"||!label.trim())throw new Error("Invalid artwork entry");
+       const item=artworkEntry(group,file,label);
+       approved.set(item.artworkId,item);
+     }
+   }
+   for(const [id,item] of approved)artwork.set(id,item);
+   renderPalette();
+   render();
+ }catch{
+   artworkStatus="Garden images are temporarily unavailable. The plant and planning libraries still work.";
+   if(currentCat.startsWith("art:"))renderPalette();
+ }
+}
 function searchLibrary(q){q=(q||"").trim().toLowerCase();let a=libraryPlants;if(q)a=a.filter(p=>[(p.name||""),(p.scientific||""),(p.family||"")].join(" ").toLowerCase().includes(q));return a}
-$("plantSearch").addEventListener("input",()=>{currentCat="Library Plants";renderTabs()});
-async function loadCatalog(){try{const profiles=await fetch("../garden-library/plant_profiles.json").then(r=>r.json());libraryPlants=profiles.map(p=>({type:"plant",libraryId:p.id,name:p.displayName||p.commonName||p.scientificName,scientific:p.scientificName||"",family:p.family||"",spread:guessSpread(p),icon:guessIcon(p.displayName||p.scientificName,p.family),sun:"Check Garden Library profile",water:"Check Garden Library profile"})).filter(p=>p.name);catalogReady=true;renderPalette()}catch(e){$("plantSearchCount").textContent="Garden Library catalog unavailable; featured plants still work."}}
-function addItem(t){const w=t.w||t.spread||2,h=t.h||t.spread||2,o={...t,id:"o"+idn++,x:garden.w/2-w/2,y:garden.h/2-h/2,w,h,rot:0};garden.objects.push(o);selected=o.id;render();inspect(o);closeMobilePanels();teach.textContent=o.type==="plant"?o.name+" added at approximately "+o.w+" ft mature spread. Drag it into place and review Garden Coach.":"Added "+o.name+". Drag it into place."}
-function render(){["boundary","grid"].forEach(id=>{$(id).setAttribute("width",garden.w);$(id).setAttribute("height",garden.h)});svg.setAttribute("viewBox","0 0 "+garden.w+" "+garden.h);renderSunZones();renderShadows();renderWater();renderCompanions();renderSpacing();objLayer.innerHTML="";
- garden.objects.filter(o=>o.type!=="sun").forEach(o=>{const g=el("g",{class:"obj"+(selected===o.id?" selected":""),"data-id":o.id,transform:"translate("+o.x+" "+o.y+") rotate("+o.rot+" "+o.w/2+" "+o.h/2+")"});if(o.type==="plant"){const img=el("image",{x:0,y:0,width:o.w,height:o.h,href:dataUri(plantSVG(o.icon||guessIcon(o.name,o.family))),class:"plant-canopy"});g.appendChild(img);const t=el("text",{x:o.w/2,y:o.h+.36,"text-anchor":"middle","font-size":Math.min(.42,Math.max(.2,o.w*.16)),fill:"#29462e"});t.textContent=o.name;g.appendChild(t)}
- else if(o.kind==="pond"||["barrel","spigot","sprinkler"].includes(o.kind)){g.appendChild(el("ellipse",{cx:o.w/2,cy:o.h/2,rx:o.w/2,ry:o.h/2,fill:o.kind==="pond"?"#9fc9da":"#83b9ca",stroke:"#537f90","stroke-width":".07"}));const t=el("text",{x:o.w/2,y:o.h/2+.12,"text-anchor":"middle","font-size":Math.min(.5,o.w*.35),fill:"#274752"});t.textContent=o.icon;g.appendChild(t)}
- else{let fill=o.type==="bed"?"#8c684c":o.type==="container"?"#a67b55":o.type==="path"?"#c9c2b3":o.type==="water"?"#a5ccdb":o.kind==="greenhouse"?"#cde0d7":o.kind==="tree"?"#8ab36e":o.kind==="compost"?"#79634d":"#b7aa98";g.appendChild(el("rect",{x:0,y:0,width:o.w,height:o.h,rx:Math.min(.35,Math.min(o.w,o.h)/5),fill,stroke:"#4b5d48","stroke-width":".07"}));const t=el("text",{x:o.w/2,y:o.h/2+.12,"text-anchor":"middle","font-size":Math.min(.5,Math.max(.22,Math.min(o.w,o.h)*.22)),fill:"#223326"});t.textContent=o.icon+" "+o.name;g.appendChild(t)}
- g.appendChild(el("rect",{class:"selectbox",x:-.12,y:-.12,width:o.w+.24,height:o.h+.24,rx:.18}));g.addEventListener("pointerdown",startDrag);g.addEventListener("click",e=>{e.stopPropagation();selected=o.id;render();inspect(o)});objLayer.appendChild(g)});
+$("plantSearch").addEventListener("input",()=>{if(!currentCat.startsWith("art:")&&currentCat!=="Library Plants"){currentCat="Library Plants";renderTabs()}else renderPalette()});
+async function loadCatalog(){try{const profiles=await fetch("../garden-library/plant_profiles.json").then(r=>r.json());libraryPlants=profiles.map(p=>({type:"plant",libraryId:p.id,name:p.displayName||p.commonName||p.scientificName,scientific:p.scientificName||"",family:p.family||"",spread:guessSpread(p),icon:guessIcon(p.displayName||p.scientificName,p.family),sun:"Check Garden Library profile",water:"Check Garden Library profile"})).filter(p=>p.name);catalogReady=true;renderPalette()}catch(e){if(!currentCat.startsWith("art:"))$("plantSearchCount").textContent="Garden Library catalog unavailable; featured plants still work."}}
+
+function addItem(template,point){
+ const {search,group,...item}=template;
+ const w=item.w||item.spread||2,h=item.h||item.spread||2;
+ const center=point||viewCenter();
+ const o={...item,id:"o"+idn++,x:bounded(center.x-w/2,garden.w-w),y:bounded(center.y-h/2,garden.h-h),w,h,rot:0};
+ garden.objects.push(o);
+ selected=o.id;
+ render();inspect(o);closeMobilePanels();
+ teach.textContent="Added "+o.name+". Adjust its footprint in Garden Coach.";
+}
+const bedColors={metal:["#4f635a","#b2beb6"],wood:["#61402a","#a67d53"],masonry:["#5c554a","#aca698"],fabric:["#42463e","#818676"]};
+function appendBed(g,o){
+ const [edge,rim]=bedColors[o.material]||bedColors.wood;
+ const thickness=Math.min(.24,Math.min(o.w,o.h)*.13);
+ const shape=(inset,fill)=>{
+   const w=o.w-2*inset,h=o.h-2*inset;
+   return o.oval?el("ellipse",{cx:o.w/2,cy:o.h/2,rx:w/2,ry:h/2,fill}):el("rect",{x:inset,y:inset,width:w,height:h,rx:Math.min(.24,w/4,h/4),fill});
+ };
+ g.append(shape(0,edge),shape(thickness*.32,rim),shape(thickness,"#604534"));
+}
+function objectLabel(g,o){
+ const text=el("text",{x:o.w/2,y:o.h+.42,"text-anchor":"middle","font-size":".36",fill:"#29462e",class:"obj-label"});
+ text.textContent=o.name;
+ g.append(text);
+}
+function render(){
+ for(const id of ["boundary","grid","mapPanorama"]){
+   $(id).setAttribute("width",garden.w);
+   $(id).setAttribute("height",garden.h);
+ }
+ svg.setAttribute("viewBox","0 0 "+garden.w+" "+garden.h);
+ renderSunZones();renderShadows();renderWater();renderCompanions();renderSpacing();
+ objLayer.replaceChildren();
+ for(const o of garden.objects.filter(o=>o.type!=="sun")){
+   const g=el("g",{class:"obj"+(selected===o.id?" selected":""),"data-id":o.id,transform:"translate("+o.x+" "+o.y+") rotate("+(o.rot||0)+" "+o.w/2+" "+o.h/2+")"});
+   const title=el("title");title.textContent=o.name;g.append(title);
+   const art=artwork.get(o.artworkId);
+   if(o.type==="bed")appendBed(g,o);
+   else if(art||o.type==="plant"){
+     const href=art?sharedPath+art.artworkId:dataUri(plantSVG(o.icon||guessIcon(o.name,o.family)));
+     g.append(el("image",{x:0,y:0,width:o.w,height:o.h,href,class:"plant-canopy", "pointer-events":"none"}));
+   }else if(["pond","barrel","spigot","sprinkler"].includes(o.kind)){
+     g.append(el("ellipse",{cx:o.w/2,cy:o.h/2,rx:o.w/2,ry:o.h/2,fill:o.kind==="pond"?"#9fc9da":"#83b9ca",stroke:"#537f90","stroke-width":".07"}));
+     const icon=el("text",{x:o.w/2,y:o.h/2+.12,"text-anchor":"middle","font-size":Math.min(.5,o.w*.35),fill:"#274752"});
+     icon.textContent=o.icon;
+     g.append(icon);
+   }else{
+     const fills={container:"#a67b55",path:"#c9c2b3",water:"#a5ccdb",greenhouse:"#cde0d7",tree:"#8ab36e",compost:"#79634d"};
+     g.append(el("rect",{x:0,y:0,width:o.w,height:o.h,rx:Math.min(.35,Math.min(o.w,o.h)/5),fill:fills[o.kind]||fills[o.type]||"#b7aa98",stroke:"#4b5d48","stroke-width":".07"}));
+     if(o.icon){
+       const icon=el("text",{x:o.w/2,y:o.h/2+.12,"text-anchor":"middle","font-size":Math.min(.5,Math.max(.22,Math.min(o.w,o.h)*.22)),fill:"#223326"});
+       icon.textContent=o.icon;g.append(icon);
+     }
+   }
+   g.append(el("rect",{class:"footprint",x:0,y:0,width:o.w,height:o.h}));
+   if(labelsOn)objectLabel(g,o);
+   if(selected===o.id){
+     g.append(el("rect",{class:"selectbox",x:-.08,y:-.08,width:o.w+.16,height:o.h+.16,rx:.12}));
+     const handle=el("circle",{class:"size-handle","data-resize":"true",cx:o.w,cy:o.h,r:".23"});
+     const hint=el("title");hint.textContent="Drag to resize "+o.name;handle.append(hint);g.append(handle);
+   }
+   objLayer.append(g);
+ }
  updateZoomLabel();renderAlerts();
 }
-function renderSunZones(){sunLayer.innerHTML="";garden.objects.filter(o=>o.type==="sun").forEach(o=>{const r=el("rect",{x:o.x,y:o.y,width:o.w,height:o.h,rx:.25,class:"sunzone "+(o.kind==="full"?"sun-full":o.kind==="part"?"sun-part":"sun-shade"),"data-id":o.id});r.addEventListener("pointerdown",startDrag);r.addEventListener("click",e=>{e.stopPropagation();selected=o.id;render();inspect(o)});sunLayer.appendChild(r);const t=el("text",{x:o.x+o.w/2,y:o.y+.6,"text-anchor":"middle","font-size":".4",fill:"#334a3b"});t.textContent=o.name;sunLayer.appendChild(t)})}
+function renderSunZones(){
+ sunLayer.replaceChildren();
+ for(const o of garden.objects.filter(o=>o.type==="sun")){
+   const zone=el("rect",{x:o.x,y:o.y,width:o.w,height:o.h,rx:.25,class:"sunzone "+(o.kind==="full"?"sun-full":o.kind==="part"?"sun-part":"sun-shade"),"data-id":o.id});
+   const title=el("title");title.textContent=o.name;zone.append(title);sunLayer.append(zone);
+   if(labelsOn){
+     const text=el("text",{x:o.x+o.w/2,y:o.y+.6,"text-anchor":"middle","font-size":".4",fill:"#334a3b","pointer-events":"none"});
+     text.textContent=o.name;sunLayer.append(text);
+   }
+ }
+}
 function renderShadows(){shadowLayer.innerHTML="";if(!layers.shade)return;const hour=+$("sunTime").value,season=$("season").value,orient=+$("orientation").value;$("sunTimeLabel").textContent=((hour+11)%12+1)+" "+(hour<12?"AM":"PM");const seasonFactor={summer:.65,spring:1,fall:1.15,winter:1.65}[season],a=((hour-7)/12*Math.PI)+(orient*Math.PI/180),dx=-Math.cos(a),dy=.25+Math.sin(a)*.72;garden.objects.filter(o=>o.height&&o.type==="structure").forEach(o=>{const len=Math.min(24,o.height*.48*seasonFactor*(1+Math.abs(hour-13)/5));const pts=[[o.x,o.y],[o.x+o.w,o.y],[o.x+o.w+dx*len,o.y+dy*len],[o.x+dx*len,o.y+dy*len]].map(p=>p.join(",")).join(" ");shadowLayer.appendChild(el("polygon",{points:pts,class:"shadow"}))})}
 function renderSpacing(){spacingLayer.innerHTML="";if(!layers.spacing)return;garden.objects.filter(o=>o.type==="plant").forEach(o=>{spacingLayer.appendChild(el("circle",{cx:o.x+o.w/2,cy:o.y+o.h/2,r:o.w/2,class:"spacing-ring"}))})}
 function pairRel(a,b){const A=COMP[a.name];if(!A)return null;if((A.good||[]).includes(b.name))return"good";if((A.avoid||[]).includes(b.name))return"bad";return null}
 function renderCompanions(){compLayer.innerHTML="";if(!layers.companions)return;const plants=garden.objects.filter(o=>o.type==="plant");for(let i=0;i<plants.length;i++)for(let j=i+1;j<plants.length;j++){const a=plants[i],b=plants[j],rel=pairRel(a,b)||pairRel(b,a);if(!rel)continue;const dist=Math.hypot((a.x+a.w/2)-(b.x+b.w/2),(a.y+a.h/2)-(b.y+b.h/2));if(dist>8)continue;compLayer.appendChild(el("line",{x1:a.x+a.w/2,y1:a.y+a.h/2,x2:b.x+b.w/2,y2:b.y+b.h/2,class:rel==="good"?"comp-good":"comp-bad"}))}}
 function renderWater(){waterLayer.innerHTML="";if(!layers.water)return;garden.objects.filter(o=>o.type==="water").forEach(o=>{if(o.reach)waterLayer.appendChild(el("circle",{cx:o.x+o.w/2,cy:o.y+o.h/2,r:o.reach,class:"water-range"}));if(["drip","hose","swale"].includes(o.kind))waterLayer.appendChild(el("line",{x1:o.x,y1:o.y+o.h/2,x2:o.x+o.w,y2:o.y+o.h/2,class:"water-line"}))})}
-let drag=null;function svgPoint(evt){const p=svg.createSVGPoint();p.x=evt.clientX;p.y=evt.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
-function startDrag(e){e.preventDefault();const id=e.currentTarget.getAttribute("data-id"),o=garden.objects.find(x=>x.id===id);if(!o)return;selected=id;const p=svgPoint(e);drag={o,dx:p.x-o.x,dy:p.y-o.y};e.currentTarget.setPointerCapture?.(e.pointerId);render();inspect(o)}
-svg.addEventListener("pointermove",e=>{if(!drag)return;const p=svgPoint(e);drag.o.x=Math.max(0,Math.min(garden.w-drag.o.w,p.x-drag.dx));drag.o.y=Math.max(0,Math.min(garden.h-drag.o.h,p.y-drag.dy));render();inspect(drag.o)});svg.addEventListener("pointerup",()=>drag=null);svg.addEventListener("pointercancel",()=>drag=null);svg.addEventListener("click",()=>{selected=null;render();inspect(null)});
+
+const viewport=$("mapViewport");
+let gesture=null;
+const bounded=(value,max)=>Math.min(Math.max(0,max),Math.max(0,value));
+function svgPoint({clientX,clientY}){
+ const matrix=svg.getScreenCTM();
+ return matrix?new DOMPoint(clientX,clientY).matrixTransform(matrix.inverse()):new DOMPoint(garden.w/2,garden.h/2);
+}
+function viewCenter(){
+ const box=viewport.getBoundingClientRect();
+ return svgPoint({clientX:box.left+viewport.clientWidth/2,clientY:box.top+viewport.clientHeight/2});
+}
+viewport.addEventListener("pointerdown",event=>{
+ if(gesture||event.button!==0)return;
+ const objectNode=event.target.closest("[data-id]");
+ const o=objectNode&&garden.objects.find(item=>item.id===objectNode.dataset.id);
+ event.preventDefault();
+ viewport.focus({preventScroll:true});
+ viewport.setPointerCapture(event.pointerId);
+ if(o){
+   const point=svgPoint(event), angle=(o.rot||0)*Math.PI/180, c=Math.cos(angle),s=Math.sin(angle);
+   gesture={pointerId:event.pointerId,mode:event.target.closest("[data-resize]")?"size":"move",o,point,x:o.x,y:o.y,w:o.w,h:o.h,c,s};
+   selected=o.id;render();inspect(o);
+ }else{
+   gesture={pointerId:event.pointerId,mode:"pan",x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
+   viewport.classList.add("panning");
+ }
+});
+viewport.addEventListener("pointermove",event=>{
+ if(!gesture||gesture.pointerId!==event.pointerId)return;
+ if(gesture.mode==="pan"){
+   viewport.scrollLeft=gesture.left+gesture.x-event.clientX;
+   viewport.scrollTop=gesture.top+gesture.y-event.clientY;
+   return;
+ }
+ const point=svgPoint(event),{o,x,y,w,h,c,s}=gesture;
+ const dx=point.x-gesture.point.x,dy=point.y-gesture.point.y;
+ if(gesture.mode==="size"){
+   o.w=Math.max(.2,w+dx*c+dy*s);
+   o.h=Math.max(.2,h-dx*s+dy*c);
+   const dw=o.w-w,dh=o.h-h;
+   o.x=x+(dw*c-dh*s-dw)/2;
+   o.y=y+(dw*s+dh*c-dh)/2;
+ }else{
+   o.x=bounded(x+dx,garden.w-w);
+   o.y=bounded(y+dy,garden.h-h);
+ }
+ render();
+});
+function endGesture(event){
+ if(!gesture||gesture.pointerId!==event.pointerId)return;
+ const finished=gesture;
+ gesture=null;
+ viewport.classList.remove("panning");
+ if(finished.o)inspect(finished.o);
+ else if(event.type==="pointerup"&&Math.hypot(event.clientX-finished.x,event.clientY-finished.y)<4){
+   selected=null;render();inspect(null);
+ }
+}
+for(const type of ["pointerup","pointercancel","lostpointercapture"])viewport.addEventListener(type,endGesture);
+viewport.addEventListener("dragover",event=>{if(draggedCard)event.preventDefault()});
+viewport.addEventListener("drop",event=>{
+ if(!draggedCard)return;
+ event.preventDefault();
+ addItem(draggedCard,svgPoint(event));
+ draggedCard=null;
+});
 function nearPlants(o){const cx=o.x+o.w/2,cy=o.y+o.h/2;return garden.objects.filter(x=>x.type==="plant"&&x.id!==o.id).filter(x=>Math.hypot((x.x+x.w/2)-cx,(x.y+x.h/2)-cy)<Math.max(6,o.w*2.2))}
 function zoneAt(x,y){return garden.objects.find(o=>o.type==="sun"&&x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h)}
 function waterCovered(o){const cx=o.x+o.w/2,cy=o.y+o.h/2;return garden.objects.some(w=>w.type==="water"&&w.reach&&Math.hypot((w.x+w.w/2)-cx,(w.y+w.h/2)-cy)<=w.reach)}
-function inspect(o){const box=$("inspectBody");if(!o){box.className="inspect-empty";box.innerHTML="Select an item in the garden to see detailed guidance.";return}box.className="section";let html='<h3 class="inspect-title">'+o.name+'</h3><div class="meta">'+o.type.toUpperCase()+" · "+o.w.toFixed(2)+" × "+o.h.toFixed(2)+" ft</div><div class='field'><label>Width / mature spread (ft)</label><input id='iw' type='number' step='.25' min='.2' value='"+o.w+"'></div><div class='field'><label>Depth / mature spread (ft)</label><input id='ih' type='number' step='.25' min='.2' value='"+o.h+"'></div><div class='field'><label>Rotation</label><input id='irot' type='number' step='15' value='"+(o.rot||0)+"'></div><div class='ins-actions'><button class='mini' id='updateObj'>Update</button><button class='mini danger' id='deleteObj'>Delete</button></div>";
- if(o.type==="plant"){const c=COMP[o.name]||{good:[],avoid:[]},near=nearPlants(o),good=near.filter(n=>(c.good||[]).includes(n.name)),bad=near.filter(n=>(c.avoid||[]).includes(n.name)),zone=zoneAt(o.x+o.w/2,o.y+o.h/2);html+='<div class="lesson"><b>Mature footprint:</b> approximately '+o.w+' ft across. Edit this size for your exact cultivar.</div><div class="lesson"><b>Light:</b> '+(o.sun||"Check Garden Library profile")+'<br><b>Water:</b> '+(o.water||"Varies by species and establishment.")+'</div><div class="compat"><h4>Companion quick sheet</h4>'+(c.good?.length?'<div class="compat-row good"><b>Often useful nearby:</b> '+c.good.join(", ")+'</div>':'')+(c.avoid?.length?'<div class="compat-row avoid"><b>Often better separated:</b> '+c.avoid.join(", ")+'</div>':'')+(good.length?'<div class="compat-row good">✓ Nearby compatible: '+good.map(x=>x.name).join(", ")+'</div>':'')+(bad.length?'<div class="compat-row avoid">⚠ Nearby conflict: '+bad.map(x=>x.name).join(", ")+'</div>':'')+'<div class="compat-row neutral">Companion guidance is secondary to correct light, spacing, soil, airflow and crop rotation.</div></div>';if(zone)html+='<div class="lesson"><b>Mapped sun zone:</b> '+zone.name+'. Compare with the plant’s actual light needs.</div>';html+='<div class="lesson"><b>Water reach:</b> '+(waterCovered(o)?"Within an approximate mapped water-source radius.":"No mapped water source currently reaches this plant.")+'</div>';if(o.libraryId)html+='<div class="actions"><a class="mini" href="../garden-library/#plant-'+encodeURIComponent(o.libraryId)+'" target="_blank" rel="noopener" style="text-decoration:none">Open Library Profile</a></div>'}
+function inspect(o){const box=$("inspectBody");if(!o){box.className="inspect-empty";box.innerHTML="Select an item in the garden to see detailed guidance.";return}box.className="section";let html='<h3 class="inspect-title">'+safePlanName(o.name)+'</h3><div class="meta">'+o.type.toUpperCase()+" · "+o.w.toFixed(2)+" × "+o.h.toFixed(2)+" ft</div><div class='field'><label>Width / mature spread (ft)</label><input id='iw' type='number' step='.25' min='.2' value='"+o.w+"'></div><div class='field'><label>Depth / mature spread (ft)</label><input id='ih' type='number' step='.25' min='.2' value='"+o.h+"'></div><div class='field'><label>Rotation</label><input id='irot' type='number' step='15' value='"+(o.rot||0)+"'></div><div class='ins-actions'><button class='mini' id='updateObj'>Update</button><button class='mini danger' id='deleteObj'>Delete</button></div>";
+ if(o.type==="plant"){const c=COMP[o.name]||{good:[],avoid:[]},near=nearPlants(o),good=near.filter(n=>(c.good||[]).includes(n.name)),bad=near.filter(n=>(c.avoid||[]).includes(n.name)),zone=zoneAt(o.x+o.w/2,o.y+o.h/2);html+='<div class="lesson"><b>Mature footprint:</b>  '+o.w+' ft across in this plan. Edit the dimensions for your plant.</div><div class="lesson"><b>Light:</b> '+(o.sun||"Check Garden Library profile")+'<br><b>Water:</b> '+(o.water||"Varies by species and establishment.")+'</div><div class="compat"><h4>Companion quick sheet</h4>'+(c.good?.length?'<div class="compat-row good"><b>Often useful nearby:</b> '+c.good.join(", ")+'</div>':'')+(c.avoid?.length?'<div class="compat-row avoid"><b>Often better separated:</b> '+c.avoid.join(", ")+'</div>':'')+(good.length?'<div class="compat-row good">✓ Nearby compatible: '+good.map(x=>x.name).join(", ")+'</div>':'')+(bad.length?'<div class="compat-row avoid">⚠ Nearby conflict: '+bad.map(x=>x.name).join(", ")+'</div>':'')+'<div class="compat-row neutral">Companion guidance is secondary to correct light, spacing, soil, airflow and crop rotation.</div></div>';if(zone)html+='<div class="lesson"><b>Mapped sun zone:</b> '+zone.name+'. Compare with the plant’s actual light needs.</div>';html+='<div class="lesson"><b>Water reach:</b> '+(waterCovered(o)?"Within an approximate mapped water-source radius.":"No mapped water source currently reaches this plant.")+'</div>';if(o.libraryId)html+='<div class="actions"><a class="mini" href="../garden-library/#plant-'+encodeURIComponent(o.libraryId)+'" target="_blank" rel="noopener" style="text-decoration:none">Open Library Profile</a></div>'}
  if(o.type==="water")html+='<div class="lesson"><b>Water planning:</b> '+(o.reach?"Approximate reach: "+o.reach+" ft. ":"")+"Use paths and hose/drip routes to minimize traffic through beds and avoid wetting foliage unnecessarily.</div>";
  if(o.type==="structure"&&o.height)html+='<div class="lesson"><b>Shade model:</b> estimated shadow uses structure height, time, season and garden orientation. Actual site shade should still be observed.</div>';
  box.innerHTML=html;$("updateObj").onclick=()=>{o.w=Math.max(.2,+$("iw").value);o.h=Math.max(.2,+$("ih").value);o.rot=+$("irot").value||0;render();inspect(o)};$("deleteObj").onclick=()=>{garden.objects=garden.objects.filter(x=>x.id!==o.id);selected=null;render();inspect(null)}
 }
 function renderAlerts(){const a=[];const plants=garden.objects.filter(o=>o.type==="plant");plants.forEach(p=>{if(p.x<0||p.y<0||p.x+p.w>garden.w||p.y+p.h>garden.h)a.push(["bad",p.name+" extends outside the garden boundary."]);if(!waterCovered(p)&&garden.objects.some(w=>w.type==="water"&&w.reach))a.push(["warn",p.name+" sits outside mapped water-source reach."]);const z=zoneAt(p.x+p.w/2,p.y+p.h/2);if(z&&z.kind==="shade"&&/full sun/i.test(p.sun||""))a.push(["warn",p.name+" prefers full sun but is centered in a mapped Shade Zone."])});const box=$("alerts");box.innerHTML=a.length?a.slice(0,12).map(x=>'<div class="alert '+x[0]+'">'+x[1]+'</div>').join(""):'<div class="alert good">No major planning alerts detected from the current map.</div>'}
-function setSize(){garden.w=Math.max(4,+$("gardenW").value||40);garden.h=Math.max(4,+$("gardenH").value||30);garden.objects.forEach(o=>{o.x=Math.min(o.x,Math.max(0,garden.w-o.w));o.y=Math.min(o.y,Math.max(0,garden.h-o.h))});render();teach.textContent="Garden resized to "+garden.w+" × "+garden.h+" ft. One small grid square equals 1 ft."}
+function setSize(){garden.w=Math.max(4,+$("gardenW").value||40);garden.h=Math.max(4,+$("gardenH").value||30);garden.objects.forEach(o=>{o.x=Math.min(o.x,Math.max(0,garden.w-o.w));o.y=Math.min(o.y,Math.max(0,garden.h-o.h))});render();fitGarden();teach.textContent="Garden resized to "+garden.w+" × "+garden.h+" ft. One small grid square equals 1 ft."}
 $("applySize").onclick=setSize;["sunTime","season","orientation"].forEach(id=>$(id).addEventListener("input",render));
 function bindToggle(id,key){$(id).onclick=()=>{layers[key]=!layers[key];$(id).classList.toggle("on",layers[key]);render()}}bindToggle("togSpacing","spacing");bindToggle("togComp","companions");bindToggle("togWater","water");bindToggle("togShade","shade");
 $("quickComp").onclick=()=>{$("togComp").click();$("quickComp").classList.toggle("on",layers.companions)};$("quickWater").onclick=()=>{$("togWater").click();$("quickWater").classList.toggle("on",layers.water)};
-$("zoomIn").onclick=()=>{zoom=Math.min(2.2,zoom+.15);applyZoom()};$("zoomOut").onclick=()=>{zoom=Math.max(.5,zoom-.15);applyZoom()};$("centerView").onclick=()=>{zoom=1;applyZoom()};$("fitBtn").onclick=()=>{zoom=1;applyZoom()};function applyZoom(){svg.style.transform="scale("+zoom+")";svg.style.transformOrigin="center";updateZoomLabel()}function updateZoomLabel(){$("zoomLabel").textContent=Math.round(zoom*100)+"%"}
-function savePlan(){const key="phgGardenPlans";let a=[];try{a=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){};const name=prompt("Name this garden layout:","My Garden "+new Date().toLocaleDateString());if(!name)return;a.unshift({id:Date.now(),name,date:new Date().toISOString(),version:2,garden:JSON.parse(JSON.stringify(garden)),settings:{season:$("season").value,orientation:$("orientation").value,layers}});localStorage.setItem(key,JSON.stringify(a.slice(0,30)));renderSaved();teach.textContent="Saved "+name+" on this device."}
+
+function applyCamera(point){
+ const margin=52, visibleW=Math.max(80,viewport.clientWidth-margin),visibleH=Math.max(80,viewport.clientHeight-margin);
+ const base=Math.min(visibleW/garden.w,visibleH/garden.h);
+ const pixelsPerFoot=base*zoom;
+ svg.style.width=(garden.w*pixelsPerFoot)+"px";
+ svg.style.height=(garden.h*pixelsPerFoot)+"px";
+ svg.style.setProperty("--handle-radius",Math.max(.14,6/pixelsPerFoot)+"px");
+ const sheet=svg.getBoundingClientRect(), box=viewport.getBoundingClientRect();
+ viewport.scrollLeft+=sheet.left-box.left+point.x*pixelsPerFoot-viewport.clientWidth/2;
+ viewport.scrollTop+=sheet.top-box.top+point.y*pixelsPerFoot-viewport.clientHeight/2;
+ updateZoomLabel();
+}
+function updateZoomLabel(){$("zoomLabel").textContent=Math.round(zoom*100)+"%"}
+function fitGarden(){zoom=1;applyCamera({x:garden.w/2,y:garden.h/2})}
+function changeZoom(factor){
+ const point=viewCenter();
+ zoom=Math.max(.4,Math.min(32,zoom*factor));
+ applyCamera(point);
+}
+$("zoomIn").onclick=()=>changeZoom(1.3);
+$("zoomOut").onclick=()=>changeZoom(1/1.3);
+$("centerView").onclick=()=>applyCamera({x:garden.w/2,y:garden.h/2});
+$("fitBtn").onclick=fitGarden;
+viewport.addEventListener("wheel",event=>{
+ if(event.ctrlKey||event.metaKey){event.preventDefault();changeZoom(event.deltaY<0?1.18:1/1.18)}
+ else if(event.shiftKey&&event.deltaY){event.preventDefault();viewport.scrollLeft+=event.deltaY}
+},{passive:false});
+new ResizeObserver(()=>applyCamera(viewCenter())).observe(viewport);
+function updatePhoto(){
+ const image=$("mapPanorama"), button=$("photoToggle");
+ image.style.display=photoOn?"":"none";
+ if(photoOn&&!image.hasAttribute("href"))image.setAttribute("href","/home-garden/home_garden_panorama_6k.webp");
+ button.classList.toggle("on",photoOn);
+ button.setAttribute("aria-pressed",String(photoOn));
+}
+$("photoToggle").onclick=()=>{photoOn=!photoOn;updatePhoto()};
+$("labelsToggle").onclick=()=>{
+ labelsOn=!labelsOn;
+ $("labelsToggle").setAttribute("aria-pressed",String(labelsOn));
+ $("labelsToggle").classList.toggle("on",labelsOn);
+ render();
+};
+function planSettings(){
+ return {season:$("season").value,orientation:$("orientation").value,layers,landscape:photoOn};
+}
+function savePlan(){const key="phgGardenPlans";let a=[];try{a=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){};const name=prompt("Name this garden layout:","My Garden "+new Date().toLocaleDateString());if(!name)return;a.unshift({id:Date.now(),name,date:new Date().toISOString(),version:2,garden:JSON.parse(JSON.stringify(garden)),settings:planSettings()});localStorage.setItem(key,JSON.stringify(a.slice(0,30)));renderSaved();teach.textContent="Saved "+name+" on this device."}
 function safePlanName(s){const n=document.createElement("span");n.textContent=String(s??"");return n.innerHTML;}
-function renderSaved(){let a=[];try{a=JSON.parse(localStorage.getItem("phgGardenPlans")||"[]")}catch(e){};$("savedList").innerHTML=a.length?"":"<div class='meta'>No saved layouts yet.</div>";a.forEach(s=>{const d=document.createElement("div");d.className="saved-item";d.innerHTML="<span><b>"+safePlanName(s.name)+"</b><br><small>"+new Date(s.date).toLocaleDateString()+" · "+(s.version===2?"Gen 2":"Legacy")+"</small></span><button>Open</button>";d.querySelector("button").onclick=()=>{garden=s.garden;$("gardenW").value=garden.w;$("gardenH").value=garden.h;if(s.settings){$("season").value=s.settings.season||"summer";$("orientation").value=s.settings.orientation||"0";layers={...layers,...s.settings.layers}}idn=1+Math.max(0,...garden.objects.map(o=>parseInt((o.id||"o0").replace(/\D/g,""))||0));render();teach.textContent="Opened "+s.name};$("savedList").appendChild(d)})}
-$("savePlan").onclick=savePlan;$("loadPlan").onclick=()=>{$("inspector").classList.add("open");renderSaved()};$("newPlan").onclick=()=>{if(confirm("Start a new plan? Unsaved changes will be lost.")){garden={w:40,h:30,objects:[]};selected=null;$("gardenW").value=40;$("gardenH").value=30;render();inspect(null)}};$("exportPlan").onclick=()=>{const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),garden,settings:{season:$("season").value,orientation:$("orientation").value,layers}},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Perennial-Garden-Plan-Gen2.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+function renderSaved(){let a=[];try{a=JSON.parse(localStorage.getItem("phgGardenPlans")||"[]")}catch(e){};$("savedList").innerHTML=a.length?"":"<div class='meta'>No saved layouts yet.</div>";a.forEach(s=>{const d=document.createElement("div");d.className="saved-item";d.innerHTML="<span><b>"+safePlanName(s.name)+"</b><br><small>"+new Date(s.date).toLocaleDateString()+" · "+(s.version===2?"Gen 2":"Legacy")+"</small></span><button>Open</button>";d.querySelector("button").onclick=()=>{garden=s.garden;selected=null;$("gardenW").value=garden.w;$("gardenH").value=garden.h;if(s.settings){$("season").value=s.settings.season||"summer";$("orientation").value=s.settings.orientation||"0";layers={...layers,...s.settings.layers}}
+ photoOn=s.settings?.landscape!==false;
+ updatePhoto();
+ for(const [id,layer] of Object.entries({togSpacing:"spacing",togComp:"companions",quickComp:"companions",togWater:"water",quickWater:"water",togShade:"shade"}))$(id).classList.toggle("on",layers[layer]);
+ idn=1+Math.max(0,...garden.objects.map(o=>parseInt((o.id||"o0").replace(/\D/g,""))||0));render();fitGarden();inspect(null);teach.textContent="Opened "+s.name};$("savedList").appendChild(d)})}
+$("savePlan").onclick=savePlan;$("loadPlan").onclick=()=>{showPanel("inspector",true);renderSaved()};$("newPlan").onclick=()=>{if(confirm("Start a new plan? Unsaved changes will be lost.")){garden={w:40,h:30,objects:[]};selected=null;$("gardenW").value=40;$("gardenH").value=30;render();fitGarden();inspect(null)}};$("exportPlan").onclick=()=>{const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),garden,settings:planSettings()},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Perennial-Garden-Plan-Gen2.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 const help=$("helpModal");$("helpBtn").onclick=()=>help.classList.add("show");$("closeHelp").onclick=()=>help.classList.remove("show");help.onclick=e=>{if(e.target===help)help.classList.remove("show")};
-function closeMobilePanels(){if(innerWidth<721){$("libraryPanel").classList.remove("open");$("inspector").classList.remove("open")}}$("openLibrary").onclick=()=>$("libraryPanel").classList.toggle("open");$("openInspector").onclick=()=>$("inspector").classList.toggle("open");
-renderTabs();renderSaved();render();loadCatalog();
+
+const workspace=document.querySelector(".workspace");
+const panelSettings={
+ libraryPanel:{button:"openLibrary",closed:"library-closed",overlay:matchMedia("(max-width:720px)")},
+ inspector:{button:"openInspector",closed:"coach-closed",overlay:matchMedia("(max-width:980px)")}
+};
+function panelVisible(id){
+ const panel=panelSettings[id];
+ return panel.overlay.matches?$(id).classList.contains("open"):!workspace.classList.contains(panel.closed);
+}
+function showPanel(id,visible){
+ const panel=panelSettings[id];
+ if(panel.overlay.matches)$(id).classList.toggle("open",visible);
+ else workspace.classList.toggle(panel.closed,!visible);
+ $(panel.button).setAttribute("aria-expanded",String(visible));
+}
+for(const [id,panel] of Object.entries(panelSettings)){
+ const sync=()=>$(panel.button).setAttribute("aria-expanded",String(panelVisible(id)));
+ $(panel.button).onclick=()=>showPanel(id,!panelVisible(id));
+ panel.overlay.addEventListener("change",sync);
+ sync();
+}
+function closeMobilePanels(){
+ if(panelSettings.libraryPanel.overlay.matches)showPanel("libraryPanel",false);
+}
+renderTabs();renderSaved();render();updatePhoto();fitGarden();loadCatalog();loadArtwork();
 </script>
 <script src="/app-assets/install.js?v=6f6457c2e17d"></script><footer class="footer phg-footer"><div class="phg-footer-main"><div class="phg-footer-brand"><a aria-label="Perennial home" href="/"><img alt="Perennial Home &amp; Gardens" src="/app-assets/header-logo.webp"/></a><p>Plan it. Grow it. Live it.</p></div><nav aria-label="Footer navigation" class="phg-footer-nav"><a href="/#tools">Garden Apps</a><a href="/tools/garden-library/">Garden Library</a><a href="/#services">Services</a><a href="/#courses">Courses</a><a href="/#shop">Garden Structures</a><a href="/#free-resources">Resources</a><a href="/#products">Perennial Collection</a><a href="/articles/">Articles</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/help/">Help &amp; Tutorials</a></nav></div><div class="phg-footer-bottom"><nav aria-label="Legal and installation" class="footerLegal"><a href="/legal/privacy.html">Privacy Policy</a><a href="/legal/terms.html">Terms of Use</a><a href="/legal/affiliate.html">Affiliate Disclosure</a><a href="/legal/cookies.html">Cookie Notice</a><a href="/legal/accessibility.html">Accessibility</a></nav><nav aria-label="Shops and social" class="phg-socials"><a aria-label="Pinterest" href="https://pin.it/5lgbMVS4S" rel="noopener" target="_blank" title="Pinterest"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"></path></svg></a><a aria-label="Etsy" href="https://perennialhomegardens.etsy.com" rel="noopener" target="_blank" title="Etsy"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8.559 2.445c0-.325.033-.52.59-.52h7.465c1.3 0 2.02 1.11 2.54 3.193l.42 1.666h1.27c.23-4.728.43-6.784.43-6.784s-3.196.36-5.09.36H6.635L1.521.196v1.37l1.725.326c1.21.24 1.5.496 1.6 1.606 0 0 .11 3.27.11 8.64 0 5.385-.09 8.61-.09 8.61 0 .973-.39 1.333-1.59 1.573l-1.722.33V24l5.13-.165h8.55c1.935 0 6.39.165 6.39.165.105-1.17.75-6.48.855-7.064h-1.2l-1.284 2.91c-1.005 2.28-2.476 2.445-4.11 2.445h-4.906c-1.63 0-2.415-.64-2.415-2.05V12.8s3.62 0 4.79.096c.912.064 1.463.325 1.76 1.598l.39 1.695h1.41l-.09-4.278.192-4.305h-1.391l-.45 1.89c-.283 1.244-.48 1.47-1.754 1.6-1.666.17-4.815.14-4.815.14V2.45h-.05z"></path></svg></a><a aria-label="Redbubble" href="https://www.redbubble.com/people/perennialhandg/shop" rel="noopener" target="_blank" title="Redbubble"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.633 16.324h-3.199a.321.321 0 0 1-.32-.322V7.974a.32.32 0 0 1 .32-.32H16.4c2.226 0 2.693 1.31 2.693 2.408 0 .636-.169 1.14-.504 1.511.816.337 1.256 1.096 1.256 2.194 0 1.601-1.201 2.557-3.212 2.557m-4.644 0H5.345a.32.32 0 0 1-.32-.322V7.974a.32.32 0 0 1 .32-.32h3.103c1.939 0 3.096 1.043 3.096 2.791 0 1.163-.585 2.077-1.527 2.448l2.21 2.897a.322.322 0 0 1-.24.533M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c6.628 0 12-5.373 12-12S18.63 0 12.001 0"></path></svg></a></nav></div><p class="phg-footer-copy">© 2026 Perennial Home &amp; Gardens LLC. Product links currently go directly to vendors. Reserved partner spaces are not active advertisements.</p></footer><script id="phg-qa-number-validation">document.addEventListener('click',e=>{const id=e.target.closest('button')?.id;const fields={addItem:['iQty','iMin','iValue'],addShopping:['sQty','sPrice'],addPurchase:['pQty','pCost'],saveBudget:['bTotal','bPlants','bSoil','bTools','bOther'],addHarvest:['hWeight','hCount','hDays'],addSeed:['seedYear','seedDTM','seedSpacing'],addTray:['trayGermDays'],addSucc:['succRounds'],applySize:['gardenW','gardenH']}[id];if(!fields)return;for(const name of fields){const f=document.getElementById(name);if(f&&!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return}}},true);</script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
 </html>
