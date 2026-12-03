@@ -5,7 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Plant, Pest &amp; Disease Identifier | Perennial Home &amp; Gardens</title>
-<meta content="Use multi-photo capture, image-quality checks, visual cue screening, guided symptoms, trusted references, saved reports, and secure-AI readiness to investigate plant, pest and disease problems." name="description"/>
+<meta name="description" content="Identify garden plants and check symptoms, pests and growing conditions with Perennial Home &amp; Gardens.">
+<meta name="phg-plant-scan" content="">
+<link rel="stylesheet" href="/app-assets/plant-identifier.css?v=20261203">
 <style>
 :root{--green:#24472b;--green2:#35613c;--paper:#fffdf8;--line:#ddd2c3;--soft:#edf3e8;--warn:#fff3d8;--danger:#91463d;--blue:#e8f0f3}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#f4efe7,#fbf8f1);color:#302b26;font-family:Georgia,serif}
@@ -60,38 +62,65 @@ footer{background:#1f3824;color:#dce8d8;padding:25px 15px;text-align:center;font
 <a href="/#about">About</a>
 <a href="/#contact">Contact</a></div>
 <a href="/help/">Help &amp; Tutorials</a></div></div></div><a class="phg-my-garden-universal" href="/tools/my-garden/">My Garden →</a><script>if(window.top!==window.self)document.querySelector(".b21StickyBrand")?.remove();</script>
-<div class="topnote">Perennial Home &amp; Gardens • Advanced Garden Identifier</div>
-<section class="hero">
-<div class="eyebrow">Build 6 • Identifier Upgrade</div>
+<section class="identifier-intro">
 <h1>Plant, Pest &amp; Disease Identifier</h1>
-<p>Use multiple photos, automatic image-quality checks, visual color-cue screening, plant context, symptoms, and environmental conditions to narrow likely problems and build a better garden-health record.</p>
-<div class="badges"><span class="badge">4-Photo Capture</span><span class="badge">Image Quality Check</span><span class="badge">Visual Cue Analysis</span><span class="badge">Guided Symptom Screening</span><span class="badge">Garden Journal Connected</span><span class="badge">Guided screening + experimental leaf photo comparison</span></div>
+<p>Find a plant’s name or check what might be causing damage.</p>
 </section>
-<main class="shell"><a class="phg-context-help" href="/help/#plant-identifier">Need a hand? Open this tool’s step-by-step guide →</a>
+<main class="shell">
 <section class="app">
-<div class="apphead"><h2>Garden Identifier</h2><p>Start with what you are trying to identify, then give the tool both visual and garden-context evidence.</p><div class="modebar"><button class="mode active" data-mode="disease">DISEASE / DAMAGE</button><button class="mode" data-mode="pest">PEST</button><button class="mode" data-mode="plant">PLANT</button></div></div>
+<div class="identifier-start">
+<div class="modebar" role="group" aria-label="What do you want to identify?">
+<button class="mode active" type="button" data-mode="plant" aria-pressed="true">Identify a Plant</button>
+<button class="mode" type="button" data-mode="disease" aria-pressed="false">Check Plant Health</button>
+<button class="mode" type="button" data-mode="pest" aria-pressed="false">Identify a Pest</button>
+</div>
+<h2 id="identifierPhotoTitle">Show the whole plant</h2>
+<p id="identifierHint"></p>
+<div class="identifier-actions">
+<button class="btn" id="identifierTake" type="button">Take Photo</button>
+<button class="btn secondary" id="identifierChoose" type="button">Upload Photo</button>
+<input id="identifierCamera" type="file" accept="image/*" capture="environment" aria-label="Take a plant photo">
+<input id="identifierUpload" type="file" accept="image/*" aria-label="Upload a plant photo">
+</div>
+<div class="identifier-scan-row">
+<button class="btn" id="identifierScan" type="button" hidden>Identify from photo</button>
+<span id="identifierStatus" role="status"></span>
+</div>
+<div class="identifier-comparison" id="identifierMatches" aria-live="polite" hidden></div>
+<p class="identifier-note" id="identifierAttribution" hidden>Photo identification by <a href="https://my.plantnet.org/">Pl@ntNet</a>. Scanning sends the photo to Pl@ntNet.</p>
+<p class="identifier-note" id="identifierExternal" hidden><a href="https://identify.plantnet.org/">Identify a photo on Pl@ntNet</a></p>
+<p class="identifier-note" id="identifierManual"><a href="/tools/garden-library/">Look up a plant in the Garden Library</a></p>
+</div>
 <div class="body">
+<details class="identifier-details identifier-controls" id="identifierExtra">
+<summary>Photo preview and optional angles</summary>
+<p>Add photos of the same plant. For iPhone photos in HEIC format, use a JPEG copy.</p>
+<div class="photoGrid" id="photoGrid"></div>
+<div class="quality" id="qualityList" aria-live="polite"></div>
+<div id="visualCueBox" hidden><div class="visualCues" id="visualCues"></div></div>
+</details>
+<div id="identifierGuide" hidden>
 <div class="grid">
 <section class="panel">
-<h3>1. Upload plant photos</h3><p>Choose Upload under Whole Plant, Close-up or another view to add a photo. JPG, PNG and WebP photos up to 15 MB are supported. Photos stay in this tab until refresh or Clear; saved reports keep observations, not the photo files.</p>
-<div class="photoGrid" id="photoGrid"></div>
-<div class="quality" id="qualityList"></div>
-<div id="visualCueBox" style="display:none"><div class="field"><label>Photo-based visual cue estimate</label><div class="visualCues" id="visualCues"></div></div><div class="note notice">Color cues are image-processing estimates, not diagnoses. Lighting, soil, mulch, flowers and background objects can affect them. Confirm any suggested symptom before using it.</div></div>
-<div class="field"><label>Plant name, if known</label><input id="plantName" list="plantList" placeholder="Tomato, rose, Achillea millefolium…"/><datalist id="plantList"></datalist></div>
-<div class="field"><label>Where is the issue?</label><div class="chips" id="areas"></div></div>
+<h3>Where do you see the damage?</h3>
+<div class="field"><label for="plantName">Plant name</label><input id="plantName" list="plantList" placeholder="Tomato, apple, rose…"><datalist id="plantList"></datalist></div>
+<div class="field"><div class="chips" id="areas" role="group" aria-label="Affected part"></div></div>
+<div class="field"><label>Visible symptoms</label><div class="chips" id="symptoms" role="group" aria-label="Visible symptoms"></div></div>
 </section>
 <section class="panel">
-<h3>2. Add Garden Evidence</h3><p>Photo evidence becomes more useful when combined with what happened before and around the plant.</p>
-<div class="field"><label>Visible symptoms</label><div class="chips" id="symptoms"></div></div>
-<div class="field"><label>Recent conditions</label><div class="chips" id="conditions"></div></div>
-<div class="field"><label>Severity</label><select id="severity"><option>Mild — small area</option><option>Moderate — spreading</option><option>Severe — large portion of plant</option><option>Urgent — rapid collapse / major damage</option></select></div>
-<div class="field"><label>How quickly did it appear?</label><select id="speed"><option>Unknown</option><option>Sudden — hours to 1 day</option><option>Fast — 2 to 4 days</option><option>Gradual — about a week</option><option>Slow — weeks or longer</option></select></div>
-<div class="field"><label>Notes</label><textarea id="notes" placeholder="Recent transplant, storm, fertilizer, spray, irrigation change, heat wave, frost, nearby plants affected…"></textarea></div>
-<div class="actions"><button class="btn" id="identify">Analyze Evidence</button><button class="btn secondary" id="clear">Clear</button></div>
-<details class="aiBox" id="phgVisionPanel"><summary>Experimental leaf photo comparison · limited accuracy</summary><h4>Compare a leaf photo</h4><p><strong>Field-photo check: the first suggestion matched 20 of 46 labeled images. Even high model scores can be wrong. This feature is for exploratory comparison, not diagnosis.</strong></p><p>Experimental comparison for 9 supported crops. Choose a crop you already know and a clear single leaf. The model loads only when clicked; photos stay on this device. Use guided screening for other plants.</p><label for="phgVisionCrop">Known crop</label><select id="phgVisionCrop"><option value="">Choose a supported crop</option><option value="Apple">Apple</option><option value="Cherry_(including_sour)">Cherry</option><option value="Corn_(maize)">Corn</option><option value="Grape">Grape</option><option value="Peach">Peach</option><option value="Pepper_bell">Bell pepper</option><option value="Potato">Potato</option><option value="Strawberry">Strawberry</option><option value="Tomato">Tomato</option></select><label for="phgVisionView">Photo to compare</label><select id="phgVisionView"><option value="close">Close-up</option><option value="under">Leaf underside</option><option value="whole">Whole plant</option><option value="context">Stem / fruit / context</option></select><p>For comparison, the selected image should show one leaf filling most of the frame. Whole-plant, fruit, insect and unrelated photos can give misleading results.</p><div class="actions"><button class="btn" id="phgVisionRun" type="button">Compare leaf photo (experimental)</button><button class="btn secondary" id="tryAI" type="button">About photo comparison</button></div><p id="phgVisionStatus" role="status">Select a crop and upload a leaf photo to start.</p><div aria-live="polite" id="phgVisionResult"></div><div class="statusLine"><span class="dot" id="aiDot"></span><span id="aiStatus">On-device model · experimental</span></div><p><a href="/qa/leaf-model-validation.html">Model scope &amp; field-photo test results</a></p></details>
+<details class="identifier-details">
+<summary>Add recent conditions or notes</summary>
+<div class="field"><label>Recent conditions</label><div class="chips" id="conditions" role="group" aria-label="Recent conditions"></div></div>
+<div class="field"><label for="severity">Severity</label><select id="severity"><option>Mild — small area</option><option>Moderate — spreading</option><option>Severe — large portion of plant</option><option>Urgent — rapid collapse / major damage</option></select></div>
+<div class="field"><label for="speed">How quickly did it appear?</label><select id="speed"><option>Unknown</option><option>Sudden — hours to 1 day</option><option>Fast — 2 to 4 days</option><option>Gradual — about a week</option><option>Slow — weeks or longer</option></select></div>
+<div class="field"><label for="notes">Notes</label><textarea id="notes" placeholder="Storm, frost, recent transplant or watering changes…"></textarea></div>
+</details>
+<div class="actions"><button class="btn" id="identify" type="button">Check Symptoms</button><button class="btn secondary" id="clear" type="button">Start Over</button></div>
+
 </section>
 </div>
-<section class="results" id="results"><h3 id="resultTitle">Likely Screening Matches</h3><div class="resultMeta" id="resultMeta"></div><div class="cards" id="cards"></div>
+</div>
+<section class="results" id="results"><h3 id="resultTitle">What to check next</h3><div class="resultMeta" id="resultMeta"></div><div class="cards" id="cards"></div>
 <div class="notice"><b>Important:</b> This is a garden-health screening tool, not a laboratory diagnosis. Similar symptoms can have different causes. Confirm serious, spreading, edible-crop, tree, or high-value-plant problems with Extension or a plant diagnostic lab before treatment.</div>
 <div class="actions"><button class="btn" id="saveReport">Save to My Garden</button><button class="btn secondary" id="printReport">Print Report</button></div>
 <div class="report" id="report"><h4>Garden Health Report</h4><div id="reportBody"></div></div>
@@ -146,13 +175,15 @@ const SYM=["white coating","yellow patches","gray underside","brown spots","ring
 const CONDITIONS=["humid","wet leaves","splashing","cool","warm","hot","dry","shade","full sun","crowded","soggy soil","poor drainage","overwatering","poor soil","heavy rain","alkaline soil","recent transplant","heat","frost","cold","dry soil","wind","protected","new growth","mulch"];
 SYM.push(...[...new Set(DATA.flatMap(x=>x.sym))].filter(x=>!SYM.includes(x)));
 CONDITIONS.push(...[...new Set(DATA.flatMap(x=>x.cond))].filter(x=>!CONDITIONS.includes(x)));
-let mode="disease",photos={},state={areas:new Set(),sym:new Set(),cond:new Set()},lastMatches=[];
+let mode="plant",photos={},state={areas:new Set(),sym:new Set(),cond:new Set()},lastMatches=[];
 const $=id=>document.getElementById(id);
 
 function phgPhotoKeyboard(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('label[for^="photo-"]')){e.preventDefault();document.getElementById(e.target.htmlFor)?.click();}}
 document.addEventListener('keydown',phgPhotoKeyboard);
 function buildPhotos(){const box=$("photoGrid");PHOTO_TYPES.forEach(p=>{const d=document.createElement("div");d.className="photoSlot";d.id="slot-"+p.id;d.innerHTML='<button class="remove" data-remove-photo="'+p.id+'">×</button><input id="photo-'+p.id+'" type="file" accept="image/*" ><label role="button" tabindex="0" for="photo-'+p.id+'">Upload · '+p.title+'</label><img id="img-'+p.id+'" alt="'+p.title+' preview"><small>'+p.hint+'</small>';box.appendChild(d);$("photo-"+p.id).onchange=e=>readPhoto(p.id,e.target.files?.[0]);});document.querySelectorAll("[data-remove-photo]").forEach(b=>b.onclick=()=>removePhoto(b.dataset.removePhoto))}
 const photoRequests={};
+const photoMinimumEdge=3.5;
+let libraryProfiles=[];
 function photoMessage(id,text){let m=document.getElementById('photo-status-'+id);if(!m){m=document.createElement('small');m.id='photo-status-'+id;m.setAttribute('role','status');$('slot-'+id).append(m)}m.textContent=text;}
 async function readPhoto(id,file){
  if(!file)return;const token=Symbol();photoRequests[id]=token;
@@ -169,13 +200,13 @@ async function readPhoto(id,file){
 }
 function removePhoto(id){photoRequests[id]=Symbol();delete photos[id];$('slot-'+id).classList.remove('has');$('img-'+id).removeAttribute('src');$('photo-'+id).value='';photoMessage(id,'Photo removed.');renderPhotoAnalysis();}
 async function analyzeImage(src,file){const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=src});if(img.width*img.height>50000000)throw Error('dimensions');const canvas=document.createElement('canvas'),max=220,scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const c=canvas.getContext('2d',{willReadFrequently:true});c.drawImage(img,0,0,canvas.width,canvas.height);const data=c.getImageData(0,0,canvas.width,canvas.height).data;let n=0,sum=0,sum2=0,green=0,yellow=0,brown=0,white=0,dark=0,edge=0,prev=null;for(let i=0;i<data.length;i+=4){const r=data[i],g=data[i+1],b=data[i+2],br=(r+g+b)/3;n++;sum+=br;sum2+=br*br;if(g>r*1.08&&g>b*1.08&&g>55)green++;if(r>115&&g>90&&g<r*1.08&&b<95)yellow++;if(r>70&&r>g*1.15&&g>b*1.05&&b<100)brown++;if(r>205&&g>205&&b>205)white++;if(br<55)dark++;if(prev!==null)edge+=Math.abs(br-prev);prev=br}const avg=sum/n,std=Math.sqrt(Math.max(0,sum2/n-avg*avg)),edgeAvg=edge/Math.max(1,n-1);return{w:img.width,h:img.height,size:file.size,brightness:avg,contrast:std,edge:edgeAvg,green:green/n,yellow:yellow/n,brown:brown/n,white:white/n,dark:dark/n};}
-function renderPhotoAnalysis(){const arr=Object.values(photos).filter(x=>x.analysis);const q=$("qualityList");q.innerHTML="";if(!arr.length){$("visualCueBox").style.display="none";document.querySelectorAll("#symptoms .suggested").forEach(b=>b.classList.remove("suggested"));return}arr.forEach((p,i)=>{const a=p.analysis,issues=[];if(Math.min(a.w,a.h)<700)issues.push("low resolution");if(a.brightness<45)issues.push("very dark");if(a.brightness>220)issues.push("overexposed");if(a.contrast<22)issues.push("low contrast");if(a.edge<9)issues.push("possibly blurry");const d=document.createElement("div");d.className="qualityItem"+(issues.length>1?" bad":issues.length?" warn":"");d.innerHTML='<b>'+(PHOTO_TYPES.find(x=>x.id===p.type)?.title||'Photo')+':</b> '+a.w+'×'+a.h+' · '+(issues.length?issues.join(", "):"image quality looks usable");q.appendChild(d)});
+function renderPhotoAnalysis(){const arr=Object.values(photos).filter(x=>x.analysis);const q=$("qualityList");q.innerHTML="";if(!arr.length){$("visualCueBox").style.display="none";document.querySelectorAll("#symptoms .suggested").forEach(b=>b.classList.remove("suggested"));return}arr.forEach((p,i)=>{const a=p.analysis,issues=[];if(Math.min(a.w,a.h)<700)issues.push("low resolution");if(a.brightness<45)issues.push("very dark");if(a.brightness>220)issues.push("overexposed");if(a.contrast<22)issues.push("low contrast");if(a.edge<photoMinimumEdge)issues.push("possibly blurry");const d=document.createElement("div");d.className="qualityItem"+(issues.length>1?" bad":issues.length?" warn":"");d.innerHTML='<b>'+(PHOTO_TYPES.find(x=>x.id===p.type)?.title||'Photo')+':</b> '+a.w+'×'+a.h+' · '+(issues.length?issues.join(", "):"image quality looks usable");q.appendChild(d)});
  const agg=arr.reduce((o,p)=>{["green","yellow","brown","white","dark"].forEach(k=>o[k]+=p.analysis[k]);return o},{green:0,yellow:0,brown:0,white:0,dark:0});Object.keys(agg).forEach(k=>agg[k]/=arr.length);
  $("visualCueBox").style.display="block";$("visualCues").innerHTML=[["Green",agg.green],["Yellow",agg.yellow],["Brown",agg.brown],["White",agg.white]].map(([n,v])=>'<div class="cue"><strong>'+Math.round(v*100)+'%</strong><span>'+n+' pixels</span></div>').join("");
  document.querySelectorAll("#symptoms .chip").forEach(b=>b.classList.remove("suggested"));
  const suggest=[];if(agg.yellow>.16)suggest.push("yellowing");if(agg.brown>.10)suggest.push("brown spots");if(agg.white>.20)suggest.push("white coating");suggest.forEach(s=>{const b=[...document.querySelectorAll("#symptoms .chip")].find(x=>x.dataset.value===s);if(b)b.classList.add("suggested")});
 }
-function makeChips(id,arr,set){const box=$(id);box.innerHTML="";arr.forEach(v=>{const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.value=v;b.textContent=v;b.onclick=()=>{set.has(v)?set.delete(v):set.add(v);b.classList.toggle("on",set.has(v))};box.appendChild(b)})}
+function makeChips(id,arr,set){const box=$(id);box.innerHTML="";arr.forEach(v=>{const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.value=v;b.textContent=v;b.setAttribute("aria-pressed","false");b.onclick=()=>{set.has(v)?set.delete(v):set.add(v);b.classList.toggle("on",set.has(v));b.setAttribute("aria-pressed",String(set.has(v)))};box.appendChild(b)})}
 makeChips("areas",AREAS,state.areas);makeChips("symptoms",SYM,state.sym);makeChips("conditions",CONDITIONS,state.cond);buildPhotos();
 
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".mode").forEach(x=>x.classList.toggle("active",x===b));$("resultTitle").textContent=mode==="pest"?"Likely Pest Matches":mode==="plant"?"Plant Identification Path":"Likely Disease / Damage Matches"});
@@ -190,14 +221,9 @@ function identify(){
  $("resultMeta").textContent=(ranked.length?ranked.length:"No")+" screening match"+(ranked.length===1?"":"es")+" using selected observations"+(Object.keys(photos).length?" plus photo-quality/visual-cue review.":".");$("results").classList.add("show");reportLines(ranked.slice(0,3));$("results").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("identify").onclick=identify;$("clear").onclick=()=>location.reload();$("printReport").onclick=()=>{$("report").classList.add("show");window.print()};
-$("saveReport").onclick=()=>{identify();const key="phgGardenHealthReports";let a=[];try{a=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){};if(!Array.isArray(a))a=[];a.unshift({date:new Date().toISOString(),mode,plant:$("plantName").value,photoCount:Object.keys(photos).length,photoTypes:Object.keys(photos),areas:[...state.areas],symptoms:[...state.sym],conditions:[...state.cond],severity:$("severity").value,speed:$("speed").value,notes:$("notes").value,matches:lastMatches.slice(0,3).map(x=>x.name),screeningVersion:"build7-local-vision",photoModelResult:window.PHGLeafVision?.savedResult()||null});try{localStorage.setItem(key,JSON.stringify(a.slice(0,75)))}catch{$("resultMeta").textContent="This browser could not save the report. Print it or free browser storage and try again.";return}$("report").classList.add("show");$("saveReport").textContent="Saved to My Garden ✓"};
+$("saveReport").onclick=()=>{identify();const key="phgGardenHealthReports";let a=[];try{a=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){};if(!Array.isArray(a))a=[];a.unshift({date:new Date().toISOString(),mode,plant:$("plantName").value,photoCount:Object.keys(photos).length,photoTypes:Object.keys(photos),areas:[...state.areas],symptoms:[...state.sym],conditions:[...state.cond],severity:$("severity").value,speed:$("speed").value,notes:$("notes").value,matches:lastMatches.slice(0,3).map(x=>x.name),screeningVersion:"crop-aware-20261203"});try{localStorage.setItem(key,JSON.stringify(a.slice(0,75)))}catch{$("resultMeta").textContent="This browser could not save the report. Print it or free browser storage and try again.";return}$("report").classList.add("show");$("saveReport").textContent="Saved to My Garden ✓"};
 
-$("tryAI").textContent="About photo comparison";
-$("tryAI").textContent="About photo comparison";
-$("tryAI").textContent="About photo comparison";
-$("tryAI").onclick=()=>{$("aiStatus").textContent="Leaf comparison runs on this device for supported crops. It is experimental, is not general species identification, and can be wrong. No account or photo upload to a server is needed.";$("aiDot").classList.remove("ready");};
-
-fetch("../garden-library/plant_profiles.json").then(r=>r.json()).then(d=>{const list=$("plantList");d.slice(0,2703).forEach(p=>{const o=document.createElement("option");o.value=p.displayName&&p.displayName!==p.scientificName?p.displayName+" — "+p.scientificName:p.scientificName;list.appendChild(o)})}).catch(()=>{});
+fetch("../garden-library/plant_profiles.json").then(r=>r.json()).then(d=>{const list=$("plantList");libraryProfiles=d;d.slice(0,2703).forEach(p=>{const o=document.createElement("option");o.value=p.displayName&&p.displayName!==p.scientificName?p.displayName+" — "+p.scientificName:p.scientificName;list.appendChild(o)})}).catch(()=>{});
 </script>
-<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script id="phgVisionBridge">window.PHGIdentifier=Object.freeze({photos:()=>photos,readPhoto});</script><script src="/app-assets/leaf-vision.js?v=20261022-complete"></script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
+<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script src="/app-assets/plant-health-guide.js?v=20261203"></script><script src="/app-assets/plant-identifier.js?v=20261203"></script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
 </html>
