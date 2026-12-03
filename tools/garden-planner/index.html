@@ -204,6 +204,28 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 .library-tabs .tab:nth-child(4n+3):not(.active){background:var(--clay)}
 .library-tabs .tab:nth-child(4n):not(.active){background:var(--sky)}
 @media(max-width:720px){#coachVideo{top:8px;right:5px;width:calc(100% - 10px);max-height:calc(100% - 16px)}.coach-guide>details>summary{min-height:34px}.map-tools .toggle{min-height:40px}}
+#app{grid-template-rows:auto auto minmax(0,1fr) auto;height:max(620px,calc(100dvh - var(--map-brand-height,0px)))}
+.map-footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:30px;padding:0 10px;background:#28382c;color:#f5f0e7;font-size:10px}
+.map-footer p{grid-column:2;margin:0;text-align:center}
+.map-footer nav{grid-column:3;justify-self:end;display:flex;align-items:center;gap:3px}
+.map-footer a{display:grid;place-items:center;width:25px;height:28px;color:inherit}
+.map-footer svg{width:13px;height:13px;fill:currentColor}
+.header-actions .pill:disabled{opacity:.55;cursor:default}
+.coach-guide .coach-video-card{display:grid;width:calc(100% - 16px);margin-top:8px;margin-bottom:8px;padding:0;overflow:hidden;border:1px solid #bccbbb;border-radius:9px;background:#f5f8f1;color:#23472b;text-align:left}
+.coach-video-card:hover,.coach-video-card:focus-visible{border-color:#345b3a}
+.coach-video-media{display:grid;place-items:center;aspect-ratio:16/9;background:#294c31;overflow:hidden}
+.coach-video-media img,.coach-video-media .coach-play-icon{grid-area:1/1}
+.coach-video-media img{width:100%;height:100%;object-fit:cover}
+.coach-video-media img[hidden]{display:none}
+.coach-play-icon{display:grid;place-items:center;width:48px;height:34px;border-radius:9px;background:#1f3824;color:white;border:1px solid #fff;font-size:15px;z-index:1}
+.coach-video-card:hover .coach-play-icon,.coach-video-card:focus-visible .coach-play-icon{background:#932620}
+.coach-video-copy{display:grid;gap:3px;padding:8px;font-size:12px;line-height:1.35}
+.coach-video-copy .meta{color:#4a6350}
+@media(max-width:720px){
+ #app{grid-template-rows:auto minmax(0,1fr) auto}
+ .map-footer{grid-template-columns:minmax(0,1fr) auto minmax(72px,1fr);padding:0 5px}
+ .map-footer a{width:24px}
+}
 </style>
 </head>
 <body data-site-slug="perennial-home-and-gardens"><style id="phg-shared-header-build3">.b21StickyBrand{position:sticky;top:0;z-index:100;background:#302015}.b20WoodBar{display:flex;align-items:center;justify-content:center;background:url("/app-assets/header-wood.webp") center/cover}.b20Logo{display:flex;align-items:center;justify-content:center;height:100%}.b20Logo img{width:auto;object-fit:contain}.b21StickyBrand .nav{display:none}.b21StickyBrand .cleanMenu span{display:block}</style><div class="b21StickyBrand phg-compact-header"><div class="b20WoodBar"><a aria-label="Go back" class="phg-back" data-phg-tooltip="Back" href="/#tools"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"></path></svg></a>
@@ -236,7 +258,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 <button class="pill" id="measureToggle" type="button" aria-pressed="false">Measure</button><button class="pill" id="cancelMeasure" type="button" hidden>Cancel measure</button>
 <button class="pill" id="labelsToggle" type="button" aria-pressed="false">Labels off</button>
 <button class="pill" id="togglePanels" aria-controls="libraryPanel inspector">Hide sidebars</button>
-<a class="pill" href="/tools/my-garden/">My Garden</a><button class="pill" id="newPlan">New</button><button class="pill primary" id="savePlan">Save</button><button class="pill" id="loadPlan">Layouts</button><button class="pill" id="exportPlan">Export</button><button class="pill" id="helpBtn">Directions</button>
+<a class="pill" href="/tools/my-garden/">My Garden</a><button class="pill" id="undoPlan" type="button" disabled>Undo</button><button class="pill" id="redoPlan" type="button" disabled>Redo</button><button class="pill" id="newPlan" type="button">Clear map</button><button class="pill primary" id="savePlan">Save</button><button class="pill" id="loadPlan">Layouts</button><button class="pill" id="exportPlan">Export</button><button class="pill" id="helpBtn">Directions</button>
 </div></details>
 </header>
 <div class="workspace">
@@ -269,10 +291,10 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 <summary>Directions</summary>
 <details><summary>Set up the grid</summary><div class="direction-copy"><p>Open Planning tools, enter the width and depth of your space in feet, and choose Set map size. The starting sheet is 352 × 120 feet. Each small square is 1 ft × 1 ft, and darker lines mark 5-foot intervals.</p></div></details>
 <details><summary>Move around and measure</summary><div class="direction-copy"><p>Drag empty graph paper or use the scrollbars. Use + and − to zoom, Center map to return to the middle, and the side arrows to make more room. Select Measure and pick two points. Use Cancel measure, select Measure again, or press Escape to leave measuring mode.</p></div></details>
-<details><summary>Add items and use Garden Coach</summary><div class="direction-copy"><p>Click or drag an image from Garden Items. Select a placed item to open Garden Coach. Width and depth set its footprint in feet. Rotation turns it. Keep proportions makes the other dimension follow when you resize an image. Use Labels to show or hide item names.</p><p>The coach includes care guides where available, a place for notes, and links to find or watch a tutorial.</p></div></details>
+<details><summary>Add items and use Garden Coach</summary><div class="direction-copy"><p>Click or drag an image from Garden Items. Select a placed item to open Garden Coach. Width and depth set its footprint in feet. Rotation turns it. Keep proportions makes the other dimension follow when you resize an image. Use Labels to show or hide item names.</p><p>The coach includes care guides and a place for notes. Open References &amp; videos and select the thumbnail to play the tutorial here.</p></div></details>
 <details><summary>Use sun, season and planning layers</summary><div class="direction-copy"><p>Choose the real direction at the top of your sketch to adjust the compass and shadow direction. Time and season tint the sheet. Estimated shadows need an item with a height. Spacing rings show plant footprints, companion links show known nearby pairings, and water coverage shows mapped reach and routes.</p></div></details>
 <details><summary>Lay out planting rows</summary><div class="direction-copy"><p>Open Planning tools and choose Add planting rows. Set row length, patch depth, and spacing in Garden Coach. The map draws the rows and marks each planting spot.</p></div></details>
-<details><summary>Save, reopen and export</summary><div class="direction-copy"><p>Your working map resumes in this browser. Use Save to keep a named snapshot and Layouts to reopen one. Export offers an editable JSON backup or a printable map that you can save as a PDF.</p></div></details>
+<details><summary>Save, reopen and export</summary><div class="direction-copy"><p>Your working map resumes in this browser. Use Save to keep a named snapshot and Layouts to reopen one. Undo and Redo step through changes in this session. Clear map starts a blank working map. Export offers an editable JSON backup or a printable map that you can save as a PDF.</p></div></details>
 </details>
 <details class="section panel-details" open>
 <summary>Garden Items</summary>
@@ -305,6 +327,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 <div class="section"><h3>Plan Alerts</h3><div class="alerts" id="alerts"></div></div>
 </aside>
 </div>
+<footer class="map-footer"><p>© 2026 Perennial Home &amp; Gardens LLC</p><nav aria-label="Perennial Home &amp; Gardens social and shop links" class="phg-socials"><a aria-label="Pinterest" href="https://pin.it/5lgbMVS4S" rel="noopener" target="_blank" title="Pinterest"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"></path></svg></a><a aria-label="Etsy" href="https://perennialhomegardens.etsy.com" rel="noopener" target="_blank" title="Etsy"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8.559 2.445c0-.325.033-.52.59-.52h7.465c1.3 0 2.02 1.11 2.54 3.193l.42 1.666h1.27c.23-4.728.43-6.784.43-6.784s-3.196.36-5.09.36H6.635L1.521.196v1.37l1.725.326c1.21.24 1.5.496 1.6 1.606 0 0 .11 3.27.11 8.64 0 5.385-.09 8.61-.09 8.61 0 .973-.39 1.333-1.59 1.573l-1.722.33V24l5.13-.165h8.55c1.935 0 6.39.165 6.39.165.105-1.17.75-6.48.855-7.064h-1.2l-1.284 2.91c-1.005 2.28-2.476 2.445-4.11 2.445h-4.906c-1.63 0-2.415-.64-2.415-2.05V12.8s3.62 0 4.79.096c.912.064 1.463.325 1.76 1.598l.39 1.695h1.41l-.09-4.278.192-4.305h-1.391l-.45 1.89c-.283 1.244-.48 1.47-1.754 1.6-1.666.17-4.815.14-4.815.14V2.45h-.05z"></path></svg></a><a aria-label="Redbubble" href="https://www.redbubble.com/people/perennialhandg/shop" rel="noopener" target="_blank" title="Redbubble"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.633 16.324h-3.199a.321.321 0 0 1-.32-.322V7.974a.32.32 0 0 1 .32-.32H16.4c2.226 0 2.693 1.31 2.693 2.408 0 .636-.169 1.14-.504 1.511.816.337 1.256 1.096 1.256 2.194 0 1.601-1.201 2.557-3.212 2.557m-4.644 0H5.345a.32.32 0 0 1-.32-.322V7.974a.32.32 0 0 1 .32-.32h3.103c1.939 0 3.096 1.043 3.096 2.791 0 1.163-.585 2.077-1.527 2.448l2.21 2.897a.322.322 0 0 1-.24.533M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c6.628 0 12-5.373 12-12S18.63 0 12.001 0"></path></svg></a></nav></footer>
 </div>
 <dialog class="map-dialog" id="layoutsDialog" aria-labelledby="layoutsTitle"><form method="dialog"><button class="close" aria-label="Close layouts">×</button></form><h2 id="layoutsTitle">Saved layouts</h2><p class="meta">Layouts are saved in this browser on this device. Use Export for a portable backup.</p><div class="saved-list" id="savedList"></div></dialog>
 <dialog class="map-dialog" id="exportDialog" aria-labelledby="exportTitle"><form method="dialog"><button class="close" aria-label="Close export">×</button></form><h2 id="exportTitle">Export garden map</h2><p class="meta">Keep an editable backup, or print the visual map.</p><div class="field"><label for="printScope">Print area</label><select id="printScope"><option value="full">Whole map</option><option value="view" selected>Area in view</option></select></div><div class="ins-actions"><button class="pill" id="downloadJson">Download JSON backup</button><button class="pill primary" id="printButton">Print / Save PDF</button></div><p class="meta">For large gardens, zoom to a section and choose Area in view to make labels and details easier to read. Choose Save as PDF in your browser’s print dialog.</p></dialog>
@@ -738,11 +761,12 @@ itemGuideData.then(data=>{
  if(data&&item&&(!$("inspectBody").contains(document.activeElement)||document.activeElement===document.body))inspect(item);
 });
 const coachVideo=$("coachVideo");
+let coachVideoTrigger=null;
 function playCoachVideo(label,id,backup){
  const frame=document.createElement("iframe");
  frame.title=label;
- frame.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0";
- frame.allow="encrypted-media; picture-in-picture; fullscreen";
+ frame.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0&autoplay=1";
+ frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";
  frame.allowFullscreen=true;
  frame.referrerPolicy="strict-origin-when-cross-origin";
  $("coachVideoTitle").textContent=label;
@@ -751,6 +775,7 @@ function playCoachVideo(label,id,backup){
  const alternate=$("coachVideoBackup");
  alternate.hidden=!backup||backup.id===id;
  alternate.onclick=alternate.hidden?null:()=>playCoachVideo(backup.title,backup.id);
+ if(coachVideo.hidden)coachVideoTrigger=document.activeElement;
  if(panelSettings.inspector.overlay.matches)showPanel("inspector",false);
  coachVideo.hidden=false;
  $("closeCoachVideo").focus({preventScroll:true});
@@ -759,6 +784,8 @@ $("closeCoachVideo").onclick=()=>{
  coachVideo.hidden=true;
  $("coachPlayer").replaceChildren();
  if(panelSettings.inspector.overlay.matches)showPanel("inspector",true);
+ coachVideoTrigger?.focus({preventScroll:true});
+ coachVideoTrigger=null;
 };
 const externalLink=(url,label)=>{
  try{
@@ -796,16 +823,23 @@ function inspect(o){
  const search="https://www.youtube.com/results?search_query="+query;
  const entry=itemGuides?.items?.[art?.artworkId];
  const fallbackTopic={bed:"beds",container:"containers",plant:"flowers",structure:"structures",water:"water",path:"structures",sun:"structures"};
- const support=itemGuides?.topics?.[entry?.topic||fallbackTopic[o.type]];
+ const planningTopics={barrel:"barrel",pond:"pond",compost:"compost",trellis:"trellis","planting-rows":"vegetables",tree:"trees"};
+ const planningVideos={greenhouse:"match-dk5vGRn1MDc",fence:"match-fxRg9YIRw9U",bench:"match-UpUUeVQQbAI",sprinkler:"match-aWwwQGFyHoc",hose:"match-2_KHdq6DDrA"};
+ const support=itemGuides?.topics?.[entry?.topic||planningTopics[o.kind]]||itemGuides?.topics?.[fallbackTopic[o.type]];
  const regionalKeys={bed:"bed",container:"container",plant:"perennial",structure:"bed",water:"water",path:"bed",sun:"bed"};
  const regional=itemGuides?.calendars?.[entry?.calendar||regionalKeys[o.type]];
  const localCalendar=calendarMarkup(regional,itemGuides?.calendarSources,o.type);
  const backupVideo=itemGuides?.videos?.[support?.video];
  const specialty=entry?.source||support?.source||guide?.source||"https://extension.org/find-cooperative-extension-in-my-state/";
- const curatedVideo=itemGuides?.videos?.[entry?.video||support?.video];
- const primaryVideo=curatedVideo?.id||guide?.verifiedVideoId;
+ const curatedVideo=itemGuides?.videos?.[entry?.video||(!art&&planningVideos[o.kind])||support?.video];
+ const primaryVideo=youtubeId("https://youtu.be/"+(curatedVideo?.id||guide?.verifiedVideoId||""));
  const extraVideo=itemGuides?.videos?.[entry?.extraVideo];
  const videoLabel=curatedVideo?.title||name+" tutorial";
+ const videoCard=primaryVideo?
+   '<button class="coach-video-card" id="coachPlay" type="button"><span class="coach-video-media">'+
+   '<img id="coachThumb" width="320" height="180" loading="lazy" decoding="async" alt="" src="https://i.ytimg.com/vi/'+primaryVideo+'/mqdefault.jpg">'+
+   '<span class="coach-play-icon" aria-hidden="true">▶</span></span><span class="coach-video-copy"><strong>'+safePlanName(videoLabel)+
+   '</strong><span class="meta">Play in Garden Coach</span></span></button>':"";
  const enjoyDetails=isRows?"Watch the crop fill out the rows. Use Notes for sowing and harvest dates.":
    entry?.enjoy||support?.enjoy||"Use this item to plan how the space will look and work through the year.";
  const enjoy= '<details class="enjoy-section" open><summary>What to enjoy and expect</summary><p>'+safePlanName(enjoyDetails)+'</p>'+
@@ -845,9 +879,7 @@ function inspect(o){
    '<p class="meta">'+(isRows?'Use the spacing recommended for your crop. Each mark represents one planting spot.':'Dimensions change the size on the map. Enter your own measurements if you have them.')+'</p>'+
    '<div class="ins-actions"><button class="mini" type="submit">Apply dimensions</button><button class="mini danger" id="deleteObj" type="button">Remove item</button></div></form></details>'+
    enjoy+localCalendar+conditions+seasons+context+
-   '<details><summary>References &amp; videos</summary><div class="ins-actions">'+reference+videoLink+shop+'</div>'+
-   (primaryVideo?'<p class="meta"><b>'+safePlanName(entry?.video?"Featured video":"Related topic")+'</b> '+safePlanName(videoLabel)+'</p>':"")+
-   '<button class="mini" id="coachPlay" type="button">'+(primaryVideo?"Watch here":"Play from link")+'</button>'+
+   '<details><summary>References &amp; videos</summary>'+videoCard+'<div class="ins-actions">'+reference+videoLink+shop+'</div>'+
    '<details><summary>Use a different YouTube link</summary><div class="field"><label for="coachVideoUrl">YouTube link</label><input id="coachVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=…"></div>'+
    '<button class="mini" id="coachPlayCustom" type="button">Play this link</button><p id="coachVideoStatus" class="meta" role="status"></p></details></details>'+
    '<details><summary>Notes for this item</summary><div class="field"><label for="coachNotes">Garden notes</label><textarea id="coachNotes"></textarea></div></details>';
@@ -894,15 +926,27 @@ function inspect(o){
  const videoInput=$("coachVideoUrl"),notes=$("coachNotes"),videoStatus=$("coachVideoStatus");
  videoInput.value=o.videoUrl||"";
  notes.value=o.notes||"";
- notes.oninput=()=>{o.notes=notes.value;saveDraft()};
- videoInput.oninput=()=>{o.videoUrl=videoInput.value.trim();videoStatus.textContent="";saveDraft()};
+ notes.oninput=()=>{o.notes=notes.value;persistDraft()};
+ notes.onchange=saveDraft;
+ videoInput.oninput=()=>{o.videoUrl=videoInput.value.trim();videoStatus.textContent="";persistDraft()};
+ videoInput.onchange=saveDraft;
  function watch(useCustom){
    const custom=useCustom?videoInput.value.trim():"";
    const video=custom?youtubeId(custom):youtubeId("https://youtu.be/"+(primaryVideo||""));
    if(video){playCoachVideo(custom?name+" video":videoLabel,video,backupVideo);return}
    videoStatus.textContent=custom?"Enter a valid HTTPS YouTube video link.":"Use Search YouTube, then paste a video link to watch it here.";
  }
- $("coachPlay").onclick=()=>watch(!primaryVideo);
+ const thumbnail=$("coachThumb");
+ if(thumbnail){
+   const useArtwork=()=>{
+     if(!art||thumbnail.dataset.fallback){thumbnail.hidden=true;return}
+     thumbnail.dataset.fallback="true";
+     thumbnail.src=sharedPath+art.artworkId;
+   };
+   thumbnail.onerror=useArtwork;
+   if(thumbnail.complete&&!thumbnail.naturalWidth)useArtwork();
+   $("coachPlay").onclick=()=>watch(false);
+ }
  $("coachPlayCustom").onclick=()=>watch(true);
  if(extraVideo)$("coachExtraVideo").onclick=()=>playCoachVideo(extraVideo.title,extraVideo.id);
  showSize();
@@ -924,7 +968,10 @@ function renderEnvironment(){
  $("mapCompass").setAttribute("aria-label",facing+" at top, arrow points north");
  renderShadows();
 }
-for(const id of ["sunTime","season","orientation"])$(id).addEventListener("input",()=>{renderEnvironment();saveDraft()});
+for(const id of ["sunTime","season","orientation"]){
+ $(id).addEventListener("input",renderEnvironment);
+ $(id).addEventListener("change",saveDraft);
+}
 
 const measureLayer=$("measureLayer"),measureButton=$("measureToggle");
 function clearMeasure(){
@@ -1023,15 +1070,47 @@ function readStored(key,fallback){
 function currentLayout(){
  return {version:2,garden,settings:planSettings()};
 }
-function saveDraft(){
- try{localStorage.setItem(draftKey,JSON.stringify(currentLayout()))}
+const undoHistory=[],redoHistory=[],historyLimit=50;
+let lastLayout;
+function syncHistory(){
+ $("undoPlan").disabled=!undoHistory.length;
+ $("redoPlan").disabled=!redoHistory.length;
+}
+function persistDraft(snapshot=JSON.stringify(currentLayout())){
+ try{localStorage.setItem(draftKey,snapshot)}
  catch{teach.textContent="This browser could not save the working map. Use Export to make a backup."}
 }
-function applyLayout(layout){
+function saveDraft(){
+ const snapshot=JSON.stringify(currentLayout());
+ if(snapshot!==lastLayout){
+   if(lastLayout)undoHistory.push(lastLayout);
+   if(undoHistory.length>historyLimit)undoHistory.shift();
+   redoHistory.length=0;
+   lastLayout=snapshot;
+   syncHistory();
+ }
+ persistDraft(snapshot);
+}
+function stepHistory(from,to,message){
+ if(!from.length||gesture)return;
+ const snapshot=from.pop();
+ to.push(lastLayout);
+ applyLayout(JSON.parse(snapshot),{keepView:true});
+ lastLayout=JSON.stringify(currentLayout());
+ persistDraft(lastLayout);syncHistory();
+ teach.textContent=message;
+}
+$("undoPlan").onclick=()=>stepHistory(undoHistory,redoHistory,"Undid the last map change.");
+$("redoPlan").onclick=()=>stepHistory(redoHistory,undoHistory,"Restored the map change.");
+
+function applyLayout(layout,{keepView=false}={}){
  const g=layout?.garden,s=layout?.settings;
  if(!(Number.isFinite(g?.w)&&Number.isFinite(g?.h)&&g.w>0&&g.h>0&&Array.isArray(g.objects)))return false;
+ const point=keepView?viewCenter():null;
+ const oldSelection=selected;
  garden=structuredClone(g);
- selected=null;
+ const active=keepView?garden.objects.find(o=>o.id===oldSelection):null;
+ selected=active?.id??null;
  idn=1+Math.max(0,...garden.objects.map(o=>parseInt(String(o.id||"").replace(/\D/g,""))||0));
  $("gardenW").value=garden.w;
  $("gardenH").value=garden.h;
@@ -1041,7 +1120,15 @@ function applyLayout(layout){
  layers={...defaultLayers,...s?.layers};
  labelsOn=Boolean(s?.labels);
  setMeasure(false);
- syncLayers();syncLabels();render();renderEnvironment();resetCamera();inspect(null);
+ syncLayers();syncLabels();render();renderEnvironment();
+ if(point){sizeCanvas();centerOn(new DOMPoint(bounded(point.x,garden.w),bounded(point.y,garden.h)))}
+ else resetCamera();
+ if(!coachVideo.hidden){
+   coachVideo.hidden=true;
+   $("coachPlayer").replaceChildren();
+   coachVideoTrigger=null;
+ }
+ inspect(active);
  return true;
 }
 function savedLayouts(){
@@ -1090,8 +1177,9 @@ function renderSaved(){
 $("savePlan").onclick=savePlan;
 $("loadPlan").onclick=()=>{renderSaved();layoutsDialog.showModal()};
 $("newPlan").onclick=()=>{
- if(garden.objects.length&&!confirm("Start a blank map? Save the current map as a named layout first if you want to keep it."))return;
- applyLayout({garden:{w:defaultWidth,h:defaultDepth,objects:[]}});saveDraft();
+ if(!confirm("Clear the working map and start over? Named layouts stay saved. You can use Undo to restore this map during this session."))return;
+ applyLayout({garden:{w:defaultWidth,h:defaultDepth,objects:[]}});
+ saveDraft();teach.textContent="Started a blank map. Use Undo to restore the previous map.";
 };
 $("exportPlan").onclick=()=>exportDialog.showModal();
 $("downloadJson").onclick=()=>{
@@ -1196,7 +1284,12 @@ function closeMobilePanels(){
 }
 syncPanelControls();syncLayers();renderTabs();
 if(!applyLayout(readStored(draftKey,null))){render();renderEnvironment();resetCamera()}
+lastLayout=JSON.stringify(currentLayout());
+const brandBar=document.querySelector(".phg-compact-header");
+if(brandBar)new ResizeObserver(()=>{
+ $("app").style.setProperty("--map-brand-height",brandBar.getBoundingClientRect().height+"px");
+}).observe(brandBar);
 loadArtwork();
 </script>
-<script src="/app-assets/install.js?v=6f6457c2e17d"></script><footer class="footer phg-footer"><div class="phg-footer-main"><div class="phg-footer-brand"><a aria-label="Perennial home" href="/"><img alt="Perennial Home &amp; Gardens" src="/app-assets/header-logo.webp"/></a><p>Plan it. Grow it. Live it.</p></div><nav aria-label="Footer navigation" class="phg-footer-nav"><a href="/#tools">Garden Apps</a><a href="/tools/garden-library/">Garden Library</a><a href="/#services">Services</a><a href="/#courses">Courses</a><a href="/#shop">Garden Structures</a><a href="/#free-resources">Resources</a><a href="/#products">Perennial Collection</a><a href="/articles/">Articles</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/help/">Help &amp; Tutorials</a></nav></div><div class="phg-footer-bottom"><nav aria-label="Legal and installation" class="footerLegal"><a href="/legal/privacy.html">Privacy Policy</a><a href="/legal/terms.html">Terms of Use</a><a href="/legal/affiliate.html">Affiliate Disclosure</a><a href="/legal/cookies.html">Cookie Notice</a><a href="/legal/accessibility.html">Accessibility</a></nav><nav aria-label="Shops and social" class="phg-socials"><a aria-label="Pinterest" href="https://pin.it/5lgbMVS4S" rel="noopener" target="_blank" title="Pinterest"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"></path></svg></a><a aria-label="Etsy" href="https://perennialhomegardens.etsy.com" rel="noopener" target="_blank" title="Etsy"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8.559 2.445c0-.325.033-.52.59-.52h7.465c1.3 0 2.02 1.11 2.54 3.193l.42 1.666h1.27c.23-4.728.43-6.784.43-6.784s-3.196.36-5.09.36H6.635L1.521.196v1.37l1.725.326c1.21.24 1.5.496 1.6 1.606 0 0 .11 3.27.11 8.64 0 5.385-.09 8.61-.09 8.61 0 .973-.39 1.333-1.59 1.573l-1.722.33V24l5.13-.165h8.55c1.935 0 6.39.165 6.39.165.105-1.17.75-6.48.855-7.064h-1.2l-1.284 2.91c-1.005 2.28-2.476 2.445-4.11 2.445h-4.906c-1.63 0-2.415-.64-2.415-2.05V12.8s3.62 0 4.79.096c.912.064 1.463.325 1.76 1.598l.39 1.695h1.41l-.09-4.278.192-4.305h-1.391l-.45 1.89c-.283 1.244-.48 1.47-1.754 1.6-1.666.17-4.815.14-4.815.14V2.45h-.05z"></path></svg></a><a aria-label="Redbubble" href="https://www.redbubble.com/people/perennialhandg/shop" rel="noopener" target="_blank" title="Redbubble"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.633 16.324h-3.199a.321.321 0 0 1-.32-.322V7.974a.32.32 0 0 1 .32-.32H16.4c2.226 0 2.693 1.31 2.693 2.408 0 .636-.169 1.14-.504 1.511.816.337 1.256 1.096 1.256 2.194 0 1.601-1.201 2.557-3.212 2.557m-4.644 0H5.345a.32.32 0 0 1-.32-.322V7.974a.32.32 0 0 1 .32-.32h3.103c1.939 0 3.096 1.043 3.096 2.791 0 1.163-.585 2.077-1.527 2.448l2.21 2.897a.322.322 0 0 1-.24.533M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c6.628 0 12-5.373 12-12S18.63 0 12.001 0"></path></svg></a></nav></div><p class="phg-footer-copy">© 2026 Perennial Home &amp; Gardens LLC. Product links currently go directly to vendors. Reserved partner spaces are not active advertisements.</p></footer><script id="phg-qa-number-validation">document.addEventListener('click',e=>{const id=e.target.closest('button')?.id;const fields={addItem:['iQty','iMin','iValue'],addShopping:['sQty','sPrice'],addPurchase:['pQty','pCost'],saveBudget:['bTotal','bPlants','bSoil','bTools','bOther'],addHarvest:['hWeight','hCount','hDays'],addSeed:['seedYear','seedDTM','seedSpacing'],addTray:['trayGermDays'],addSucc:['succRounds'],applySize:['gardenW','gardenH']}[id];if(!fields)return;for(const name of fields){const f=document.getElementById(name);if(f&&!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return}}},true);</script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
+<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script id="phg-qa-number-validation">document.addEventListener('click',e=>{const id=e.target.closest('button')?.id;const fields={addItem:['iQty','iMin','iValue'],addShopping:['sQty','sPrice'],addPurchase:['pQty','pCost'],saveBudget:['bTotal','bPlants','bSoil','bTools','bOther'],addHarvest:['hWeight','hCount','hDays'],addSeed:['seedYear','seedDTM','seedSpacing'],addTray:['trayGermDays'],addSucc:['succRounds'],applySize:['gardenW','gardenH']}[id];if(!fields)return;for(const name of fields){const f=document.getElementById(name);if(f&&!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return}}},true);</script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
 </html>
