@@ -66,7 +66,7 @@ export default {
     for (const photo of photos) body.append('images', photo, 'plant.jpg');
     let upstream;
     try {
-      upstream = await fetch(target, {method: 'POST', body, redirect: 'error', signal: AbortSignal.timeout(15000)});
+      upstream = await fetch(target, {method: 'POST', body, redirect: 'manual', signal: AbortSignal.timeout(15000)});
     } catch {
       return reply(503, {error: 'unavailable'});
     }
