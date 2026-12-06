@@ -1,5 +1,5 @@
 import { diseaseLabels } from './disease-labels.mjs';
-import { corroborateDisease, getDiseaseEvidence } from './disease-evidence.mjs';
+import { corroborateDisease, getDiseaseEvidence, matchDiseasePhoto } from './disease-evidence.mjs';
 
 const DAILY_SCANS = 500;
 const MAX_BODY = 8 * 1024 * 1024;
@@ -62,7 +62,9 @@ export default {
     };
     const reply = (status, value) => Response.json(value, {status, headers});
     const mode = new URL(request.url).pathname.slice(1);
-    if (mode !== 'plant' && mode !== 'disease' && mode !== 'disease-evidence') return reply(404, {error: 'route'});
+    if (mode !== 'plant' && mode !== 'disease' && mode !== 'disease-evidence' && mode !== 'disease-photo') {
+      return reply(404, {error: 'route'});
+    }
     if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers});
     if (request.method !== 'POST') return reply(405, {error: 'method'});
     if (!env.PLANTNET_API_KEY || !env.DAILY_QUOTA) return reply(503, {error: 'unavailable'});
@@ -80,9 +82,12 @@ export default {
     }
     const isDisease = mode !== 'plant';
     const usesEvidence = mode === 'disease-evidence';
+    const photoTrial = mode === 'disease-photo';
     const crop = form.get('plant');
     const labels = diseaseLabels.get(crop);
     if (isDisease && !labels) return reply(400, {error: 'plant'});
+    if (photoTrial && (crop !== 'Apple' && crop !== 'Tomato')) return reply(400, {error: 'plant'});
+    if (photoTrial && photos.length !== 1) return reply(400, {error: 'photos'});
     const observation = usesEvidence && getDiseaseEvidence(crop, form.get('observation'));
     if (usesEvidence && (!observation || photos.length !== 1)) return reply(400, {error: 'observation'});
 
@@ -97,7 +102,7 @@ export default {
     if (!isDisease) target.searchParams.set('include-related-images', 'true');
     const body = new FormData();
     for (const photo of photos) body.append('images', photo, 'plant.jpg');
-    if (usesEvidence) body.append('organs', 'leaf');
+    if (usesEvidence || photoTrial) body.append('organs', 'leaf');
     let upstream;
     try {
       upstream = await fetch(target, {method: 'POST', body, redirect: 'manual', signal: AbortSignal.timeout(15000)});
@@ -110,6 +115,7 @@ export default {
     const payload = await upstream.json().catch(() => null);
     if (!Array.isArray(payload?.results)) return reply(503, {error: 'unavailable'});
     if (usesEvidence) return reply(200, {matches: corroborateDisease(payload.results, observation)});
+    if (photoTrial) return reply(200, {matches: matchDiseasePhoto(payload.results, crop)});
     const matches = isDisease
       ? payload.results.filter(result => labels.has(result.name) && result.score >= .35)
         .map(result => ({name: labels.get(result.name)}))

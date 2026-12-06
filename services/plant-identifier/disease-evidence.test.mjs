@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { corroborateDisease, getDiseaseEvidence } from './disease-evidence.mjs';
+import { corroborateDisease, getDiseaseEvidence, matchDiseasePhoto } from './disease-evidence.mjs';
 
 const scab = getDiseaseEvidence('Apple', 'olive-velvety');
 const rings = getDiseaseEvidence('Tomato', 'target-rings');
@@ -35,4 +35,13 @@ test('withholds weak, ambiguous, competing, and wrong-crop photo suggestions', (
     [{name: 'ALTESO', score: 3}]
   ];
   for (const predictions of cases) assert.deepEqual(corroborateDisease(predictions, rings), []);
+});
+
+test('photo preview can match either condition for the crop without an observation', () => {
+  assert.deepEqual(matchDiseasePhoto([{name: 'SEPTLY', score: .48}], 'Tomato'), [
+    {name: 'Septoria leaf spot', source: 'https://extension.umd.edu/resource/septoria-leaf-spot-tomatoes'}
+  ]);
+  assert.deepEqual(matchDiseasePhoto([{name: 'SEPTLY', score: .48}], 'Apple'), []);
+  assert.deepEqual(matchDiseasePhoto([{name: 'SEPTLY', score: .48}, {name: 'ALTESO', score: .47}], 'Tomato'), []);
+  assert.deepEqual(matchDiseasePhoto([{name: 'SEPTLY', score: .48}], 'constructor'), []);
 });

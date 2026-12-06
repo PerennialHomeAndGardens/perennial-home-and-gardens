@@ -1,7 +1,10 @@
 (() => {
   const endpoint = document.querySelector('meta[name="phg-plant-scan"]')?.content;
   const scan = $('identifierScan');
-  const diseasePhotoEnabled = document.querySelector('meta[name="phg-disease-scan"]')?.content === 'enabled';
+  const diseaseTrial = document.querySelector('meta[name="phg-disease-scan"]')?.content;
+  const automaticDiseaseTrial = diseaseTrial === 'automatic';
+  const clueDiseaseTrial = diseaseTrial === 'enabled';
+  const diseasePhotoEnabled = automaticDiseaseTrial || clueDiseaseTrial;
   const status = $('identifierStatus');
   const photoResults = $('identifierMatches');
   const guide = $('identifierGuide');
@@ -18,10 +21,10 @@
     for (const choice of choices) observationField.add(new Option(choice.label, choice.id));
     observationField.add(new Option('None of these or unsure', 'unsure'));
     if (choices.some(choice => choice.id === selection)) observationField.value = selection;
-    $('identifierEvidence').hidden = mode !== 'disease' || !diseasePhotoEnabled || !choices.length;
+    $('identifierEvidence').hidden = mode !== 'disease' || !clueDiseaseTrial || !choices.length;
   }
 
-  if (diseasePhotoEnabled) {
+  if (clueDiseaseTrial) {
     fetch('/app-assets/plant-disease-evidence.json')
       .then(response => response.ok ? response.json() : {})
       .then(profiles => { evidenceProfiles = profiles; updateObservations(); })
@@ -61,9 +64,13 @@
     const [title, hint, action] = guidance[mode];
     const scanAvailable = Boolean(endpoint) && (mode === 'plant' || (mode === 'disease' && diseasePhotoEnabled));
     $('identifierPhotoTitle').textContent = title;
-    $('identifierHint').textContent = mode === 'disease' && diseasePhotoEnabled
-      ? 'Take a close-up of one affected apple or tomato leaf, then choose the clue you can see.'
-      : hint;
+    let photoHint = hint;
+    if (mode === 'disease' && clueDiseaseTrial) {
+      photoHint = 'Take a close-up of one affected apple or tomato leaf, then choose the clue you can see.';
+    } else if (mode === 'disease' && automaticDiseaseTrial) {
+      photoHint = 'Enter Apple or Tomato and take a sharp close-up of an affected leaf.';
+    }
+    $('identifierHint').textContent = photoHint;
     modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     guide.hidden = mode === 'plant';
     $('identifierManual').hidden = mode !== 'plant';
@@ -283,13 +290,12 @@
     const crop = window.PHGPlantHealth.find(savedPlant)?.name;
     const observation = observationField.value;
     if (scanMode === 'disease') {
-      const choices = evidenceProfiles?.[crop];
-      if (!choices) {
+      if (crop !== 'Apple' && crop !== 'Tomato') {
         status.textContent = 'Photo checks currently cover selected apple and tomato leaf problems. You can still check symptoms below.';
         plant.focus();
         return;
       }
-      if (!choices.some(choice => choice.id === observation)) {
+      if (clueDiseaseTrial && !evidenceProfiles?.[crop]?.some(choice => choice.id === observation)) {
         status.textContent = 'Choose a visible clue if you can. If you are unsure, check symptoms below.';
         observationField.focus();
         return;
@@ -302,13 +308,15 @@
       for (const image of usable) body.append('images', await jpegFromPhoto(image), image.type + '.jpg');
       if (scanMode === 'disease') {
         body.set('plant', crop);
-        body.set('observation', observation);
+        if (clueDiseaseTrial) body.set('observation', observation);
       }
-      const route = scanMode === 'disease' ? 'disease-evidence' : scanMode;
+      let route = scanMode;
+      if (scanMode === 'disease') route = automaticDiseaseTrial ? 'disease-photo' : 'disease-evidence';
       const response = await fetch(endpoint.replace(/\/$/, '') + '/' + route, {
         method: 'POST', body, signal: AbortSignal.timeout(22000)
       });
-      if (mode !== scanMode || (mode === 'disease' && (plant.value !== savedPlant || observationField.value !== observation))) return;
+      if (mode !== scanMode || (mode === 'disease' && (plant.value !== savedPlant ||
+        (clueDiseaseTrial && observationField.value !== observation)))) return;
       if (response.status === 429) {
         status.textContent = 'Today’s free photo scans have all been used. Garden Library and the symptom check are still available.';
         if (mode === 'plant') $('identifierExternal').hidden = false;
@@ -317,16 +325,23 @@
       if (!response.ok) throw Error('scan request');
       const {matches} = await response.json();
       if (!matches.length) {
-        status.textContent = scanMode === 'disease'
-          ? 'The photo and leaf clue did not give a strong match. Use the symptom check below.'
-          : 'No clear match. Try another angle, or look up the plant in the Garden Library.';
+        if (scanMode !== 'disease') {
+          status.textContent = 'No clear match. Try another angle, or look up the plant in the Garden Library.';
+        } else if (automaticDiseaseTrial) {
+          status.textContent = 'No clear match. Try a sharp close-up of the damage in daylight.';
+        } else {
+          status.textContent = 'The photo and leaf clue did not give a strong match. Use the symptom check below.';
+        }
         return;
       }
       status.textContent = '';
       if (scanMode === 'plant') renderPlantMatches(matches);
       else {
         addText(photoResults, 'h3', 'Possible match: ' + matches[0].name);
-        addText(photoResults, 'p', 'The photo and your leaf observation both point to this possibility. Compare the symptoms before deciding what to do.');
+        const resultHint = automaticDiseaseTrial
+          ? 'Compare your plant with the reference photos before deciding what to do.'
+          : 'The photo and your leaf observation both point to this possibility. Compare the symptoms before deciding what to do.';
+        addText(photoResults, 'p', resultHint);
         addLink(photoResults, 'Compare with Extension photos and guidance', matches[0].source);
       }
       photoResults.hidden = false;

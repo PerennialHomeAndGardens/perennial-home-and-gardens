@@ -9,14 +9,26 @@ export function getDiseaseEvidence(crop, observation) {
   return evidence[crop].find(option => option.id === observation);
 }
 
-export function corroborateDisease(results, observation) {
+function selectDisease(results, options) {
   const ranked = results
     .filter(result => Number.isFinite(result?.score) && result.score >= 0 && result.score <= 1)
     .sort((a, b) => b.score - a.score);
 
   const [first] = ranked;
-  if (!first || !observation.codes.includes(first.name) || first.score < MINIMUM_SCORE) return [];
+  if (!first || first.score < MINIMUM_SCORE) return undefined;
+  const observation = options.find(option => option.codes.includes(first.name));
+  if (!observation) return undefined;
   const competitor = ranked.find(result => !observation.codes.includes(result.name));
-  if (first.score - (competitor?.score ?? 0) < MINIMUM_LEAD) return [];
-  return [{name: observation.name, clue: observation.label, source: observation.source}];
+  return first.score - (competitor?.score ?? 0) >= MINIMUM_LEAD ? observation : undefined;
+}
+
+export function corroborateDisease(results, observation) {
+  const match = selectDisease(results, [observation]);
+  return match ? [{name: match.name, clue: match.label, source: match.source}] : [];
+}
+
+export function matchDiseasePhoto(results, crop) {
+  if (!Object.hasOwn(evidence, crop)) return [];
+  const match = selectDisease(results, evidence[crop]);
+  return match ? [{name: match.name, source: match.source}] : [];
 }
