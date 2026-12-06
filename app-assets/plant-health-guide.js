@@ -5,9 +5,9 @@
     {
       name: 'Tomato', names: /\b(tomato(?:es)?|solanum lycopersicum)\b/i,
       checks: [
-        ['Early blight', 'Disease', ['brown spots', 'rings'], ['leaves'], 'Look for brown spots with concentric rings, especially on older lower leaves.', md + 'early-blight-tomatoes'],
-        ['Septoria leaf spot', 'Disease', ['brown spots', 'black specks'], ['leaves'], 'Look for many small round spots with gray centers, dark rims, and tiny black dots.', md + 'septoria-leaf-spot-tomatoes'],
-        ['Blossom-end rot', 'Growing conditions', ['brown spots', 'blackened tissue'], ['fruit'], 'Turn the fruit over. The dark, sunken patch starts at the end opposite the stem.', md + 'blossom-end-rot-vegetables']
+        ['Early blight', 'Disease', ['brown spots', 'rings'], ['leaves'], 'Look for brown spots with concentric rings, especially on older lower leaves.', md + 'early-blight-tomatoes', 'Water at the soil line and mulch beneath the plant to reduce soil splashing onto lower leaves.'],
+        ['Septoria leaf spot', 'Disease', ['brown spots', 'black specks'], ['leaves'], 'Look for many small round spots with gray centers, dark rims, and tiny black dots.', md + 'septoria-leaf-spot-tomatoes', 'Reduce soil splash with mulch and water at the plant base. Remove confirmed infected leaves during the growing season.'],
+        ['Blossom-end rot', 'Growing conditions', ['brown spots', 'blackened tissue'], ['fruit'], 'Turn the fruit over. The dark, sunken patch starts at the end opposite the stem.', md + 'blossom-end-rot-vegetables', 'Remove affected fruit and keep soil moisture steady with mulch and deep watering.']
       ]
     },
     {
@@ -28,16 +28,16 @@
     {
       name: 'Cucumber or squash', names: /\b(cucumbers?|squash|pumpkins?|zucchini|courgette|cucumis sativus|cucurbita)\b/i,
       checks: [
-        ['Downy mildew', 'Disease', ['yellow patches', 'gray underside', 'brown spots'], ['leaves'], 'Look for angular yellow patches bounded by veins. Check the underside for gray or purplish growth.', md + 'downy-mildew-vegetables'],
-        ['Powdery mildew', 'Disease', ['white coating', 'yellowing'], ['leaves'], 'Check whether white, powdery patches spread across the leaf surface.', md + 'powdery-mildew-vegetables'],
-        ['Squash vine borer', 'Pest', ['wilting', 'rapid collapse', 'holes'], ['stems', 'crown', 'whole plant'], 'On squash or pumpkin, look for a hole and sawdust-like material at the base of the stem.', md + 'squash-vine-borer-vegetables', /\b(squash|pumpkins?|zucchini|courgette|cucurbita)\b/i]
+        ['Downy mildew', 'Disease', ['yellow patches', 'gray underside', 'brown spots'], ['leaves'], 'Look for angular yellow patches bounded by veins. Check the underside for gray or purplish growth.', md + 'downy-mildew-vegetables', 'Water at the soil line and give plants space for airflow. Check lower and inner leaves for new spots.'],
+        ['Powdery mildew', 'Disease', ['white coating', 'yellowing'], ['leaves'], 'Check whether white, powdery patches spread across the leaf surface.', md + 'powdery-mildew-vegetables', 'Check how much of the plant is affected. Clear old vines at the end of the season and look for resistant varieties when replanting.'],
+        ['Squash vine borer', 'Pest', ['wilting', 'rapid collapse', 'holes'], ['stems', 'crown', 'whole plant'], 'On squash or pumpkin, look for a hole and sawdust-like material at the base of the stem.', md + 'squash-vine-borer-vegetables', 'Look for sawdust-like material at the crown to confirm damage. For the next planting, use floating row cover until flowering.', /\b(squash|pumpkins?|zucchini|courgette|cucurbita)\b/i]
       ]
     },
     {
       name: 'Rose', names: /\b(roses?|rosa)\b/i,
       checks: [
-        ['Rose black spot', 'Disease', ['brown spots', 'yellowing', 'leaf drop'], ['leaves'], 'Look for black spots with fringed edges, yellowing around them, and lower leaves dropping first.', md + 'black-spot-disease-roses'],
-        ['Rose sawfly', 'Pest', ['holes', 'ragged chewing'], ['leaves'], 'Turn the leaf over. Look for small green larvae and translucent window-like patches between veins.', 'https://ask.extension.org/kb/faq.php?id=929295']
+        ['Rose black spot', 'Disease', ['brown spots', 'yellowing', 'leaf drop'], ['leaves'], 'Look for black spots with fringed edges, yellowing around them, and lower leaves dropping first.', md + 'black-spot-disease-roses', 'Pick up fallen rose leaves. If you confirm black spot, use the Extension guide to identify and prune infected canes.'],
+        ['Rose sawfly', 'Pest', ['holes', 'ragged chewing'], ['leaves'], 'Turn the leaf over. Look for small green larvae and translucent window-like patches between veins.', 'https://ask.extension.org/kb/faq.php?id=929295', 'If you find larvae, a firm stream of water directed under the leaves can knock them off.']
       ]
     }
   ];
@@ -47,12 +47,12 @@
   }
 
   function rank(crop, plantName, state) {
-    return crop.checks.flatMap(([name, category, symptoms, areas, clue, source, host]) => {
+    return crop.checks.flatMap(([name, category, symptoms, areas, clue, source, nextStep, host]) => {
       if (host && !host.test(plantName)) return [];
       if (!symptoms.some(symptom => state.sym.has(symptom))) return [];
       if (state.areas.size && !areas.some(area => state.areas.has(area))) return [];
       const matched = symptoms.filter(symptom => state.sym.has(symptom));
-      return [{name, category, matched, clue, source}];
+      return [{name, category, matched, clue, source, nextStep}];
     }).sort((first, second) => second.matched.length - first.matched.length).slice(0, 3);
   }
 

@@ -233,5 +233,5 @@ $("saveReport").onclick=()=>{identify();const key="phgGardenHealthReports";let a
 
 fetch("../garden-library/plant_profiles.json").then(r=>r.json()).then(d=>{const list=$("plantList");libraryProfiles=d;d.slice(0,2703).forEach(p=>{const o=document.createElement("option");o.value=p.displayName&&p.displayName!==p.scientificName?p.displayName+" — "+p.scientificName:p.scientificName;list.appendChild(o)})}).catch(()=>{});
 </script>
-<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script src="/app-assets/plant-health-guide.js?v=20261203"></script><script src="/app-assets/plant-identifier.js?v=20261206"></script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
+<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script src="/app-assets/plant-health-guide.js?v=20261206b"></script><script src="/app-assets/plant-identifier.js?v=20261206b"></script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
 </html>
