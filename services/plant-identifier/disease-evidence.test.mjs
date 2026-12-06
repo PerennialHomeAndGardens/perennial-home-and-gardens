@@ -37,9 +37,12 @@ test('withholds weak, ambiguous, competing, and wrong-crop photo suggestions', (
   for (const predictions of cases) assert.deepEqual(corroborateDisease(predictions, rings), []);
 });
 
-test('photo preview can match either condition for the crop without an observation', () => {
-  assert.deepEqual(matchDiseasePhoto([{name: 'SEPTLY', score: .48}], 'Tomato'), [
-    {name: 'Septoria leaf spot', source: 'https://extension.umd.edu/resource/septoria-leaf-spot-tomatoes'}
+test('automatic tomato preview groups look-alikes without naming a single disease', () => {
+  for (const name of ['ALTESO', 'ALTETP', 'SEPTLY']) {
+    assert.deepEqual(matchDiseasePhoto([{name, score: .48}], 'Tomato'), [{kind: 'tomato-leaf-spots'}]);
+  }
+  assert.deepEqual(matchDiseasePhoto([{name: 'VENTIN', score: .48}], 'Apple'), [
+    {name: 'Apple scab', source: scab.source}
   ]);
   assert.deepEqual(matchDiseasePhoto([{name: 'SEPTLY', score: .48}], 'Apple'), []);
   assert.deepEqual(matchDiseasePhoto([{name: 'SEPTLY', score: .48}, {name: 'ALTESO', score: .47}], 'Tomato'), []);

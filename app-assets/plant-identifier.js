@@ -176,6 +176,22 @@
     return link;
   }
 
+  function renderTomatoLeafSpots(parent) {
+    addText(parent, 'p', 'Several tomato problems look alike. If you see spots, compare them with these reference photos.');
+    const comparisons = [
+      ['Early blight', 'Larger brown spots can have rings like a target.', 'https://extension.umd.edu/resource/early-blight-tomatoes'],
+      ['Septoria leaf spot', 'Small spots often have pale centers with tiny black dots.', 'https://extension.umd.edu/resource/septoria-leaf-spot-tomatoes'],
+      ['Bacterial spot', 'Small brown spots may have a yellow halo or a hole in the center.', 'https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper']
+    ];
+    const list = addText(parent, 'ul', '');
+    for (const [name, sign, url] of comparisons) {
+      const item = addText(list, 'li', '');
+      addLink(item, name, url);
+      item.append(' — ' + sign);
+    }
+    addText(parent, 'p', 'Water at the base and keep the leaves dry.');
+  }
+
   let careProfiles;
 
   function addCareSummary(row, profile) {
@@ -329,6 +345,12 @@
           status.textContent = 'No clear match. Try another angle, or look up the plant in the Garden Library.';
         } else if (automaticDiseaseTrial) {
           status.textContent = 'No clear match. Try a sharp close-up of the damage in daylight.';
+          if (crop === 'Tomato') {
+            const details = addText(photoResults, 'details', '');
+            addText(details, 'summary', 'Compare common tomato leaf spots');
+            renderTomatoLeafSpots(details);
+            photoResults.hidden = false;
+          }
         } else {
           status.textContent = 'The photo and leaf clue did not give a strong match. Use the symptom check below.';
         }
@@ -336,6 +358,10 @@
       }
       status.textContent = '';
       if (scanMode === 'plant') renderPlantMatches(matches);
+      else if (matches[0].kind === 'tomato-leaf-spots') {
+        addText(photoResults, 'h3', 'Possible tomato leaf spot');
+        renderTomatoLeafSpots(photoResults);
+      }
       else {
         addText(photoResults, 'h3', 'Possible match: ' + matches[0].name);
         const resultHint = automaticDiseaseTrial

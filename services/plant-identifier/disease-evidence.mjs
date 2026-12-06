@@ -30,5 +30,8 @@ export function corroborateDisease(results, observation) {
 export function matchDiseasePhoto(results, crop) {
   if (!Object.hasOwn(evidence, crop)) return [];
   const match = selectDisease(results, evidence[crop]);
-  return match ? [{name: match.name, source: match.source}] : [];
+  if (!match) return [];
+  // On field photos, both tomato suggestions can be confused with other leaf spots.
+  if (crop === 'Tomato') return [{kind: 'tomato-leaf-spots'}];
+  return [{name: match.name, source: match.source}];
 }
