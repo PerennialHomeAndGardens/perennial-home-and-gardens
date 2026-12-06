@@ -321,6 +321,11 @@
       addText(card, 'span', match.category + ' · possible cause', 'confidence');
       addText(card, 'p', match.clue, 'identifier-check-first');
       addText(card, 'p', 'You selected: ' + match.matched.join(', ') + '.');
+      if (match.nextStep) {
+        const step = addText(card, 'p', '');
+        addText(step, 'strong', 'What you can do ');
+        step.append(match.nextStep);
+      }
       addLink(card, 'Compare photos and guidance from Extension', match.source);
     }
     $('results').classList.add('show');
