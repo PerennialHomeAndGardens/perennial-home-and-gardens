@@ -1,0 +1,43 @@
+{
+  "Apple": [
+    {
+      "id": "olive-velvety",
+      "label": "Olive-green or brown spots with a velvety or fringed edge",
+      "name": "Apple scab",
+      "source": "https://extension.umn.edu/plant-diseases/apple-scab",
+      "codes": [
+        "VENTIN"
+      ]
+    },
+    {
+      "id": "orange-with-underside-tubes",
+      "label": "Bright orange spots with little tubes underneath",
+      "name": "Cedar-apple rust",
+      "source": "https://extension.umn.edu/plant-diseases/cedar-apple-rust",
+      "codes": [
+        "GYMNJV"
+      ]
+    }
+  ],
+  "Tomato": [
+    {
+      "id": "target-rings",
+      "label": "Brown spots with several rings like a target",
+      "name": "Early blight",
+      "source": "https://extension.umd.edu/resource/early-blight-tomatoes",
+      "codes": [
+        "ALTESO",
+        "ALTETP"
+      ]
+    },
+    {
+      "id": "gray-centers-with-dots",
+      "label": "Small gray-centered spots with dark rims and tiny black dots",
+      "name": "Septoria leaf spot",
+      "source": "https://extension.umd.edu/resource/septoria-leaf-spot-tomatoes",
+      "codes": [
+        "SEPTLY"
+      ]
+    }
+  ]
+}

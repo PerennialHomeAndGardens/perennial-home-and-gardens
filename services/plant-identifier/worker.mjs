@@ -1,4 +1,5 @@
 import { diseaseLabels } from './disease-labels.mjs';
+import { corroborateDisease, getDiseaseEvidence } from './disease-evidence.mjs';
 
 const DAILY_SCANS = 500;
 const MAX_BODY = 8 * 1024 * 1024;
@@ -61,7 +62,7 @@ export default {
     };
     const reply = (status, value) => Response.json(value, {status, headers});
     const mode = new URL(request.url).pathname.slice(1);
-    if (mode !== 'plant' && mode !== 'disease') return reply(404, {error: 'route'});
+    if (mode !== 'plant' && mode !== 'disease' && mode !== 'disease-evidence') return reply(404, {error: 'route'});
     if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers});
     if (request.method !== 'POST') return reply(405, {error: 'method'});
     if (!env.PLANTNET_API_KEY || !env.DAILY_QUOTA) return reply(503, {error: 'unavailable'});
@@ -77,9 +78,13 @@ export default {
       photo.type === 'image/jpeg' && photo.size && photo.size <= 2 * 1024 * 1024)) {
       return reply(400, {error: 'photos'});
     }
-    const isDisease = mode === 'disease';
-    const labels = diseaseLabels.get(form.get('plant'));
+    const isDisease = mode !== 'plant';
+    const usesEvidence = mode === 'disease-evidence';
+    const crop = form.get('plant');
+    const labels = diseaseLabels.get(crop);
     if (isDisease && !labels) return reply(400, {error: 'plant'});
+    const observation = usesEvidence && getDiseaseEvidence(crop, form.get('observation'));
+    if (usesEvidence && (!observation || photos.length !== 1)) return reply(400, {error: 'observation'});
 
     const response = await env.DAILY_QUOTA.getByName('shared-photo-scans').fetch('https://quota.internal/');
     if (response.status === 429) return reply(429, {error: 'daily_limit'});
@@ -92,6 +97,7 @@ export default {
     if (!isDisease) target.searchParams.set('include-related-images', 'true');
     const body = new FormData();
     for (const photo of photos) body.append('images', photo, 'plant.jpg');
+    if (usesEvidence) body.append('organs', 'leaf');
     let upstream;
     try {
       upstream = await fetch(target, {method: 'POST', body, redirect: 'manual', signal: AbortSignal.timeout(15000)});
@@ -103,6 +109,7 @@ export default {
     if (!upstream.ok) return reply(503, {error: 'unavailable'});
     const payload = await upstream.json().catch(() => null);
     if (!Array.isArray(payload?.results)) return reply(503, {error: 'unavailable'});
+    if (usesEvidence) return reply(200, {matches: corroborateDisease(payload.results, observation)});
     const matches = isDisease
       ? payload.results.filter(result => labels.has(result.name) && result.score >= .35)
         .map(result => ({name: labels.get(result.name)}))

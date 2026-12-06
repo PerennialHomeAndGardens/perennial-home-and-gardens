@@ -7,6 +7,27 @@
   const guide = $('identifierGuide');
   const plant = $('plantName');
   const modes = document.querySelectorAll('.mode');
+  const observationField = $('identifierObservation');
+  let evidenceProfiles;
+
+  function updateObservations() {
+    const crop = window.PHGPlantHealth.find(plant.value)?.name;
+    const choices = evidenceProfiles?.[crop] ?? [];
+    const selection = observationField.value;
+    observationField.replaceChildren(new Option('Choose a visible clue', ''));
+    for (const choice of choices) observationField.add(new Option(choice.label, choice.id));
+    observationField.add(new Option('None of these or unsure', 'unsure'));
+    if (choices.some(choice => choice.id === selection)) observationField.value = selection;
+    $('identifierEvidence').hidden = mode !== 'disease' || !diseasePhotoEnabled || !choices.length;
+  }
+
+  if (diseasePhotoEnabled) {
+    fetch('/app-assets/plant-disease-evidence.json')
+      .then(response => response.ok ? response.json() : {})
+      .then(profiles => { evidenceProfiles = profiles; updateObservations(); })
+      .catch(() => { evidenceProfiles = {}; updateObservations(); });
+    plant.addEventListener('input', updateObservations);
+  }
   const cameraPanel = $('identifierWebcam');
   const video = $('identifierVideo');
   const capture = $('identifierCapture');
@@ -40,7 +61,9 @@
     const [title, hint, action] = guidance[mode];
     const scanAvailable = Boolean(endpoint) && (mode === 'plant' || (mode === 'disease' && diseasePhotoEnabled));
     $('identifierPhotoTitle').textContent = title;
-    $('identifierHint').textContent = hint;
+    $('identifierHint').textContent = mode === 'disease' && diseasePhotoEnabled
+      ? 'Take a close-up of one affected apple or tomato leaf, then choose the clue you can see.'
+      : hint;
     modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     guide.hidden = mode === 'plant';
     $('identifierManual').hidden = mode !== 'plant';
@@ -49,6 +72,7 @@
     $('identifierExternal').hidden = mode !== 'plant' || Boolean(endpoint);
     scan.hidden = !scanAvailable;
     scan.textContent = action;
+    updateObservations();
     status.textContent = '';
     photoResults.replaceChildren();
     photoResults.hidden = true;
@@ -243,11 +267,11 @@
 
   scan.addEventListener('click', async () => {
     const scanMode = mode;
-    const images = Object.values(photos);
+    const images = scanMode === 'disease' ? [photos.close].filter(Boolean) : Object.values(photos);
     photoResults.replaceChildren();
     photoResults.hidden = true;
     if (!images.length) {
-      status.textContent = 'Take or upload a photo to start.';
+      status.textContent = scanMode === 'disease' ? 'Add a clear close-up of one affected leaf to start.' : 'Take or upload a photo to start.';
       return;
     }
     const usable = images.filter(({analysis}) => analysis.edge >= photoMinimumEdge && analysis.brightness >= 45 && analysis.brightness <= 220);
@@ -255,22 +279,36 @@
       status.textContent = 'Try a sharper, well-lit photo. Hold the phone steady and tap the plant to focus.';
       return;
     }
-    if (scanMode === 'disease' && !window.PHGPlantHealth.find(plant.value)) {
-      status.textContent = 'Choose a supported plant for a disease photo scan, or continue with the symptom check below.';
-      plant.focus();
-      return;
+    const savedPlant = plant.value;
+    const crop = window.PHGPlantHealth.find(savedPlant)?.name;
+    const observation = observationField.value;
+    if (scanMode === 'disease') {
+      const choices = evidenceProfiles?.[crop];
+      if (!choices) {
+        status.textContent = 'Photo checks currently cover selected apple and tomato leaf problems. You can still check symptoms below.';
+        plant.focus();
+        return;
+      }
+      if (!choices.some(choice => choice.id === observation)) {
+        status.textContent = 'Choose a visible clue if you can. If you are unsure, check symptoms below.';
+        observationField.focus();
+        return;
+      }
     }
     status.textContent = 'Checking your photo…';
     scan.disabled = true;
-    const savedPlant = plant.value;
     try {
       const body = new FormData();
       for (const image of usable) body.append('images', await jpegFromPhoto(image), image.type + '.jpg');
-      if (scanMode === 'disease') body.set('plant', window.PHGPlantHealth.find(savedPlant).name);
-      const response = await fetch(endpoint.replace(/\/$/, '') + '/' + scanMode, {
+      if (scanMode === 'disease') {
+        body.set('plant', crop);
+        body.set('observation', observation);
+      }
+      const route = scanMode === 'disease' ? 'disease-evidence' : scanMode;
+      const response = await fetch(endpoint.replace(/\/$/, '') + '/' + route, {
         method: 'POST', body, signal: AbortSignal.timeout(22000)
       });
-      if (mode !== scanMode || (mode === 'disease' && plant.value !== savedPlant)) return;
+      if (mode !== scanMode || (mode === 'disease' && (plant.value !== savedPlant || observationField.value !== observation))) return;
       if (response.status === 429) {
         status.textContent = 'Today’s free photo scans have all been used. Garden Library and the symptom check are still available.';
         if (mode === 'plant') $('identifierExternal').hidden = false;
@@ -279,15 +317,17 @@
       if (!response.ok) throw Error('scan request');
       const {matches} = await response.json();
       if (!matches.length) {
-        status.textContent = 'No clear match. Try another angle, or use the Garden Library or symptom check.';
+        status.textContent = scanMode === 'disease'
+          ? 'The photo and leaf clue did not give a strong match. Use the symptom check below.'
+          : 'No clear match. Try another angle, or look up the plant in the Garden Library.';
         return;
       }
       status.textContent = '';
       if (scanMode === 'plant') renderPlantMatches(matches);
       else {
-        addText(photoResults, 'h3', 'Photo clues for ' + savedPlant);
-        addText(photoResults, 'p', matches.map(match => match.name).join(' · '));
-        addText(photoResults, 'p', 'Use the symptom check below to compare these clues with what you see on the plant.');
+        addText(photoResults, 'h3', 'Possible match: ' + matches[0].name);
+        addText(photoResults, 'p', 'The photo and your leaf observation both point to this possibility. Compare the symptoms before deciding what to do.');
+        addLink(photoResults, 'Compare with Extension photos and guidance', matches[0].source);
       }
       photoResults.hidden = false;
     } catch {

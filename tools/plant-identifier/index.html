@@ -89,6 +89,10 @@ footer{background:#1f3824;color:#dce8d8;padding:25px 15px;text-align:center;font
 <button class="btn secondary" id="identifierCancelCamera" type="button">Close camera</button>
 </div>
 </div>
+<div class="identifier-controls" id="identifierEvidence" hidden>
+<label for="identifierObservation">Which clue can you actually see on the leaf?</label>
+<select id="identifierObservation"></select>
+</div>
 <div class="identifier-scan-row">
 <button class="btn" id="identifierScan" type="button" hidden>Identify from photo</button>
 <span id="identifierStatus" role="status"></span>
@@ -233,5 +237,5 @@ $("saveReport").onclick=()=>{identify();const key="phgGardenHealthReports";let a
 
 fetch("../garden-library/plant_profiles.json").then(r=>r.json()).then(d=>{const list=$("plantList");libraryProfiles=d;d.slice(0,2703).forEach(p=>{const o=document.createElement("option");o.value=p.displayName&&p.displayName!==p.scientificName?p.displayName+" — "+p.scientificName:p.scientificName;list.appendChild(o)})}).catch(()=>{});
 </script>
-<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script src="/app-assets/plant-health-guide.js?v=20261206b"></script><script src="/app-assets/plant-identifier.js?v=20261206b"></script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
+<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script src="/app-assets/plant-health-guide.js?v=20261206b"></script><script src="/app-assets/plant-identifier.js?v=20261206c"></script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
 </html>

@@ -2,8 +2,20 @@
 
 The GitHub Pages frontend uses a separate Cloudflare Worker. Set up the Worker on Workers Free and use a Pl@ntNet Free account. Keep the Pl@ntNet account on its free plan. Plant and disease scans share a single 500-request quota. The SQLite Durable Object counts attempts against one UTC day and rejects requests after the limit.
 
-Deploy this directory with Wrangler and add the Pl@ntNet API key through the Cloudflare secret prompt or dashboard as `PLANTNET_API_KEY`. Set the `phg-plant-scan` meta tag in `tools/plant-identifier/index.html` to the deployed Worker’s HTTPS base URL. Keep the API key out of Git and out of the frontend. The Worker allows the PHG production domain and its www alias. On the build branch, the meta tag is empty, so the site shows the public Pl@ntNet and Garden Library links and still serves the fully local guided health check.
+Deploy this directory with Wrangler and add the Pl@ntNet API key through the Cloudflare secret prompt or dashboard as `PLANTNET_API_KEY`. Set the `phg-plant-scan` meta tag in `tools/plant-identifier/index.html` to the deployed Worker’s HTTPS base URL. Keep the API key out of Git and out of the frontend. The Worker allows the PHG production domain and its www alias. The public page uses the deployed Worker for plant identification. The public health check stays guided while the photo disease trial is being evaluated.
 
-Before merging to the production branch, verify the configured Worker on a PHG origin with labeled outdoor plant photos. Confirm a species match, a supported disease match, a no-match case and a handled quota response. Then verify the mobile path on the live page.
+## Disease photo trial
 
-The symptom check uses crop and visible clues to suggest possibilities. It also gives a direct Extension reference. Photo-based disease suggestions are limited to the selected crop’s matching codes and are presented as clues. Saved health reports contain observations and results but no photos. The page describes when a scan sends a photo to Pl@ntNet. Photos are resized in the browser and re-encoded as JPEG before sending.
+Set the `phg-disease-scan` meta tag to `enabled` in a local preview to exercise the trial. Leave it absent in production during evaluation. The trial accepts one close-up of an apple or tomato leaf and one observed feature. With **None of these or unsure**, the user can proceed to the guided health check without spending a scan.
+
+The trial uses the same shared daily quota as plant photo ID. It only names a possible cause if the strongest provider result agrees with the observed feature and leads competing causes. These provisional cutoffs are not diagnostic probabilities. An empty result gives no assurance that a plant is healthy.
+
+The Extension references and supported features live in `app-assets/plant-disease-evidence.json`. Validate the Worker logic with `node --test disease-evidence.test.mjs` from this directory. When assessing field accuracy, record the older photo-only result and the trial result on the same images. Include healthy controls, wrong crops and similar diseases. Distinguish source-labeled observations from clues entered by a gardener who does not know the diagnosis. Avoid using previously inspected examples to establish out-of-sample accuracy.
+
+Saved health reports contain observations and results. The browser only sends a photo when the user requests an external scan.
+
+### Trial results
+
+The first comparison used seven previously untested, labeled leaf photographs from University of Maryland Extension, University of Minnesota Extension, and a Creative Commons apple scab observation by James Lindsey. The photo-only route returned the labeled condition on two. The photo-and-clue route returned the labeled condition on five, with no competing conditions shown. Both methods withheld a finding on four controls, including two healthy tomato photos, hawthorn rust submitted as apple, and a tomato leaf submitted as apple.
+
+The field-reference runner supplied the clue described for the known condition. The result tests whether the two signals can agree when the clue is correctly supplied. It does not measure how often a gardener will select that clue without knowing the diagnosis. The trial missed a Septoria example and a cedar-apple rust example. Keep it off on the public page pending blinded tests with more field photos and look-alikes.
