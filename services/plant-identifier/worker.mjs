@@ -4,6 +4,33 @@ const DAILY_SCANS = 500;
 const MAX_BODY = 8 * 1024 * 1024;
 const ORIGINS = new Set(['https://perennialhomeandgardens.com', 'https://www.perennialhomeandgardens.com']);
 
+const referenceHosts = new Set(['bs.plantnet.org', 'd.plantnet.org']);
+const referenceLicenses = {
+  'cc-by': ['CC BY', 'https://creativecommons.org/licenses/by/4.0/'],
+  'cc-by-sa': ['CC BY-SA', 'https://creativecommons.org/licenses/by-sa/4.0/'],
+  'cc0': ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/']
+};
+
+function referenceUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && referenceHosts.has(url.hostname) && url.pathname.startsWith('/image/') &&
+      !url.username && !url.password && !url.search && !url.hash ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function referencePhotos(images) {
+  if (!Array.isArray(images)) return [];
+  return images.flatMap(({url, license, author, organ}) => {
+    const credit = referenceLicenses[license?.toLowerCase()];
+    const preview = referenceUrl(url?.m || url?.s);
+    if (!credit || !preview || typeof author !== 'string' || !author.trim()) return [];
+    return [{url: preview, original: referenceUrl(url?.o), author, organ, license: credit[0], licenseUrl: credit[1]}];
+  }).slice(0, 2);
+}
+
 export class DailyQuota {
   constructor(state) {
     this.storage = state.storage;
@@ -62,6 +89,7 @@ export default {
     target.searchParams.set('api-key', env.PLANTNET_API_KEY);
     target.searchParams.set('lang', 'en');
     target.searchParams.set('nb-results', isDisease ? '8' : '3');
+    if (!isDisease) target.searchParams.set('include-related-images', 'true');
     const body = new FormData();
     for (const photo of photos) body.append('images', photo, 'plant.jpg');
     let upstream;
@@ -79,7 +107,10 @@ export default {
       ? payload.results.filter(result => labels.has(result.name) && result.score >= .35)
         .map(result => ({name: labels.get(result.name)}))
       : payload.results.filter(result => result.species?.scientificNameWithoutAuthor && result.score >= .10)
-        .map(({species}) => ({name: species.commonNames?.[0] ?? '', scientificName: species.scientificNameWithoutAuthor}));
+        .map(({species, images}) => {
+          const photos = referencePhotos(images);
+          return {name: species.commonNames?.[0] ?? '', scientificName: species.scientificNameWithoutAuthor, ...(photos.length ? {photos} : {})};
+        });
     return reply(200, {matches: matches.slice(0, 3)});
   }
 };
