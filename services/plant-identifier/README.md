@@ -61,3 +61,9 @@ The run used 641 training photos and evaluated 99 photos. Both methods were eval
 | Cornell Extension | 13 | 5 | 2 / 1 | 0 / 0 |
 
 The five-view method removed two wrong names in this run and lost six correct names. Neither method reliably distinguished the three conditions on the Extension sets. The Cornell set contains one bacterial spot example, limiting conclusions for that condition. The comparison remains offline.
+
+### Retaking an unclear disease photo
+
+In the automatic preview, a blurry photo or a scan with no clear match offers **Retake photo** and **Upload another photo** next to the result. The prompt asks for one affected leaf in bright shade. It suggests keeping some nearby green tissue in the frame for tomato or showing the underside of an apple leaf when the spots are clearer there. The tomato reference comparison is available under the prompt. The advice follows the [University of Maryland Extension photo guide](https://www.extension.umd.edu/resource/tips-submitting-photos-ask-extension).
+
+The new photo replaces the previous upload. A response for the older photo is discarded if it arrives during the retake. Taking or uploading the replacement does not spend a scan until the next **Check photo for disease**. The preview continues to use the existing shared allowance and shows the daily limit message when it is reached.

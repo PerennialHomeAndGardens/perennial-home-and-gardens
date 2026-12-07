@@ -7,7 +7,7 @@
 <title>Plant, Pest &amp; Disease Identifier | Perennial Home &amp; Gardens</title>
 <meta name="description" content="Identify garden plants and check symptoms, pests and growing conditions with Perennial Home &amp; Gardens.">
 <meta name="phg-plant-scan" content="https://phg-plant-identifier.inactentertainment.workers.dev">
-<link rel="stylesheet" href="/app-assets/plant-identifier.css?v=20261206">
+<link rel="stylesheet" href="/app-assets/plant-identifier.css?v=20261207">
 <style>
 :root{--green:#24472b;--green2:#35613c;--paper:#fffdf8;--line:#ddd2c3;--soft:#edf3e8;--warn:#fff3d8;--danger:#91463d;--blue:#e8f0f3}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#f4efe7,#fbf8f1);color:#302b26;font-family:Georgia,serif}
@@ -237,5 +237,5 @@ $("saveReport").onclick=()=>{identify();const key="phgGardenHealthReports";let a
 
 fetch("../garden-library/plant_profiles.json").then(r=>r.json()).then(d=>{const list=$("plantList");libraryProfiles=d;d.slice(0,2703).forEach(p=>{const o=document.createElement("option");o.value=p.displayName&&p.displayName!==p.scientificName?p.displayName+" — "+p.scientificName:p.scientificName;list.appendChild(o)})}).catch(()=>{});
 </script>
-<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script src="/app-assets/plant-health-guide.js?v=20261206b"></script><script src="/app-assets/plant-identifier.js?v=20261206c"></script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
+<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script src="/app-assets/plant-health-guide.js?v=20261206b"></script><script src="/app-assets/plant-identifier.js?v=20261207"></script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
 </html>

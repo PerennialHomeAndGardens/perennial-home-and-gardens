@@ -37,6 +37,14 @@
   const upload = $('identifierUpload');
   let cameraStream;
   let cameraRequest = 0;
+  let photoLoad;
+  let scanInProgress = false;
+  let scanRevision = 0;
+
+  function clearPhotoResult() {
+    photoResults.replaceChildren();
+    photoResults.hidden = true;
+  }
 
   function closeCamera() {
     cameraRequest++;
@@ -60,6 +68,7 @@
   };
 
   function updateMode() {
+    scanRevision++;
     closeCamera();
     const [title, hint, action] = guidance[mode];
     const scanAvailable = Boolean(endpoint) && (mode === 'plant' || (mode === 'disease' && diseasePhotoEnabled));
@@ -81,25 +90,39 @@
     scan.textContent = action;
     updateObservations();
     status.textContent = '';
-    photoResults.replaceChildren();
-    photoResults.hidden = true;
+    clearPhotoResult();
     $('results').classList.remove('show');
   }
 
   modes.forEach(button => button.addEventListener('click', updateMode));
+  if (automaticDiseaseTrial) {
+    plant.addEventListener('input', () => {
+      if (mode !== 'disease') return;
+      scanRevision++;
+      clearPhotoResult();
+      status.textContent = '';
+    });
+  }
   updateMode();
 
   async function loadPhoto(file) {
     if (!file) return;
-    const slot = mode === 'plant' ? 'whole' : 'close';
+    const photoMode = mode;
+    const slot = photoMode === 'plant' ? 'whole' : 'close';
+    const load = Symbol();
+    photoLoad = load;
+    if (photoMode === 'disease' && automaticDiseaseTrial) clearPhotoResult();
     $('identifierExtra').open = true;
     status.textContent = 'Reading photo…';
     scan.disabled = true;
     try {
       await readPhoto(slot, file);
-      status.textContent = $('photo-status-' + slot).textContent;
+      if (photoLoad === load && mode === photoMode) status.textContent = $('photo-status-' + slot).textContent;
     } finally {
-      scan.disabled = false;
+      if (photoLoad === load) {
+        photoLoad = undefined;
+        scan.disabled = scanInProgress;
+      }
     }
   }
 
@@ -190,6 +213,26 @@
       item.append(' — ' + sign);
     }
     addText(parent, 'p', 'Water at the base and keep the leaves dry.');
+  }
+
+  function renderDiseaseRetake(crop) {
+    addText(photoResults, 'h3', 'Try another photo');
+    const hint = crop === 'Apple'
+      ? 'In bright shade, fill the frame with one leaf. If the spots are clearer underneath, photograph that side.'
+      : 'In bright shade, fill the frame with one leaf. Show the spots and some of the green tissue around them.';
+    addText(photoResults, 'p', hint);
+    const actions = addText(photoResults, 'div', '', 'identifier-actions identifier-retake');
+    for (const [label, target] of [['Retake photo', 'identifierTake'], ['Upload another photo', 'identifierChoose']]) {
+      const button = addText(actions, 'button', label, 'btn secondary');
+      button.type = 'button';
+      button.addEventListener('click', () => $(target).click());
+    }
+    if (crop === 'Tomato') {
+      const details = addText(photoResults, 'details', '');
+      addText(details, 'summary', 'Compare common tomato leaf spots');
+      renderTomatoLeafSpots(details);
+    }
+    photoResults.hidden = false;
   }
 
   let careProfiles;
@@ -291,19 +334,20 @@
   scan.addEventListener('click', async () => {
     const scanMode = mode;
     const images = scanMode === 'disease' ? [photos.close].filter(Boolean) : Object.values(photos);
-    photoResults.replaceChildren();
-    photoResults.hidden = true;
+    clearPhotoResult();
     if (!images.length) {
       status.textContent = scanMode === 'disease' ? 'Add a clear close-up of one affected leaf to start.' : 'Take or upload a photo to start.';
       return;
     }
     const usable = images.filter(({analysis}) => analysis.edge >= photoMinimumEdge && analysis.brightness >= 45 && analysis.brightness <= 220);
-    if (!usable.length) {
-      status.textContent = 'Try a sharper, well-lit photo. Hold the phone steady and tap the plant to focus.';
-      return;
-    }
     const savedPlant = plant.value;
     const crop = window.PHGPlantHealth.find(savedPlant)?.name;
+    const automaticPhoto = scanMode === 'disease' && automaticDiseaseTrial;
+    if (!usable.length) {
+      status.textContent = 'Try a sharper, well-lit photo. Hold the phone steady and tap the plant to focus.';
+      if (automaticPhoto) renderDiseaseRetake(crop);
+      return;
+    }
     const observation = observationField.value;
     if (scanMode === 'disease') {
       if (crop !== 'Apple' && crop !== 'Tomato') {
@@ -318,10 +362,16 @@
       }
     }
     status.textContent = 'Checking your photo…';
+    scanInProgress = true;
     scan.disabled = true;
+    const revision = scanRevision;
+    const photoRequest = photoRequests.close;
+    const isCurrentScan = () => scanRevision === revision && mode === scanMode && (scanMode !== 'disease' || (plant.value === savedPlant &&
+      (!clueDiseaseTrial || observationField.value === observation) && (!automaticPhoto || photoRequests.close === photoRequest)));
     try {
       const body = new FormData();
       for (const image of usable) body.append('images', await jpegFromPhoto(image), image.type + '.jpg');
+      if (!isCurrentScan()) return;
       if (scanMode === 'disease') {
         body.set('plant', crop);
         if (clueDiseaseTrial) body.set('observation', observation);
@@ -331,8 +381,7 @@
       const response = await fetch(endpoint.replace(/\/$/, '') + '/' + route, {
         method: 'POST', body, signal: AbortSignal.timeout(22000)
       });
-      if (mode !== scanMode || (mode === 'disease' && (plant.value !== savedPlant ||
-        (clueDiseaseTrial && observationField.value !== observation)))) return;
+      if (!isCurrentScan()) return;
       if (response.status === 429) {
         status.textContent = 'Today’s free photo scans have all been used. Garden Library and the symptom check are still available.';
         if (mode === 'plant') $('identifierExternal').hidden = false;
@@ -340,17 +389,13 @@
       }
       if (!response.ok) throw Error('scan request');
       const {matches} = await response.json();
+      if (!isCurrentScan()) return;
       if (!matches.length) {
         if (scanMode !== 'disease') {
           status.textContent = 'No clear match. Try another angle, or look up the plant in the Garden Library.';
-        } else if (automaticDiseaseTrial) {
-          status.textContent = 'No clear match. Try a sharp close-up of the damage in daylight.';
-          if (crop === 'Tomato') {
-            const details = addText(photoResults, 'details', '');
-            addText(details, 'summary', 'Compare common tomato leaf spots');
-            renderTomatoLeafSpots(details);
-            photoResults.hidden = false;
-          }
+        } else if (automaticPhoto) {
+          status.textContent = 'No clear match.';
+          renderDiseaseRetake(crop);
         } else {
           status.textContent = 'The photo and leaf clue did not give a strong match. Use the symptom check below.';
         }
@@ -372,9 +417,10 @@
       }
       photoResults.hidden = false;
     } catch {
-      if (mode === scanMode) status.textContent = 'Photo scans are temporarily unavailable. You can still look up a plant or check symptoms.';
+      if (isCurrentScan()) status.textContent = 'Photo scans are temporarily unavailable. You can still look up a plant or check symptoms.';
     } finally {
-      scan.disabled = false;
+      scanInProgress = false;
+      scan.disabled = Boolean(photoLoad);
     }
   });
 
