@@ -11,6 +11,20 @@
   const plant = $('plantName');
   const modes = document.querySelectorAll('.mode');
   const observationField = $('identifierObservation');
+  const healthSymptoms = state.sym;
+  const pestSymptoms = new Set();
+  const pestProfiles = DATA.filter(profile => profile.kind === 'pest');
+  const distinctivePestSigns = new Set([
+    'tiny white insects', 'slime trail', 'tiny jumping beetles', 'winding tunnels',
+    'bronze egg clusters', 'flat gray insects', 'sawdust-like frass', 'cottony insects', 'metallic beetles',
+    'pincer-tailed insects', 'curled caterpillar', 'striped rounded beetles'
+  ]);
+  const pestSigns = [...new Set([...distinctivePestSigns, ...pestProfiles.flatMap(profile => profile.sym)])];
+  const pestReferences = {
+    aphids: 'https://extension.umd.edu/resource/aphids-home-gardens',
+    fleabeetle: 'https://extension.umd.edu/resource/flea-beetles-vegetables',
+    slugs: 'https://extension.umd.edu/resource/slugs-and-snails-vegetables'
+  };
   let evidenceProfiles;
 
   function updateObservations() {
@@ -64,7 +78,7 @@
   const guidance = {
     plant: ['Photograph a plant', 'Start with a clear flower, fruit or leaf photo. For a tree, you can also photograph the bark.', 'Identify from photo'],
     disease: ['Show the affected area', 'Start with a close-up of the damage. A whole-plant photo can help show where it’s spreading.', 'Check photo for disease'],
-    pest: ['Show the insect or its damage', 'Get close enough to show details. A photo of the leaf underside can help.', '']
+    pest: ['Check signs of garden pests', 'Choose the signs you see below. You can add a close-up for your notes.', '']
   };
 
   function updateMode() {
@@ -88,6 +102,15 @@
     $('identifierExternal').hidden = mode !== 'plant' || Boolean(endpoint);
     scan.hidden = !scanAvailable;
     scan.textContent = action;
+    $('identifierSymptomLabel').textContent = mode === 'pest' ? 'Visible pest signs' : 'Visible symptoms';
+    $('identify').textContent = mode === 'pest' ? 'Check Pest Signs' : 'Check Symptoms';
+    state.sym = mode === 'pest' ? pestSymptoms : healthSymptoms;
+    makeChips('symptoms', mode === 'pest' ? pestSigns : SYM, state.sym);
+    for (const button of $('symptoms').children) {
+      const selected = state.sym.has(button.dataset.value);
+      button.classList.toggle('on', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    }
     updateObservations();
     status.textContent = '';
     clearPhotoResult();
@@ -425,7 +448,35 @@
   });
 
   const legacyIdentify = identify;
+  function identifyPest() {
+    const cards = $('cards');
+    cards.replaceChildren();
+    lastMatches = pestProfiles.map(profile => ({
+      ...profile, observed: profile.sym.filter(sign => state.sym.has(sign))
+    })).filter(profile => profile.observed.length > 1 || profile.observed.some(sign => distinctivePestSigns.has(sign)))
+      .sort((a, b) => b.observed.length - a.observed.length).slice(0, 3);
+    $('resultTitle').textContent = 'Pest signs to compare';
+    $('resultMeta').textContent = 'Guided pest check';
+    if (!lastMatches.length) {
+      const card = addText(cards, 'article', '', 'card');
+      addText(card, 'h4', 'Look for one more clue');
+      addText(card, 'p', 'Check the underside of a leaf for insects, eggs, fine webbing or trails. Holes and yellowing can have several causes.');
+    }
+    for (const match of lastMatches) {
+      const card = addText(cards, 'article', '', 'card');
+      addText(card, 'h4', match.name);
+      addText(card, 'p', 'You saw ' + match.observed.join(', ') + '.');
+      addText(card, 'p', match.why);
+      addLink(card, 'Compare with Extension resources', pestReferences[match.id] || searchUrl(match.q));
+    }
+    $('results').classList.add('show');
+    $('saveReport').textContent = 'Save to My Garden';
+    reportLines(lastMatches);
+    $('results').scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+
   identify = function () {
+    if (mode === 'pest') return identifyPest();
     if (mode !== 'disease') return legacyIdentify();
     const crop = window.PHGPlantHealth.find(plant.value);
     const cards = $('cards');

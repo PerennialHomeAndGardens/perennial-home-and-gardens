@@ -117,7 +117,7 @@ footer{background:#1f3824;color:#dce8d8;padding:25px 15px;text-align:center;font
 <h3>Where do you see the damage?</h3>
 <div class="field"><label for="plantName">Plant name</label><input id="plantName" list="plantList" placeholder="Tomato, apple, rose…"><datalist id="plantList"></datalist></div>
 <div class="field"><div class="chips" id="areas" role="group" aria-label="Affected part"></div></div>
-<div class="field"><label>Visible symptoms</label><div class="chips" id="symptoms" role="group" aria-label="Visible symptoms"></div></div>
+<div class="field"><label id="identifierSymptomLabel">Visible symptoms</label><div class="chips" id="symptoms" role="group" aria-labelledby="identifierSymptomLabel"></div></div>
 </section>
 <section class="panel">
 <details class="identifier-details">
@@ -237,5 +237,5 @@ $("saveReport").onclick=()=>{identify();const key="phgGardenHealthReports";let a
 
 fetch("../garden-library/plant_profiles.json").then(r=>r.json()).then(d=>{const list=$("plantList");libraryProfiles=d;d.slice(0,2703).forEach(p=>{const o=document.createElement("option");o.value=p.displayName&&p.displayName!==p.scientificName?p.displayName+" — "+p.scientificName:p.scientificName;list.appendChild(o)})}).catch(()=>{});
 </script>
-<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script src="/app-assets/plant-health-guide.js?v=20261206b"></script><script src="/app-assets/plant-identifier.js?v=20261207"></script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
+<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script src="/app-assets/plant-health-guide.js?v=20261206b"></script><script src="/app-assets/plant-identifier.js?v=20261207b"></script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
 </html>
