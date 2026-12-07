@@ -121,7 +121,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 #app .header .header-actions [hidden]{display:none!important}
 .map-actions{margin-left:auto;max-width:100%}
 .map-actions>summary{display:none}
-.map-storage-note{margin:.35rem 0 0;color:#3b5240;font-size:.82rem;line-height:1.35}
+#mapPlantingLog button{min-height:44px;cursor:pointer;border:1px solid #87a987;border-radius:8px;padding:.35rem .65rem;background:#e8f1e7;color:#23462d}#mapPlantingLog input[type=date]{max-width:100%}.map-storage-note{margin:.35rem 0 0;color:#3b5240;font-size:.82rem;line-height:1.35}
 #app .header .pill{text-decoration:none;font-size:10px;white-space:nowrap}
 #app .header .pill[aria-pressed="true"]{background:#355b3b;color:white;border-color:#355b3b}
 #zoomLabel{min-width:35px;text-align:center;font-size:10px}
@@ -493,6 +493,7 @@ function addItem(template,point){
  const center=point||viewCenter();
  const o={...item,id:"o"+idn++,x:bounded(center.x-w/2,garden.w-w),y:bounded(center.y-h/2,garden.h-h),w,h,rot:0};
  garden.objects.push(o);
+ window.PHGPlantingCalendar?.ensurePlantIds("map",garden.objects);
  selected=o.id;
  render();inspect(o);closeMobilePanels();showPanel("inspector",true);saveDraft();
  teach.textContent="Added "+o.name+". Adjust its footprint in Garden Coach.";
@@ -890,11 +891,12 @@ function inspect(o){
    '</div>'+rowInputs+(proportional?'<label class="meta"><input type="checkbox" id="keepProportions" checked> Keep proportions when resizing</label>':"")+
    '<p class="meta">'+(isRows?'Use the spacing recommended for your crop. Each mark represents one planting spot.':'Dimensions change the size on the map. Enter your own measurements if you have them.')+'</p>'+
    '<div class="ins-actions"><button class="mini" type="submit">Apply dimensions</button><button class="mini danger" id="deleteObj" type="button">Remove item</button></div></form></details>'+
-   enjoy+localCalendar+conditions+seasons+companions+context+
+   (o.type==="plant"?'<div class="section" id="mapPlantingLog"></div>':"")+enjoy+localCalendar+conditions+seasons+companions+context+
    '<details><summary>References &amp; videos</summary>'+videoCard+'<div class="ins-actions">'+reference+videoLink+shop+'</div>'+
    '<details><summary>Use a different YouTube link</summary><div class="field"><label for="coachVideoUrl">YouTube link</label><input id="coachVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=…"></div>'+
    '<button class="mini" id="coachPlayCustom" type="button">Play this link</button><p id="coachVideoStatus" class="meta" role="status"></p></details></details>'+
    '<details><summary>Notes for this item</summary><div class="field"><label for="coachNotes">Garden notes</label><textarea id="coachNotes"></textarea></div></details>';
+ refreshPlantingControl(o);
  const width=$("iw"),depth=$("ih"),rotation=$("irot"),height=$("iheight");
  const rowSpacingInput=$("rowSpacing"),plantSpacingInput=$("plantSpacing");
  const showSize=()=>{
@@ -1088,15 +1090,27 @@ function syncHistory(){
  $("undoPlan").disabled=!undoHistory.length;
  $("redoPlan").disabled=!redoHistory.length;
 }
+function refreshPlantingControl(o){
+ const panel=$("mapPlantingLog"), calendar=window.PHGPlantingCalendar;
+ if(panel&&calendar&&o){
+   const entry=calendar.plantEntries("map",garden.objects).find(plant=>plant.plantingId===o.plantingId);
+   calendar.plantingControl(panel,"map",entry,()=>persistDraft());
+ }
+}
 function updateCalendarPreview(){
  window.PHGPlantingCalendar?.preview($("mapCalendarPreview"), "map", garden.objects);
 }
-window.addEventListener("pageshow", updateCalendarPreview);
-window.addEventListener("storage", updateCalendarPreview);
+window.addEventListener("pageshow", refreshCalendarViews);
+function refreshCalendarViews(){
+ updateCalendarPreview();
+ refreshPlantingControl(garden.objects.find(item=>item.id===selected));
+}
+window.addEventListener("storage",event=>{if(event.key==="phgMappedCalendarV1"||event.key===null)refreshCalendarViews();});
+window.addEventListener("phg-planting-date-change",refreshCalendarViews);
 function persistDraft(snapshot=JSON.stringify(currentLayout())){
  updateCalendarPreview();
- try{localStorage.setItem(draftKey,snapshot)}
- catch{teach.textContent="This browser could not save the working map. Use Export to make a backup."}
+ try{localStorage.setItem(draftKey,snapshot);return true}
+ catch{teach.textContent="This browser could not save the working map. Use Export to make a backup.";return false}
 }
 function saveDraft(){
  const snapshot=JSON.stringify(currentLayout());
@@ -1127,6 +1141,7 @@ function applyLayout(layout,{keepView=false}={}){
  const point=keepView?viewCenter():null;
  const oldSelection=selected;
  garden=structuredClone(g);
+ window.PHGPlantingCalendar?.ensurePlantIds("map",garden.objects);
  const active=keepView?garden.objects.find(o=>o.id===oldSelection):null;
  selected=active?.id??null;
  idn=1+Math.max(0,...garden.objects.map(o=>parseInt(String(o.id||"").replace(/\D/g,""))||0));
@@ -1301,14 +1316,17 @@ function closeMobilePanels(){
  if(panelSettings.libraryPanel.overlay.matches)showPanel("libraryPanel",false);
 }
 syncPanelControls();syncLayers();renderTabs();
-if(!applyLayout(readStored(draftKey,null))){render();renderEnvironment();resetCamera()}
+const initialDraft=readStored(draftKey,null);
+const addedPlantIds=Array.isArray(initialDraft?.garden?.objects)&&window.PHGPlantingCalendar?.ensurePlantIds("map",initialDraft.garden.objects);
+if(!applyLayout(initialDraft)){render();renderEnvironment();resetCamera()}
 updateCalendarPreview();
 lastLayout=JSON.stringify(currentLayout());
+if(addedPlantIds)persistDraft(lastLayout);
 const brandBar=document.querySelector(".phg-compact-header");
 if(brandBar)new ResizeObserver(()=>{
  $("app").style.setProperty("--map-brand-height",brandBar.getBoundingClientRect().height+"px");
 }).observe(brandBar);
 loadArtwork();
 </script>
-<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script id="phg-qa-number-validation">document.addEventListener('click',e=>{const id=e.target.closest('button')?.id;const fields={addItem:['iQty','iMin','iValue'],addShopping:['sQty','sPrice'],addPurchase:['pQty','pCost'],saveBudget:['bTotal','bPlants','bSoil','bTools','bOther'],addHarvest:['hWeight','hCount','hDays'],addSeed:['seedYear','seedDTM','seedSpacing'],addTray:['trayGermDays'],addSucc:['succRounds'],applySize:['gardenW','gardenH']}[id];if(!fields)return;for(const name of fields){const f=document.getElementById(name);if(f&&!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return}}},true);</script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
+<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script id="phg-qa-number-validation">document.addEventListener('click',e=>{const id=e.target.closest('button')?.id;const fields={addItem:['iQty','iMin','iValue'],addShopping:['sQty','sPrice'],addPurchase:['pQty','pCost'],saveBudget:['bTotal','bPlants','bSoil','bTools','bOther'],addHarvest:['hWeight','hCount','hDays'],addSeed:['seedYear','seedDTM','seedSpacing'],addTray:['trayGermDays'],addSucc:['succRounds'],applySize:['gardenW','gardenH']}[id];if(!fields)return;for(const name of fields){const f=document.getElementById(name);if(f&&!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return}}},true);</script><script src="/app-assets/garden-backup.js?v=20261207-planting"></script></body>
 </html>

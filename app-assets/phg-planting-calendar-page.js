@@ -28,8 +28,9 @@
     const garden = source.value;
     const data = calendar.sources[garden];
     const entries = calendar.plants(garden);
-    const tasks = calendar.upcoming(entries, frost.value);
     const settings = loadSettings();
+    const mapped = calendar.plantEntries(garden);
+    const tasks = calendar.agenda(mapped, {...settings, frost:frost.value}, garden);
     const saved = settings.completed?.[garden];
     const completed = new Set(Array.isArray(saved) ? saved : []);
     if (remember) {
@@ -48,10 +49,12 @@
     seasonal.textContent = months[month] + ' garden idea: ' + D[month][0][1] + '.';
     const plantList = byId('calendarPlants');
     plantList.replaceChildren();
-    for (const entry of entries) {
+    for (const entry of mapped) {
       const plant = add(plantList, 'li', entry.name);
-      if (entry.count > 1) add(plant, 'span', ' × ' + entry.count, 'mapped-count');
+      if (entry.location) add(plant, 'small', entry.location);
       if (!entry.crop) add(plant, 'small', 'See care in your map');
+      const controls = add(plant, 'div', '', 'calendar-planting-log');
+      calendar.plantingControl(controls, garden, entry);
     }
     for (const [id, visibleTasks, empty] of [
       ['calendarNow', tasks.filter(task => task.thisWeek), 'No mapped planting windows this week.'],
@@ -73,7 +76,8 @@
         add(title, 'strong', task.name);
         const dates = calendar.dateLabel.format(task.start) + '–' + calendar.dateLabel.format(task.end);
         add(title, 'span', [dates, ...task.locations].join(' · '), 'mapped-date');
-        if (task.thisWeek) {
+        if (task.action === 'Estimated harvest') add(title, 'small', 'Timing varies with variety and weather.');
+        if (task.thisWeek && task.action !== 'Estimated harvest') {
           const label = add(row, 'label', '', 'mapped-done');
           const input = add(label, 'input', '');
           input.type = 'checkbox';
@@ -101,7 +105,9 @@
   source.addEventListener('change', () => render({remember:true}));
   frost.addEventListener('change', () => render({remember:true}));
   window.addEventListener('pageshow', () => render());
-  window.addEventListener('storage', () => {
+  window.addEventListener('phg-planting-date-change', () => render());
+  window.addEventListener('storage', event => {
+    if (event.key !== null && ![calendar.settingsKey, calendar.sources.map.key, calendar.sources.studio.key].includes(event.key)) return;
     frost.value = calendar.frostValue(loadSettings().frost);
     render();
   });

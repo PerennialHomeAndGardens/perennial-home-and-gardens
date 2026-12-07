@@ -69,6 +69,16 @@ function validateValue(k,v){
     if(!['map','studio'].includes(source)||!Array.isArray(tasks)||tasks.some(task=>typeof task!=='string'||task.length>130))fail('invalid calendar checkmarks');
    }
   }
+  if('plantings'in v){
+   if(!object(v.plantings))fail('invalid planting dates');
+   for(const [source,entries] of Object.entries(v.plantings)){
+    if(!['map','studio'].includes(source)||!object(entries))fail('invalid planting dates');
+    for(const key of Object.keys(entries)){
+     if(!/^[0-9a-f-]{36}$/i.test(key)||!entries[key])fail('invalid planting record');
+     date(entries,key,true);
+    }
+   }
+  }
  }
  if(k==='phg-cal-prefs'){if(!Number.isInteger(v.month)||v.month<0||v.month>11||!['mixed','veg','per','edible'].includes(v.focus))fail('invalid calendar preference');}
  if(k==='phgGardenLibraryPlantNotesV1')for(const n of Object.values(v))if(typeof n!=='string')fail('invalid plant note');

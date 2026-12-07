@@ -172,6 +172,7 @@ header{height:60px;gap:8px}#mobileToolsBtn{display:inline-flex;align-items:cente
 <h3 id="guideTitle">Item information</h3><p id="guideOverview" class="guideCopy"></p>
 <details class="guideSection" open><summary>🌱 Seasonal care — all four seasons</summary>
 <div class="season"><b>Spring</b><p id="careSpring"></p></div><div class="season"><b>Summer</b><p id="careSummer"></p></div><div class="season"><b>Fall</b><p id="careFall"></p></div><div class="season"><b>Winter</b><p id="careWinter"></p></div></details>
+<div class="guideSection" id="studioPlantingLog" hidden></div>
 <details class="guideSection" id="studioCompanions" hidden><summary>Companion plants</summary><p class="guideCopy">Look for neighbors with similar sunlight, watering and spacing needs.</p><a class="refLink" id="studioCompanionLink" href="/tools/plant-companions/">Open companion guide</a></details>
 <details class="guideSection" open><summary>🐛 Possible pests &amp; treatments</summary><p id="carePests" class="guideCopy"></p><p class="dim">Identify the problem before treating. Follow Maryland labels and avoid spraying pollinators.</p></details>
 <details class="guideSection" open><summary>📚 Trusted references &amp; videos</summary>
@@ -344,14 +345,25 @@ function scrollCenter(){vp.scrollLeft=Math.max(0,(stage.offsetWidth-vp.clientWid
 function snapshot(){history.push(JSON.stringify(items));if(history.length>100)history.shift();redoHistory.length=0;updateHistoryButtons();}
 function updateHistoryButtons(){ $('undoBtn').disabled=!history.length;$('redoBtn').disabled=!redoHistory.length; }
 function updateCalendarPreview(){window.PHGPlantingCalendar?.preview($('studioCalendarPreview'),'studio',items);}
-window.addEventListener('pageshow',updateCalendarPreview);
-window.addEventListener('storage',updateCalendarPreview);
-function save(){updateCalendarPreview();try{localStorage.setItem(keys.layout,JSON.stringify({version:2,items,seq}))}catch(e){status('Storage is unavailable: export your garden to preserve changes.');}}
+window.addEventListener('pageshow',refreshCalendarViews);
+function refreshStudioPlantingControl(o){
+ const panel=$('studioPlantingLog'), calendar=window.PHGPlantingCalendar;
+ const entry=o&&calendar?.plantEntries('studio',items).find(plant=>plant.plantingId===o.plantingId);
+ panel.hidden=!entry;
+ if(entry)calendar.plantingControl(panel,'studio',entry,save);
+}
+function refreshCalendarViews(){updateCalendarPreview();refreshStudioPlantingControl(current());}
+window.addEventListener('storage',event=>{if(event.key==='phgMappedCalendarV1'||event.key===null)refreshCalendarViews();});
+window.addEventListener('phg-planting-date-change',refreshCalendarViews);
+function save(){window.PHGPlantingCalendar?.ensurePlantIds('studio',items);updateCalendarPreview();try{
+ localStorage.setItem(keys.layout,JSON.stringify({version:2,items,seq}));return true;
+}catch{status('Storage is unavailable: export your garden to preserve changes.');return false;}}
 function startSample(){const a=[];function one(id,x,y,w,d,n){a.push({id:seq++,asset:id,x,y,w,d,rot:0,name:n||prettify(id.split('/').pop()),notes:'',url:'',locked:false})}
 one('garden/large_plum.png',2050,430,14,14,'Large plum');one('garden/crabapple.png',1590,420,9,9,'Crabapple');one('garden/molly_apple.png',2520,430,10,10,'Molly apple');one('garden/gala_apple.png',3000,420,10,10,'Gala apple');one('garden/liberty_apple.png',3440,420,10,10,'Liberty apple');one('garden/dwarf_pear.png',890,440,7,7,'Multi-graft pear');one('garden/dwarf_peach.png',1130,440,7,7,'Dwarf peach');one('garden/hot_pink_rose.png',480,850,7,7,'Hot pink rose');one('garden/white_peonies.png',670,830,5,5,'White peonies');
 one('beds/log_bed_overhead.png',2330,880,12,8,'Log garden bed');one('beds/metal_square_overhead.png',2880,865,4,4,'Square metal bed');one('beds/metal_oval_overhead.png',3230,860,3.5,2.5,'Oval metal bed');
 return a}
 try{let v=JSON.parse(localStorage.getItem(keys.layout));items=Array.isArray(v?.items)?v.items:startSample();seq=Math.max(v?.seq||1,...items.map(i=>(Number(i.id)||0)+1))}catch(e){items=startSample()}
+if(window.PHGPlantingCalendar?.ensurePlantIds('studio',items)&&window.PHGPlantingCalendar.read(keys.layout,null))save();
 function toPX(item){const px=13;return {w:Math.max(55,item.w*px),h:Math.max(55,item.d*px)}}
 const bedFinishes={
  metal:['#42504e','#c9d2ce','#889994'],
@@ -462,6 +474,7 @@ function inspector(force){
 }
 
 function showGuide(o){
+ refreshStudioPlantingControl(o);
  const mappedPlant=window.PHGPlantingCalendar?.plants('studio',[o])[0];
  $('studioCompanions').hidden=!mappedPlant;
  if(mappedPlant){
@@ -543,7 +556,7 @@ for(const [id,key,num] of [['objectName','name',false],['objectNotes','notes',fa
 $('rotateLeft').onclick=()=>{if(!current())return;snapshot();current().rot=(current().rot+270)%360;refresh()};
 $('rotateRight').onclick=()=>{if(!current())return;snapshot();current().rot=(current().rot+90)%360;refresh()};
 $('lockBtn').onclick=()=>{if(!current())return;snapshot();current().locked=!current().locked;refresh()};
-$('duplicateBtn').onclick=()=>{if(!current())return;snapshot();const o=current(),copy={...o,id:seq++,x:o.x+48,y:o.y+40,locked:false};items.push(copy);selected=copy.id;selection=new Set([copy.id]);refresh()};
+$('duplicateBtn').onclick=()=>{if(!current())return;snapshot();const o=current(),copy={...o,id:seq++,plantingId:undefined,x:o.x+48,y:o.y+40,locked:false};items.push(copy);selected=copy.id;selection=new Set([copy.id]);refresh()};
 $('removeBtn').onclick=()=>{if(!current())return;snapshot();items=items.filter(o=>o.id!==selected);selected=null;selection.clear();refresh()};
 $('visitBtn').onclick=()=>{const url=current()?.url;if(!url)return;try{const u=new URL(url);if(['https:','http:'].includes(u.protocol))window.open(u.href,'_blank','noopener')}catch(e){alert('Enter a complete https:// URL first.')}};
 $('closeInspector').onclick=()=>$('inspector').classList.remove('show');
