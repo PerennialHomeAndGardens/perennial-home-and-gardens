@@ -45,3 +45,19 @@ To reproduce, install `numpy`, `scipy`, `pillow`, `onnx`, `onnxruntime`, and `sc
 ```sh
 python qa/evaluate-tomato-model.py plantdoc.tar.gz mobilenetv2-12.onnx extension-images
 ```
+
+### Whole-photo and close-up benchmark
+
+The benchmark reports the original center crop and a second method that averages the same model's scores for five views. The second method uses the whole photo and four overlapping crops, generated from the same image. Both methods use the same training images and naming thresholds. There are no service calls or additional uploads.
+
+Use `--field-images cornell-images` to evaluate an additional set. Download the photos listed in [`qa/tomato-cornell-sources.tsv`](qa/tomato-cornell-sources.tsv) into `cornell-images/<label>/` using each URL's filename. These Cornell reference photos are used only for evaluation. The script screens for near-duplicates before fitting, including overlaps with existing holdouts.
+
+The run used 641 training photos and evaluated 99 photos. Both methods were evaluated on the same images within each set.
+
+| Test set | Photos with target diseases | Other photos | Correct names, center / five views | Incorrect names, center / five views |
+| --- | ---: | ---: | ---: | ---: |
+| PlantDoc | 29 | 39 | 9 / 4 | 2 / 0 |
+| University of Minnesota Extension | 9 | 4 | 2 / 2 | 0 / 0 |
+| Cornell Extension | 13 | 5 | 2 / 1 | 0 / 0 |
+
+The five-view method removed two wrong names in this run and lost six correct names. Neither method reliably distinguished the three conditions on the Extension sets. The Cornell set contains one bacterial spot example, limiting conclusions for that condition. The comparison remains offline.

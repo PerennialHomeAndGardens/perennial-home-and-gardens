@@ -57,6 +57,12 @@ def extension(directory):
             if file.name.startswith(prefix)]
 
 
+def labeled_photos(directory):
+    return [(file.name, label, file.read_bytes())
+            for label in ("early", "septoria", "bacterial", "other")
+            for file in sorted((directory / label).glob("*.jpg"))]
+
+
 def image_from(raw):
     with Image.open(BytesIO(raw)) as image:
         return ImageOps.exif_transpose(image).convert("RGB")
@@ -102,12 +108,11 @@ def embedding_session(weights):
     return ort.InferenceSession(model.SerializeToString(), options, providers=["CPUExecutionProvider"])
 
 
-def vectors(session, samples):
+def vectors(session, images):
     mean = np.asarray([.485, .456, .406], dtype=np.float32)
     std = np.asarray([.229, .224, .225], dtype=np.float32)
     tensors = []
-    for _, _, raw in samples:
-        image = ImageOps.fit(image_from(raw), (224, 224), Image.Resampling.BILINEAR)
+    for image in images:
         rgb = np.asarray(image, dtype=np.float32) / 255
         tensors.append(((rgb - mean) / std).transpose(2, 0, 1))
     features = []
@@ -117,12 +122,35 @@ def vectors(session, samples):
     return normalize(np.concatenate(features)) * 10
 
 
-def evaluate(model, features, samples):
-    probabilities = model.predict_proba(features)
+def center_views(samples):
+    return [ImageOps.fit(image_from(raw), (224, 224), Image.Resampling.BILINEAR) for _, _, raw in samples]
+
+
+def photo_views(image):
+    yield ImageOps.pad(image, (224, 224), Image.Resampling.BILINEAR, color=(124, 116, 104))
+    width, height = image.size
+    frame_width, frame_height = round(width * .72), round(height * .72)
+    for left, top in ((0, 0), (width - frame_width, 0), (0, height - frame_height),
+                      (width - frame_width, height - frame_height)):
+        crop = image.crop((left, top, left + frame_width, top + frame_height))
+        yield ImageOps.fit(crop, (224, 224), Image.Resampling.BILINEAR)
+
+
+def compare_views(session, model, samples):
+    center_scores = model.predict_proba(vectors(session, center_views(samples)))
+    views = [view for _, _, raw in samples for view in photo_views(image_from(raw))]
+    scores = model.predict_proba(vectors(session, views)).reshape(len(samples), 5, -1)
+    return {
+        "center_only": evaluate(model.classes_, center_scores, samples),
+        "whole_and_corners": evaluate(model.classes_, scores.mean(axis=1), samples),
+    }
+
+
+def evaluate(classes, probabilities, samples):
     rows = []
     for (name, label, _), scores in zip(samples, probabilities, strict=True):
         second, first = np.argsort(scores)[-2:]
-        top = model.classes_[first].item()
+        top = classes[first].item()
         accepted = (top != "other" and scores[first] >= MIN_SCORE
                     and scores[first] - scores[second] >= MIN_MARGIN)
         rows.append({"image": name, "label": label, "top": top, "accepted": bool(accepted)})
@@ -143,22 +171,33 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("weights", type=Path)
     parser.add_argument("extension_images", type=Path)
+    parser.add_argument("--field-images", type=Path,
+                        help="additional holdout with early, septoria, bacterial, and other subdirectories")
     args = parser.parse_args()
     data = plantdoc(args.archive)
     field, field_hashes, field_skips = unique_examples(extension(args.extension_images))
-    test, test_hashes, test_skips = unique_examples(data["test"], field_hashes)
+    additional, excluded, additional_skips = [], field_hashes, {}
+    if args.field_images:
+        additional, excluded, additional_skips = unique_examples(labeled_photos(args.field_images), field_hashes)
+        if not additional:
+            parser.error("expected usable labeled photos in the additional holdout")
+    test, test_hashes, test_skips = unique_examples(data["test"], excluded)
     train, _, train_skips = unique_examples(data["train"], test_hashes)
     if not all((train, test, field)):
         parser.error("expected usable photos in the PlantDoc training and test sets and the Extension directory")
     model_session = embedding_session(args.weights)
     model = LogisticRegression(class_weight="balanced", max_iter=1200)
-    model.fit(vectors(model_session, train), [label for _, label, _ in train])
-    print(json.dumps({
+    model.fit(vectors(model_session, center_views(train)), [label for _, label, _ in train])
+    results = {
         "training_counts": dict(Counter(label for _, label, _ in train)),
         "skips": {"training": train_skips, "plantdoc_test": test_skips, "extension": field_skips},
-        "plantdoc_test": evaluate(model, vectors(model_session, test), test),
-        "extension_test": evaluate(model, vectors(model_session, field), field),
-    }, indent=2))
+        "plantdoc_test": compare_views(model_session, model, test),
+        "extension_test": compare_views(model_session, model, field),
+    }
+    if additional:
+        results["skips"]["additional"] = additional_skips
+        results["additional_test"] = compare_views(model_session, model, additional)
+    print(json.dumps(results, indent=2))
 
 
 if __name__ == "__main__":
