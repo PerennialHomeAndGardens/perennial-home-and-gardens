@@ -121,6 +121,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 #app .header .header-actions [hidden]{display:none!important}
 .map-actions{margin-left:auto;max-width:100%}
 .map-actions>summary{display:none}
+.map-storage-note{margin:.35rem 0 0;color:#3b5240;font-size:.82rem;line-height:1.35}
 #app .header .pill{text-decoration:none;font-size:10px;white-space:nowrap}
 #app .header .pill[aria-pressed="true"]{background:#355b3b;color:white;border-color:#355b3b}
 #zoomLabel{min-width:35px;text-align:center;font-size:10px}
@@ -260,8 +261,8 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 <button class="pill" id="measureToggle" type="button" aria-pressed="false">Measure</button><button class="pill" id="cancelMeasure" type="button" hidden>Cancel measure</button>
 <button class="pill" id="labelsToggle" type="button" aria-pressed="false">Labels off</button>
 <button class="pill" id="togglePanels" aria-controls="libraryPanel inspector">Hide sidebars</button>
-<a class="pill" href="/tools/my-garden/">My Garden</a><button class="pill" id="undoPlan" type="button" disabled>Undo</button><button class="pill" id="redoPlan" type="button" disabled>Redo</button><button class="pill" id="newPlan" type="button">Clear map</button><button class="pill primary" id="savePlan">Save</button><button class="pill" id="loadPlan">Layouts</button><button class="pill" id="exportPlan">Export</button><button class="pill" id="helpBtn">Directions</button>
-</div></details>
+<a class="pill" href="/tools/my-garden/">My Garden</a><button class="pill" id="undoPlan" type="button" disabled>Undo</button><button class="pill" id="redoPlan" type="button" disabled>Redo</button><button class="pill" id="newPlan" type="button">Clear map</button><button class="pill primary" id="savePlan" aria-describedby="mapStorageNote">Save</button><button class="pill" id="loadPlan">Layouts</button><button class="pill" id="exportPlan">Export</button><button class="pill" id="helpBtn">Directions</button>
+</div><p class="map-storage-note" id="mapStorageNote">Saved in this browser. Refreshing keeps your work. Clearing site data can erase it. Use Export for a backup.</p></details>
 </header>
 <div class="workspace">
 <button class="panel-arrow" id="openLibrary" aria-controls="libraryPanel" type="button">‹</button>
@@ -325,15 +326,17 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 </main>
 <aside class="panel right" id="inspector">
 <div class="panel-head"><h2>Garden Coach</h2><p>Plant care, videos and map dimensions for the selected item.</p></div>
+<div class="section"><h3>Planting calendar</h3><p class="meta" id="mapCalendarPreview"></p><p class="meta">Plants you add here appear in My Planting Calendar.</p><a class="mini" href="/tools/seasonal-calendar/?garden=map">View My Calendar</a></div>
 <div class="inspect-empty" id="inspectBody">Select an item in the garden to see detailed guidance.</div>
 <div class="section"><h3>Plan Alerts</h3><div class="alerts" id="alerts"></div></div>
 </aside>
 </div>
 <footer class="map-footer"><p>© 2026 Perennial Home &amp; Gardens LLC</p><nav aria-label="Perennial Home &amp; Gardens social and shop links" class="phg-socials"><a aria-label="Pinterest" href="https://pin.it/5lgbMVS4S" rel="noopener" target="_blank" title="Pinterest"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"></path></svg></a><a aria-label="Etsy" href="https://perennialhomegardens.etsy.com" rel="noopener" target="_blank" title="Etsy"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8.559 2.445c0-.325.033-.52.59-.52h7.465c1.3 0 2.02 1.11 2.54 3.193l.42 1.666h1.27c.23-4.728.43-6.784.43-6.784s-3.196.36-5.09.36H6.635L1.521.196v1.37l1.725.326c1.21.24 1.5.496 1.6 1.606 0 0 .11 3.27.11 8.64 0 5.385-.09 8.61-.09 8.61 0 .973-.39 1.333-1.59 1.573l-1.722.33V24l5.13-.165h8.55c1.935 0 6.39.165 6.39.165.105-1.17.75-6.48.855-7.064h-1.2l-1.284 2.91c-1.005 2.28-2.476 2.445-4.11 2.445h-4.906c-1.63 0-2.415-.64-2.415-2.05V12.8s3.62 0 4.79.096c.912.064 1.463.325 1.76 1.598l.39 1.695h1.41l-.09-4.278.192-4.305h-1.391l-.45 1.89c-.283 1.244-.48 1.47-1.754 1.6-1.666.17-4.815.14-4.815.14V2.45h-.05z"></path></svg></a><a aria-label="Redbubble" href="https://www.redbubble.com/people/perennialhandg/shop" rel="noopener" target="_blank" title="Redbubble"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M16.633 16.324h-3.199a.321.321 0 0 1-.32-.322V7.974a.32.32 0 0 1 .32-.32H16.4c2.226 0 2.693 1.31 2.693 2.408 0 .636-.169 1.14-.504 1.511.816.337 1.256 1.096 1.256 2.194 0 1.601-1.201 2.557-3.212 2.557m-4.644 0H5.345a.32.32 0 0 1-.32-.322V7.974a.32.32 0 0 1 .32-.32h3.103c1.939 0 3.096 1.043 3.096 2.791 0 1.163-.585 2.077-1.527 2.448l2.21 2.897a.322.322 0 0 1-.24.533M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c6.628 0 12-5.373 12-12S18.63 0 12.001 0"></path></svg></a></nav></footer>
 </div>
-<dialog class="map-dialog" id="layoutsDialog" aria-labelledby="layoutsTitle"><form method="dialog"><button class="close" aria-label="Close layouts">×</button></form><h2 id="layoutsTitle">Saved layouts</h2><p class="meta">Layouts are saved in this browser on this device. Use Export for a portable backup.</p><div class="saved-list" id="savedList"></div></dialog>
+<dialog class="map-dialog" id="layoutsDialog" aria-labelledby="layoutsTitle"><form method="dialog"><button class="close" aria-label="Close layouts">×</button></form><h2 id="layoutsTitle">Saved layouts</h2><p class="meta">Layouts are saved in this browser. Clearing site data can erase them. Use Export to keep a copy you can restore.</p><div class="saved-list" id="savedList"></div></dialog>
 <dialog class="map-dialog" id="exportDialog" aria-labelledby="exportTitle"><form method="dialog"><button class="close" aria-label="Close export">×</button></form><h2 id="exportTitle">Export garden map</h2><p class="meta">Keep an editable backup, or print the visual map.</p><div class="field"><label for="printScope">Print area</label><select id="printScope"><option value="full">Whole map</option><option value="view" selected>Area in view</option></select></div><div class="ins-actions"><button class="pill" id="downloadJson">Download JSON backup</button><button class="pill primary" id="printButton">Print / Save PDF</button></div><p class="meta">For large gardens, zoom to a section and choose Area in view to make labels and details easier to read. Choose Save as PDF in your browser’s print dialog.</p></dialog>
 <section id="printMap" aria-hidden="true"><h1>Garden Map</h1><p id="printLegend"></p><div id="printDrawing"></div></section>
+<script src="/app-assets/phg-planting-calendar.js"></script>
 <script>
 const STATIC={
  "Beds & Containers":[
@@ -858,6 +861,13 @@ function inspect(o){
  const seasonSpecific=entry?.care;
  const seasons=guide||seasonSpecific?'<details><summary>Seasonal care</summary>'+["Spring","Summer","Fall","Winter"].map(label=>'<p><b>'+label+'</b> '+safePlanName(seasonSpecific?.[label.toLowerCase()]||guide?.[label.toLowerCase()]||"Check conditions and local timing.")+'</p>').join("")+'</details><details><summary>Pests &amp; problems</summary><p>'+safePlanName(entry?.pests||guide?.pests||"Watch for changes in leaves, flowers, and fruit. Check a local extension reference for diagnosis.")+'</p>'+
    (entry?.careSource?externalLink(entry.careSource,"Pest and disease guidance ↗"):"")+'</details>':"";
+ const companionCrop=companionName(o);
+ const companionGuide=Object.hasOwn(COMP,companionCrop)?COMP[companionCrop]:null;
+ const companionLinkName=/\brosemary\b/i.test(name)?"Rosemary":companionCrop;
+ const companions=o.type==="plant"?'<details><summary>Companion plants</summary>'+
+   (companionGuide?.good.length?'<p><b>Try nearby</b> '+companionGuide.good.map(safePlanName).join(", ")+'</p>':"")+
+   (companionGuide?.avoid.length?'<p><b>Give extra space</b> '+companionGuide.avoid.map(safePlanName).join(", ")+'</p>':"")+
+   '<a class="mini" href="/tools/plant-companions/#'+encodeURIComponent(companionLinkName.toLowerCase())+'">Open companion guide</a></details>':"";
  const related=o.type==="plant"?nearPlants(o).map(p=>[p,pairRel(o,p)||pairRel(p,o)]).filter(([,relation])=>relation):[];
  const zone=o.type==="plant"?zoneAt(o.x+o.w/2,o.y+o.h/2):null;
  const context=o.type==="plant"&&(related.length||zone||garden.objects.some(item=>item.type==="water"&&item.reach))?
@@ -880,7 +890,7 @@ function inspect(o){
    '</div>'+rowInputs+(proportional?'<label class="meta"><input type="checkbox" id="keepProportions" checked> Keep proportions when resizing</label>':"")+
    '<p class="meta">'+(isRows?'Use the spacing recommended for your crop. Each mark represents one planting spot.':'Dimensions change the size on the map. Enter your own measurements if you have them.')+'</p>'+
    '<div class="ins-actions"><button class="mini" type="submit">Apply dimensions</button><button class="mini danger" id="deleteObj" type="button">Remove item</button></div></form></details>'+
-   enjoy+localCalendar+conditions+seasons+context+
+   enjoy+localCalendar+conditions+seasons+companions+context+
    '<details><summary>References &amp; videos</summary>'+videoCard+'<div class="ins-actions">'+reference+videoLink+shop+'</div>'+
    '<details><summary>Use a different YouTube link</summary><div class="field"><label for="coachVideoUrl">YouTube link</label><input id="coachVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=…"></div>'+
    '<button class="mini" id="coachPlayCustom" type="button">Play this link</button><p id="coachVideoStatus" class="meta" role="status"></p></details></details>'+
@@ -1078,7 +1088,13 @@ function syncHistory(){
  $("undoPlan").disabled=!undoHistory.length;
  $("redoPlan").disabled=!redoHistory.length;
 }
+function updateCalendarPreview(){
+ window.PHGPlantingCalendar?.preview($("mapCalendarPreview"), "map", garden.objects);
+}
+window.addEventListener("pageshow", updateCalendarPreview);
+window.addEventListener("storage", updateCalendarPreview);
 function persistDraft(snapshot=JSON.stringify(currentLayout())){
+ updateCalendarPreview();
  try{localStorage.setItem(draftKey,snapshot)}
  catch{teach.textContent="This browser could not save the working map. Use Export to make a backup."}
 }
@@ -1286,6 +1302,7 @@ function closeMobilePanels(){
 }
 syncPanelControls();syncLayers();renderTabs();
 if(!applyLayout(readStored(draftKey,null))){render();renderEnvironment();resetCamera()}
+updateCalendarPreview();
 lastLayout=JSON.stringify(currentLayout());
 const brandBar=document.querySelector(".phg-compact-header");
 if(brandBar)new ResizeObserver(()=>{

@@ -1,7 +1,7 @@
 /* Perennial garden backup v1. Local files only; no accounts or server transfers. */
 (()=>{'use strict';
 const exact={
- phgMyGardenProfileV1:'Garden profile', 'phg-growing-zone':'Growing zone', 'phg-cal-prefs':'Calendar preferences',
+ phgMyGardenProfileV1:'Garden profile', 'phg-growing-zone':'Growing zone', 'phg-cal-prefs':'Calendar preferences', phgMappedCalendarV1:'Mapped calendar and checkmarks',
  phgGardenPlans:'Garden plans', phgGardenHealthReports:'Health reports', phgSeedSystemV1:'Seeds, trays & succession plans',
  phgGardenJournalV1:'Garden journal', phgHarvestRecordsV1:'Harvest records', phgGardenInventoryV1:'Inventory, shopping & budget',
  'phg-companion-saved':'Companion favorites', 'phg-harvest-saved':'Harvest favorites', 'phg-harvest-last':'Last harvest check',
@@ -60,6 +60,16 @@ function validateValue(k,v){
  if(k==='phgGardenPlans')for(const p of v){record(p);str(p,'name',true);if(!object(p.garden)||!Array.isArray(p.garden.objects))fail('invalid garden layout');num(p.garden,'w',true,.01);num(p.garden,'h',true,.01);const ids=new Set();for(const o of p.garden.objects){record(o);str(o,'id',true);str(o,'name',true);str(o,'type',true);for(const f of ['x','y','rot'])num(o,f,true,-100000);num(o,'w',true,.01);num(o,'h',true,.01);if(ids.has(o.id))fail('duplicate layout object IDs');ids.add(o.id);}}
  if(k==='phgGardenHealthReports')for(const o of v){record(o);str(o,'plant',true);str(o,'date',true);for(const f of ['matches','symptoms','conditions','areas','photoTypes'])if(f in o&&(!Array.isArray(o[f])||o[f].some(x=>typeof x!=='string')))fail('invalid health report '+f);}
  if(['phgMyGardenProfileV1','phgGardenLibraryProfileV1'].includes(k))for(const f of ['gardenName','zone','location','displayName','homeZone','locationLabel'])str(v,f);
+ if(k==='phgMappedCalendarV1'){
+  date(v,'frost');
+  if('source'in v&&!['map','studio'].includes(v.source))fail('invalid calendar map');
+  if('completed'in v){
+   if(!object(v.completed))fail('invalid calendar checkmarks');
+   for(const [source,tasks] of Object.entries(v.completed)){
+    if(!['map','studio'].includes(source)||!Array.isArray(tasks)||tasks.some(task=>typeof task!=='string'||task.length>130))fail('invalid calendar checkmarks');
+   }
+  }
+ }
  if(k==='phg-cal-prefs'){if(!Number.isInteger(v.month)||v.month<0||v.month>11||!['mixed','veg','per','edible'].includes(v.focus))fail('invalid calendar preference');}
  if(k==='phgGardenLibraryPlantNotesV1')for(const n of Object.values(v))if(typeof n!=='string')fail('invalid plant note');
 
