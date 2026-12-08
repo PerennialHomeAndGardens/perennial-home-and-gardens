@@ -1,0 +1,10 @@
+.phg-harvest-control { margin: .6rem 0; max-width: 28rem; }
+.phg-harvest-control summary { cursor: pointer; font-weight: bold; }
+.phg-harvest-control form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .45rem .65rem; margin: .5rem 0; }
+.phg-harvest-control label { min-width: 0; font-size: .86rem; }
+.phg-harvest-control label:first-child, .phg-harvest-control form > p, .phg-harvest-control form > button { grid-column: 1 / -1; }
+.phg-harvest-control input, .phg-harvest-control select { box-sizing: border-box; display: block; width: 100%; min-height: 40px; padding: .3rem; }
+.phg-harvest-control button { min-height: 44px; cursor: pointer; }
+.phg-harvest-control p:empty { display: none; }
+.phg-harvest-control form > p { margin: .2rem 0; }
+.phg-harvest-control > button { display: block; margin-top: .5rem; }

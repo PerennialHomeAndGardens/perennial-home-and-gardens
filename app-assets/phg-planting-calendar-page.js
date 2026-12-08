@@ -55,6 +55,7 @@
       if (!entry.crop) add(plant, 'small', 'See care in your map');
       const controls = add(plant, 'div', '', 'calendar-planting-log');
       calendar.plantingControl(controls, garden, entry);
+      controls.id = 'planting-' + entry.plantingId;
     }
     for (const [id, visibleTasks, empty] of [
       ['calendarNow', tasks.filter(task => task.thisWeek), 'No mapped planting windows this week.'],
@@ -76,7 +77,20 @@
         add(title, 'strong', task.name);
         const dates = calendar.dateLabel.format(task.start) + '–' + calendar.dateLabel.format(task.end);
         add(title, 'span', [dates, ...task.locations].join(' · '), 'mapped-date');
-        if (task.action === 'Estimated harvest') add(title, 'small', 'Timing varies with variety and weather.');
+        if (task.action === 'Estimated harvest') {
+          add(title, 'small', 'Timing varies with variety and weather.');
+          const link = add(title, 'a', 'Record a harvest');
+          const planting = 'planting-' + task.plantingId;
+          link.href = '#' + planting;
+          link.addEventListener('click', event => {
+            const details = byId(planting)?.querySelector('.phg-harvest-control');
+            if (!details) return;
+            event.preventDefault();
+            byId('calendarPlantList').open = true;
+            details.open = true;
+            details.querySelector('input').focus();
+          });
+        }
         if (task.thisWeek && task.action !== 'Estimated harvest') {
           const label = add(row, 'label', '', 'mapped-done');
           const input = add(label, 'input', '');
@@ -107,7 +121,7 @@
   window.addEventListener('pageshow', () => render());
   window.addEventListener('phg-planting-date-change', () => render());
   window.addEventListener('storage', event => {
-    if (event.key !== null && ![calendar.settingsKey, calendar.sources.map.key, calendar.sources.studio.key].includes(event.key)) return;
+    if (event.key !== null && ![calendar.settingsKey, calendar.harvestKey, calendar.sources.map.key, calendar.sources.studio.key].includes(event.key)) return;
     frost.value = calendar.frostValue(loadSettings().frost);
     render();
   });

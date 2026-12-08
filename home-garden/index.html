@@ -151,6 +151,7 @@ header{height:60px;gap:8px}#mobileToolsBtn{display:inline-flex;align-items:cente
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="../app-assets/icon-64-large-20261015.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../app-assets/icon-180-large-20261015.png">
+<link rel="stylesheet" href="/app-assets/phg-harvest-controls.css">
 </head><body>
 <div class="shell leftClosed rightClosed">
 <header><div><div class="logo">🌿 Perennial <span>Home &amp; Gardens</span></div><div class="tag">Personal garden planner • experimental orchard</div></div>
@@ -353,7 +354,7 @@ function refreshStudioPlantingControl(o){
  if(entry)calendar.plantingControl(panel,'studio',entry,save);
 }
 function refreshCalendarViews(){updateCalendarPreview();refreshStudioPlantingControl(current());}
-window.addEventListener('storage',event=>{if(event.key==='phgMappedCalendarV1'||event.key===null)refreshCalendarViews();});
+window.addEventListener('storage',event=>{if(['phgMappedCalendarV1','phgHarvestRecordsV1',null].includes(event.key))refreshCalendarViews();});
 window.addEventListener('phg-planting-date-change',refreshCalendarViews);
 function save(){window.PHGPlantingCalendar?.ensurePlantIds('studio',items);updateCalendarPreview();try{
  localStorage.setItem(keys.layout,JSON.stringify({version:2,items,seq}));return true;

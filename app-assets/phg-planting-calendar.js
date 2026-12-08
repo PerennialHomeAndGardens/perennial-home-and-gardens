@@ -20,6 +20,8 @@
     Cucumber:'the day you sowed outdoors', Lettuce:'the day you sowed outdoors'};
   const day = 86400000;
   const settingsKey = 'phgMappedCalendarV1';
+  const harvestKey = 'phgHarvestRecordsV1';
+  const harvestHref = '/tools/harvest-records/';
   const dateLabel = new Intl.DateTimeFormat(undefined, {month:'short', day:'numeric', timeZone:'UTC'});
 
   function read(key, fallback) {
@@ -30,22 +32,25 @@
     try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
   }
 
-  function mappedLocation(plant, locations) {
-    const x = plant.x + plant.w / 2;
-    const y = plant.y + (plant.h ?? plant.d) / 2;
+  function mappedLocation(plant, locations, source) {
+    // The Studio stores positions in pixels and dimensions in feet.
+    const size = feet => source === 'studio' ? Math.max(55, feet * 13) : feet;
+    const x = plant.x + size(plant.w) / 2;
+    const y = plant.y + size(plant.h ?? plant.d) / 2;
     let match;
     let area = Infinity;
     for (const bed of locations) {
-      const depth = bed.h ?? bed.d;
+      const width = size(bed.w);
+      const depth = size(bed.h ?? bed.d);
       const angle = -(bed.rot || 0) * Math.PI / 180;
-      const dx = x - (bed.x + bed.w / 2);
+      const dx = x - (bed.x + width / 2);
       const dy = y - (bed.y + depth / 2);
-      const relativeX = (dx * Math.cos(angle) - dy * Math.sin(angle)) / (bed.w / 2);
+      const relativeX = (dx * Math.cos(angle) - dy * Math.sin(angle)) / (width / 2);
       const relativeY = (dx * Math.sin(angle) + dy * Math.cos(angle)) / (depth / 2);
       const inside = bed.oval ? relativeX ** 2 + relativeY ** 2 <= 1 : Math.max(Math.abs(relativeX), Math.abs(relativeY)) <= 1;
-      if (inside && bed.name && bed.w * depth < area) {
+      if (inside && bed.name && width * depth < area) {
         match = bed.name;
-        area = bed.w * depth;
+        area = width * depth;
       }
     }
     return match;
@@ -83,7 +88,7 @@
       const name = String(object.name || '').trim();
       if (!name) continue;
       const crop = Object.keys(cropPatterns).find(key => cropPatterns[key].test(String(object.artworkId || asset).replace(/[_-]/g, ' ') + ' ' + name));
-      entries.push({name, crop, location:mappedLocation(object, locations), plantingId:object.plantingId});
+      entries.push({name, crop, location:mappedLocation(object, locations, source), plantingId:object.plantingId});
     }
     return entries.sort((a,b) => a.name.localeCompare(b.name));
   }
@@ -197,6 +202,86 @@
       parent.append(hint);
     }
     parent.append(button, status);
+    harvestControl(parent, source, entry, saveMap);
+  }
+
+  function harvestControl(parent, source, entry, saveMap) {
+    const add = (container, tag, text = '') => {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      container.append(element);
+      return element;
+    };
+    const details = add(parent, 'details');
+    details.className = 'phg-harvest-control';
+    add(details, 'summary', 'Record a harvest');
+    const saved = read(harvestKey, {})?.records;
+    const matching = Array.isArray(saved) ? saved.filter(record => record?.plantingId === entry.plantingId && record.gardenSource === source) : [];
+    const last = matching.sort((a,b) => String(b.date).localeCompare(String(a.date)))[0];
+    if (last && frostValue(last.date)) add(details, 'p', 'Last recorded harvest: ' + dateLabel.format(Date.parse(last.date + 'T00:00:00Z')));
+    const form = add(details, 'form');
+    const field = (text, type, value = '') => {
+      const label = add(form, 'label', text + ' ');
+      const input = add(label, 'input');
+      input.type = type;
+      input.value = value;
+      return input;
+    };
+    const units = (text, options) => {
+      const select = add(add(form, 'label', text + ' '), 'select');
+      for (const option of options) add(select, 'option', option).value = option;
+      return select;
+    };
+    const date = field('Harvest date', 'date', dateToday());
+    date.required = true;
+    date.max = dateToday();
+    const count = field('Count (optional)', 'number');
+    count.min = '0';
+    count.step = '1';
+    const countUnit = units('Count unit', ['pieces','bunches','heads','ears','pods','stems','flowers','baskets']);
+    const weight = field('Weight (optional)', 'number');
+    weight.min = '0';
+    weight.step = '.01';
+    const weightUnit = units('Weight unit', ['lb','oz','kg','g']);
+    const button = add(form, 'button', 'Save harvest');
+    button.type = 'submit';
+    const link = add(details, 'a', 'View Harvest Records');
+    link.href = harvestHref;
+    const status = add(form, 'p');
+    status.setAttribute('role','status');
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity() || !frostValue(date.value) || date.value > dateToday()) return;
+      let latest;
+      try {
+        latest = JSON.parse(localStorage.getItem(harvestKey) || '{"records":[]}');
+        if (!Array.isArray(latest?.records)) throw new Error('Invalid harvest records');
+      } catch {
+        status.textContent = 'Your existing harvest records could not be read.';
+        return;
+      }
+      if (saveMap?.() === false) {
+        status.textContent = 'This browser could not save the map.';
+        return;
+      }
+      const planted = frostValue(read(settingsKey, {}).plantings?.[source]?.[entry.plantingId]);
+      const age = planted && date.value >= planted ? (Date.parse(date.value) - Date.parse(planted)) / day : null;
+      const record = {id:'h-'+crypto.randomUUID(), date:date.value, crop:entry.crop || entry.name, variety:'',
+        location:entry.location || '', count:Number(count.value), countUnit:countUnit.value,
+        weight:Number(weight.value), weightUnit:weightUnit.value, quality:'', use:'', storage:'',
+        days:age, notes:'', created:new Date().toISOString(), plantingId:entry.plantingId, gardenSource:source};
+      if (!write(harvestKey, {...latest, records:[record, ...latest.records]})) {
+        status.textContent = 'This browser could not save the harvest.';
+        return;
+      }
+      // Keep the success feedback and prevent this form from submitting the same entry twice.
+      form.replaceChildren(status);
+      status.textContent = 'Harvest saved.';
+      link.focus();
+      const again = add(details, 'button', 'Record another harvest');
+      again.type = 'button';
+      again.addEventListener('click', () => {details.remove(); harvestControl(parent, source, entry, saveMap); parent.lastElementChild.open = true;});
+    });
   }
 
   function preview(element, source, objects) {
@@ -207,5 +292,5 @@
       : entries.length ? groupPlants(entries).length + ' plant types on your calendar' : 'Add a plant to connect it to your calendar.';
   }
 
-  window.PHGPlantingCalendar = {sources, plants, plantEntries, ensurePlantIds, agenda, plantingControl, frostValue, dateLabel, settingsKey, read, write, preview};
+  window.PHGPlantingCalendar = {sources, plants, plantEntries, ensurePlantIds, agenda, plantingControl, frostValue, dateLabel, settingsKey, harvestKey, read, write, preview};
 })();

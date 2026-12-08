@@ -128,10 +128,10 @@ footer{background:#1f3824;color:#dce8d8;padding:25px 15px;text-align:center;font
 const KEY="phgHarvestRecordsV1";
 let state=load();
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]));
-function load(){try{return {...{records:[]},...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){return {records:[]}}}
+function load(){try{const value=JSON.parse(localStorage.getItem(KEY)||"{}");return {...value,records:Array.isArray(value?.records)?value.records:[]}}catch{return {records:[]}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
 function uid(){return "h-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)}
-function today(){return new Date().toISOString().slice(0,10)}
+function today(){const date=new Date();return new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())).toISOString().slice(0,10)}
 $("hDate").value=today();
 
 function pounds(v,u){v=+v||0;return u==="lb"?v:u==="oz"?v/16:u==="kg"?v*2.2046226218:u==="g"?v/453.59237:0}
@@ -144,6 +144,7 @@ function addCropDatalist(){
 }
 $("addHarvest").onclick=()=>{
  const crop=$("hCrop").value.trim();if(!crop){alert("Enter the crop or plant harvested.");return}
+ state=load();
  state.records.unshift({
   id:uid(),date:$("hDate").value||today(),crop,variety:$("hVariety").value.trim(),location:$("hLocation").value.trim(),
   weight:+$("hWeight").value||0,weightUnit:$("hWeightUnit").value,count:+$("hCount").value||0,countUnit:$("hCountUnit").value,
@@ -169,7 +170,7 @@ function filtered(){
 function renderRecords(){
  const box=$("records"),a=filtered();box.innerHTML=a.length?"":"<div class='empty'>No harvest records match these filters.</div>";
  a.forEach(r=>{const d=document.createElement("article");d.className="record";const chips=[r.quality,r.use];if(r.location)chips.push(r.location);if(r.storage)chips.push("Stored: "+r.storage);d.innerHTML='<small>'+esc(r.date)+' · '+esc(r.count?r.count+" "+r.countUnit:"No count")+'</small><h4>'+esc(r.crop)+(r.variety?' · '+esc(r.variety):'')+'</h4><p><b>'+esc(displayWeight(r))+'</b>'+(r.days?' · '+r.days+' days from planting':'')+'</p>'+(r.notes?'<p>'+esc(r.notes)+'</p>':'')+'<div class="chips">'+chips.filter(Boolean).map(x=>'<span class="chip">'+esc(x)+'</span>').join("")+'</div><div class="actions"><button class="btn danger" data-del="'+r.id+'">Delete</button></div>';box.appendChild(d)});
- document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Delete this harvest record?")){state.records=state.records.filter(r=>r.id!==b.dataset.del);save()}});
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Delete this harvest record?")){state=load();state.records=state.records.filter(r=>r.id!==b.dataset.del);save()}});
 }
 function stats(){
  const totalLb=state.records.reduce((n,r)=>n+pounds(r.weight,r.weightUnit),0),totalCount=state.records.reduce((n,r)=>n+(+r.count||0),0),crops=[...new Set(state.records.map(r=>r.crop))];
@@ -194,7 +195,10 @@ $("printRecords").onclick=()=>window.print();
 $("exportRecords").onclick=()=>{const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),records:state.records},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Perennial-Harvest-Records.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $("clearRecords").onclick=()=>{if(confirm("Clear every Harvest & Garden Record on this device?")){state={records:[]};save()}};
 function renderAll(){addCropDatalist();rebuildFilters();renderRecords();stats();snapshot()}
+function refreshRecords(){state=load();renderAll();}
+window.addEventListener('pageshow',refreshRecords);
+window.addEventListener('storage',event=>{if(event.key===KEY||event.key===null)refreshRecords();});
 importLegacy();renderAll();
 </script>
-<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script id="phg-qa-number-validation">document.addEventListener('click',e=>{const id=e.target.closest('button')?.id;const fields={addItem:['iQty','iMin','iValue'],addShopping:['sQty','sPrice'],addPurchase:['pQty','pCost'],saveBudget:['bTotal','bPlants','bSoil','bTools','bOther'],addHarvest:['hWeight','hCount','hDays'],addSeed:['seedYear','seedDTM','seedSpacing'],addTray:['trayGermDays'],addSucc:['succRounds'],applySize:['gardenW','gardenH']}[id];if(!fields)return;for(const name of fields){const f=document.getElementById(name);if(f&&!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return}}},true);</script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body>
+<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script id="phg-qa-number-validation">document.addEventListener('click',e=>{const id=e.target.closest('button')?.id;const fields={addItem:['iQty','iMin','iValue'],addShopping:['sQty','sPrice'],addPurchase:['pQty','pCost'],saveBudget:['bTotal','bPlants','bSoil','bTools','bOther'],addHarvest:['hWeight','hCount','hDays'],addSeed:['seedYear','seedDTM','seedSpacing'],addTray:['trayGermDays'],addSucc:['succRounds'],applySize:['gardenW','gardenH']}[id];if(!fields)return;for(const name of fields){const f=document.getElementById(name);if(f&&!f.checkValidity()){e.preventDefault();e.stopImmediatePropagation();f.reportValidity();return}}},true);</script><script src="/app-assets/garden-backup.js?v=20261207-planting"></script></body>
 </html>
