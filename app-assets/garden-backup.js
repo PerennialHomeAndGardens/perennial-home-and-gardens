@@ -2,7 +2,9 @@
 (()=>{'use strict';
 const exact={
  phgMyGardenProfileV1:'Garden profile', 'phg-growing-zone':'Growing zone', 'phg-cal-prefs':'Calendar preferences', phgMappedCalendarV1:'Mapped calendar and checkmarks',
- phgGardenPlans:'Garden plans', phgGardenHealthReports:'Health reports', phgSeedSystemV1:'Seeds, trays & succession plans',
+ phgGardenPlans:'Named garden plans', phgGardenMapDraft:'Working Garden Map',
+ 'phg-home-garden-v2-layout':'Home Garden Studio layout', 'phg-home-garden-v2-custom-reset':'Home Garden Studio restore point',
+ phgGardenHealthReports:'Health reports', phgSeedSystemV1:'Seeds, trays & succession plans',
  phgGardenJournalV1:'Garden journal', phgHarvestRecordsV1:'Harvest records', phgGardenInventoryV1:'Inventory, shopping & budget',
  'phg-companion-saved':'Companion favorites', 'phg-harvest-saved':'Harvest favorites', 'phg-harvest-last':'Last harvest check',
  phgGardenLibraryShelfV1:'Library shelf',phgGardenLibrarySavedResources:'Library resources',phgGardenLibraryRecentSearches:'Library search history',
@@ -43,6 +45,36 @@ function validateValue(k,v){
  const num=(o,f,required=false,min=0)=>{if(required&&typeof o[f]!=='number')fail('missing numeric '+f);if(f in o&&o[f]!==null&&(typeof o[f]!=='number'||!Number.isFinite(o[f])||o[f]<min))fail('invalid '+f);};
  const date=(o,f,required=false)=>{str(o,f,required);if(o[f]){const dt=new Date(o[f]+'T12:00:00Z');if(!/^\d{4}-\d{2}-\d{2}$/.test(o[f])||!Number.isFinite(dt.getTime())||dt.toISOString().slice(0,10)!==o[f])fail('invalid '+f+' date');}};
  const record=(o)=>{if(!object(o))fail('invalid record');if('id'in o&&!(typeof o.id==='number'&&Number.isFinite(o.id))&&!(typeof o.id==='string'&&/^[\w.:-]{1,160}$/.test(o.id)))fail('invalid record ID');};
+ function layoutItems(items,studio){
+  if(!Array.isArray(items))fail('missing layout items');
+  const ids=new Set(),plantIds=new Set();
+  for(const item of items){
+   record(item);
+   if(studio){
+    if(!Number.isSafeInteger(item.id)||item.id<1)fail('invalid Studio item ID');
+    str(item,'asset',true);
+    if(!item.asset.includes('/')||item.asset.split('/').some(part=>!part||part==='.'||part==='..'))fail('invalid Studio asset');
+   }else{
+    str(item,'id',true);str(item,'type',true);
+   }
+   if(ids.has(item.id))fail('duplicate layout item IDs');
+   ids.add(item.id);
+   str(item,'name',true);
+   for(const field of ['x','y','rot'])num(item,field,true,-100000);
+   num(item,'w',true,.01);num(item,studio?'d':'h',true,.01);
+   for(const field of ['notes','url','videoUrl','artworkId'])str(item,field);
+   if('plantingId'in item){
+    if(typeof item.plantingId!=='string'||! /^[0-9a-f-]{36}$/i.test(item.plantingId)||plantIds.has(item.plantingId))fail('invalid or duplicate planting ID');
+    plantIds.add(item.plantingId);
+   }
+  }
+ }
+ function mapLayout(value){
+  if(!object(value.garden))fail('invalid garden layout');
+  num(value.garden,'w',true,.01);num(value.garden,'h',true,.01);
+  layoutItems(value.garden.objects,false);
+  if('settings'in value&&!object(value.settings))fail('invalid map settings');
+ }
  if(lists[k])for(const f of lists[k])if(k!=='phgGardenLibraryShelfV1')for(const o of v[f])record(o);
  if(k==='phgSeedSystemV1'){
   for(const o of v.seeds){str(o,'id',true);str(o,'crop',true);for(const f of ['variety','qty','notes','method','source'])str(o,f);num(o,'dtm');num(o,'spacing');if(o.year&&!/^\d{4}$/.test(String(o.year)))fail('invalid seed year');}
@@ -57,7 +89,16 @@ function validateValue(k,v){
   for(const o of v.shopping){str(o,'id',true);str(o,'name',true);num(o,'qty',true);num(o,'targetPrice');}
   for(const o of v.purchases){str(o,'id',true);str(o,'item',true);date(o,'date',true);num(o,'cost',true);num(o,'qty',true);}
  }
- if(k==='phgGardenPlans')for(const p of v){record(p);str(p,'name',true);if(!object(p.garden)||!Array.isArray(p.garden.objects))fail('invalid garden layout');num(p.garden,'w',true,.01);num(p.garden,'h',true,.01);const ids=new Set();for(const o of p.garden.objects){record(o);str(o,'id',true);str(o,'name',true);str(o,'type',true);for(const f of ['x','y','rot'])num(o,f,true,-100000);num(o,'w',true,.01);num(o,'h',true,.01);if(ids.has(o.id))fail('duplicate layout object IDs');ids.add(o.id);}}
+ if(k==='phgGardenPlans')for(const p of v){record(p);str(p,'name',true);mapLayout(p);}
+ if(k==='phgGardenMapDraft'){
+  if(v.version!==2)fail('unsupported map version');
+  mapLayout(v);
+ }
+ if(k==='phg-home-garden-v2-layout'||k==='phg-home-garden-v2-custom-reset'){
+  if(v.version!==2)fail('unsupported Studio layout version');
+  layoutItems(v.items,true);
+  if('seq'in v&&(!Number.isSafeInteger(v.seq)||v.seq<1))fail('invalid Studio sequence');
+ }
  if(k==='phgGardenHealthReports')for(const o of v){record(o);str(o,'plant',true);str(o,'date',true);for(const f of ['matches','symptoms','conditions','areas','photoTypes'])if(f in o&&(!Array.isArray(o[f])||o[f].some(x=>typeof x!=='string')))fail('invalid health report '+f);}
  if(['phgMyGardenProfileV1','phgGardenLibraryProfileV1'].includes(k))for(const f of ['gardenName','zone','location','displayName','homeZone','locationLabel'])str(v,f);
  if(k==='phgMappedCalendarV1'){
@@ -90,6 +131,7 @@ function saveFile(payload,name='Perennial-Garden-Backup'){
 }
 function legacy(p){
  if(object(p)&&p.version===2&&object(p.garden)&&!p.format)return {format:'perennial-garden-backup',version:1,entries:{phgGardenPlans:[{id:Date.now(),name:'Imported garden plan',date:p.exportedAt||new Date().toISOString(),version:2,garden:p.garden,settings:p.settings||{}}]}};
+ if(object(p)&&p.version===2&&Array.isArray(p.items)&&!p.format)return {format:'perennial-garden-backup',version:1,entries:{'phg-home-garden-v2-layout':p}};
  if(object(p)&&object(p.books)&&!p.format)return {format:'perennial-garden-backup',version:1,entries:{phgGardenBooksV1:p.books}};
  if(object(p)&&Array.isArray(p.entries)&&!p.format)return {format:'perennial-garden-backup',version:1,entries:{phgGardenJournalV1:{entries:p.entries}}};
  if(object(p)&&Array.isArray(p.records)&&!p.format)return {format:'perennial-garden-backup',version:1,entries:{phgHarvestRecordsV1:{records:p.records}}};
@@ -103,14 +145,26 @@ function parse(text){let p;try{p=legacy(JSON.parse(text));}catch{throw Error('Th
  for(const k of keys){if(!allowed(k))throw Error('The file contains an unsupported section: '+k);validateValue(k,p.entries[k]);}return p;
 }
 function restore(p,replace){p=parse(JSON.stringify(p));const changes=Object.entries(p.entries).filter(([k])=>replace||localStorage.getItem(k)===null);if(!changes.length)throw Error('All these sections already exist. Choose Replace included sections if you want to replace them.');
- const before=new Map(changes.map(([k])=>[k,localStorage.getItem(k)]));try{for(const[k,v]of changes)localStorage.setItem(k,JSON.stringify(v));}catch{let restored=true;for(const[k,v]of before)try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch{restored=false;}throw Error(restored?'Storage is full or unavailable. The original data was restored.':'Storage failed. Keep this page open and download the safety copy before retrying.');}return changes.length;
+ const written=[];
+ try{
+  for(const [k,v] of changes){const old=localStorage.getItem(k);localStorage.setItem(k,JSON.stringify(v));written.push([k,old]);}
+ }catch{
+  let restored=true;
+  for(const [k] of written)try{localStorage.removeItem(k);}catch{restored=false;}
+  for(const [k,old] of written)if(old!==null)try{localStorage.setItem(k,old);}catch{restored=false;}
+  throw Error(restored?'Storage is full or unavailable. The original data was restored.':'Storage failed. Keep the safety copy before retrying.');
+ }
+ return changes.length;
 }
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 const css=el('style');css.textContent=`.phg-backup-launch{margin:18px 0;padding:12px 15px;border:1px solid #a3ac94;border-radius:12px;background:#f4f0e8;color:#294f30;font:700 15px Georgia,serif;cursor:pointer}.phg-backup-canvas{position:absolute;left:10px;bottom:48px;z-index:11;margin:0;padding:9px 12px;min-height:44px;font-size:12px}.phg-backup-dialog{width:min(520px,calc(100vw - 24px));max-height:85dvh;box-sizing:border-box;overflow:auto;border:0;border-radius:18px;padding:22px;background:#fffaf2;color:#31271f;font:16px/1.5 Georgia,serif}.phg-backup-dialog::backdrop{background:#160f09b8}.phg-backup-dialog h2{font-size:24px;margin:0 0 12px}.phg-backup-dialog button,.phg-backup-dialog input,.phg-backup-dialog select{font:inherit;box-sizing:border-box;max-width:100%}.phg-backup-dialog button{padding:10px 14px;border:1px solid #a3ac94;border-radius:10px;cursor:pointer;background:#294f30;color:white;min-height:44px}.phg-backup-dialog button:disabled{opacity:.5;cursor:default}.phg-backup-dialog label{display:block;margin:13px 0}.phg-backup-dialog input[type=file]{width:100%}.phg-backup-dialog select{padding:8px;width:100%}.phg-backup-preview{max-height:170px;overflow:auto;background:#eee8dc;padding:10px;border-radius:10px}.phg-backup-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.phg-backup-status{white-space:pre-wrap;margin-top:12px}@media print{.phg-backup-launch,.phg-backup-dialog{display:none!important}}`;document.head.append(css);
-const main=document.querySelector('main');if(!main)return;const launch=el('button','Backup & Restore My Garden','phg-backup-launch');launch.type='button';launch.id='phgBackupOpen';if(main.id==='canvasWrap'){launch.classList.add('phg-backup-canvas');launch.textContent='Backup & Restore';}main.append(launch);
-let d,pending,safety;
+const main=document.querySelector('main');if(!main)return;
+const suppliedLaunch=document.getElementById('phgBackupOpen');
+const launch=suppliedLaunch||el('button','Backup & Restore My Garden','phg-backup-launch');
+if(!suppliedLaunch){launch.type='button';launch.id='phgBackupOpen';if(main.id==='canvasWrap'){launch.classList.add('phg-backup-canvas');launch.textContent='Backup & Restore';}main.append(launch);}
+let d,pending;
 launch.onclick=()=>{
- if(d){d.showModal();return;}d=el('dialog',null,'phg-backup-dialog');d.id='phgBackupDialog';d.setAttribute('aria-labelledby','phgBackupTitle');const h=el('h2','Keep a copy of your garden');h.id='phgBackupTitle';d.append(h,el('p','One backup includes saved data from all garden tools, Library shelves and book notes in this browser. Photo files and unsaved work are not included.'));
+ if(d){d.showModal();return;}d=el('dialog',null,'phg-backup-dialog');d.id='phgBackupDialog';d.setAttribute('aria-labelledby','phgBackupTitle');const h=el('h2','Keep a copy of your garden');h.id='phgBackupTitle';d.append(h,el('p','One file can include both saved garden maps, calendar checkmarks, planting dates, harvest history and other saved garden records from this browser.'));
  const status=el('p','','phg-backup-status');status.id='phgBackupStatus';status.setAttribute('role','status');
  const exportBtn=el('button','Download garden backup');exportBtn.id='phgBackupExport';exportBtn.onclick=()=>{try{const s=snapshot();saveFile(s);status.textContent=Object.keys(s.entries).length+' saved sections downloaded. Keep this file private. To move devices, open this site there and restore this file.';}catch(e){status.textContent=e.message;}};d.append(exportBtn);
  const lab=el('label','Restore from a backup file');const file=el('input');file.type='file';file.accept='.json,application/json';file.id='phgBackupFile';lab.append(file);d.append(lab);
@@ -120,7 +174,7 @@ launch.onclick=()=>{
  const actions=el('div',null,'phg-backup-actions'),apply=el('button','Restore reviewed backup'),reload=el('button','Reload tools'),close=el('button','Close');apply.id='phgBackupApply';apply.disabled=true;reload.id='phgBackupReload';reload.hidden=true;reload.onclick=()=>location.reload();close.onclick=()=>{d.close();launch.focus();};actions.append(apply,reload,close);d.append(actions,status);document.body.append(d);
  let fileToken=0;file.onchange=async()=>{const token=++fileToken;pending=null;apply.disabled=true;check.checked=false;preview.replaceChildren();preview.hidden=true;const f=file.files[0];if(!f)return;try{if(!f.size||f.size>10*1024*1024)throw Error('Choose a non-empty backup smaller than 10 MB.');const text=await f.text();if(token!==fileToken)return;pending=parse(text);for(const[k,v]of Object.entries(pending.entries)){const count=Array.isArray(v)?v.length:object(v)?Object.keys(v).length:1;preview.append(el('div',label(k)+' · '+count+' items/fields'+(localStorage.getItem(k)!==null?' · already saved here':'')));}preview.hidden=false;status.textContent='File checked. Review the sections and restore option. Nothing has changed yet.';}catch(e){if(token===fileToken)status.textContent=e.message;}};
  check.onchange=()=>apply.disabled=!pending||!check.checked;
- apply.onclick=()=>{if(!pending||!check.checked)return;try{safety=snapshot();saveFile(safety,'Perennial-Before-Restore');const n=restore(pending,select.value==='replace');apply.disabled=true;check.checked=false;pending=null;file.value='';reload.hidden=false;status.textContent=n+' sections restored. A safety backup was downloaded first. Reload tools to display the restored data.';}catch(e){status.textContent=e.message;}};
+ apply.onclick=()=>{if(!pending||!check.checked)return;try{const replace=select.value==='replace',willReplace=replace&&Object.keys(pending.entries).some(k=>localStorage.getItem(k)!==null);if(willReplace)saveFile(snapshot(),'Perennial-Before-Restore');const n=restore(pending,replace);apply.disabled=true;check.checked=false;pending=null;file.value='';reload.hidden=false;status.textContent=n+' sections restored. '+(willReplace?'A safety backup was downloaded first. ':'')+'Reload tools to display the restored data.';}catch(e){status.textContent=e.message;}};
  d.showModal();
 };
 // A small, stable contract for our own regression tests and future tool integrations.
