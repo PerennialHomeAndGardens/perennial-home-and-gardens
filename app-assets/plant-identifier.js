@@ -1,18 +1,64 @@
 (() => {
   const endpoint = document.querySelector('meta[name="phg-plant-scan"]')?.content;
   const scan = $('identifierScan');
-  const diseasePhotoEnabled = document.querySelector('meta[name="phg-disease-scan"]')?.content === 'enabled';
+  const diseaseTrial = document.querySelector('meta[name="phg-disease-scan"]')?.content;
+  const automaticDiseaseTrial = diseaseTrial === 'automatic';
+  const clueDiseaseTrial = diseaseTrial === 'enabled';
+  const diseasePhotoEnabled = automaticDiseaseTrial || clueDiseaseTrial;
   const status = $('identifierStatus');
   const photoResults = $('identifierMatches');
   const guide = $('identifierGuide');
   const plant = $('plantName');
   const modes = document.querySelectorAll('.mode');
+  const observationField = $('identifierObservation');
+  const healthSymptoms = state.sym;
+  const pestSymptoms = new Set();
+  const pestProfiles = DATA.filter(profile => profile.kind === 'pest');
+  const distinctivePestSigns = new Set([
+    'tiny white insects', 'slime trail', 'tiny jumping beetles', 'winding tunnels',
+    'bronze egg clusters', 'flat gray insects', 'sawdust-like frass', 'cottony insects', 'metallic beetles',
+    'pincer-tailed insects', 'curled caterpillar', 'striped rounded beetles'
+  ]);
+  const pestSigns = [...new Set([...distinctivePestSigns, ...pestProfiles.flatMap(profile => profile.sym)])];
+  const pestReferences = {
+    aphids: 'https://extension.umd.edu/resource/aphids-home-gardens',
+    fleabeetle: 'https://extension.umd.edu/resource/flea-beetles-vegetables',
+    slugs: 'https://extension.umd.edu/resource/slugs-and-snails-vegetables'
+  };
+  let evidenceProfiles;
+
+  function updateObservations() {
+    const crop = window.PHGPlantHealth.find(plant.value)?.name;
+    const choices = evidenceProfiles?.[crop] ?? [];
+    const selection = observationField.value;
+    observationField.replaceChildren(new Option('Choose a visible clue', ''));
+    for (const choice of choices) observationField.add(new Option(choice.label, choice.id));
+    observationField.add(new Option('None of these or unsure', 'unsure'));
+    if (choices.some(choice => choice.id === selection)) observationField.value = selection;
+    $('identifierEvidence').hidden = mode !== 'disease' || !clueDiseaseTrial || !choices.length;
+  }
+
+  if (clueDiseaseTrial) {
+    fetch('/app-assets/plant-disease-evidence.json')
+      .then(response => response.ok ? response.json() : {})
+      .then(profiles => { evidenceProfiles = profiles; updateObservations(); })
+      .catch(() => { evidenceProfiles = {}; updateObservations(); });
+    plant.addEventListener('input', updateObservations);
+  }
   const cameraPanel = $('identifierWebcam');
   const video = $('identifierVideo');
   const capture = $('identifierCapture');
   const upload = $('identifierUpload');
   let cameraStream;
   let cameraRequest = 0;
+  let photoLoad;
+  let scanInProgress = false;
+  let scanRevision = 0;
+
+  function clearPhotoResult() {
+    photoResults.replaceChildren();
+    photoResults.hidden = true;
+  }
 
   function closeCamera() {
     cameraRequest++;
@@ -32,15 +78,22 @@
   const guidance = {
     plant: ['Photograph a plant', 'Start with a clear flower, fruit or leaf photo. For a tree, you can also photograph the bark.', 'Identify from photo'],
     disease: ['Show the affected area', 'Start with a close-up of the damage. A whole-plant photo can help show where it’s spreading.', 'Check photo for disease'],
-    pest: ['Show the insect or its damage', 'Get close enough to show details. A photo of the leaf underside can help.', '']
+    pest: ['Check signs of garden pests', 'Choose the signs you see below. You can add a close-up for your notes.', '']
   };
 
   function updateMode() {
+    scanRevision++;
     closeCamera();
     const [title, hint, action] = guidance[mode];
     const scanAvailable = Boolean(endpoint) && (mode === 'plant' || (mode === 'disease' && diseasePhotoEnabled));
     $('identifierPhotoTitle').textContent = title;
-    $('identifierHint').textContent = hint;
+    let photoHint = hint;
+    if (mode === 'disease' && clueDiseaseTrial) {
+      photoHint = 'Take a close-up of one affected apple or tomato leaf, then choose the clue you can see.';
+    } else if (mode === 'disease' && automaticDiseaseTrial) {
+      photoHint = 'Enter Apple or Tomato and take a sharp close-up of an affected leaf.';
+    }
+    $('identifierHint').textContent = photoHint;
     modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     guide.hidden = mode === 'plant';
     $('identifierManual').hidden = mode !== 'plant';
@@ -49,26 +102,50 @@
     $('identifierExternal').hidden = mode !== 'plant' || Boolean(endpoint);
     scan.hidden = !scanAvailable;
     scan.textContent = action;
+    $('identifierSymptomLabel').textContent = mode === 'pest' ? 'Visible pest signs' : 'Visible symptoms';
+    $('identify').textContent = mode === 'pest' ? 'Check Pest Signs' : 'Check Symptoms';
+    state.sym = mode === 'pest' ? pestSymptoms : healthSymptoms;
+    makeChips('symptoms', mode === 'pest' ? pestSigns : SYM, state.sym);
+    for (const button of $('symptoms').children) {
+      const selected = state.sym.has(button.dataset.value);
+      button.classList.toggle('on', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    }
+    updateObservations();
     status.textContent = '';
-    photoResults.replaceChildren();
-    photoResults.hidden = true;
+    clearPhotoResult();
     $('results').classList.remove('show');
   }
 
   modes.forEach(button => button.addEventListener('click', updateMode));
+  if (automaticDiseaseTrial) {
+    plant.addEventListener('input', () => {
+      if (mode !== 'disease') return;
+      scanRevision++;
+      clearPhotoResult();
+      status.textContent = '';
+    });
+  }
   updateMode();
 
   async function loadPhoto(file) {
     if (!file) return;
-    const slot = mode === 'plant' ? 'whole' : 'close';
+    const photoMode = mode;
+    const slot = photoMode === 'plant' ? 'whole' : 'close';
+    const load = Symbol();
+    photoLoad = load;
+    if (photoMode === 'disease' && automaticDiseaseTrial) clearPhotoResult();
     $('identifierExtra').open = true;
     status.textContent = 'Reading photo…';
     scan.disabled = true;
     try {
       await readPhoto(slot, file);
-      status.textContent = $('photo-status-' + slot).textContent;
+      if (photoLoad === load && mode === photoMode) status.textContent = $('photo-status-' + slot).textContent;
     } finally {
-      scan.disabled = false;
+      if (photoLoad === load) {
+        photoLoad = undefined;
+        scan.disabled = scanInProgress;
+      }
     }
   }
 
@@ -143,6 +220,42 @@
     const link = addText(parent, 'a', value);
     link.href = href;
     return link;
+  }
+
+  function renderTomatoLeafSpots(parent) {
+    addText(parent, 'p', 'Several tomato problems look alike. If you see spots, compare them with these reference photos.');
+    const comparisons = [
+      ['Early blight', 'Larger brown spots can have rings like a target.', 'https://extension.umd.edu/resource/early-blight-tomatoes'],
+      ['Septoria leaf spot', 'Small spots often have pale centers with tiny black dots.', 'https://extension.umd.edu/resource/septoria-leaf-spot-tomatoes'],
+      ['Bacterial spot', 'Small brown spots may have a yellow halo or a hole in the center.', 'https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper']
+    ];
+    const list = addText(parent, 'ul', '');
+    for (const [name, sign, url] of comparisons) {
+      const item = addText(list, 'li', '');
+      addLink(item, name, url);
+      item.append(' — ' + sign);
+    }
+    addText(parent, 'p', 'Water at the base and keep the leaves dry.');
+  }
+
+  function renderDiseaseRetake(crop) {
+    addText(photoResults, 'h3', 'Try another photo');
+    const hint = crop === 'Apple'
+      ? 'In bright shade, fill the frame with one leaf. If the spots are clearer underneath, photograph that side.'
+      : 'In bright shade, fill the frame with one leaf. Show the spots and some of the green tissue around them.';
+    addText(photoResults, 'p', hint);
+    const actions = addText(photoResults, 'div', '', 'identifier-actions identifier-retake');
+    for (const [label, target] of [['Retake photo', 'identifierTake'], ['Upload another photo', 'identifierChoose']]) {
+      const button = addText(actions, 'button', label, 'btn secondary');
+      button.type = 'button';
+      button.addEventListener('click', () => $(target).click());
+    }
+    if (crop === 'Tomato') {
+      const details = addText(photoResults, 'details', '');
+      addText(details, 'summary', 'Compare common tomato leaf spots');
+      renderTomatoLeafSpots(details);
+    }
+    photoResults.hidden = false;
   }
 
   let careProfiles;
@@ -243,34 +356,55 @@
 
   scan.addEventListener('click', async () => {
     const scanMode = mode;
-    const images = Object.values(photos);
-    photoResults.replaceChildren();
-    photoResults.hidden = true;
+    const images = scanMode === 'disease' ? [photos.close].filter(Boolean) : Object.values(photos);
+    clearPhotoResult();
     if (!images.length) {
-      status.textContent = 'Take or upload a photo to start.';
+      status.textContent = scanMode === 'disease' ? 'Add a clear close-up of one affected leaf to start.' : 'Take or upload a photo to start.';
       return;
     }
     const usable = images.filter(({analysis}) => analysis.edge >= photoMinimumEdge && analysis.brightness >= 45 && analysis.brightness <= 220);
+    const savedPlant = plant.value;
+    const crop = window.PHGPlantHealth.find(savedPlant)?.name;
+    const automaticPhoto = scanMode === 'disease' && automaticDiseaseTrial;
     if (!usable.length) {
       status.textContent = 'Try a sharper, well-lit photo. Hold the phone steady and tap the plant to focus.';
+      if (automaticPhoto) renderDiseaseRetake(crop);
       return;
     }
-    if (scanMode === 'disease' && !window.PHGPlantHealth.find(plant.value)) {
-      status.textContent = 'Choose a supported plant for a disease photo scan, or continue with the symptom check below.';
-      plant.focus();
-      return;
+    const observation = observationField.value;
+    if (scanMode === 'disease') {
+      if (crop !== 'Apple' && crop !== 'Tomato') {
+        status.textContent = 'Photo checks currently cover selected apple and tomato leaf problems. You can still check symptoms below.';
+        plant.focus();
+        return;
+      }
+      if (clueDiseaseTrial && !evidenceProfiles?.[crop]?.some(choice => choice.id === observation)) {
+        status.textContent = 'Choose a visible clue if you can. If you are unsure, check symptoms below.';
+        observationField.focus();
+        return;
+      }
     }
     status.textContent = 'Checking your photo…';
+    scanInProgress = true;
     scan.disabled = true;
-    const savedPlant = plant.value;
+    const revision = scanRevision;
+    const photoRequest = photoRequests.close;
+    const isCurrentScan = () => scanRevision === revision && mode === scanMode && (scanMode !== 'disease' || (plant.value === savedPlant &&
+      (!clueDiseaseTrial || observationField.value === observation) && (!automaticPhoto || photoRequests.close === photoRequest)));
     try {
       const body = new FormData();
       for (const image of usable) body.append('images', await jpegFromPhoto(image), image.type + '.jpg');
-      if (scanMode === 'disease') body.set('plant', window.PHGPlantHealth.find(savedPlant).name);
-      const response = await fetch(endpoint.replace(/\/$/, '') + '/' + scanMode, {
+      if (!isCurrentScan()) return;
+      if (scanMode === 'disease') {
+        body.set('plant', crop);
+        if (clueDiseaseTrial) body.set('observation', observation);
+      }
+      let route = scanMode;
+      if (scanMode === 'disease') route = automaticDiseaseTrial ? 'disease-photo' : 'disease-evidence';
+      const response = await fetch(endpoint.replace(/\/$/, '') + '/' + route, {
         method: 'POST', body, signal: AbortSignal.timeout(22000)
       });
-      if (mode !== scanMode || (mode === 'disease' && plant.value !== savedPlant)) return;
+      if (!isCurrentScan()) return;
       if (response.status === 429) {
         status.textContent = 'Today’s free photo scans have all been used. Garden Library and the symptom check are still available.';
         if (mode === 'plant') $('identifierExternal').hidden = false;
@@ -278,27 +412,71 @@
       }
       if (!response.ok) throw Error('scan request');
       const {matches} = await response.json();
+      if (!isCurrentScan()) return;
       if (!matches.length) {
-        status.textContent = 'No clear match. Try another angle, or use the Garden Library or symptom check.';
+        if (scanMode !== 'disease') {
+          status.textContent = 'No clear match. Try another angle, or look up the plant in the Garden Library.';
+        } else if (automaticPhoto) {
+          status.textContent = 'No clear match.';
+          renderDiseaseRetake(crop);
+        } else {
+          status.textContent = 'The photo and leaf clue did not give a strong match. Use the symptom check below.';
+        }
         return;
       }
       status.textContent = '';
       if (scanMode === 'plant') renderPlantMatches(matches);
+      else if (matches[0].kind === 'tomato-leaf-spots') {
+        addText(photoResults, 'h3', 'Possible tomato leaf spot');
+        renderTomatoLeafSpots(photoResults);
+      }
       else {
-        addText(photoResults, 'h3', 'Photo clues for ' + savedPlant);
-        addText(photoResults, 'p', matches.map(match => match.name).join(' · '));
-        addText(photoResults, 'p', 'Use the symptom check below to compare these clues with what you see on the plant.');
+        addText(photoResults, 'h3', 'Possible match: ' + matches[0].name);
+        const resultHint = automaticDiseaseTrial
+          ? 'Compare your plant with the reference photos before deciding what to do.'
+          : 'The photo and your leaf observation both point to this possibility. Compare the symptoms before deciding what to do.';
+        addText(photoResults, 'p', resultHint);
+        addLink(photoResults, 'Compare with Extension photos and guidance', matches[0].source);
       }
       photoResults.hidden = false;
     } catch {
-      if (mode === scanMode) status.textContent = 'Photo scans are temporarily unavailable. You can still look up a plant or check symptoms.';
+      if (isCurrentScan()) status.textContent = 'Photo scans are temporarily unavailable. You can still look up a plant or check symptoms.';
     } finally {
-      scan.disabled = false;
+      scanInProgress = false;
+      scan.disabled = Boolean(photoLoad);
     }
   });
 
   const legacyIdentify = identify;
+  function identifyPest() {
+    const cards = $('cards');
+    cards.replaceChildren();
+    lastMatches = pestProfiles.map(profile => ({
+      ...profile, observed: profile.sym.filter(sign => state.sym.has(sign))
+    })).filter(profile => profile.observed.length > 1 || profile.observed.some(sign => distinctivePestSigns.has(sign)))
+      .sort((a, b) => b.observed.length - a.observed.length).slice(0, 3);
+    $('resultTitle').textContent = 'Pest signs to compare';
+    $('resultMeta').textContent = 'Guided pest check';
+    if (!lastMatches.length) {
+      const card = addText(cards, 'article', '', 'card');
+      addText(card, 'h4', 'Look for one more clue');
+      addText(card, 'p', 'Check the underside of a leaf for insects, eggs, fine webbing or trails. Holes and yellowing can have several causes.');
+    }
+    for (const match of lastMatches) {
+      const card = addText(cards, 'article', '', 'card');
+      addText(card, 'h4', match.name);
+      addText(card, 'p', 'You saw ' + match.observed.join(', ') + '.');
+      addText(card, 'p', match.why);
+      addLink(card, 'Compare with Extension resources', pestReferences[match.id] || searchUrl(match.q));
+    }
+    $('results').classList.add('show');
+    $('saveReport').textContent = 'Save to My Garden';
+    reportLines(lastMatches);
+    $('results').scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+
   identify = function () {
+    if (mode === 'pest') return identifyPest();
     if (mode !== 'disease') return legacyIdentify();
     const crop = window.PHGPlantHealth.find(plant.value);
     const cards = $('cards');

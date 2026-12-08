@@ -22,6 +22,8 @@
 .identifier-comparison ul {margin:.5rem 0; padding-left:1.35rem;}
 .identifier-comparison li {margin-bottom:.55rem;}
 .identifier-comparison button {margin:.25rem 0 0 .45rem; color:#204d36; background:#fff; border:1px solid #759481; border-radius:.45rem; min-height:34px; padding:.25rem .55rem; font:inherit; cursor:pointer;}
+.identifier-comparison .identifier-retake {margin:.65rem 0;}
+.identifier-comparison .identifier-retake .btn {min-height:44px; margin:0; padding:.5rem .75rem;}
 .identifier-comparison a, .identifier-start a {color:#204d36; text-decoration:underline;}
 .identifier-intro :focus-visible, .identifier-start :focus-visible, .identifier-controls :focus-visible {outline:3px solid #277848; outline-offset:3px;}
 #identifierCamera, #identifierUpload, [hidden] {display:none!important;}
