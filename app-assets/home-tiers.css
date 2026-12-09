@@ -34,9 +34,32 @@ main#top {
 }
 
 #top .home-paths a {
-  background: var(--home-paper);
-  border-color: var(--home-paper);
-  color: var(--home-ink) !important;
+  border: 1px solid #d7a772;
+  border-radius: 9px;
+  background:
+    linear-gradient(180deg, rgba(255, 220, 172, .29), rgba(111, 62, 32, .1) 49%, rgba(37, 18, 8, .39)),
+    linear-gradient(rgba(67, 32, 14, .78), rgba(40, 21, 11, .82)),
+    #573521 url("/app-assets/header-wood.webp") center / cover;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 194, .57), inset 0 -1px 0 #5e341b, 0 3px 8px #1e130f85;
+  color: #fff8e8 !important;
+  font-family: Georgia, serif;
+  font-size: 1.0625rem;
+  text-shadow: 0 1px 2px #2d1a0f;
+}
+
+#top .home-paths a:hover {
+  border-color: #ffdaa2;
+  box-shadow: inset 0 1px 0 #ffdaab, 0 3px 10px #1e130fa8;
+}
+
+@media (min-width: 900px) {
+  #top .home-paths {
+    grid-template-columns: repeat(3, max-content);
+  }
+
+  #top .home-paths a {
+    padding-inline: 22px;
+  }
 }
 
 #top .home-paths a:hover,
@@ -151,5 +174,11 @@ main#top {
   #top .home-paths {
     gap: 8px;
     max-width: 20rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  #top #home-care .home-tier-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

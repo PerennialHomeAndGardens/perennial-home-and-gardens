@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A free home maintenance checklist for renters and homeowners. See what’s due, record service dates, and print or back up your plan.">
+  <meta name="theme-color" content="#2c3d2e">
+  <title>My Home Maintenance | Perennial Home &amp; Gardens</title>
+  <link rel="icon" href="/app-assets/icon-64-large-20261015.png">
+  <link rel="stylesheet" href="/app-assets/home-maintenance.css">
+  <script src="/app-assets/home-maintenance.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to checklist</a>
+  <header class="brand">
+    <div class="wrap brand-inner">
+      <a href="/" aria-label="Perennial Home and Gardens homepage"><img src="/app-assets/header-logo.webp" alt="Perennial Home &amp; Gardens" width="103" height="52"></a>
+      <a href="/#home-care">Home care</a>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <header class="intro">
+      <h1>My Home Maintenance</h1>
+      <p>See what’s due, keep track of what you’ve done, and know what to follow up on.</p>
+    </header>
+    <noscript><p>Turn on JavaScript to use your checklist. You can still open the maintenance guides at the bottom of this page.</p></noscript>
+    <div class="workspace" hidden id="workspace">
+      <section class="panel" aria-labelledby="setup-title">
+        <h2 id="setup-title">Set up your home</h2>
+        <form id="setup">
+          <fieldset>
+            <legend>Do you rent or own?</legend>
+            <label class="choice"><input type="radio" name="tenure" value="rent" required> I rent</label>
+            <label class="choice"><input type="radio" name="tenure" value="own" required> I own</label>
+          </fieldset>
+          <fieldset>
+            <legend>What do you look after?</legend>
+            <p class="hint">Choose the areas relevant to you. You can change these anytime.</p>
+            <label class="choice"><input type="checkbox" name="area" value="water" checked> Sinks and toilets</label>
+            <label class="choice"><input type="checkbox" name="area" value="filter"> Heating and cooling filter</label>
+            <label class="choice"><input type="checkbox" name="area" value="outside"> Outside and drainage</label>
+          </fieldset>
+          <button class="primary" type="submit">Save my setup</button>
+        </form>
+      </section>
+
+      <section class="panel checklist" aria-labelledby="checklist-title">
+        <h2 id="checklist-title" tabindex="-1">What’s due</h2>
+        <p id="summary">Choose what you look after to start your checklist.</p>
+        <div id="tasks"></div>
+        <details id="completed-panel" hidden>
+          <summary>Coming up <span id="completed-count"></span></summary>
+          <div id="completed"></div>
+        </details>
+        <p class="hint" id="interval-note" hidden>The dates are reminders for routine checks. Follow your equipment manual and household responsibilities for service.</p>
+      </section>
+
+      <section class="panel actions" aria-labelledby="records-title">
+        <h2 id="records-title">Keep a copy</h2>
+        <p class="hint">Your records are saved in this browser. Download a backup before clearing site data or switching devices.</p>
+        <div class="buttons">
+          <button type="button" id="print">Print checklist</button>
+          <button type="button" id="export">Download backup</button>
+        </div>
+        <details>
+          <summary>Restore a backup</summary>
+          <label for="backup">Choose a maintenance backup file</label>
+          <input id="backup" type="file" accept=".json,application/json">
+          <p id="restore-description" class="hint"></p>
+          <button id="restore" type="button" hidden>Replace with this backup</button>
+        </details>
+      </section>
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+    </div>
+    <footer class="guide-links">
+      <h2>Maintenance guides</h2>
+      <ul>
+        <li><a href="https://www.epa.gov/watersense/home-maintenance">EPA WaterSense home maintenance</a></li>
+        <li><a href="https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist">ENERGY STAR heating and cooling maintenance</a></li>
+        <li><a href="/emergency-preparation/">Perennial Emergency Preparation</a></li>
+      </ul>
+    </footer>
+  </main>
+</body>
+</html>
