@@ -199,8 +199,8 @@
     {
       "id": "resource-030",
       "url": "https://www.nrcs.usda.gov/conservation-basics/natural-resource-concerns/soils/soil-health",
-      "status": null,
-      "error": "TimeoutError"
+      "status": 403,
+      "error": null
     },
     {
       "id": "resource-031",
@@ -223,8 +223,8 @@
     {
       "id": "resource-034",
       "url": "https://www.usna.usda.gov/",
-      "status": null,
-      "error": "URLError"
+      "status": 200,
+      "error": null
     },
     {
       "id": "resource-035",
@@ -259,7 +259,7 @@
     {
       "id": "resource-040",
       "url": "https://scholar.google.com/",
-      "status": 200,
+      "status": 403,
       "error": null
     },
     {
@@ -355,8 +355,8 @@
     {
       "id": "resource-056",
       "url": "https://www.nrcs.usda.gov/programs-initiatives/eqip-high-tunnel-initiative",
-      "status": null,
-      "error": "TimeoutError"
+      "status": 403,
+      "error": null
     },
     {
       "id": "perennial-book-1",
