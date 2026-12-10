@@ -11,9 +11,7 @@ const bar = document.querySelector('.library-section-bar');
 if (bar) {
   const header = document.querySelector('.b21StickyBrand');
   const updateOffsets = () => {
-    const headerHeight = header?.offsetHeight || 0;
-    document.documentElement.style.setProperty('--library-site-header', headerHeight + 'px');
-    document.documentElement.style.setProperty('--library-sticky-height', headerHeight + bar.offsetHeight + 'px');
+    document.documentElement.style.setProperty('--library-sticky-height', (header?.offsetHeight || bar.offsetHeight) + 'px');
   };
   updateOffsets();
   if ("ResizeObserver" in window) {

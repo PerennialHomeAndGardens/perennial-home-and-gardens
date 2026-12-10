@@ -204,11 +204,11 @@ header{position:sticky;top:0;z-index:40;background:linear-gradient(#4e3425,#2d1d
   #phgDictionary .dictionary-browse .results { padding:10px; }
 }
 </style>
-<link rel="stylesheet" href="/app-assets/garden-library-featured.css"/>
+<link rel="stylesheet" href="/app-assets/garden-library-featured.css?v=20261210-sections"/>
 <link rel="icon" type="image/png" sizes="64x64" href="../../app-assets/icon-64-large-20261015.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../app-assets/icon-180-large-20261015.png">
 </head>
-<body data-site-slug="perennial-home-and-gardens"><style id="phg-shared-header-build3">.b21StickyBrand{position:sticky;top:0;z-index:100;background:#302015}.b20WoodBar{display:flex;align-items:center;justify-content:center;background:url("/app-assets/header-wood.webp") center/cover}.b20Logo{display:flex;align-items:center;justify-content:center;height:100%}.b20Logo img{width:auto;object-fit:contain}.b21StickyBrand .nav{display:none}.b21StickyBrand .cleanMenu span{display:block}</style><div class="b21StickyBrand phg-compact-header"><div class="b20WoodBar"><a aria-label="Go back" class="phg-back" data-phg-tooltip="Back" href="/#tools"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"></path></svg></a>
+<body data-site-slug="perennial-home-and-gardens"><style id="phg-shared-header-build3">.b21StickyBrand{position:sticky;top:0;z-index:100;background:#302015}.b20WoodBar{display:flex;align-items:center;justify-content:center;background:url("/app-assets/header-wood.webp") center/cover}.b20Logo{display:flex;align-items:center;justify-content:center;height:100%}.b20Logo img{width:auto;object-fit:contain}.b21StickyBrand .nav{display:none}.b21StickyBrand .cleanMenu span{display:block}</style><div class="b21StickyBrand phg-compact-header phg-library-header"><div class="b20WoodBar"><a aria-label="Go back" class="phg-back" data-phg-tooltip="Back" href="/#tools"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"></path></svg></a>
 <a aria-label="Perennial Home &amp; Gardens home" class="b20Logo" href="/#top">
 <img alt="Perennial Home &amp; Gardens" src="/app-assets/header-logo.webp"/>
 </a>
@@ -226,18 +226,21 @@ header{position:sticky;top:0;z-index:40;background:linear-gradient(#4e3425,#2d1d
 <a href="/articles/">Articles</a>
 <a href="/#about">About</a>
 <a href="/#contact">Contact</a></div>
-<a href="/help/">Help &amp; Tutorials</a></div></div></div><script>if(window.top!==window.self)document.querySelector(".b21StickyBrand")?.remove();</script>
+<a href="/help/">Help &amp; Tutorials</a></div></div>
 <div class="library-section-bar">
-<div class="library-section-bar-inner">
-<strong>Perennial Home &amp; Gardens • The Garden Library</strong>
-<nav class="library-quick-links" aria-label="Library quick links">
-<a href="#phgUnifiedSearch">Search</a>
-<a data-library-mode="terms" href="#phgDictionary">Dictionary</a>
+<nav class="library-section-bar-inner library-quick-links" aria-label="Library quick links">
+<div class="library-links-left">
 <a data-library-mode="plants" href="#phgPlantsPanel">Plants</a>
+<a data-library-mode="terms" href="#phgDictionary">Definitions</a>
+</div>
+<strong>Perennial Home &amp; Gardens • The Garden Library</strong>
+<div class="library-links-right">
 <a href="#phgBooks">Books</a>
+<a data-library-mode="resources" href="#phgResources">Resources</a>
+</div>
 </nav>
 </div>
-</div>
+</div><script>if(window.top!==window.self)document.querySelector(".b20WoodBar")?.remove();</script>
 <section class="hero"><div class="eyebrow">Premium-Style Garden Resource</div><h1>The Perennial Garden Library</h1><p>Search the language of gardening and botany, hear terms and definitions aloud, use voice search when your hands are busy, and explore trusted books, databases, gardens and research resources from one place.</p><div class="badges"><span class="badge" id="termBadge">200+ glossary terms</span><span class="badge">Voice search</span><span class="badge">Listen to definitions</span><span class="badge">Open-image lookup</span><span class="badge phg-qa-badge">QA Checked</span></div></section><nav aria-label="Garden Library sections" class="phg-library-launches"><a class="phg-app-open" href="#phgUnifiedSearch">⌕ Search the Library</a><a class="phg-app-open" data-library-mode="terms" href="#phgDictionary">Aa Dictionary</a><a class="phg-app-open" data-library-mode="plants" href="#phgPlantsPanel">❧ Plant Records</a><a class="phg-app-open" href="#phgBooks">▥ 100 Gardening Books</a></nav>
 <section class="library-featured" aria-labelledby="featured-library-books-title">
 <h2 id="featured-library-books-title">Featured from the Garden Library</h2>
@@ -269,7 +272,8 @@ header{position:sticky;top:0;z-index:40;background:linear-gradient(#4e3425,#2d1d
 <div class="phg-unified-types" id="phgUnifiedTypes">
 <button class="phg-unified-type active" data-kind="all">ALL</button>
 <button class="phg-unified-type" data-kind="plant">PLANTS</button>
-<button class="phg-unified-type" data-kind="term">GARDEN TERMS</button>
+<button class="phg-unified-type" data-kind="term">DEFINITIONS</button>
+<button class="phg-unified-type" data-kind="book">BOOKS</button>
 <button class="phg-unified-type" data-kind="resource">RESOURCES</button>
 </div>
 <div class="phg-unified-meta"><span aria-live="polite" id="phgUnifiedStatus">Loading the Garden Library index…</span><span>Voice search available where supported</span></div>
@@ -406,7 +410,7 @@ header{position:sticky;top:0;z-index:40;background:linear-gradient(#4e3425,#2d1d
 <div class="note"><strong>Pronunciation note:</strong>browser speech is used for this first version so the feature remains . Botanical and scientific pronunciation can vary by region and professional tradition; pronunciation overrides can be added term-by-term where needed.</div>
 </div>
 </section>
-<section class="resource-head"><span class="eyebrow">Beyond the Dictionary</span><h2>Garden Resource Center</h2><p>Curated gateways to reliable plant information, open biodiversity literature, university gardening tools and botanical collections. External resources open in a new tab so your Perennial Library stays open.</p></section>
+<section class="resource-head" id="phgResources"><span class="eyebrow">Beyond the Dictionary</span><h2>Garden Resource Center</h2><p>Curated gateways to reliable plant information, open biodiversity literature, university gardening tools and botanical collections. External resources open in a new tab so your Perennial Library stays open.</p></section>
 <section aria-label="Garden resource directory search" class="phg-resource-controls" id="phgResourceControls">
 <div class="phg-resource-search">
 <input id="phgResourceSearch" placeholder="Search books, databases, podcasts, native plants, soil, gardens…"/>
@@ -651,7 +655,11 @@ init();
 
   // Default first visit to Plants; hash for glossary terms switches to Terms.
   let hash=location.hash.replace("#","");
-  if(hash && !hash.startsWith("plant-")) mode("terms"); else mode("plants");
+  const sectionModes = { phgPlantsPanel: "plants", phgDictionary: "terms", phgResources: "resources" };
+  const currentSection = () => sectionModes[location.hash.slice(1)];
+  const isSectionAnchor = hash.startsWith("phg") || hash.startsWith("garden-book-");
+  mode(currentSection() || (hash && !isSectionAnchor && !hash.startsWith("plant-") ? "terms" : "plants"));
+  window.addEventListener("hashchange", () => { if (currentSection()) mode(currentSection()); });
 })();
 </script>
 <script id="phg-phase6-resource-js">
@@ -708,120 +716,7 @@ init();
   });
 })();
 </script>
-<script id="phg-phase7-unified-search-js">
-(function(){
-  let plants=[],terms=[],resources=[],kind="all";
-  const $u=id=>document.getElementById(id);
-  const recentKey="phgGardenLibraryRecentSearches";
-  function clean(s){return (s||"").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}
-  function words(s){return clean(s).split(/[^a-z0-9]+/).filter(Boolean)}
-  function scoreText(q,title,aliases,body){
-    const nq=clean(q), t=clean(title), a=clean((aliases||[]).join(" ")), b=clean(body);
-    if(!nq)return 0;
-    let score=0;
-    if(t===nq)score+=120;
-    else if(t.startsWith(nq))score+=80;
-    else if(t.includes(nq))score+=55;
-    if(a===nq)score+=85;
-    else if(a.includes(nq))score+=45;
-    if(b.includes(nq))score+=20;
-    for(const w of words(nq)){
-      if(t.split(/\s+/).includes(w))score+=18;
-      else if(t.includes(w))score+=10;
-      if(a.includes(w))score+=8;
-      if(b.includes(w))score+=3;
-    }
-    return score;
-  }
-  function combined(){
-    return [
-      ...plants.map(p=>({kind:"plant",id:p.id,title:p.displayName||p.scientificName,subtitle:p.scientificName,aliases:[...(p.commonNames||[]),...(p.synonyms||[]),p.family||""],body:[p.family,...(p.commonNames||[]),...(p.synonyms||[])].join(" "),raw:p})),
-      ...terms.map(t=>({kind:"term",id:t.id,title:t.term,subtitle:t.category,aliases:[],body:t.definition+" "+t.category,raw:t})),
-      ...resources.map(r=>({kind:"resource",id:r.id,title:r.title,subtitle:r.category,aliases:r.tags||[],body:r.description+" "+(r.tags||[]).join(" "),raw:r}))
-    ];
-  }
-  function icon(k){return k==="plant"?"🌿":k==="term"?"Aa":"↗"}
-  function label(k){return k==="plant"?"Plant":k==="term"?"Garden Term":"Resource"}
-  function saveRecent(q){
-    q=q.trim();if(!q)return;
-    let a=[];try{a=JSON.parse(localStorage.getItem(recentKey)||"[]")}catch(e){}
-    a=[q,...a.filter(x=>clean(x)!==clean(q))].slice(0,6);
-    localStorage.setItem(recentKey,JSON.stringify(a));renderRecent();
-  }
-  function renderRecent(){
-    const box=$u("phgRecentSearches");if(!box)return;
-    let a=[];try{a=JSON.parse(localStorage.getItem(recentKey)||"[]")}catch(e){}
-    box.innerHTML="";
-    if(a.length){
-      const lead=document.createElement("span");lead.textContent="Recent:";lead.style.fontSize="10px";lead.style.alignSelf="center";box.appendChild(lead);
-    }
-    a.forEach(q=>{const b=document.createElement("button");b.textContent=q;b.onclick=()=>{$u("phgUnifiedInput").value=q;runSearch(true)};box.appendChild(b)});
-  }
-  function openItem(item){
-    if(item.kind==="resource"){window.open(item.raw.url,"_blank","noopener");return}
-    if(item.kind==="plant"){
-      const plantInput=document.getElementById("phgPlantSearch");if(plantInput)plantInput.value=item.raw.scientificName;
-      document.querySelectorAll(".phg-modebtn").forEach(b=>b.classList.toggle("active",b.dataset.mode==="plants"));
-      const plantsPanel=document.getElementById("phgPlantsPanel");if(plantsPanel)plantsPanel.classList.add("active");
-      const glossary=document.querySelector(".glossary");if(glossary)glossary.style.display="none";
-      const resourceHead=document.querySelector(".resource-head");if(resourceHead)resourceHead.style.display="none";
-      const resourcesGrid=document.querySelector(".resources");if(resourcesGrid)resourcesGrid.style.display="none";
-      const controls=document.getElementById("phgResourceControls");if(controls)controls.classList.remove("active");
-      location.hash="plant-"+item.raw.id;
-      location.reload();
-      return;
-    }
-    if(item.kind==="term"){
-      document.querySelectorAll(".phg-modebtn").forEach(b=>b.classList.toggle("active",b.dataset.mode==="terms"));
-      const plantsPanel=document.getElementById("phgPlantsPanel");if(plantsPanel)plantsPanel.classList.remove("active");
-      const glossary=document.querySelector(".glossary");if(glossary)glossary.style.display="block";
-      const resourceHead=document.querySelector(".resource-head");if(resourceHead)resourceHead.style.display="none";
-      const resourcesGrid=document.querySelector(".resources");if(resourcesGrid)resourcesGrid.style.display="none";
-      const controls=document.getElementById("phgResourceControls");if(controls)controls.classList.remove("active");
-      const termInput=document.getElementById("search");if(termInput)termInput.value=item.raw.term;
-      location.hash=item.raw.term.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-      location.reload();
-    }
-  }
-  function runSearch(commit){
-    const q=$u("phgUnifiedInput").value.trim(),box=$u("phgUnifiedResults");
-    if(!q){box.classList.remove("show");box.innerHTML="";$u("phgUnifiedStatus").textContent="Search across plants, garden terms and trusted resources.";return}
-    if(commit)saveRecent(q);
-    let arr=combined().filter(x=>kind==="all"||x.kind===kind).map(x=>({...x,score:scoreText(q,x.title,x.aliases,x.body)})).filter(x=>x.score>0);
-    arr.sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title));
-    const top=arr.slice(0,18);
-    $u("phgUnifiedStatus").textContent=arr.length.toLocaleString()+" matching library result"+(arr.length===1?"":"s");
-    box.classList.add("show");box.innerHTML="";
-    if(!top.length){box.innerHTML='<div class="phg-unified-empty"><b>No matching library record yet.</b><br>Try a broader term, a common name, scientific name or category.</div>';return}
-    top.forEach(x=>{
-      const row=document.createElement("article");row.className="phg-unified-result";
-      const desc=x.kind==="plant"?(x.raw.family||"Verified plant profile"):x.kind==="term"?x.raw.definition:x.raw.description;
-      row.innerHTML='<div class="phg-unified-icon">'+icon(x.kind)+'</div><div><small>'+label(x.kind)+' · '+(x.subtitle||"")+'</small><h3>'+x.title+'</h3><p>'+desc+'</p></div><div class="phg-unified-open">→</div>';
-      row.onclick=()=>openItem(x);box.appendChild(row);
-    });
-  }
-  document.querySelectorAll(".phg-unified-type").forEach(b=>b.onclick=()=>{kind=b.dataset.kind;document.querySelectorAll(".phg-unified-type").forEach(x=>x.classList.toggle("active",x===b));runSearch(false)});
-  const input=$u("phgUnifiedInput"),go=$u("phgUnifiedGo");
-  input.oninput=()=>runSearch(false);go.onclick=()=>runSearch(true);
-  input.addEventListener("keydown",e=>{if(e.key==="Enter")runSearch(true)});
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$u("phgUnifiedMic");
-  if(SR){
-    const rec=new SR();rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=1;
-    mic.onclick=()=>{try{mic.classList.add("listening");rec.start()}catch(e){}};
-    rec.onresult=e=>{input.value=e.results[0][0].transcript;mic.classList.remove("listening");runSearch(true)};
-    rec.onerror=rec.onend=()=>mic.classList.remove("listening");
-  }else mic.onclick=()=>alert("Voice search is not supported by this browser. You can still type your search.");
-  Promise.all([
-    fetch("plant_profiles.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[]),
-    fetch("glossary.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[]),
-    fetch("resource_index.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[])
-  ]).then(([p,t,r])=>{
-    plants=p;terms=t;resources=r;
-    $u("phgUnifiedStatus").textContent=(plants.length+terms.length+resources.length).toLocaleString()+" searchable library records";
-    renderRecent();
-  }).catch(()=>{$u("phgUnifiedStatus").textContent="The unified search index is temporarily unavailable."});
-})();
-</script>
+<script src="/app-assets/garden-library-search.js" defer></script>
 <script src="account_sync_adapter.js"></script>
 <script id="phg-phase8-my-library-js">
 (function(){
@@ -930,4 +825,4 @@ init();
 @media(max-width:620px){.phg-my-garden-link{right:8px;bottom:8px;padding:9px 11px;font-size:10px}}
 </style>
 <a aria-label="Open My Garden dashboard" class="phg-my-garden-link" href="../my-garden/">MY GARDEN</a>
-<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script defer="" src="/app-assets/garden-books.js?v=20261210-featured"></script><script defer="" src="/app-assets/library-voice.js?v=20261021-books"></script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body></html>
+<script src="/app-assets/install.js?v=6f6457c2e17d"></script><script defer="" src="/app-assets/garden-books.js?v=20261210-sections"></script><script defer="" src="/app-assets/library-voice.js?v=20261021-books"></script><script src="/app-assets/garden-backup.js?v=20261022-complete"></script></body></html>
