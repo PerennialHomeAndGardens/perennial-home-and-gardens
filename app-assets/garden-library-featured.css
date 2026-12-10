@@ -1,0 +1,90 @@
+body nav.phg-library-launches a.phg-app-open {
+  background:linear-gradient(125deg,var(--library-tab-deep),var(--library-tab-light) 55%,var(--library-tab-deep))!important;
+  border-color:var(--library-tab-edge)!important;
+  color:var(--library-tab-text,#fffaf0)!important;
+  -webkit-text-fill-color:var(--library-tab-text,#fffaf0)!important;
+  box-shadow:inset 0 1px 0 #f4ebd55e,0 8px 18px #24282330!important;
+}
+.phg-library-launches a[href="#phgUnifiedSearch"] { --library-tab-deep:#24472c;--library-tab-light:#3d643a;--library-tab-edge:#638460; }
+.phg-library-launches a[href="#phgDictionary"] { --library-tab-deep:#39271e;--library-tab-light:#593a29;--library-tab-edge:#9c795a; }
+.phg-library-launches a[href="#phgPlantsPanel"] { --library-tab-deep:#223349;--library-tab-light:#354963;--library-tab-edge:#758aa3; }
+.phg-library-launches a[href="#phgBooks"] { --library-tab-deep:#b69160;--library-tab-light:#d7b987;--library-tab-edge:#8a683f;--library-tab-text:#2d2013; }
+@media (prefers-reduced-motion:no-preference) {
+  .phg-library-launches a:nth-child(2)::after{animation-delay:.35s!important}
+  .phg-library-launches a:nth-child(3)::after{animation-delay:.7s!important}
+  .phg-library-launches a:nth-child(4)::after{animation-delay:1.05s!important}
+}
+.library-section-bar {
+  position:sticky;
+  top:var(--library-site-header,68px);
+  z-index:95;
+  background:#e5eedc;
+  color:#314d32;
+  border-bottom:1px solid #bacab2;
+  box-shadow:0 3px 8px #293a281a;
+}
+.library-section-bar-inner {
+  width:min(1120px,calc(100% - 24px));
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px 20px;
+}
+.library-section-bar-inner strong { font-size:.9rem;line-height:1.25; }
+.library-quick-links { display:flex;align-items:center;gap:4px 12px; }
+.library-quick-links a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:3px 7px;
+  font-size:.83rem;
+  font-weight:700;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+.library-quick-links a:hover { background:#d6e4ca; }
+.library-quick-links a:focus-visible,.library-feature-link:focus-visible { outline:2px solid #2a6158;outline-offset:3px; }
+:is(#phgUnifiedSearch,#phgDictionary,#phgPlantsPanel,#phgBooks,#dictionary-browse-title,#viewer,.phg-book-card){scroll-margin-top:calc(var(--library-sticky-height,130px) + 14px)!important;}
+.library-featured {
+  width:min(1080px,calc(100% - 28px));
+  margin:0 auto clamp(1.8rem,5vw,3.2rem);
+  padding:clamp(16px,4vw,38px);
+  border:1px solid #c8cdbd;
+  border-radius:22px;
+  background:radial-gradient(ellipse at top,#fffaf0,#e9ebdf);
+  color:#253d2d;
+  text-align:center;
+}
+.library-featured h2 { margin:0 0 clamp(14px,3vw,26px);font:500 clamp(1.8rem,4.2vw,2.6rem)/1.15 Georgia,serif; }
+.library-feature-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(5px,2.4vw,24px); }
+.library-feature-link { display:grid;gap:10px;justify-items:center;color:inherit;text-decoration:none; }
+.library-feature-link img {
+  display:block;width:auto;max-width:100%;
+  height:clamp(82px,22vw,260px);
+  object-fit:contain;
+  filter:drop-shadow(0 6px 7px #292b2260);
+}
+.library-feature-link span {
+  color:#284632;
+  font-weight:700;
+  font-size:clamp(.76rem,2.2vw,1rem);
+  min-height:44px;
+  display:grid;
+  place-items:center;
+  text-shadow:0 0 9px #fffbe8,0 0 14px #f2cf8590;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.library-feature-link:hover span{color:#14291d;text-shadow:0 0 12px #e8bf69;}
+@media(max-width:620px){
+  .library-section-bar-inner{flex-direction:column;gap:0;padding-top:6px;}
+  .library-section-bar-inner strong{font-size:.8rem}
+  .library-quick-links{justify-content:center;gap:0 5px;flex-wrap:wrap}
+  .library-quick-links a{font-size:.78rem;min-height:34px;}
+  .library-featured{width:calc(100% - 18px);padding:14px 9px 8px}
+}
+@media(max-width:520px){
+  nav.phg-library-launches{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  body nav.phg-library-launches a.phg-app-open{padding:9px 6px!important;font-size:.88rem!important;}
+}
