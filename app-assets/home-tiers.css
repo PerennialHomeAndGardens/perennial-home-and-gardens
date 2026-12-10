@@ -34,22 +34,57 @@ main#top {
 }
 
 #top .home-paths a {
-  border: 1px solid #d7a772;
+  border: 1px solid #c09560;
   border-radius: 9px;
-  background:
-    linear-gradient(180deg, rgba(255, 220, 172, .29), rgba(111, 62, 32, .1) 49%, rgba(37, 18, 8, .39)),
-    linear-gradient(rgba(67, 32, 14, .78), rgba(40, 21, 11, .82)),
-    #573521 url("/app-assets/header-wood.webp") center / cover;
-  box-shadow: inset 0 1px 0 rgba(255, 232, 194, .57), inset 0 -1px 0 #5e341b, 0 3px 8px #1e130f85;
+  background: #322017 url("/app-assets/header-wood.webp") center / cover;
+  box-shadow: 0 0 9px #ebbd7852, 0 4px 10px #180e0ccb;
   color: #fff8e8 !important;
   font-family: Georgia, serif;
   font-size: 1.0625rem;
-  text-shadow: 0 1px 2px #2d1a0f;
+  text-shadow: 0 1px 3px #201109, 0 2px 5px #201109;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 
-#top .home-paths a:hover {
-  border-color: #ffdaa2;
-  box-shadow: inset 0 1px 0 #ffdaab, 0 3px 10px #1e130fa8;
+#top .home-paths a:is(:hover,:focus-visible) {
+  border-color: #f8d39b;
+  box-shadow: 0 0 15px #f3bf8275, 0 7px 14px #180e0cd9;
+  text-decoration: none;
+  transform: translateY(-3px);
+}
+
+#top #home-care .home-tier-link {
+  background: linear-gradient(145deg, #315642, #1b3829);
+  border-color: #224333;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+#top #home-care a[href="#free-resources"].home-tier-link {
+  background: linear-gradient(145deg, #324e67, #192d45);
+  border-color: #22374f;
+}
+
+#top #home-care a[href="/emergency-preparation/"].home-tier-link {
+  background: linear-gradient(115deg, #4b1b25, #702c3a 53%, #421721);
+  border-color: #59222d;
+}
+
+#top #home-care .home-tier-link:is(:hover,:focus-visible) {
+  filter: brightness(1.10);
+  box-shadow: 0 6px 12px #26362a35;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #top .home-paths a,
+  #top #home-care .home-tier-link {
+    transition: none;
+  }
+
+  #top .home-paths a:is(:hover,:focus-visible),
+  #top #home-care .home-tier-link:is(:hover,:focus-visible) {
+    transform: none;
+  }
 }
 
 @media (min-width: 900px) {
@@ -62,7 +97,6 @@ main#top {
   }
 }
 
-#top .home-paths a:hover,
 #top .home-tier-link:hover {
   text-decoration: underline;
 }
@@ -181,4 +215,8 @@ main#top {
   #top #home-care .home-tier-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+@media (max-width: 620px) {
+  #top .b20Hero { --home-seasonal-position: 64% center; }
 }

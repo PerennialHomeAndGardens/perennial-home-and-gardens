@@ -135,3 +135,30 @@ body nav.phg-library-launches a.phg-app-open {
 @media(max-width:420px) {
   .phg-unified-results .phg-result-group { padding:8px; }
 }
+
+body[data-site-slug="perennial-home-and-gardens"] .b21StickyBrand.phg-library-header .b20WoodBar {
+  height:64px!important;
+  min-height:64px!important;
+}
+body[data-site-slug="perennial-home-and-gardens"] .b21StickyBrand.phg-library-header .b20Logo img {
+  height:53px!important;
+}
+.library-section-bar-inner strong { font-size:.82rem; }
+.library-quick-links a { min-height:32px;font-size:.78rem; }
+#phgPlantResults .phg-plant-card { border-color:var(--library-rule,#b6c4b9); }
+#phgPlantResults .phg-plant-card:nth-child(4n+1) { background:var(--library-blue,#e5edf0); }
+#phgPlantResults .phg-plant-card:nth-child(4n+2) { background:var(--library-beige,#f5eadb); }
+#phgPlantResults .phg-plant-card:nth-child(4n+3) { background:var(--library-sage,#e9f0e3); }
+#phgPlantResults .phg-plant-card:nth-child(4n+4) { background:var(--library-cream,#fffaf0); }
+@media(max-width:620px){
+  body[data-site-slug="perennial-home-and-gardens"] .b21StickyBrand.phg-library-header .b20WoodBar {
+    height:52px!important;
+    min-height:52px!important;
+  }
+  body[data-site-slug="perennial-home-and-gardens"] .b21StickyBrand.phg-library-header .b20Logo img {
+    height:41px!important;
+  }
+  .library-section-bar-inner{padding-top:4px;}
+  .library-section-bar-inner strong{font-size:.73rem;}
+  .library-quick-links a{min-height:30px;font-size:.73rem;}
+}
