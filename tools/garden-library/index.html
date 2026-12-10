@@ -137,6 +137,73 @@ header{position:sticky;top:0;z-index:40;background:linear-gradient(#4e3425,#2d1d
 <link href="/app-assets/garden-books.css?v=20261021-books-heritage" rel="stylesheet"/>
 <link rel="icon" type="image/png" sizes="64x64" href="../../app-assets/icon-64-large-20261015.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../app-assets/icon-180-large-20261015.png">
+<style id="phg-library-earth-palette">
+:root {
+  --library-cream:#fffaf0;
+  --library-beige:#f5eadb;
+  --library-sage:#e9f0e3;
+  --library-blue:#e5edf0;
+  --library-ink:#273f33;
+  --library-rule:#b6c4b9;
+}
+#phgModeBar { margin-bottom:28px; padding-block:6px; }
+.phg-modebar .phg-modebtn,.phg-unified-types .phg-unified-type,
+#phgDictionary :is(.filter,.rel,.pager button),
+#phgResourceFilters .phg-resource-filter {
+  min-height:38px;
+  border:1px solid var(--library-rule);
+  background:var(--library-cream);
+  color:var(--library-ink);
+}
+:is(#phgModeBar,#phgUnifiedTypes,#filters,#related,#phgResourceFilters)>button:nth-child(4n+1),
+#phgDictionary #results .term:nth-child(4n+1) { background:var(--library-blue); }
+:is(#phgModeBar,#phgUnifiedTypes,#filters,#related,#phgResourceFilters)>button:nth-child(4n+2),
+#phgDictionary #results .term:nth-child(4n+2) { background:var(--library-beige); }
+:is(#phgModeBar,#phgUnifiedTypes,#filters,#related,#phgResourceFilters)>button:nth-child(4n+3),
+#phgDictionary #results .term:nth-child(4n+3) { background:var(--library-sage); }
+#phgDictionary #results .term:nth-child(4n+4) { background:var(--library-cream); }
+:is(#phgModeBar,#phgUnifiedTypes,#filters,#related,#phgResourceFilters)>button:hover {
+  border-color:#647c6d;
+  box-shadow:0 2px 8px #29463724;
+}
+:is(#phgModeBar,#phgUnifiedTypes,#filters,#phgResourceFilters)>button.active {
+  background:#315936;
+  color:#fff;
+  border-color:#315936;
+}
+#phgUnifiedTypes>button.active { border-color:#d4dfcc; box-shadow:0 0 0 1px #d4dfcc; }
+:is(#phgModeBar,#phgDictionary,#phgResourceControls) button:focus-visible {
+  outline:2px solid #2f635e;
+  outline-offset:3px;
+}
+#phgUnifiedTypes button:focus-visible { outline:2px solid #f9ebc8;outline-offset:3px; }
+#phgDictionary .library-body { display:grid;gap:clamp(17px,3vw,28px); }
+#phgDictionary .dictionary-topics { padding:14px 16px;background:var(--library-cream);border:1px solid var(--library-rule);border-radius:15px; }
+#phgDictionary .dictionary-topics h3 { margin:0 0 10px;font-size:1.08rem;color:var(--library-ink); }
+#phgDictionary .viewer { margin:0;background:#ecf2e8;border-left:4px solid #7e9d7a; }
+#phgDictionary .viewer .related { margin-top:18px;padding-top:15px;border-top:1px solid var(--library-rule); }
+#phgDictionary .related h3 { font-size:1.12rem;color:var(--library-ink);margin:0; }
+#phgDictionary .related p { margin:5px 0 9px;line-height:1.45;color:#43574e; }
+#phgDictionary .audio-actions button { background:var(--library-blue);color:var(--library-ink); }
+#phgDictionary .audio-actions button.secondary { background:var(--library-beige);color:var(--library-ink); }
+#phgDictionary .dictionary-browse { border:1px solid #bac9cf;border-radius:18px;overflow:hidden; }
+#phgDictionary .dictionary-browse-head { display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;background:#e0ebee;padding:16px 18px;color:var(--library-ink); }
+#phgDictionary .dictionary-browse-head h3 { font-size:1.45rem;margin:0;scroll-margin-top:110px; }
+#phgDictionary .dictionary-browse-head p { margin:4px 0 0;line-height:1.5; }
+#phgDictionary .dictionary-browse-head .count { align-self:center;color:#344a44; }
+#phgDictionary .dictionary-browse .results { padding:14px; }
+#phgDictionary .dictionary-browse .pager { margin:0 0 14px; }
+#phgDictionary #results .term { position:relative;border-color:var(--library-rule); }
+#phgDictionary #results .term small { color:#43574e; }
+#phgDictionary .term-open { border:0;background:transparent;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer; }
+#phgDictionary .term-open::after { content:"";position:absolute;inset:0; }
+#phgDictionary #results .term:focus-within { outline:2px solid #2f635e;outline-offset:2px; }
+@media(max-width:620px) {
+  #phgDictionary .library-body { padding:12px; }
+  #phgDictionary .dictionary-browse-head { padding:13px; }
+  #phgDictionary .dictionary-browse .results { padding:10px; }
+}
+</style>
 </head>
 <body data-site-slug="perennial-home-and-gardens"><style id="phg-shared-header-build3">.b21StickyBrand{position:sticky;top:0;z-index:100;background:#302015}.b20WoodBar{display:flex;align-items:center;justify-content:center;background:url("/app-assets/header-wood.webp") center/cover}.b20Logo{display:flex;align-items:center;justify-content:center;height:100%}.b20Logo img{width:auto;object-fit:contain}.b21StickyBrand .nav{display:none}.b21StickyBrand .cleanMenu span{display:block}</style><div class="b21StickyBrand phg-compact-header"><div class="b20WoodBar"><a aria-label="Go back" class="phg-back" data-phg-tooltip="Back" href="/#tools"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"></path></svg></a>
 <a aria-label="Perennial Home &amp; Gardens home" class="b20Logo" href="/#top">
@@ -280,19 +347,32 @@ header{position:sticky;top:0;z-index:40;background:linear-gradient(#4e3425,#2d1d
 <div class="searchrow"><input id="search" placeholder="Type a word, botanical term, Latin epithet, soil term…"/><button aria-label="Start voice search" aria-pressed="false" class="mic" id="mic" title="Speak a search term"><svg aria-hidden="true" viewbox="0 0 32 40"><rect fill="currentColor" height="23" rx="6" width="12" x="10" y="2"></rect><path d="M6 18v3a10 10 0 0 0 20 0v-3M16 31v6M10 37h12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path><path d="M13 7h6m-6 5h6m-6 5h6" stroke="#edf2f4" stroke-width="1.6"></path></svg></button><button class="searchbtn" id="searchBtn">Search Library</button></div>
 </div>
 <div class="library-body">
-<div class="statbar"><div class="filters" id="filters"></div><div class="count" id="count"></div></div>
+<div class="dictionary-topics">
+<h3 id="dictionary-topics-title">Filter by topic</h3>
+<div class="filters" id="filters" role="group" aria-labelledby="dictionary-topics-title"></div>
+</div>
 <div class="viewer" id="viewer">
 <div class="viewer-grid">
-<div><div class="category" id="vCat"></div><h2 id="vTerm"></h2><div class="definition" id="vDef"></div>
+<div><div class="category" id="vCat"></div><h2 id="vTerm" tabindex="-1"></h2><div class="definition" id="vDef"></div>
 <div class="audio-actions"><button id="speakTerm">🔊 Hear pronunciation</button><button class="secondary" id="speakDef">🔊 Hear definition</button></div><button class="phg-save-current" id="phgSaveTerm">☆ Save Term</button>
-<div class="related"><b>Related terms</b><div class="relwrap" id="related"></div></div>
+<div class="related">
+<h3>Related terms to explore</h3>
+<p>Open a term to read its definition.</p>
+<div class="relwrap" id="related"></div>
+</div>
 <div class="source-line">Terminology foundation references: <a href="https://research.fs.usda.gov/treesearch/5245" rel="noopener" target="_blank">USDA Forest Service Botanical Glossary</a> · <a href="https://lod.nal.usda.gov/nalt/" rel="noopener" target="_blank">NAL Agricultural Thesaurus</a></div>
 </div>
 <div><div class="imagebox" id="imageBox"><div class="imgplaceholder">Openly licensed reference image will appear here when available.</div></div><div class="imgcredit" id="imgCredit"></div></div>
 </div>
 </div>
+<section class="dictionary-browse" aria-labelledby="dictionary-browse-title">
+<div class="dictionary-browse-head">
+<div><h3 id="dictionary-browse-title">Browse garden terms</h3><p>Choose a card to open its full entry. Use the topics above to narrow this list.</p></div>
+<div class="count" id="count" role="status"></div>
+</div>
 <div class="results" id="results"></div>
 <div class="pager"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+</section>
 <div class="note"><strong>Pronunciation note:</strong>browser speech is used for this first version so the feature remains . Botanical and scientific pronunciation can vary by region and professional tradition; pronunciation overrides can be added term-by-term where needed.</div>
 </div>
 </section>
@@ -323,15 +403,15 @@ let DATA=[],active="All",page=0,current=null;const PAGE=24;
 const catOrder=["All","Botanical Naming","Botanical Latin","Plant Anatomy","Botany","Horticulture","Soil","Plant Nutrition","Propagation","Plant Health","Plant Physiology","Ecology","Climate","Garden Structures"];
 async function init(){try{let r=await fetch("glossary.json",{cache:"no-store"});DATA=await r.json();$("termBadge").textContent=DATA.length+" glossary terms";buildFilters();render();let h=decodeURIComponent(location.hash.replace("#",""));if(h){let g=DATA.find(x=>slug(x.term)===h);if(g)openTerm(g)}}catch(e){$("results").innerHTML='<div class="empty">The glossary database is loading. Refresh in a moment.</div>'}}
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
-function buildFilters(){let cats=[...new Set(DATA.map(x=>x.category))];let use=catOrder.filter(x=>x==="All"||cats.includes(x));let box=$("filters");box.innerHTML="";use.forEach(c=>{let b=document.createElement("button");b.className="filter"+(active===c?" active":"");b.textContent=c;b.onclick=()=>{active=c;page=0;buildFilters();render()};box.appendChild(b)})}
+function buildFilters(){let cats=[...new Set(DATA.map(x=>x.category))];let use=catOrder.filter(x=>x==="All"||cats.includes(x));let box=$("filters");box.innerHTML="";use.forEach(c=>{let b=document.createElement("button");b.className="filter"+(active===c?" active":"");b.setAttribute("aria-pressed",String(active===c));b.textContent=c;b.onclick=()=>{active=c;page=0;for(const filter of box.children){const selected=filter===b;filter.classList.toggle("active",selected);filter.setAttribute("aria-pressed",String(selected))}render()};box.appendChild(b)})}
 function filtered(){let q=$("search").value.trim().toLowerCase();return DATA.filter(x=>(active==="All"||x.category===active)&&(!q||(x.term+" "+x.definition+" "+x.category).toLowerCase().includes(q)))}
-function render(){let a=filtered(),start=page*PAGE,max=Math.max(0,Math.ceil(a.length/PAGE)-1);if(page>max)page=max;start=page*PAGE;$("count").textContent=a.length+" term"+(a.length===1?"":"s");let box=$("results");box.innerHTML="";a.slice(start,start+PAGE).forEach(g=>{let el=document.createElement("article");el.className="term";el.innerHTML="<small>"+g.category+"</small><h3>"+g.term+"</h3><p>"+g.definition+"</p>";el.onclick=()=>openTerm(g);box.appendChild(el)});if(!a.length)box.innerHTML='<div class="empty"><b>No matching term yet.</b><br>Try a broader spelling or another category.</div>';$("prev").disabled=page<=0;$("next").disabled=page>=max}
-$("prev").onclick=()=>{if(page>0){page--;render();scrollToResults()}};$("next").onclick=()=>{page++;render();scrollToResults()};function scrollToResults(){$("results").scrollIntoView({behavior:"smooth",block:"start"})}
+function render(){let a=filtered(),start=page*PAGE,max=Math.max(0,Math.ceil(a.length/PAGE)-1);if(page>max)page=max;start=page*PAGE;$("count").textContent=a.length+" term"+(a.length===1?"":"s");let box=$("results");box.innerHTML="";a.slice(start,start+PAGE).forEach(g=>{const card=document.createElement("article"),category=document.createElement("small"),title=document.createElement("h3"),button=document.createElement("button"),summary=document.createElement("p");card.className="term";category.textContent=g.category;button.className="term-open";button.type="button";button.textContent=g.term;summary.textContent=g.definition;title.appendChild(button);card.append(category,title,summary);card.onclick=event=>openTerm(g,event.detail===0);box.appendChild(card)});if(!a.length)box.innerHTML='<div class="empty"><b>No matching term yet.</b><br>Try a broader spelling or another category.</div>';$("prev").disabled=page<=0;$("next").disabled=page>=max}
+$("prev").onclick=()=>{if(page>0){page--;render();scrollToResults()}};$("next").onclick=()=>{page++;render();scrollToResults()};function scrollToResults(){$("dictionary-browse-title").scrollIntoView({behavior:"smooth",block:"start"})}
 $("search").oninput=()=>{page=0;render()};$("searchBtn").onclick=()=>{page=0;render();let a=filtered();if(a.length===1)openTerm(a[0])};$("search").addEventListener("keydown",e=>{if(e.key==="Enter")$("searchBtn").click()});
 function speak(text){if(!("speechSynthesis" in window)){alert("Speech playback is not available in this browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.rate=.9;u.pitch=1;u.lang="en-US";speechSynthesis.speak(u)}
 $("speakTerm").onclick=()=>current&&speak(current.term);$("speakDef").onclick=()=>current&&speak(current.term+". "+current.definition);
 function relatedFor(g){let words=new Set((g.definition+" "+g.term).toLowerCase().split(/[^a-z]+/).filter(w=>w.length>4));return DATA.filter(x=>x.id!==g.id&&(x.category===g.category||words.has(x.term.toLowerCase()))).slice(0,7)}
-function openTerm(g){current=g;$("viewer").className="viewer show";$("vCat").textContent=g.category;$("vTerm").textContent=g.term;$("vDef").textContent=g.definition;let rb=$("related");rb.innerHTML="";relatedFor(g).forEach(x=>{let b=document.createElement("button");b.className="rel";b.textContent=x.term;b.onclick=()=>openTerm(x);rb.appendChild(b)});history.replaceState(null,"","#"+slug(g.term));document.dispatchEvent(new Event("phg:recordselected"));loadCommonsImage(g.term,g.category);$("viewer").scrollIntoView({behavior:"smooth",block:"center"})}
+function openTerm(g,focusHeading=false){current=g;$("viewer").className="viewer show";$("vCat").textContent=g.category;$("vTerm").textContent=g.term;$("vDef").textContent=g.definition;let rb=$("related");rb.innerHTML="";relatedFor(g).forEach(x=>{let b=document.createElement("button");b.className="rel";b.textContent=x.term;b.onclick=event=>openTerm(x,event.detail===0);rb.appendChild(b)});history.replaceState(null,"","#"+slug(g.term));document.dispatchEvent(new Event("phg:recordselected"));loadCommonsImage(g.term,g.category);if(focusHeading)$("vTerm").focus({preventScroll:true});$("viewer").scrollIntoView({behavior:"smooth",block:"center"})}
 async function loadCommonsImage(term,cat){let box=$("imageBox"),credit=$("imgCredit");box.innerHTML='<div class="imgplaceholder">Looking for an openly licensed reference image…</div>';credit.textContent="";let q=term;if(cat==="Botanical Latin")q=term+" plant";if(cat==="Plant Anatomy"||cat==="Botany")q=term+" botany";try{let url="https://commons.wikimedia.org/w/api.php?origin=*&action=query&generator=search&gsrnamespace=6&gsrlimit=5&gsrsearch="+encodeURIComponent(q)+"&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=800&format=json";let r=await fetch(url),j=await r.json(),pages=j.query&&j.query.pages?Object.values(j.query.pages):[];let p=pages.find(x=>x.imageinfo&&x.imageinfo[0]&&(x.imageinfo[0].thumburl||x.imageinfo[0].url));if(!p)throw 0;let ii=p.imageinfo[0],m=ii.extmetadata||{},img=ii.thumburl||ii.url;box.innerHTML='<img src="'+img+'" alt="Reference image for '+term.replace(/"/g,"&quot;")+'">';let artist=(m.Artist&&m.Artist.value||"Wikimedia Commons contributor").replace(/<[^>]*>/g,"");let lic=(m.LicenseShortName&&m.LicenseShortName.value)||"";let descUrl="https://commons.wikimedia.org/wiki/"+encodeURIComponent(p.title.replace(/ /g,"_"));credit.innerHTML='Image: '+artist+(lic?" · "+lic:"")+' · <a href="'+descUrl+'" target="_blank" rel="noopener">source & license</a>'}catch(e){box.innerHTML='<div class="imgplaceholder">No suitable open reference image was found automatically for this term yet.</div>'}}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){let rec=new SR();rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=1;$("mic").onclick=()=>{try{$("mic").classList.add("listening");rec.start()}catch(e){}};rec.onresult=e=>{$("search").value=e.results[0][0].transcript;$("mic").classList.remove("listening");page=0;render();let a=filtered();if(a.length)openTerm(a[0])};rec.onerror=rec.onend=()=>$("mic").classList.remove("listening")}else{$("mic").onclick=()=>alert("Voice search is not supported by this browser. You can still type your term, and pronunciation playback may still work.")}
 init();
