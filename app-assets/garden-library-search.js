@@ -11,6 +11,7 @@
   const filters = [...document.querySelectorAll('.phg-unified-type')];
   const recentKey = 'phgGardenLibraryRecentSearches';
   const groups = [
+    { id: 'home', title: 'Home', icon: '⌂' },
     { id: 'plant', title: 'Plants', icon: '🌿' },
     { id: 'term', title: 'Definitions', icon: 'Aa' },
     { id: 'book', title: 'Books', icon: '▥' },
@@ -142,7 +143,7 @@
     }
     if (commit) saveRecent(original);
     if (!ready) {
-      status.textContent = 'Loading the Garden Library index…';
+      status.textContent = 'Loading the Home and Garden Library index…';
       return;
     }
     const words = query.split(/[^a-z0-9]+/).filter(Boolean);
@@ -230,6 +231,8 @@
   Promise.all([load('plant_profiles.json'), load('glossary.json'), load('/books/catalog.json', true), load('resource_index.json')])
     .then(([plants, terms, books, resources]) => {
       records = [
+        ...(window.PHGHomeTerms?.terms || []).map(item => index('home', '#home-term-' + item.id, item.title, item.group, item.definition, item.aliases, item.use)),
+
         ...plants.map(item => index('plant', '#plant-' + encodeURIComponent(item.id), item.displayName || item.scientificName, item.scientificName, item.family || 'Verified plant profile', [...(item.commonNames || []), ...(item.synonyms || [])])),
         ...terms.map(item => index('term', '#' + item.term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), item.term, item.category, item.definition)),
         ...books.map(item => index('book', '/books/' + encodeURIComponent(item.slug) + '.html', item.title, item.authors.join(' · '), item.bestFor || item.summary, item.authors, item.category + ' ' + item.summary)),
@@ -245,7 +248,7 @@
   // Existing record viewers resolve plant and definition fragments and their saved state on page load.
   results.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
-    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!link || link.hash.startsWith('#home-term-') || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     location.hash = link.hash;
     location.reload();

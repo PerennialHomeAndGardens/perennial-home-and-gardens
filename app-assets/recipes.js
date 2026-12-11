@@ -50,7 +50,21 @@
     return anchor;
   }
 
-  byId('rk-featured').append(...catalog.filter(recipe => recipe.featured).map(recipeLink));
+  function featuredRecipe(recipe) {
+    const anchor = link('', '#' + recipe.id);
+    const photo = element('img');
+    photo.src = '/app-assets/recipe-images/' + recipe.id + '.webp';
+    photo.alt = '';
+    photo.width = 480;
+    photo.height = 320;
+    photo.loading = 'lazy';
+    photo.decoding = 'async';
+    const copy = element('span', '', 'rk-featured-copy');
+    copy.append(element('span', recipe.title), element('small', recipe.time + ' min · ' + recipe.category));
+    anchor.append(photo, copy);
+    return anchor;
+  }
+  byId('rk-featured').append(...catalog.filter(recipe => recipe.featured).map(featuredRecipe));
   for (const value of [...new Set(catalog.map(recipe => recipe.category))].sort()) {
     category.add(new Option(value, value));
   }

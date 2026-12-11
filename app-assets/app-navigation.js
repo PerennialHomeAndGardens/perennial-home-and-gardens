@@ -4,6 +4,8 @@ function reset(){navigating=false;clearTimeout(timer);document.querySelector('.p
 function updateMainMenu() {
   const menu = document.querySelector('.phg-compact-header #navlinks');
   if (!menu) return;
+  const library = menu.querySelector('a[href="/tools/garden-library/"]');
+  if (library) library.textContent = 'Home and Garden Library';
 
   const garden = menu.querySelector('a[href="/#tools"], a[href="/tools/"], a[href="#tools"]');
   if (!garden) return;
