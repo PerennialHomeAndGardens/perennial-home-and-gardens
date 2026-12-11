@@ -54,3 +54,16 @@
 @media(max-width:400px) {
   .rk-ingredient-photo { float:none;width:min(100%,240px);margin:8px 0 12px; }
 }
+
+.rk-categories { display:flex;flex-wrap:wrap;gap:6px;margin-top:12px; }
+.rk-categories button {
+  min-height:44px;padding:6px 12px;border:1px solid #81998a;border-radius:7px;
+  background:#edf2e6;color:var(--hp-green);font:inherit;font-weight:700;cursor:pointer;
+}
+.rk-categories button:nth-child(3n+2) { background:var(--hp-blue); }
+.rk-categories button:nth-child(3n+3) { background:#f4ead9; }
+.rk-categories button[aria-pressed=true] { color:#fff;background:var(--hp-green); }
+.rk-letters button { min-height:44px;min-width:38px; }
+.rk-letters button:disabled { background:#f2f0e9;color:#56605a;border-color:#c4ccc4;cursor:default; }
+.rk-page #rk-index-count { margin:12px 0 0; }
+.rk-page #rk-reset { margin-top:8px; }

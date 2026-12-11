@@ -15,9 +15,9 @@
 <script defer src="/app-assets/houseplant-navigation.js"></script>
 
 
-<link rel="stylesheet" href="/app-assets/recipes.css?v=ingredient-photos">
+<link rel="stylesheet" href="/app-assets/recipes.css?v=category-browse">
 <script defer src="/app-assets/recipe-catalog.js?v=ingredient-photos"></script>
-<script defer src="/app-assets/recipes.js?v=ingredient-photos"></script>
+<script defer src="/app-assets/recipes.js?v=category-browse"></script>
 <link rel="icon" type="image/png" sizes="64x64" href="../app-assets/icon-64-large-20261015.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../app-assets/icon-180-large-20261015.png">
 </head>
@@ -66,12 +66,15 @@
     <label for="rk-category">Recipe type<select id="rk-category"><option value="">All types</option></select></label>
     <button class="hp-btn" type="submit">Find Recipes</button>
   </form>
-  <p id="rk-count" role="status"></p>
+  <p id="rk-count"></p>
 </section>
 <article id="rk-recipe" class="hp-panel rk-reader" hidden></article>
 <section id="recipe-index" class="hp-panel">
   <h2>Recipes A–Z</h2>
-  <nav id="rk-letters" class="rk-letters" aria-label="Filter recipes by first letter"></nav>
+  <div id="rk-categories" class="rk-categories" role="group" aria-label="Browse by recipe category"></div>
+  <div id="rk-letters" class="rk-letters" role="group" aria-label="Filter recipes by first letter"></div>
+  <p id="rk-index-count" role="status"></p>
+  <button class="hp-btn hp-secondary" type="button" id="rk-reset" hidden>Clear filters</button>
   <div id="rk-results" class="rk-photo-grid"></div>
   <button class="hp-btn hp-secondary" type="button" id="rk-more" hidden>Show more recipes</button>
 </section>

@@ -10,6 +10,9 @@
   const category = byId('rk-category');
   const count = byId('rk-count');
   const letters = byId('rk-letters');
+  const categories = byId('rk-categories');
+  const indexCount = byId('rk-index-count');
+  const clearFilters = byId('rk-reset');
   const results = byId('rk-results');
   const more = byId('rk-more');
   const feedback = byId('rk-feedback');
@@ -65,16 +68,26 @@
     return anchor;
   }
   byId('rk-featured').append(...catalog.filter(recipe => recipe.featured).map(photoRecipeLink));
-  for (const value of [...new Set(catalog.map(recipe => recipe.category))].sort()) {
-    category.add(new Option(value, value));
+  const recipeTypes = [...new Set(catalog.map(recipe => recipe.category))].sort();
+  for (const value of recipeTypes) category.add(new Option(value, value));
+  for (const value of ['', ...recipeTypes]) {
+    const button = element('button', value || 'All recipes');
+    button.type = 'button';
+    button.dataset.category = value;
+    button.addEventListener('click', () => {
+      category.value = value;
+      resetResults();
+    });
+    categories.append(button);
   }
   const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
   const searchText = new Map(catalog.map(recipe => [recipe.id, normalize([
     recipe.title, recipe.tags, ...recipe.ingredients.map(([, item]) => item),
   ].join(' '))]));
 
-  for (const option of ['', ...new Set(alphabetized.map(recipe => recipe.title[0].toUpperCase()))]) {
-    const button = element('button', option || 'All');
+  const firstLetter = recipe => normalize(recipe.title)[0].toUpperCase();
+  for (const option of ['', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']) {
+    const button = element('button', option || 'All letters');
     button.type = 'button';
     button.dataset.letter = option;
     button.addEventListener('click', () => {
@@ -87,17 +100,26 @@
 
   function showResults() {
     const words = normalize(query.value.trim()).match(/[a-z0-9]+/g) || [];
-    const found = alphabetized.filter(recipe =>
-      (!letter || recipe.title.toUpperCase().startsWith(letter)) &&
+    const matchingRecipes = alphabetized.filter(recipe =>
       (!category.value || recipe.category === category.value) &&
       words.every(word => searchText.get(recipe.id).includes(word))
     );
-    count.textContent = found.length === 1 ? '1 recipe found' : found.length + ' recipes found';
-    if (!found.length) count.textContent = 'No matches. Try a different ingredient or choose All types.';
+    const found = letter ? matchingRecipes.filter(recipe => firstLetter(recipe) === letter) : matchingRecipes;
+    const message = found.length === 1 ? '1 recipe found' : found.length + ' recipes found';
+    const status = found.length ? message : 'No recipes match these filters.';
+    count.textContent = status;
+    indexCount.textContent = status;
     results.replaceChildren(...found.slice(0, limit).map(photoRecipeLink));
-    for (const button of letters.children) {
-      button.setAttribute('aria-pressed', String(button.dataset.letter === letter));
+    for (const button of categories.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.category === category.value));
     }
+    const availableLetters = new Set(matchingRecipes.map(firstLetter));
+    for (const button of letters.children) {
+      const initial = button.dataset.letter;
+      button.setAttribute('aria-pressed', String(initial === letter));
+      button.disabled = Boolean(initial) && !availableLetters.has(initial);
+    }
+    clearFilters.hidden = !category.value && !letter && !query.value;
     more.hidden = found.length <= limit;
   }
 
@@ -106,6 +128,12 @@
     limit = pageSize;
     showResults();
   }
+  clearFilters.addEventListener('click', () => {
+    query.value = '';
+    category.value = '';
+    resetResults();
+    categories.firstElementChild.focus();
+  });
   query.addEventListener('input', resetResults);
   category.addEventListener('change', resetResults);
   byId('rk-search').addEventListener('submit', event => {
