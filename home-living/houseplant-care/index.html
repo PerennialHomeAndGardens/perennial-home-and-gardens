@@ -11,9 +11,11 @@
 <link rel="stylesheet" href="/app-assets/articles.css">
 <link rel="stylesheet" href="/app-assets/site-experience.css?v=20261021-organized">
 <link rel="stylesheet" href="/app-assets/app-navigation.css?v=20261021-soft-whirl">
-<link rel="stylesheet" href="/app-assets/houseplant-care.css?v=1">
+<link rel="stylesheet" href="/app-assets/houseplant-care.css?v=20261211-care">
 <script defer src="/app-assets/app-navigation.js?v=20261128-emergency"></script>
-<script defer src="/app-assets/houseplant-care.js?v=1"></script>
+<script defer src="/app-assets/houseplant-navigation.js"></script>
+<script defer src="/app-assets/houseplant-profiles.js"></script>
+<script defer src="/app-assets/houseplant-care.js?v=20261211-care"></script>
 <link rel="icon" type="image/png" sizes="64x64" href="../../app-assets/icon-64-large-20261015.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../app-assets/icon-180-large-20261015.png">
 </head>
@@ -65,42 +67,58 @@
   <p>Pick one spot in your home. We’ll show up to three plants that fit the light and the care you can give them.</p>
   <form id="hp-finder">
     <div class="hp-form-grid">
-      <label for="hp-light">What light reaches the spot?
+      <label for="hp-light">Light in your spot
         <select id="hp-light" required><option value="">Choose the light</option><option value="dim">Dim daylight, away from a window</option><option value="bright">Bright daylight, filtered through a curtain or away from direct rays</option><option value="sun">Direct sun on the spot for several hours</option><option value="none">Little to no daylight</option></select>
       </label>
-      <label for="hp-pets">Can cats or dogs reach the plant?
+      <label for="hp-pets">Pets nearby?
         <select id="hp-pets"><option value="yes">Yes or I’m unsure</option><option value="no">No</option></select>
       </label>
-      <label for="hp-rhythm">How often are you likely to check it?
+      <label for="hp-rhythm">Check-in routine
         <select id="hp-rhythm"><option value="weekly">About once a week</option><option value="often">Every few days</option><option value="rare">Less often than once a week</option></select>
       </label>
     </div>
-    <div class="hp-actions"><button class="hp-btn">Find My Matches</button><a class="hp-source" href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/lighting-for-indoor-plants">How to judge indoor light</a></div>
   </form>
+  <details class="hp-light-check" id="hp-light-check">
+    <summary>Not sure? Check your light</summary>
+    <form id="hp-light-form">
+      <div class="hp-form-grid hp-light-fields">
+        <label for="hp-direct">Does the sun hit the spot?
+          <select id="hp-direct" required><option value="">Choose one</option><option value="hours">Yes, for several hours</option><option value="brief">Only briefly or through a curtain</option><option value="never">No direct sun</option></select>
+        </label>
+        <label for="hp-daylight">How bright is it during the day?
+          <select id="hp-daylight" required><option value="">Choose one</option><option value="bright">Bright without a lamp</option><option value="dim">Dim, but daylight reaches it</option><option value="none">Usually needs a lamp</option></select>
+        </label>
+      </div>
+      <button class="hp-btn hp-secondary">Use This Light Setting</button>
+      <p id="hp-light-result" role="status"></p>
+    </form>
+    <a class="hp-source" href="indoor-light/">Read Perennial’s indoor light guide</a>
+  </details>
+  <div class="hp-actions"><button class="hp-btn" type="submit" form="hp-finder">Find My Matches</button></div>
   <p id="hp-match-status" role="status"></p>
   <div id="hp-matches" class="hp-card-grid"></div>
-  <p class="hp-small">The pet filter uses plants listed as non-toxic to cats and dogs by the ASPCA. <a href="https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants">Check the ASPCA plant list</a>.</p>
+  <p class="hp-small">The pet filter uses plant listings checked for cats and dogs. <a href="pets/">Check a plant for cats and dogs</a>.</p>
+  <aside class="hp-shop hp-shop-in-finder" aria-labelledby="where-title">
+    <div><h3 id="where-title">Ready to bring a plant home?</h3><p id="hp-nursery-tip">Take your plant shortlist and light conditions to a nursery. Check the botanical name before buying.</p></div>
+    <a class="hp-btn hp-secondary" id="hp-nursery" href="https://www.google.com/maps/search/?api=1&amp;query=garden%20center" target="_blank" rel="noopener">Find a Garden Center</a>
+  </aside>
 </section>
 
-<aside class="hp-panel hp-shop" aria-labelledby="where-title">
-  <div><h2 id="where-title">Ready to bring one home?</h2><p>Ask a local nursery for the plant by name. Take your room’s light conditions with you, and check the label before buying.</p></div>
-  <a class="hp-btn hp-secondary" id="hp-nursery" href="https://www.google.com/maps/search/?api=1&amp;query=garden%20center">Find a Garden Center</a>
+<aside class="hp-panel hp-product" aria-labelledby="planner-title">
+  <img src="/app-assets/houseplant-planner-preview.webp" width="720" height="540" alt="Perennial Houseplant Planner printable worksheet collection" loading="lazy" decoding="async">
+  <div><p class="hp-kicker">From Perennial Home &amp; Gardens</p><h2 id="planner-title">Want to keep a paper record?</h2><p>Use the printable Houseplant Planner to keep your plant notes, routines, and observations together.</p><a class="hp-btn" href="https://www.etsy.com/listing/4512887710/houseplant-planner-worksheets-plant-care" target="_blank" rel="noopener">View the Printable Planner on Etsy</a></div>
 </aside>
 
 <section id="care" class="hp-panel hp-care" aria-labelledby="care-title">
-  <p class="hp-kicker">After you bring it home</p>
   <h2 id="care-title">Give your plant a good start</h2>
   <p>Set it in the right light, check the pot’s drainage, and learn what the soil should feel like before you water.</p>
   <label for="hp-plant">Choose a plant to see its care guide</label>
   <select id="hp-plant"><option value="">Choose your houseplant</option></select>
   <div id="hp-care-card" class="hp-care-card" aria-live="polite"></div>
-  <ul class="hp-inline-links"><li><a href="/tools/plant-identifier/">Identify an unknown plant</a></li><li><a href="/tools/garden-library/#phgPlantsPanel">Browse plant records</a></li><li><a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-houseplants">Indoor watering guide</a></li></ul>
+  <ul class="hp-inline-links"><li><a href="/tools/plant-identifier/">Identify an unknown plant</a></li><li><a href="/tools/garden-library/#phgPlantsPanel">Browse plant records</a></li><li><a href="watering/">Indoor watering guide</a></li><li><a href="watering/#care-words">Care glossary</a></li></ul>
 </section>
 
-<aside class="hp-panel hp-product" aria-labelledby="planner-title">
-  <img src="/app-assets/houseplant-planner-preview.webp" width="720" height="540" alt="Perennial Houseplant Planner printable worksheet collection" loading="lazy" decoding="async">
-  <div><p class="hp-kicker">From Perennial Home &amp; Gardens</p><h2 id="planner-title">Want to keep a paper record?</h2><p>Use the printable Houseplant Planner to keep your plant notes, routines, and observations together.</p><a class="hp-btn hp-secondary" href="https://www.etsy.com/listing/4512887710/houseplant-planner-worksheets-plant-care">View the Printable Planner on Etsy</a></div>
-</aside>
+
 
 <section id="problems" class="hp-panel" aria-labelledby="problem-title">
   <h2 id="problem-title">Fix a problem</h2>
@@ -119,7 +137,7 @@
     <button class="hp-btn">Show What to Check</button>
   </form>
   <div id="hp-triage-result" class="hp-care-card" aria-live="polite"></div>
-  <a class="hp-source" href="https://www.extension.umd.edu/resource/diagnose-indoor-plant-problems">University of Maryland Extension symptom guide</a>
+  <a class="hp-source" href="plant-problems/">Read Perennial’s symptom guide</a>
 </section>
 
 <section id="my-plants" class="hp-panel hp-my-plants" aria-labelledby="plants-title">

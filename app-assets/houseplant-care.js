@@ -2,16 +2,7 @@
   'use strict';
 
   const careSource = 'https://plants.ces.ncsu.edu/plants/';
-  const plants = [
-    { id:'cast-iron', name:'Cast iron plant', species:'Aspidistra elatior', source:'aspidistra-elatior', light:['dim','bright'], pets:true, pace:'rare', ideal:'Low to moderate indirect light, away from strong direct sun.', water:'Check the top of the mix and let it begin to dry between waterings.', season:'Check less often when growth slows in winter.', trade:'Slow-growing foliage. Give it room to spread.' },
-    { id:'parlor', name:'Parlor palm', species:'Chamaedorea elegans', source:'chamaedorea-elegans', light:['dim','bright'], pets:true, pace:'weekly', ideal:'Bright indirect light is preferred. It can tolerate a dimmer spot with daylight.', water:'Check for a dry surface before watering. Avoid leaving the root ball soggy.', season:'Check the soil as the room cools or days shorten. It may dry more slowly.', trade:'Tolerates lower light, but growth will be slower there.' },
-    { id:'spider', name:'Spider plant', species:'Chlorophytum comosum', source:'chlorophytum-comosum', light:['bright','dim'], pets:true, pace:'weekly', ideal:'Medium or bright indirect light. It can tolerate deeper shade.', water:'Check the potting mix and allow it to dry slightly between waterings.', season:'Adjust check-ins as room light and temperature change.', trade:'An easy hanging plant. Growth and offsets may be slower in dim light.' },
-    { id:'baby-rubber', name:'Baby rubber plant', species:'Peperomia obtusifolia', source:'peperomia-obtusifolia', light:['bright','dim'], pets:true, pace:'rare', ideal:'Bright indirect light. A green-leaved variety will tolerate lower light better than a variegated one.', water:'Let the surface dry between waterings. Its thick leaves store moisture.', season:'Expect the mix to dry more slowly in winter.', trade:'Compact for a shelf. Wet potting mix is a common setback.' },
-    { id:'violet', name:'African violet', species:'Streptocarpus ionanthus', source:'streptocarpus-ionanthus', light:['bright'], pets:true, pace:'often', ideal:'Bright filtered light, away from strong afternoon sun.', water:'Check the mix and water when the surface begins to dry. Aim for evenly moist mix that still drains.', season:'Consider supplemental light if the window becomes too dim.', trade:'Can flower indoors with enough light and regular attention.' },
-    { id:'snake', name:'Snake plant', species:'Dracaena trifasciata', source:'dracaena-trifasciata', light:['bright','dim','sun'], pets:false, pace:'rare', ideal:'Bright indirect light is suitable. It can tolerate low light or some direct sun after gradual adjustment.', water:'Let the mix dry well before watering again.', season:'Check less often in cool, dim winter conditions.', trade:'Forgives a missed check more readily than a wet pot.' },
-    { id:'pothos', name:'Golden pothos', species:'Epipremnum aureum', source:'epipremnum-aureum', light:['bright','dim'], pets:false, pace:'weekly', ideal:'Bright indirect light. A greener variety can tolerate a dimmer spot.', water:'Check the top of the mix and allow it to dry before watering.', season:'In darker months, check the soil before following your summer routine.', trade:'A trailing vine that may lose some variegation in dim light.' },
-    { id:'jade', name:'Jade plant', species:'Crassula ovata', source:'crassula-ovata', light:['sun'], pets:false, pace:'rare', ideal:'A bright window with some direct sun. Introduce stronger sunlight gradually.', water:'Let the mix dry before watering, then let the pot drain fully.', season:'Water less often as growth slows from fall to late winter.', trade:'Needs a brighter spot than the other choices.' },
-  ];
+  const plants = window.PHGHouseplants;
   const byId = id => document.getElementById(id);
   const make = (tag, text, className) => {
     const element = document.createElement(tag);
@@ -36,6 +27,44 @@
   };
   const dateText = value => new Intl.DateTimeFormat(undefined, { dateStyle:'medium' }).format(new Date(value + 'T12:00:00'));
   const storageKey = 'phg.houseplantCare.v1';
+  const habits = {
+    dry: {
+      pot:'Use a container with drainage and a fast-draining mix. Empty the saucer after watering.',
+      feeding:'Feed sparingly while growth is active, following the label. Pause during slow growth.',
+      repot:'Check whether the plant is crowded or the mix is breaking down. Step up only one pot size when needed.',
+      pests:'Look at leaf joints and undersides for cottony mealybugs or hard scale bumps.',
+    },
+    tropical: {
+      pot:'Use a well-draining indoor potting mix and a pot with a drainage hole. Empty collected water.',
+      feeding:'Follow the fertilizer label during active growth. Pause if the plant is stressed or growing slowly.',
+      repot:'Repot when roots crowd the container or the mix loses its structure. Choose a slightly wider pot.',
+      pests:'Look under leaves for fine webbing, sticky patches, or small bumps along stems.',
+    },
+    moist: {
+      pot:'Choose a draining container and a mix that retains some moisture without staying saturated.',
+      feeding:'Feed during active growth according to the label. Watch for buildup on the soil surface.',
+      repot:'Check for crowded roots and mix that dries unevenly. Move up a single pot size if needed.',
+      pests:'Look for fine webbing under leaves or small flies around persistently wet mix.',
+    },
+    violet: {
+      pot:'Use a small pot with drainage and a loose African violet mix. Empty the saucer after watering.',
+      feeding:'Choose a fertilizer labeled for African violets and follow the directions during active growth.',
+      repot:'Refresh compacted mix. A small, shallow pot is often enough for a standard plant.',
+      pests:'Check flowers and new growth for thrips or cottony mealybugs.',
+    },
+    orchid: {
+      pot:'Choose an airy orchid bark mix and a well-drained orchid pot. Let the roots drain completely.',
+      feeding:'Use orchid fertilizer according to its label while leaves or roots are actively growing.',
+      repot:'After flowering, check whether the bark is breaking down or the roots need more room.',
+      pests:'Inspect leaf joints, flower spikes, and leaf undersides for mealybugs or scale.',
+    },
+  };
+
+  const finderKey = 'phg.houseplantFinder.v1';
+  const storeFinder = selection => {
+    try { sessionStorage.setItem(finderKey, JSON.stringify(selection)); }
+    catch { /* The finder still works in browsers that block storage. */ }
+  };
   const care = byId('hp-plant');
   const finderForm = byId('hp-finder');
   const matchStatus = byId('hp-match-status');
@@ -48,33 +77,75 @@
     const details = make('dl');
     for (const [label, description] of [
       ['Light', plant.ideal], ['Before watering', plant.water],
-      ['Drainage', 'Use a pot with a drainage hole. Let excess water drain, then empty the saucer or outer pot.'],
+      ['Pot and drainage', habits[plant.type].pot],
       ['Seasonal care', plant.season],
+      ['Feeding', habits[plant.type].feeding],
+      ['When to repot', habits[plant.type].repot],
+      ['Pests to look for', habits[plant.type].pests],
     ]) {
       const part = make('div');
       part.append(make('dt', label), make('dd', description));
       details.append(part);
     }
     const actions = make('div', '', 'hp-actions');
-    actions.append(href('Read the plant profile', careSource + plant.source + '/'));
+    actions.append(href('Check a symptom', '#problems'));
     const save = href('Add to My Plants', '#my-plants', 'hp-btn hp-secondary');
     save.addEventListener('click', () => {
       clearRecordForm();
       byId('hp-record-name').value = plant.name;
     });
     actions.append(save);
-    output.append(make('h3', plant.name), make('p', plant.species), details, actions);
+    const refs = make('details', '', 'hp-guide-sources');
+    const profile = href('NC State Extension plant profile', careSource + plant.source + '/');
+    profile.target = '_blank';
+    profile.rel = 'noopener';
+    refs.append(make('summary', 'Care references'), profile);
+    const video = make('div', '', 'hp-video');
+    video.append(make('p', 'Video guide · Royal Horticultural Society'));
+    const [videoId, videoLabel] = plant.type === 'orchid'
+      ? ['EDHclvaTUHA', 'Watch orchid care basics']
+      : ['EJDuUeZ-f08', 'Watch houseplant care basics'];
+    const play = button(videoLabel, () => {
+      const frame = make('iframe');
+      frame.title = 'Royal Horticultural Society: ' + videoLabel;
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      play.replaceWith(frame);
+    });
+    video.append(play);
+    output.append(make('h3', plant.name), make('p', plant.species), details, video, actions, refs);
   }
 
-  for (const plant of plants) care.append(new Option(plant.name, plant.id));
+  for (const plant of [...plants].sort((a,b) => a.name.localeCompare(b.name))) care.append(new Option(plant.name, plant.id));
   care.addEventListener('change', () => showCare(plants.find(plant => plant.id === care.value)));
+
+  const lightLabels = { dim:'Dim daylight', bright:'Bright, indirect light', sun:'Direct sun', none:'Little to no daylight' };
+  const nurseryTip = byId('hp-nursery-tip');
+  const nurseryDefault = nurseryTip.textContent;
+  const openLightFromLink = () => {
+    if (location.hash === '#hp-light-check') byId('hp-light-check').open = true;
+  };
+  openLightFromLink();
+  addEventListener('hashchange', openLightFromLink);
+  byId('hp-light-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const direct = byId('hp-direct').value;
+    const brightness = byId('hp-daylight').value;
+    const light = direct === 'hours' ? 'sun' : brightness;
+    byId('hp-light').value = light;
+    byId('hp-light-result').textContent = lightLabels[light] + ' selected in the finder above.';
+    byId('hp-finder').requestSubmit();
+  });
 
   finderForm.addEventListener('submit', event => {
     event.preventDefault();
     const light = byId('hp-light').value;
     const pets = byId('hp-pets').value === 'yes';
     const rhythm = byId('hp-rhythm').value;
+    storeFinder({ light, pets: pets ? 'yes' : 'no', rhythm });
     matches.replaceChildren();
+    nurseryTip.textContent = nurseryDefault;
     if (light === 'none') {
       matchStatus.textContent = 'Try a spot with daylight or add a grow light. We have no match for a spot with little to no daylight.';
       return;
@@ -89,6 +160,8 @@
       return;
     }
     const top = suited.slice(0,3);
+    nurseryTip.textContent = 'Ask for ' + new Intl.ListFormat('en', { type:'disjunction' }).format(top.map(plant => plant.name)) +
+      '. Tell the nursery your spot gets ' + lightLabels[light].toLowerCase() + ' and confirm the botanical name.';
     matchStatus.textContent = top.length === 1 ? '1 match for your spot.' : top.length + ' matches for your spot.';
     for (const plant of top) {
       const card = make('article', '', 'hp-card');
@@ -101,6 +174,17 @@
       matches.append(card);
     }
   });
+
+  let lastMatch;
+  try { lastMatch = JSON.parse(sessionStorage.getItem(finderKey)); }
+  catch { /* The first visit starts with an empty finder. */ }
+  if (lastMatch) {
+    for (const [id, value] of [['hp-light', lastMatch.light], ['hp-pets', lastMatch.pets], ['hp-rhythm', lastMatch.rhythm]]) {
+      const field = byId(id);
+      if (Array.from(field.options).some(option => option.value === value)) field.value = value;
+    }
+    if (byId('hp-light').value) finderForm.requestSubmit();
+  }
 
   byId('hp-triage').addEventListener('submit', event => {
     event.preventDefault();
@@ -234,55 +318,4 @@
   });
   records = readRecords();
   renderRecords();
-
-  const nav = byId('navlinks');
-  const menu = document.querySelector('.cleanMenu');
-  const showMenu = open => {
-    nav.classList.toggle('open', open);
-    menu.setAttribute('aria-expanded', String(open));
-  };
-  menu.addEventListener('click', () => showMenu(!nav.classList.contains('open')));
-  document.addEventListener('click', event => {
-    if (!menu.contains(event.target) && !nav.contains(event.target)) showMenu(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.classList.contains('open')) {
-      showMenu(false);
-      menu.focus();
-    }
-  });
-  document.querySelector('[data-houseplant-join]').addEventListener('click', () => {
-    location.assign('/#free-resources');
-  });
-  document.querySelector('[data-houseplant-share]').addEventListener('click', async () => {
-    const url = location.href;
-    try {
-      if (navigator.share) await navigator.share({ title:document.title, url });
-      else {
-        await navigator.clipboard.writeText(url);
-        alert('Page link copied.');
-      }
-    } catch (error) {
-      if (error.name !== 'AbortError') prompt('Copy this page link:', url);
-    }
-  });
-  const music = byId('music');
-  const audio = new Audio('/assets/51928fe5789d.mp3');
-  audio.loop = true;
-  audio.preload = 'none';
-  music.addEventListener('click', async () => {
-    if (!audio.paused) audio.pause();
-    else {
-      try { await audio.play(); }
-      catch { return; }
-    }
-    music.classList.toggle('musicOn', !audio.paused);
-    music.setAttribute('aria-pressed', String(!audio.paused));
-  });
-
-  const header = document.querySelector('.hp-sticky');
-  const updateJump = () => document.documentElement.style.setProperty('--hp-jump', (header.offsetHeight + 14) + 'px');
-  updateJump();
-  if ('ResizeObserver' in window) new ResizeObserver(updateJump).observe(header);
-  else addEventListener('resize', updateJump);
 })();
