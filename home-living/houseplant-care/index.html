@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#284332">
+<meta name="description" content="Find a houseplant that fits your room, learn when to check it, and track care for the plants you bring home.">
+<title>Houseplant Care | Perennial Home &amp; Gardens</title>
+<link rel="canonical" href="https://perennialhomeandgardens.com/home-living/houseplant-care/">
+<link rel="icon" href="/app-assets/icon-64-large-20261015.png">
+<link rel="stylesheet" href="/app-assets/articles.css">
+<link rel="stylesheet" href="/app-assets/site-experience.css?v=20261021-organized">
+<link rel="stylesheet" href="/app-assets/app-navigation.css?v=20261021-soft-whirl">
+<link rel="stylesheet" href="/app-assets/houseplant-care.css?v=1">
+<script defer src="/app-assets/app-navigation.js?v=20261128-emergency"></script>
+<script defer src="/app-assets/houseplant-care.js?v=1"></script>
+</head>
+<body data-site-slug="perennial-home-and-gardens">
+<a class="hp-skip" href="#main">Skip to houseplant care</a>
+<header class="hp-sticky">
+<div class="b21StickyBrand phg-compact-header"><div class="b20WoodBar">
+<a aria-label="Perennial Home &amp; Gardens home" class="b20Logo" href="/#top">
+<img alt="Perennial Home &amp; Gardens" src="/app-assets/header-logo.webp"/>
+</a>
+<div class="actions newActions">
+<button aria-label="Open Perennial Home and Gardens jukebox" class="cleanMusic" data-phg-tooltip="Jukebox" id="music" aria-pressed="false"><span aria-hidden="true" class="phg-equalizer"><i></i><i></i><i></i></span></button>
+<button aria-controls="navlinks" aria-expanded="false" aria-label="Open navigation" class="cleanMenu" data-phg-tooltip="Menu"><span></span><span></span><span></span></button>
+</div><nav class="navlinks" id="navlinks" aria-label="Perennial site navigation">
+<button class="mobileNavAction" data-houseplant-share>Share</button>
+<button class="mobileNavAction joinDrop" data-houseplant-join>Join</button>
+<div class="navSide navSideLeft"><a href="/#tools">Garden Apps</a><a href="/tools/garden-library/">Garden Library</a>
+<a href="/#services">Services</a>
+<a href="/#courses">Courses</a>
+<a href="/#shop">Garden Structures</a></div>
+<a class="navCenterFree" href="/#free-resources">RESOURCES</a><div class="navSide navSideRight"><a href="/#products">Perennial Collection</a>
+<a href="/articles/">Articles</a>
+<a href="/#about">About</a>
+<a href="/#contact">Contact</a></div>
+<a href="/help/">Help &amp; Tutorials</a><a href="/emergency-preparation/">Emergency Preparation</a></nav></div></div>
+<nav class="hp-subnav" aria-label="Houseplant Care">
+  <div class="hp-wrap">
+    <a href="#find">Find a Plant</a><a href="#care">Check Care</a><a href="#problems">Fix a Problem</a><a href="#my-plants">My Plants</a>
+  </div>
+</nav>
+</header>
+<main id="main">
+<section class="hp-hero" aria-labelledby="hp-title">
+<div class="hp-wrap hp-hero-grid">
+  <div>
+    <p class="hp-kicker">Houseplant Care</p>
+    <h1 id="hp-title">Bring life indoors.</h1>
+    <h2>A little green. A moment to slow down.</h2>
+    <p>In a small study of 24 young men, average diastolic blood pressure was about 6.5 mmHg lower after 15 minutes of repotting an indoor plant than after 15 minutes of computer work.</p>
+    <a class="hp-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4419447/">Read the study</a>
+    <div class="hp-actions"><a class="hp-btn" href="#find">Find a Plant for My Space</a><a class="hp-btn hp-secondary" href="#care">Help a Plant I Have</a></div>
+  </div>
+  <img src="/assets/fccc02a80afa.webp" width="1366" height="768" alt="Terracotta pots and leafy houseplants in a light-filled conservatory" fetchpriority="high">
+</div>
+</section>
+<div class="hp-wrap hp-content">
+<section id="find" class="hp-panel" aria-labelledby="find-title">
+  <h2 id="find-title">Find a plant for your space</h2>
+  <p>Pick one spot in your home. We’ll show up to three plants that fit the light and the care you can give them.</p>
+  <form id="hp-finder">
+    <div class="hp-form-grid">
+      <label for="hp-light">What light reaches the spot?
+        <select id="hp-light" required><option value="">Choose the light</option><option value="dim">Dim daylight, away from a window</option><option value="bright">Bright daylight, filtered through a curtain or away from direct rays</option><option value="sun">Direct sun on the spot for several hours</option><option value="none">Little to no daylight</option></select>
+      </label>
+      <label for="hp-pets">Can cats or dogs reach the plant?
+        <select id="hp-pets"><option value="yes">Yes or I’m unsure</option><option value="no">No</option></select>
+      </label>
+      <label for="hp-rhythm">How often are you likely to check it?
+        <select id="hp-rhythm"><option value="weekly">About once a week</option><option value="often">Every few days</option><option value="rare">Less often than once a week</option></select>
+      </label>
+    </div>
+    <div class="hp-actions"><button class="hp-btn">Find My Matches</button><a class="hp-source" href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/lighting-for-indoor-plants">How to judge indoor light</a></div>
+  </form>
+  <p id="hp-match-status" role="status"></p>
+  <div id="hp-matches" class="hp-card-grid"></div>
+  <p class="hp-small">The pet filter uses plants listed as non-toxic to cats and dogs by the ASPCA. <a href="https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants">Check the ASPCA plant list</a>.</p>
+</section>
+
+<aside class="hp-panel hp-shop" aria-labelledby="where-title">
+  <div><h2 id="where-title">Ready to bring one home?</h2><p>Ask a local nursery for the plant by name. Take your room’s light conditions with you, and check the label before buying.</p></div>
+  <a class="hp-btn hp-secondary" id="hp-nursery" href="https://www.google.com/maps/search/?api=1&amp;query=garden%20center">Find a Garden Center</a>
+</aside>
+
+<section id="care" class="hp-panel hp-care" aria-labelledby="care-title">
+  <p class="hp-kicker">After you bring it home</p>
+  <h2 id="care-title">Give your plant a good start</h2>
+  <p>Set it in the right light, check the pot’s drainage, and learn what the soil should feel like before you water.</p>
+  <label for="hp-plant">Choose a plant to see its care guide</label>
+  <select id="hp-plant"><option value="">Choose your houseplant</option></select>
+  <div id="hp-care-card" class="hp-care-card" aria-live="polite"></div>
+  <ul class="hp-inline-links"><li><a href="/tools/plant-identifier/">Identify an unknown plant</a></li><li><a href="/tools/garden-library/#phgPlantsPanel">Browse plant records</a></li><li><a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-houseplants">Indoor watering guide</a></li></ul>
+</section>
+
+<aside class="hp-panel hp-product" aria-labelledby="planner-title">
+  <img src="/app-assets/houseplant-planner-preview.webp" width="720" height="540" alt="Perennial Houseplant Planner printable worksheet collection" loading="lazy" decoding="async">
+  <div><p class="hp-kicker">From Perennial Home &amp; Gardens</p><h2 id="planner-title">Want to keep a paper record?</h2><p>Use the printable Houseplant Planner to keep your plant notes, routines, and observations together.</p><a class="hp-btn hp-secondary" href="https://www.etsy.com/listing/4512887710/houseplant-planner-worksheets-plant-care">View the Printable Planner on Etsy</a></div>
+</aside>
+
+<section id="problems" class="hp-panel" aria-labelledby="problem-title">
+  <h2 id="problem-title">Fix a problem</h2>
+  <p>Start with what you can see and check two things about the pot.</p>
+  <form id="hp-triage">
+    <div class="hp-form-grid">
+      <label for="hp-symptom">What do you see?
+      <select id="hp-symptom" required><option value="">Choose a clue</option><option value="yellow">Yellowing leaves</option><option value="wilt">Wilting</option><option value="tips">Brown tips or edges</option><option value="gnats">Small flies near the soil</option></select></label>
+      <label for="hp-moisture">How does the soil feel below the surface?
+      <select id="hp-moisture"><option value="unknown">I’m not sure</option><option value="wet">Wet or soggy</option><option value="dry">Dry</option><option value="moist">Lightly moist</option></select></label>
+      <label for="hp-drain">Can water drain out of the pot?
+      <select id="hp-drain"><option value="unknown">I’m not sure</option><option value="yes">Yes, it has a drainage hole</option><option value="no">No drainage hole</option></select></label>
+      <label for="hp-change">Has anything changed recently?
+      <select id="hp-change"><option value="none">Nothing I can think of</option><option value="light">New location or stronger light</option><option value="temperature">Draft, heat vent, or temperature change</option><option value="repot">Repotting or feeding</option></select></label>
+    </div>
+    <button class="hp-btn">Show What to Check</button>
+  </form>
+  <div id="hp-triage-result" class="hp-care-card" aria-live="polite"></div>
+  <a class="hp-source" href="https://www.extension.umd.edu/resource/diagnose-indoor-plant-problems">University of Maryland Extension symptom guide</a>
+</section>
+
+<section id="my-plants" class="hp-panel hp-my-plants" aria-labelledby="plants-title">
+  <h2 id="plants-title">My Plants</h2>
+  <p>Keep a record of your plants and when to check them again. Entries stay in this browser. Download a copy before clearing browser data or switching devices.</p>
+  <form id="hp-record-form">
+    <div class="hp-form-grid">
+      <label for="hp-record-name">Plant name<input id="hp-record-name" placeholder="e.g. Spider plant" maxlength="100" required></label>
+      <label for="hp-record-room">Room or spot<input id="hp-record-room" placeholder="e.g. Living room window" maxlength="120"></label>
+      <label for="hp-record-next">Next check date<input id="hp-record-next" type="date"></label>
+    </div>
+    <label for="hp-record-notes">Care notes<textarea id="hp-record-notes" maxlength="400" rows="3" placeholder="What you checked or did"></textarea></label>
+    <div class="hp-actions"><button class="hp-btn" id="hp-record-submit">Save Plant</button><button class="hp-btn hp-secondary" type="button" id="hp-record-cancel" hidden>Cancel Edit</button><button class="hp-btn hp-secondary" type="button" id="hp-export">Download Plant Records</button></div>
+  </form>
+  <p id="hp-record-status" role="status"></p>
+  <div id="hp-records" class="hp-card-grid"></div>
+</section>
+</div>
+<noscript><p class="hp-wrap">Turn on JavaScript to use the plant finder and care tools. You can still use the linked care guides and printable planner.</p></noscript>
+</main>
+<footer class="hp-footer"><div class="hp-wrap"><a href="/#home-care">Back to Home &amp; Living</a><a href="/help/">Help &amp; Tutorials</a></div></footer>
+</body>
+</html>

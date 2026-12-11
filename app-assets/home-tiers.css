@@ -58,7 +58,7 @@ main#top {
   transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
 }
 
-#top #home-care a[href="#free-resources"].home-tier-link {
+#top #home-care a[href="/home-living/houseplant-care/"].home-tier-link {
   background: linear-gradient(145deg, #324e67, #192d45);
   border-color: #22374f;
 }
