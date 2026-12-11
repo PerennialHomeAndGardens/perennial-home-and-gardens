@@ -50,7 +50,7 @@
     return anchor;
   }
 
-  function featuredRecipe(recipe) {
+  function photoRecipeLink(recipe) {
     const anchor = link('', '#' + recipe.id);
     const photo = element('img');
     photo.src = '/app-assets/recipe-images/' + recipe.id + '.webp';
@@ -59,12 +59,12 @@
     photo.height = 320;
     photo.loading = 'lazy';
     photo.decoding = 'async';
-    const copy = element('span', '', 'rk-featured-copy');
+    const copy = element('span', '', 'rk-photo-copy');
     copy.append(element('span', recipe.title), element('small', recipe.time + ' min · ' + recipe.category));
     anchor.append(photo, copy);
     return anchor;
   }
-  byId('rk-featured').append(...catalog.filter(recipe => recipe.featured).map(featuredRecipe));
+  byId('rk-featured').append(...catalog.filter(recipe => recipe.featured).map(photoRecipeLink));
   for (const value of [...new Set(catalog.map(recipe => recipe.category))].sort()) {
     category.add(new Option(value, value));
   }
@@ -94,7 +94,7 @@
     );
     count.textContent = found.length === 1 ? '1 recipe found' : found.length + ' recipes found';
     if (!found.length) count.textContent = 'No matches. Try a different ingredient or choose All types.';
-    results.replaceChildren(...found.slice(0, limit).map(recipeLink));
+    results.replaceChildren(...found.slice(0, limit).map(photoRecipeLink));
     for (const button of letters.children) {
       button.setAttribute('aria-pressed', String(button.dataset.letter === letter));
     }
