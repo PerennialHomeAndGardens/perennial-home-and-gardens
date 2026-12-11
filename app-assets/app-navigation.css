@@ -50,3 +50,12 @@ body a.phg-app-open:hover,body a.phg-app-open:focus-visible{animation:phg-app-sh
 .phg-portal::before,.phg-portal::after{animation-duration:1.3s}
 #phgDictionary{scroll-margin-top:110px}
 @media(max-width:600px){.phg-home-app{padding-top:34px!important;padding-bottom:34px!important}}
+
+/* Keep every dropdown entry reachable on shorter screens. */
+.b21StickyBrand.phg-compact-header #navlinks.open {
+  max-height:calc(100vh - 92px)!important;
+  max-height:calc(100dvh - 92px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+}
+.b21StickyBrand.phg-compact-header #navlinks.open > * { flex-shrink:0; }

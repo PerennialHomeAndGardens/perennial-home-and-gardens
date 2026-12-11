@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/app-assets/articles.css">
 <link rel="stylesheet" href="/app-assets/site-experience.css?v=20261021-organized">
 <link rel="stylesheet" href="/app-assets/app-navigation.css?v=20261021-soft-whirl">
-<link rel="stylesheet" href="/app-assets/houseplant-care.css?v=20261211-care">
+<link rel="stylesheet" href="/app-assets/houseplant-care.css?v=20261211-alignment">
 <script defer src="/app-assets/app-navigation.js?v=20261128-emergency"></script>
 <script defer src="/app-assets/houseplant-navigation.js"></script>
 <script defer src="/app-assets/houseplant-profiles.js"></script>
@@ -32,7 +32,11 @@
 </div><nav class="navlinks" id="navlinks" aria-label="Perennial site navigation">
 <button class="mobileNavAction" data-houseplant-share>Share</button>
 <button class="mobileNavAction joinDrop" data-houseplant-join>Join</button>
-<div class="navSide navSideLeft"><a href="/#tools">Garden Apps</a><a href="/tools/garden-library/">Garden Library</a>
+<div class="navSide navSideLeft"><a href="/tools/home-maintenance/">Home Maintenance</a>
+<a href="/recipes/">Recipes</a>
+<a href="/home-living/houseplant-care/">Houseplants</a>
+<a href="/emergency-preparation/">Emergency Preparation</a>
+<a href="/tools/">Garden Apps</a><a href="/tools/garden-library/">Garden Library</a>
 <a href="/#services">Services</a>
 <a href="/#courses">Courses</a>
 <a href="/#shop">Garden Structures</a></div>
@@ -40,7 +44,7 @@
 <a href="/articles/">Articles</a>
 <a href="/#about">About</a>
 <a href="/#contact">Contact</a></div>
-<a href="/help/">Help &amp; Tutorials</a><a href="/emergency-preparation/">Emergency Preparation</a></nav></div></div>
+<a href="/help/">Help &amp; Tutorials</a></nav></div></div>
 <nav class="hp-subnav" aria-label="Houseplant Care">
   <div class="hp-wrap">
     <a href="#find">Find a Plant</a><a href="#care">Check Care</a><a href="#problems">Fix a Problem</a><a href="#my-plants">My Plants</a>
@@ -52,7 +56,7 @@
 <div class="hp-wrap hp-hero-grid">
   <div>
     <p class="hp-kicker">Houseplant Care</p>
-    <h1 id="hp-title">Bring life indoors.</h1>
+    <h1 id="hp-title">Why have houseplants?</h1>
     <h2>A little green. A moment to slow down.</h2>
     <p>In a small study of 24 young men, average diastolic blood pressure was about 6.5 mmHg lower after 15 minutes of repotting an indoor plant than after 15 minutes of computer work.</p>
     <a class="hp-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4419447/">Read the study</a>
@@ -122,16 +126,16 @@
 
 <section id="problems" class="hp-panel" aria-labelledby="problem-title">
   <h2 id="problem-title">Fix a problem</h2>
-  <p>Start with what you can see and check two things about the pot.</p>
+  <p>Choose a symptom and check the soil, drainage, and any recent changes.</p>
   <form id="hp-triage">
     <div class="hp-form-grid">
-      <label for="hp-symptom">What do you see?
+      <label for="hp-symptom">What you see
       <select id="hp-symptom" required><option value="">Choose a clue</option><option value="yellow">Yellowing leaves</option><option value="wilt">Wilting</option><option value="tips">Brown tips or edges</option><option value="gnats">Small flies near the soil</option></select></label>
-      <label for="hp-moisture">How does the soil feel below the surface?
+      <label for="hp-moisture">Soil below the surface
       <select id="hp-moisture"><option value="unknown">I’m not sure</option><option value="wet">Wet or soggy</option><option value="dry">Dry</option><option value="moist">Lightly moist</option></select></label>
-      <label for="hp-drain">Can water drain out of the pot?
+      <label for="hp-drain">Pot drainage
       <select id="hp-drain"><option value="unknown">I’m not sure</option><option value="yes">Yes, it has a drainage hole</option><option value="no">No drainage hole</option></select></label>
-      <label for="hp-change">Has anything changed recently?
+      <label for="hp-change">Recent changes
       <select id="hp-change"><option value="none">Nothing I can think of</option><option value="light">New location or stronger light</option><option value="temperature">Draft, heat vent, or temperature change</option><option value="repot">Repotting or feeding</option></select></label>
     </div>
     <button class="hp-btn">Show What to Check</button>

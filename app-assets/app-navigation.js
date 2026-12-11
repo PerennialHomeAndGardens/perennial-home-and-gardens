@@ -1,23 +1,37 @@
 (()=>{'use strict';if(window.__phgNavigationPolish)return;window.__phgNavigationPolish=true;
 let navigating=false,timer=null,whirl=null;const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function reset(){navigating=false;clearTimeout(timer);document.querySelector('.phg-portal')?.remove();document.documentElement.classList.remove('phg-arriving');}
-function addHomeEmergencyLink() {
-  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+function updateMainMenu() {
   const menu = document.querySelector('.phg-compact-header #navlinks');
-  const toggle = document.querySelector('.phg-compact-header .cleanMenu');
-  if (!menu || !toggle || menu.querySelector('a[href="/emergency-preparation/"]')) return;
+  if (!menu) return;
 
-  const link = document.createElement('a');
-  link.href = '/emergency-preparation/';
-  link.textContent = 'Emergency Preparation';
-  menu.prepend(link);
-  toggle.addEventListener('click', () => {
+  const garden = menu.querySelector('a[href="/#tools"], a[href="/tools/"], a[href="#tools"]');
+  if (!garden) return;
+  garden.href = '/tools/';
+  garden.textContent = 'Garden Apps';
+
+  const destinations = [
+    ['/tools/home-maintenance/', 'Home Maintenance'],
+    ['/recipes/', 'Recipes'],
+    ['/home-living/houseplant-care/', 'Houseplants'],
+    ['/emergency-preparation/', 'Emergency Preparation'],
+  ];
+  for (const [path, title] of destinations) {
+    const link = menu.querySelector('a[href="' + path + '"]') || document.createElement('a');
+    link.href = path;
+    link.textContent = title;
+    if (location.pathname === path) link.setAttribute('aria-current', 'page');
+    garden.before(link);
+  }
+
+  const toggle = document.querySelector('.phg-compact-header .cleanMenu');
+  if (toggle) new MutationObserver(() => {
     toggle.setAttribute('aria-expanded', String(menu.classList.contains('open')));
-  });
+  }).observe(menu, { attributes:true, attributeFilter:['class'] });
 }
 
 function init(){
- addHomeEmergencyLink();
+ updateMainMenu();
  whirl=new Audio('/app-assets/audio/soft-whirl.wav');whirl.preload='auto';whirl.volume=.85;whirl.hidden=true;whirl.dataset.phgTransitionSound='';document.body.append(whirl);
  document.querySelectorAll('.phg-library-launches a[data-library-mode]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.phg-modebtn[data-mode="'+a.dataset.libraryMode+'"]')?.click();}));
  document.querySelectorAll('.phg-back').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;let internal=false;try{internal=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch{}if(internal&&history.length>1){e.preventDefault();history.back();}}));

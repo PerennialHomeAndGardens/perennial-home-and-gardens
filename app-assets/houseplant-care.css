@@ -99,3 +99,13 @@ body { margin:0;background:#f6f1e7;color:var(--hp-ink); }
 @media(max-width:700px) {
   .hp-light-fields,.hp-care-card dl { grid-template-columns:minmax(0,1fr); }
 }
+
+#hp-triage .hp-form-grid { grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch; }
+#hp-triage label { display:flex;min-width:0;flex-direction:column;gap:5px; }
+#hp-triage select { margin-top:auto; }
+@media(max-width:910px) {
+  #hp-triage .hp-form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:570px) {
+  #hp-triage .hp-form-grid { grid-template-columns:minmax(0,1fr); }
+}
