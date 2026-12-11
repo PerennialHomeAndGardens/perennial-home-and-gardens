@@ -355,11 +355,11 @@ window.PHGRecipeCatalog = [
   },
   {
     "id": "jalapeno-mac",
-    "title": "Jalapeño cheddar mac and cheese",
+    "title": "Baked jalapeño cheddar mac and cheese",
     "category": "Mains",
-    "time": 30,
-    "tags": "jalapeno peppers macaroni cheese pasta mac and cheese",
-    "description": "A creamy stovetop mac with a garden-pepper kick.",
+    "time": 45,
+    "tags": "jalapeno peppers macaroni cheese pasta mac and cheese baked casserole",
+    "description": "Creamy elbow macaroni with jalapeño folded through and a lightly browned cheddar top.",
     "ingredients": [
       [
         8.0,
@@ -367,8 +367,8 @@ window.PHGRecipeCatalog = [
       ],
       [
         1.0,
-        "jalapeño, finely diced",
-        "jalapeños, finely diced"
+        "jalapeño, divided",
+        "jalapeños, divided"
       ],
       [
         2.0,
@@ -384,9 +384,9 @@ window.PHGRecipeCatalog = [
         "cups whole milk"
       ],
       [
-        2.0,
-        "cup grated sharp cheddar",
-        "cups grated sharp cheddar"
+        3.0,
+        "cup freshly grated sharp cheddar, divided",
+        "cups freshly grated sharp cheddar, divided"
       ],
       [
         0.5,
@@ -394,15 +394,17 @@ window.PHGRecipeCatalog = [
       ]
     ],
     "steps": [
-      "Boil the macaroni until just tender, then drain.",
-      "Melt butter over medium heat. Soften the jalapeño for 2 minutes, stir in flour, and whisk for 1 minute.",
-      "Slowly whisk in milk and simmer, whisking, until it coats a spoon. Take off the heat and stir in cheddar and salt. Fold in the pasta and serve."
+      "Heat the oven to 400°F. Lightly butter a shallow 2-quart ovenproof dish for 4 servings. Boil the macaroni until about 1 minute shy of al dente, then drain.",
+      "Slice a few thin jalapeño rings for the top and finely dice the rest. Melt the butter over medium heat and cook the diced jalapeño until softened, about 2 minutes. Stir in the flour and cook for 1 minute.",
+      "Gradually whisk in the milk and simmer gently until it coats the back of a spoon. Take the pan off the heat and stir in the salt and two-thirds of the cheddar until melted. Fold in the drained macaroni.",
+      "Spoon the macaroni into the baking dish. Scatter the remaining cheddar evenly over the top and nestle the jalapeño rings into it.",
+      "Bake uncovered for 15 to 20 minutes, until the edges bubble and the cheese is lightly browned in spots. Rest for 5 minutes before scooping."
     ],
     "featured": true,
     "video": [
-      "1uYD0FvQAtY",
+      "VvWdQ3azF94",
       "RecipeTin Eats",
-      "One-pot chicken and broccoli mac and cheese"
+      "Baked mac and cheese"
     ],
     "reference": [
       "RecipeTin Eats",
