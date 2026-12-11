@@ -43,8 +43,62 @@ function updateMainMenu() {
   }
 }
 
+function enableJukebox() {
+ const trigger = document.querySelector('.phg-compact-header #music');
+ if (!trigger) return;
+ trigger.setAttribute('aria-haspopup', 'dialog');
+ trigger.setAttribute('aria-controls', 'site-shared-jukebox');
+ trigger.removeAttribute('aria-pressed');
+ let loading;
+ function load() {
+   if (window.PHGJukeboxReady) return window.PHGJukeboxReady;
+   if (loading) return loading;
+   loading = new Promise((resolve, reject) => {
+     const script = document.createElement('script');
+     script.src = '/app-assets/site-experience.js?v=phg-jukebox-restore';
+     script.dataset.phgJukeboxOnly = '';
+     script.onload = () => {
+       if (window.PHGJukeboxReady) resolve(window.PHGJukeboxReady);
+       else reject(Error('The jukebox did not initialize.'));
+     };
+     script.onerror = () => {
+       script.remove();
+       reject(Error('The jukebox could not load.'));
+     };
+     document.head.append(script);
+   }).catch(error => {
+     loading = null;
+     throw error;
+   });
+   return loading;
+ }
+ document.addEventListener('click', async event => {
+   if (!trigger.contains(event.target)) return;
+   if (!window.PHGJukeboxReady && document.getElementById('site-shared-jukebox')) return;
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   if (trigger.getAttribute('aria-busy') === 'true') return;
+   trigger.setAttribute('aria-busy', 'true');
+   try {
+     const open = await load();
+     if (typeof open !== 'function') throw Error('The jukebox is unavailable.');
+     open();
+   } catch {
+     const status = document.createElement('span');
+     status.setAttribute('role', 'status');
+     status.style.cssText = 'position:fixed;top:74px;right:12px;z-index:1000;padding:8px;background:#fffcf5;color:#243828;border:1px solid #849a6f;border-radius:8px';
+     status.textContent = 'Jukebox could not load. Tap the music button to try again.';
+     document.body.append(status);
+     setTimeout(() => status.remove(), 5000);
+   } finally {
+     trigger.removeAttribute('aria-busy');
+   }
+ }, true);
+}
+
 function init(){
  updateMainMenu();
+ enableJukebox();
  whirl=new Audio('/app-assets/audio/soft-whirl.wav');whirl.preload='auto';whirl.volume=.85;whirl.hidden=true;whirl.dataset.phgTransitionSound='';document.body.append(whirl);
  document.querySelectorAll('.phg-library-launches a[data-library-mode]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.phg-modebtn[data-mode="'+a.dataset.libraryMode+'"]')?.click();}));
  document.querySelectorAll('.phg-back').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;let internal=false;try{internal=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch{}if(internal&&history.length>1){e.preventDefault();history.back();}}));

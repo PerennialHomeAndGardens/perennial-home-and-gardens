@@ -1,8 +1,13 @@
 /* Shared interaction patterns; each site retains its catalog, identity and page routes. */
 (() => {
 'use strict';
-if(window.__siteExperience)return;window.__siteExperience=true;
-const cfg=window.__siteExperienceConfig;if(!cfg)return;
+const jukeboxOnly = document.currentScript.hasAttribute('data-phg-jukebox-only');
+if (!jukeboxOnly && window.__siteExperience) return;
+const cfg = jukeboxOnly
+  ? { slug:'perennial-home-and-gardens', name:'Perennial Home & Gardens', generic:true, divider:2, mediaTrigger:'.phg-compact-header #music' }
+  : window.__siteExperienceConfig;
+if (!cfg) return;
+if (!jukeboxOnly) window.__siteExperience = true;
 const base=new URL('./',document.currentScript.src), asset=n=>new URL(n,base).href;
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
@@ -59,7 +64,8 @@ function brandNative(){
 async function genericPlayer(){
  if(!cfg.generic)return;
  const catalog=await fetch(asset('media-library.json')).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>({music:[],motivation:[],movies:[],quiet:[],failed:true}));
- const panel=dialog('x-jukebox','Jukebox');panel.id='site-shared-jukebox';panel.insertBefore(divider(cfg.divider),panel.children[1]||null);
+ const panel=dialog('x-jukebox','Jukebox');panel.id='site-shared-jukebox';panel.setAttribute('aria-label','Jukebox');panel.insertBefore(divider(cfg.divider),panel.children[1]||null);
+ if(jukeboxOnly) for(const [name,value] of Object.entries({high:'#e7efd9',mid:'#849a6f',low:'#bdcba8',ink:'#172d20',panel:'#f6f5e9',text:'#243828'})) panel.style.setProperty('--x-'+name,value);
  const back=action('‹ Back',()=>goBack());back.hidden=true;const view=el('div','x-player-view');panel.append(back,view);
  const mini=el('div','x-mini');mini.hidden=true;document.body.append(mini);
  const key='ie-'+cfg.slug+'-jukebox-v1';let saved=[];try{const parsed=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(parsed))saved=parsed.filter(t=>t&&(/^[\w-]{11}$/.test(t.videoId||'')||/^[\w-]{10,100}$/.test(t.listId||'')));}catch{}
@@ -112,12 +118,13 @@ async function genericPlayer(){
  function step(direction){if(!queue.length)return;index=shuffle&&queue.length>1?(index+1+Math.floor(Math.random()*(queue.length-1)))%queue.length:(index+direction+queue.length)%queue.length;screen={type:'player'};render();play(queue[index]);}
  panel.addEventListener('close',sync);const updateClock=()=>{const seek=panel.querySelector('[data-x-seek]');if(!seek)return;let duration=0,time=0;try{duration=audio?audio.duration:ready?yt.getDuration():0;time=audio?audio.currentTime:ready?yt.getCurrentTime():0;}catch{}seek.disabled=!Number.isFinite(duration)||duration<=0;seek.max=String(Number.isFinite(duration)?duration:1);if(document.activeElement!==seek)seek.value=String(time||0);};timer=setInterval(updateClock,750);
  function open(){$('#navlinks')?.classList.remove('open');$('.cleanMenu')?.setAttribute('aria-expanded','false');if(current&&playing&&screen.type==='player'){if(!panel.open)panel.showModal();mini.hidden=true;return;}stack=[];screen={type:'root'};render();if(!panel.open)panel.showModal();mini.hidden=true;}
- document.addEventListener('click',e=>{const trigger=e.target.closest?.(cfg.mediaTrigger||'[data-no-media]');if(trigger){e.preventDefault();e.stopImmediatePropagation();open();}},true);
+ if(!jukeboxOnly) document.addEventListener('click',e=>{const trigger=e.target.closest?.(cfg.mediaTrigger||'[data-no-media]');if(trigger){e.preventDefault();e.stopImmediatePropagation();open();}},true);
  if(!$(cfg.mediaTrigger||'[data-no-media]')){const b=action('♫',open);b.setAttribute('aria-label','Open '+cfg.name+' Jukebox');($(cfg.header)||$('header')||document.body).append(b);}
  all(cfg.replacePanel||'[data-no-panel]').forEach(n=>{n.classList.add('x-hidden-nav');n.style.setProperty('display','none','important');});
  window.addEventListener('pagehide',()=>{clearInterval(timer);stop();epoch++;try{yt?.destroy();}catch{}yt=null;ready=false;local.forEach(t=>URL.revokeObjectURL(t.src));local=[];});
  window.addEventListener('pageshow',e=>{if(e.persisted){stack=[];screen={type:'root'};queue=queue.filter(t=>!t.local);if(current?.local)current=null;render();timer=setInterval(updateClock,750);}});
  document.addEventListener('play',e=>{if(playing&&e.target!==audio&&e.target.matches?.('audio,video'))pause();},true);render();
+ return open;
 }
 
 function gardenNavigation(){
@@ -301,11 +308,20 @@ function gardenPrompts(){
 }
 
 function init(){
+ if(jukeboxOnly) {
+  if(!document.querySelector('link[href*="site-experience.css"]')){
+   const style=el('link');style.rel='stylesheet';style.href=asset('site-experience.css?v=20261021-organized');document.head.append(style);
+  }
+  window.PHGJukeboxReady=genericPlayer();
+  return;
+ }
  const body=document.body;body.dataset.siteSlug=cfg.slug;for(const [key,value] of Object.entries({high:cfg.high,mid:cfg.mid,low:cfg.low,ink:cfg.ink}))body.style.setProperty('--x-'+key,value);
  if(!document.querySelector('link[href*="site-experience.css"]')){const link=el('link');link.rel='stylesheet';link.href=asset('site-experience.css?v=20261021-organized');document.head.append(link);}
  function syncTheme(){const m=getComputedStyle(document.body).color.match(/[\d.]+/g)||[240,240,240];const light=cfg.slug!=='ie'&&(+m[0]*.2126 + +m[1]*.7152 + +m[2]*.0722)<145;body.style.setProperty('--x-panel',light?'#f1eee7':'#0c100f');body.style.setProperty('--x-text',light?'#262923':'#eee');}
  syncTheme();for(const n of [document.body,document.documentElement])new MutationObserver(syncTheme).observe(n,{attributes:true,attributeFilter:['class','data-theme']});
- gardenNavigation();gardenAssistant();addMenu();brandNative();genericPlayer();
+ gardenNavigation();gardenAssistant();addMenu();brandNative();
+ const jukebox=genericPlayer();
+ if(cfg.slug==='perennial-home-and-gardens') window.PHGJukeboxReady=jukebox;
  if(body.hasAttribute('data-emergency-preparation'))return;
  gardenRefinements();
  const capture=el('script');capture.src=asset('gift-capture.js?v=20261027');document.body.append(capture);
