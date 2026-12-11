@@ -15,6 +15,7 @@ function updateMainMenu() {
   const destinations = [
     ['/tools/home-maintenance/', 'Home Maintenance'],
     ['/recipes/', 'Recipes'],
+    ['/recipes/#winter-recipes', 'Winter Soups & Stews'],
     ['/home-living/houseplant-care/', 'Houseplants'],
     ['/emergency-preparation/', 'Emergency Preparation'],
   ];

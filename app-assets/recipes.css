@@ -67,3 +67,5 @@
 .rk-letters button:disabled { background:#f2f0e9;color:#56605a;border-color:#c4ccc4;cursor:default; }
 .rk-page #rk-index-count { margin:12px 0 0; }
 .rk-page #rk-reset { margin-top:8px; }
+
+.rk-winter { background:#fcf5e8; }

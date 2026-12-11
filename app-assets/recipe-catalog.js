@@ -856,5 +856,632 @@ window.PHGRecipeCatalog = [
       "Add granola just before serving to keep it crisp."
     ],
     "featured": false
+  },
+  {
+    "id": "winter-butternut-soup",
+    "title": "Roasted Butternut Squash, Apple & Sage Soup",
+    "category": "Soups",
+    "time": 60,
+    "tags": "stovetop roasted winter squash apple sage blended holiday starter",
+    "description": "A silky roasted squash soup with tart apple and a little fresh sage.",
+    "ingredients": [
+      [
+        2.0,
+        "lb peeled, cubed butternut squash"
+      ],
+      [
+        1.0,
+        "tart apple, cored and cut in wedges",
+        "tart apples, cored and cut in wedges"
+      ],
+      [
+        1.0,
+        "yellow onion, wedged",
+        "yellow onions, wedged"
+      ],
+      [
+        2.0,
+        "tbsp olive oil"
+      ],
+      [
+        3.0,
+        "cup low-sodium vegetable broth",
+        "cups low-sodium vegetable broth"
+      ],
+      [
+        1.0,
+        "tsp finely chopped fresh sage"
+      ],
+      [
+        1.0,
+        "tsp apple cider vinegar"
+      ],
+      [
+        0.5,
+        "tsp fine salt, plus more to taste"
+      ]
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Toss the squash, apple, and onion with oil and salt. Spread on a rimmed sheet pan and roast for 30 to 35 minutes, turning once, until the squash is very tender.",
+      "Transfer to a soup pot with the broth and sage. Bring to a simmer and cook for 8 minutes.",
+      "Take off the heat and purée with an immersion blender. Stir in the vinegar, then taste for salt. Thin with a splash of hot broth if you prefer a looser soup."
+    ],
+    "featured": false,
+    "collection": "winter",
+    "ingredientPhoto": false
+  },
+  {
+    "id": "winter-sausage-kale-soup",
+    "title": "Spicy Italian Sausage, Potato & Kale Soup",
+    "category": "Soups",
+    "time": 45,
+    "tags": "stovetop zuppa toscana hot pork cream winter holiday",
+    "description": "Crumbled hot Italian sausage, buttery potatoes, and ribbons of kale in a lightly creamy broth.",
+    "ingredients": [
+      [
+        0.75,
+        "lb hot Italian pork sausage, casings removed"
+      ],
+      [
+        1.0,
+        "medium onion, chopped",
+        "medium onions, chopped"
+      ],
+      [
+        3.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        1.0,
+        "lb Yukon Gold potatoes, cut into ½-inch pieces"
+      ],
+      [
+        4.0,
+        "cup low-sodium chicken broth",
+        "cups low-sodium chicken broth"
+      ],
+      [
+        2.0,
+        "cup chopped kale, tough stems removed",
+        "cups chopped kale, tough stems removed"
+      ],
+      [
+        0.5,
+        "cup heavy cream"
+      ],
+      [
+        1.0,
+        "tsp cider vinegar"
+      ],
+      [
+        null,
+        "black pepper and fine salt, to taste"
+      ]
+    ],
+    "steps": [
+      "Brown and crumble the sausage in a soup pot over medium-high heat until it reaches 160°F. Spoon off excess fat, leaving about a tablespoon. Add the onion and cook until soft, then stir in the garlic for 30 seconds.",
+      "Add the potatoes and broth. Simmer gently for 12 to 15 minutes, until a fork easily pierces the potatoes. Crush a few pieces against the side of the pot to give the broth more body.",
+      "Stir in the kale and simmer for 3 to 5 minutes until tender. Lower the heat, add cream, and warm gently. Finish with vinegar, pepper, and salt to taste."
+    ],
+    "featured": false,
+    "collection": "winter",
+    "ingredientPhoto": false
+  },
+  {
+    "id": "winter-chicken-rice-soup",
+    "title": "Lemon Chicken & Rice Soup",
+    "category": "Soups",
+    "time": 50,
+    "tags": "stovetop carrots celery dill poultry winter holiday",
+    "description": "Clear golden broth, tender chicken, rice, and fresh dill.",
+    "ingredients": [
+      [
+        1.0,
+        "tbsp olive oil"
+      ],
+      [
+        1.0,
+        "medium carrot, thinly sliced",
+        "medium carrots, thinly sliced"
+      ],
+      [
+        2.0,
+        "celery rib, sliced",
+        "celery ribs, sliced"
+      ],
+      [
+        1.0,
+        "small onion, chopped",
+        "small onions, chopped"
+      ],
+      [
+        6.0,
+        "cup low-sodium chicken broth",
+        "cups low-sodium chicken broth"
+      ],
+      [
+        1.0,
+        "lb boneless, skinless chicken thighs"
+      ],
+      [
+        0.5,
+        "cup uncooked long-grain white rice, rinsed"
+      ],
+      [
+        2.0,
+        "tbsp fresh lemon juice"
+      ],
+      [
+        2.0,
+        "tbsp chopped fresh dill"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Soften the onion, carrot, and celery in oil over medium heat for about 6 minutes. Add the broth and chicken and bring to a gentle simmer.",
+      "After 10 minutes stir in the rice. Simmer another 15 to 20 minutes, until the rice is tender and the chicken reaches 165°F in its thickest part.",
+      "Lift out the chicken, shred it, and return it to the pot. Take off the heat, stir in the lemon juice and dill, and season."
+    ],
+    "featured": false,
+    "collection": "winter",
+    "ingredientPhoto": false
+  },
+  {
+    "id": "winter-mushroom-barley-soup",
+    "title": "Mushroom, Barley & Thyme Soup",
+    "category": "Soups",
+    "time": 60,
+    "tags": "stovetop pearl barley mushrooms vegetable carrots winter holiday",
+    "description": "Browned mushrooms and chewy barley in a savory thyme broth.",
+    "ingredients": [
+      [
+        2.0,
+        "tbsp olive oil"
+      ],
+      [
+        12.0,
+        "oz cremini mushrooms, sliced"
+      ],
+      [
+        1.0,
+        "medium carrot, diced",
+        "medium carrots, diced"
+      ],
+      [
+        1.0,
+        "small onion, diced",
+        "small onions, diced"
+      ],
+      [
+        2.0,
+        "garlic clove, chopped",
+        "garlic cloves, chopped"
+      ],
+      [
+        0.5,
+        "cup pearled barley, rinsed"
+      ],
+      [
+        5.0,
+        "cup low-sodium vegetable broth",
+        "cups low-sodium vegetable broth"
+      ],
+      [
+        1.0,
+        "tsp fresh thyme leaves"
+      ],
+      [
+        1.0,
+        "tsp sherry vinegar"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Heat oil over medium-high heat in a soup pot. Brown the mushrooms in batches for 6 to 8 minutes per batch so they color before adding liquid.",
+      "Reduce to medium. Add the onion and carrot and cook for 5 minutes. Stir in garlic and thyme, then return all the mushrooms and add the barley and broth.",
+      "Simmer partially covered for 35 to 45 minutes, until the barley is tender. Add the vinegar and season to taste."
+    ],
+    "featured": false,
+    "collection": "winter",
+    "ingredientPhoto": false
+  },
+  {
+    "id": "winter-carrot-ginger-soup",
+    "title": "Carrot, Ginger & Coconut Soup",
+    "category": "Soups",
+    "time": 45,
+    "tags": "stovetop carrot ginger coconut lime blended winter holiday",
+    "description": "Smooth carrot soup with warming ginger and a bright squeeze of lime.",
+    "ingredients": [
+      [
+        1.0,
+        "tbsp olive oil"
+      ],
+      [
+        1.0,
+        "medium onion, chopped",
+        "medium onions, chopped"
+      ],
+      [
+        1.0,
+        "tbsp grated fresh ginger"
+      ],
+      [
+        0.25,
+        "tsp ground turmeric"
+      ],
+      [
+        1.5,
+        "lb carrots, sliced"
+      ],
+      [
+        3.0,
+        "cup low-sodium vegetable broth",
+        "cups low-sodium vegetable broth"
+      ],
+      [
+        0.75,
+        "cup unsweetened canned coconut milk"
+      ],
+      [
+        1.0,
+        "tbsp fresh lime juice"
+      ],
+      [
+        0.5,
+        "tsp fine salt, plus more to taste"
+      ]
+    ],
+    "steps": [
+      "Cook the onion in oil over medium heat until soft, about 6 minutes. Stir in the ginger and turmeric for 30 seconds.",
+      "Add the carrots, broth, and salt. Simmer partly covered for 20 to 25 minutes, until the carrots mash easily against the side of the pot.",
+      "Take off the heat and blend smooth with an immersion blender. Stir in most of the coconut milk and the lime. Drizzle the remaining coconut milk over the soup just before serving."
+    ],
+    "featured": false,
+    "collection": "winter",
+    "ingredientPhoto": false
+  },
+  {
+    "id": "winter-turkey-chili",
+    "title": "Slow Cooker Turkey & Black Bean Chili",
+    "category": "Stews & Chili",
+    "time": 260,
+    "tags": "slow cooker crock pot crockpot turkey chili black beans tomato chipotle winter holiday",
+    "description": "Smoky ground turkey chili with black beans, bell pepper, and a fresh cilantro finish.",
+    "ingredients": [
+      [
+        1.0,
+        "tbsp olive oil"
+      ],
+      [
+        1.0,
+        "lb thawed ground turkey"
+      ],
+      [
+        1.0,
+        "small onion, diced",
+        "small onions, diced"
+      ],
+      [
+        1.0,
+        "red bell pepper, diced",
+        "red bell peppers, diced"
+      ],
+      [
+        2.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        1.0,
+        "tbsp chili powder"
+      ],
+      [
+        1.0,
+        "tsp ground cumin"
+      ],
+      [
+        0.25,
+        "tsp ground chipotle"
+      ],
+      [
+        15.0,
+        "oz canned black beans, drained and rinsed (can weight)"
+      ],
+      [
+        15.0,
+        "oz canned crushed tomatoes"
+      ],
+      [
+        0.5,
+        "cup low-sodium chicken broth"
+      ],
+      [
+        2.0,
+        "tbsp chopped cilantro"
+      ],
+      [
+        null,
+        "fine salt, to taste"
+      ]
+    ],
+    "steps": [
+      "Brown and crumble the thawed turkey in oil in a skillet until it reaches 165°F. Transfer it to the slow cooker. In the skillet, soften the onion and bell pepper for 5 minutes, then add garlic and spices for 30 seconds.",
+      "Transfer the vegetables to the cooker. Stir in the beans, tomatoes, and broth. Cover and cook on High for 3 to 4 hours, or on Low for 5 to 6 hours, until the bell pepper is soft and the chili is hot throughout.",
+      "Taste for salt and stir in the cilantro. For thicker chili, ladle a little into a saucepan, simmer uncovered to reduce, and stir it back into the pot."
+    ],
+    "featured": false,
+    "collection": "winter",
+    "ingredientPhoto": false,
+    "timeLabel": "3–6 hr + prep"
+  },
+  {
+    "id": "winter-beef-stew",
+    "title": "Slow Cooker Beef & Root Vegetable Stew",
+    "category": "Stews & Chili",
+    "time": 500,
+    "tags": "slow cooker crock pot crockpot beef chuck potatoes parsnip carrots thyme holiday",
+    "description": "Fork-tender beef with potatoes, carrots, and parsnip in a glossy thyme gravy.",
+    "ingredients": [
+      [
+        1.25,
+        "lb thawed beef chuck, cut into 1¼-inch pieces"
+      ],
+      [
+        1.0,
+        "tbsp olive oil"
+      ],
+      [
+        1.0,
+        "small onion, chopped",
+        "small onions, chopped"
+      ],
+      [
+        2.0,
+        "tbsp tomato paste"
+      ],
+      [
+        2.0,
+        "cup low-sodium beef broth",
+        "cups low-sodium beef broth"
+      ],
+      [
+        0.75,
+        "lb Yukon Gold potatoes, in 1-inch pieces"
+      ],
+      [
+        2.0,
+        "carrot, in 1-inch pieces",
+        "carrots, in 1-inch pieces"
+      ],
+      [
+        1.0,
+        "parsnip, in 1-inch pieces",
+        "parsnips, in 1-inch pieces"
+      ],
+      [
+        1.0,
+        "tsp fresh thyme leaves"
+      ],
+      [
+        1.0,
+        "tbsp cornstarch"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Pat dry and season the thawed beef. Sear in batches in the oil over medium-high heat until browned. Put the potatoes, carrots, and parsnip in the bottom of the slow cooker, then add the beef.",
+      "Soften the onion in the skillet. Stir in the tomato paste for a minute, add the broth and thyme, and scrape up the browned bits. Pour over the beef and cover. Cook on High for 4 to 5 hours or Low for 7 to 8 hours, until the beef pulls apart with a fork and the roots are tender.",
+      "Whisk the cornstarch with the same volume of cold water. Stir it into the bubbling stew on High, cover, and cook another 15 to 25 minutes until glossy. Taste and season."
+    ],
+    "featured": false,
+    "collection": "winter",
+    "ingredientPhoto": false,
+    "timeLabel": "4–8 hr + prep"
+  },
+  {
+    "id": "winter-rosemary-chicken-stew",
+    "title": "Slow Cooker Rosemary Chicken & White Bean Stew",
+    "category": "Stews & Chili",
+    "time": 395,
+    "tags": "slow cooker crock pot crockpot chicken cannellini beans carrots rosemary holiday",
+    "description": "Shredded chicken, creamy cannellini beans, and a little lemon in a rosemary broth.",
+    "ingredients": [
+      [
+        1.0,
+        "lb thawed boneless, skinless chicken thighs"
+      ],
+      [
+        2.0,
+        "carrot, diced",
+        "carrots, diced"
+      ],
+      [
+        1.0,
+        "small onion, sliced",
+        "small onions, sliced"
+      ],
+      [
+        2.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        2.5,
+        "cup low-sodium chicken broth",
+        "cups low-sodium chicken broth"
+      ],
+      [
+        15.0,
+        "oz canned cannellini beans, drained and rinsed (can weight)"
+      ],
+      [
+        1.0,
+        "tsp finely chopped fresh rosemary"
+      ],
+      [
+        1.0,
+        "tbsp fresh lemon juice"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Put carrots, onion, and garlic in the slow cooker. Set the thawed chicken on top and add the broth and rosemary. Cover and cook on High for 3 to 4 hours or Low for 5 to 6 hours, until the chicken reaches 165°F and shreds easily.",
+      "Lift the chicken out and shred it. Mash about half the drained beans and stir all the beans into the cooker with the shredded chicken. Cover and heat on High for 15 to 20 minutes until bubbling.",
+      "Finish with lemon juice, pepper, and salt to taste."
+    ],
+    "featured": false,
+    "collection": "winter",
+    "ingredientPhoto": false,
+    "timeLabel": "3–6 hr + prep"
+  },
+  {
+    "id": "winter-sweet-potato-stew",
+    "title": "Sweet Potato, Chickpea & Spinach Stew",
+    "category": "Stews & Chili",
+    "time": 45,
+    "tags": "stovetop vegetarian sweet potatoes chickpeas tomatoes spinach paprika holiday",
+    "description": "Tender sweet potatoes and chickpeas in a smoky tomato stew with wilted spinach.",
+    "ingredients": [
+      [
+        1.0,
+        "tbsp olive oil"
+      ],
+      [
+        1.0,
+        "small onion, diced",
+        "small onions, diced"
+      ],
+      [
+        2.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        1.0,
+        "tsp smoked paprika"
+      ],
+      [
+        0.5,
+        "tsp ground cumin"
+      ],
+      [
+        1.0,
+        "lb sweet potatoes, peeled and cut into ¾-inch cubes"
+      ],
+      [
+        15.0,
+        "oz canned chickpeas, drained and rinsed (can weight)"
+      ],
+      [
+        15.0,
+        "oz canned diced tomatoes"
+      ],
+      [
+        1.5,
+        "cup low-sodium vegetable broth",
+        "cups low-sodium vegetable broth"
+      ],
+      [
+        2.0,
+        "cup baby spinach",
+        "cups baby spinach"
+      ],
+      [
+        1.0,
+        "tbsp fresh lemon juice"
+      ],
+      [
+        null,
+        "fine salt, to taste"
+      ]
+    ],
+    "steps": [
+      "Soften the onion in oil for 5 to 7 minutes. Stir in garlic, paprika, and cumin for 30 seconds.",
+      "Add the sweet potatoes, chickpeas, tomatoes, and broth. Simmer partly covered for 20 to 25 minutes, until the sweet potatoes are tender and the liquid has thickened slightly.",
+      "Fold in the spinach and cook for 2 minutes. Add the lemon juice and season to taste."
+    ],
+    "featured": false,
+    "collection": "winter",
+    "ingredientPhoto": false
+  },
+  {
+    "id": "winter-lentil-parsnip-stew",
+    "title": "Lentil, Parsnip & Carrot Stew",
+    "category": "Stews & Chili",
+    "time": 55,
+    "tags": "stovetop vegetarian brown green lentils parsnips carrots mustard holiday",
+    "description": "Earthy lentils and sweet winter roots with a Dijon and parsley finish.",
+    "ingredients": [
+      [
+        1.0,
+        "tbsp olive oil"
+      ],
+      [
+        1.0,
+        "medium onion, chopped",
+        "medium onions, chopped"
+      ],
+      [
+        2.0,
+        "carrot, diced",
+        "carrots, diced"
+      ],
+      [
+        2.0,
+        "parsnips, peeled and diced"
+      ],
+      [
+        2.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        1.0,
+        "cup dry green or brown lentils, rinsed"
+      ],
+      [
+        4.0,
+        "cup low-sodium vegetable broth",
+        "cups low-sodium vegetable broth"
+      ],
+      [
+        1.0,
+        "tsp dried thyme"
+      ],
+      [
+        1.0,
+        "tsp Dijon mustard"
+      ],
+      [
+        2.0,
+        "tbsp chopped parsley"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Cook the onion, carrots, and parsnips in the oil over medium heat for 6 to 8 minutes. Stir in the garlic and thyme for 30 seconds.",
+      "Add the lentils and broth. Simmer partly covered for 30 to 40 minutes until the lentils and roots are tender. Add a little hot water if it thickens before they are soft.",
+      "Mash a ladleful against the side of the pot for a thicker texture. Stir in the Dijon and parsley, then adjust the salt and pepper."
+    ],
+    "featured": false,
+    "collection": "winter",
+    "ingredientPhoto": false
   }
 ];

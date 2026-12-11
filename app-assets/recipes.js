@@ -47,9 +47,11 @@
     return node;
   }
 
+  const timing = recipe => recipe.timeLabel || recipe.time + ' min';
+
   function recipeLink(recipe) {
     const anchor = link(recipe.title, '#' + recipe.id);
-    anchor.append(element('small', recipe.time + ' min · ' + recipe.category));
+    anchor.append(element('small', timing(recipe) + ' · ' + recipe.category));
     return anchor;
   }
 
@@ -63,11 +65,12 @@
     photo.loading = 'lazy';
     photo.decoding = 'async';
     const copy = element('span', '', 'rk-photo-copy');
-    copy.append(element('span', recipe.title), element('small', recipe.time + ' min · ' + recipe.category));
+    copy.append(element('span', recipe.title), element('small', timing(recipe) + ' · ' + recipe.category));
     anchor.append(photo, copy);
     return anchor;
   }
   byId('rk-featured').append(...catalog.filter(recipe => recipe.featured).map(photoRecipeLink));
+  byId('rk-winter').append(...catalog.filter(recipe => recipe.collection === 'winter').map(photoRecipeLink));
   const recipeTypes = [...new Set(catalog.map(recipe => recipe.category))].sort();
   for (const value of recipeTypes) category.add(new Option(value, value));
   for (const value of ['', ...recipeTypes]) {
@@ -244,12 +247,16 @@
     servings.addEventListener('change', scale);
     scale();
     ingredients.classList.add('rk-ingredients');
-    ingredients.append(element('h3', 'Ingredients'), ingredientPhoto(recipe), updated);
+    ingredients.append(element('h3', 'Ingredients'));
+    if (recipe.ingredientPhoto !== false) ingredients.append(ingredientPhoto(recipe));
+    ingredients.append(updated);
     steps.append(element('h3', 'Directions'), list('ol', recipe.steps));
     instructions.append(ingredients, steps);
 
-    reader.replaceChildren(title, element('p', recipe.time + ' min · ' + recipe.category + ' · ' + recipe.description), tools);
+    reader.replaceChildren(title, element('p', timing(recipe) + ' · ' + recipe.category + ' · ' + recipe.description), tools);
     reader.append(instructions, element('p', 'Ingredient amounts scale. Cooking time stays approximate. Use a larger pan or cook in batches if needed.'));
+    if (recipe.timeLabel) reader.append(element('p', 'Use thawed meat and a slow cooker sized for the batch. Follow the cooker’s fill guidelines.'));
+
     reader.hidden = false;
     requestAnimationFrame(() => {
       reader.scrollIntoView({ block:'start' });

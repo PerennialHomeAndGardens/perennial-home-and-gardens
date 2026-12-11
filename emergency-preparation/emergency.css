@@ -408,3 +408,8 @@ html:has(body[data-emergency-preparation]) { scroll-behavior: auto; }
 
 .ep-plan-links { padding-inline-start: 1.35rem; }
 .ep-plan-links li + li { margin-top: 5px; }
+
+@media(max-width:600px) {
+  .ep-subnav .ep-wrap { justify-content:space-between;flex-wrap:nowrap;gap:clamp(4px,2vw,12px); }
+  .ep-subnav a { min-height:37px;padding-inline:0;white-space:nowrap;font-size:.85rem; }
+}
