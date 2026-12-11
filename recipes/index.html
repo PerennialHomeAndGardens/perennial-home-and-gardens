@@ -8,13 +8,16 @@
 <link rel="canonical" href="https://perennialhomeandgardens.com/recipes/">
 <link rel="stylesheet" href="/app-assets/articles.css">
 <link rel="stylesheet" href="/app-assets/site-experience.css?v=20261021-organized">
-<link rel="stylesheet" href="/app-assets/app-navigation.css?v=20261211-home-menu">
+<link rel="stylesheet" href="/app-assets/app-navigation.css?v=20261211-drop-down">
 <link rel="stylesheet" href="/app-assets/houseplant-care.css?v=20261211-alignment">
 <link rel="stylesheet" href="/app-assets/home-directory.css">
-<script defer src="/app-assets/app-navigation.js?v=20261211-home-menu"></script>
+<script defer src="/app-assets/app-navigation.js?v=20261211-drop-down"></script>
 <script defer src="/app-assets/houseplant-navigation.js"></script>
 <link rel="icon" type="image/png" sizes="64x64" href="../app-assets/icon-64-large-20261015.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../app-assets/icon-180-large-20261015.png">
+<link rel="stylesheet" href="/app-assets/recipes.css?v=1">
+<script defer src="/app-assets/recipe-catalog.js?v=1"></script>
+<script defer src="/app-assets/recipes.js?v=1"></script>
 </head>
 <body data-site-slug="perennial-home-and-gardens">
 <a class="hp-skip" href="#main">Skip to content</a>
@@ -43,14 +46,54 @@
 <a href="/#contact">Contact</a></div>
 <a href="/help/">Help &amp; Tutorials</a></nav></div></div>
 </header>
-<main id="main" class="hp-wrap hp-content hd-content">
-<header class="hp-panel hd-intro">
-<h1>Recipes</h1>
-<p>Put what you grow to good use with simple garden-to-kitchen recipes.</p>
+<main id="main" class="hp-wrap hp-content rk-page">
+<header class="hp-panel rk-hero">
+  <h1>Garden to Table</h1>
+  <p>Find something to cook with what’s growing, then keep your favorites and family recipes in one place.</p>
+  <div class="hp-actions"><a class="hp-btn" href="#find-recipes">Find a Recipe</a><a class="hp-btn hp-secondary" href="#my-cookbook">My Cookbook</a></div>
 </header>
-
-<nav aria-label="Jump to a recipe"><ul class="hp-inline-links hd-jumps"><li><a class="hp-btn hp-secondary" href="#cucumber-salad">Cucumber, mint &amp; lemon salad</a></li><li><a class="hp-btn hp-secondary" href="#rosemary-potatoes">Crisp rosemary potatoes</a></li><li><a class="hp-btn hp-secondary" href="#skillet-squash">Skillet squash with basil</a></li></ul></nav>
-<article class="hp-panel hd-recipe" id="cucumber-salad">
+<section id="featured-recipes" class="hp-panel">
+  <h2>Featured recipes</h2>
+  <div id="rk-featured" class="rk-featured"></div>
+</section>
+<section id="find-recipes" class="hp-panel">
+  <h2>What do you want to make?</h2>
+  <form class="rk-search" id="rk-search" role="search">
+    <label for="rk-query">Dish or ingredient<input type="search" id="rk-query" placeholder="Try tomato, rosemary, or mac and cheese"></label>
+    <label for="rk-category">Recipe type<select id="rk-category"><option value="">All types</option></select></label>
+    <button class="hp-btn" type="submit">Find Recipes</button>
+  </form>
+  <p id="rk-count" role="status"></p>
+</section>
+<article id="rk-recipe" class="hp-panel rk-reader" hidden></article>
+<section id="recipe-index" class="hp-panel">
+  <h2>Recipes A–Z</h2>
+  <nav id="rk-letters" class="rk-letters" aria-label="Filter recipes by first letter"></nav>
+  <div id="rk-results" class="rk-results"></div>
+  <button class="hp-btn hp-secondary" type="button" id="rk-more" hidden>Show more recipes</button>
+</section>
+<section id="my-cookbook" class="hp-panel rk-cookbook">
+  <h2>My Cookbook</h2>
+  <p>Your saved recipes and family recipes stay in this browser. Download a backup to move them to another device or keep a copy.</p>
+  <div id="rk-saved"></div>
+  <details id="rk-add">
+    <summary>Add a family recipe</summary>
+    <form id="rk-personal">
+      <label for="rk-title">Recipe name<input id="rk-title" maxlength="100" required></label>
+      <label for="rk-ingredients">Ingredients, one per line<textarea id="rk-ingredients" rows="4" maxlength="2500" required></textarea></label>
+      <label for="rk-steps">Directions, one step per line<textarea id="rk-steps" rows="4" maxlength="4500" required></textarea></label>
+      <label for="rk-notes">Family notes (optional)<textarea id="rk-notes" rows="2" maxlength="1200"></textarea></label>
+      <button class="hp-btn" type="submit">Save Family Recipe</button>
+    </form>
+  </details>
+  <div class="hp-actions">
+    <button class="hp-btn hp-secondary" type="button" id="rk-export">Download Cookbook</button>
+    <button class="hp-btn hp-secondary" type="button" id="rk-import">Restore Backup</button>
+    <input id="rk-file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <p id="rk-feedback" role="status"></p>
+</section>
+<noscript><p>Turn on JavaScript to search, adjust servings, and use My Cookbook.</p><article class="hp-panel hd-recipe" id="cucumber-salad">
 <h2>Cucumber, mint &amp; lemon salad</h2><p class="hd-time">15 minutes · 4 side servings</p>
 <h3>Ingredients</h3><p>2 medium cucumbers, 2 tablespoons chopped mint, 1 tablespoon lemon juice, 1 tablespoon olive oil, ¼ teaspoon fine salt, and black pepper to taste.</p>
 <h3>Directions</h3><ol><li>Slice the cucumbers thinly.</li><li>Whisk the lemon juice, olive oil, salt, and pepper in a bowl.</li><li>Toss with the cucumbers and mint. Let sit for 5 minutes, then taste and serve.</li></ol>
@@ -63,7 +106,7 @@
 <h3>Ingredients</h3><p>2 medium yellow squash, 1 tablespoon olive oil, 1 minced garlic clove, ¼ cup torn basil, 1 teaspoon lemon juice, and salt and black pepper to taste.</p>
 <h3>Directions</h3><ol><li>Cut the squash into ½-inch half moons. Heat the oil in a large skillet over medium-high heat.</li><li>Cook the squash in a single layer, in batches if needed, until browned in spots and just tender, about 6 to 8 minutes per batch. Stir in the garlic during the last 30 seconds.</li><li>Take the pan off the heat. Toss with basil and lemon juice, then season to taste.</li></ol>
 </article>
-<aside class="hp-panel"><h2>From the garden to the table</h2><p><a class="hp-source" href="/tools/harvest-checker/">Check what’s ready to harvest</a> or <a class="hp-source" href="/articles/a-fall-table-built-from-the-harvest-itself.html">read about cooking with a seasonal harvest</a>.</p></aside>
+</noscript>
 </main>
 <footer class="hp-footer"><div class="hp-wrap"><a href="/">Perennial Home &amp; Gardens</a><a href="/#home-care">Home &amp; Living</a><a href="/help/">Help &amp; Tutorials</a></div></footer>
 </body>

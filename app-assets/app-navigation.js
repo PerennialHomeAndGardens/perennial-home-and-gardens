@@ -25,9 +25,20 @@ function updateMainMenu() {
   }
 
   const toggle = document.querySelector('.phg-compact-header .cleanMenu');
-  if (toggle) new MutationObserver(() => {
-    toggle.setAttribute('aria-expanded', String(menu.classList.contains('open')));
-  }).observe(menu, { attributes:true, attributeFilter:['class'] });
+  if (toggle) {
+    let wasOpen = menu.classList.contains('open');
+    new MutationObserver(() => {
+      const open = menu.classList.contains('open');
+      if (open && !wasOpen) {
+        menu.scrollTo({ top:0, behavior:'instant' });
+        requestAnimationFrame(() => {
+          if (menu.classList.contains('open')) menu.scrollTo({ top:0, behavior:'instant' });
+        });
+      }
+      wasOpen = open;
+      toggle.setAttribute('aria-expanded', String(open));
+    }).observe(menu, { attributes:true, attributeFilter:['class'] });
+  }
 }
 
 function init(){

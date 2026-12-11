@@ -53,9 +53,13 @@ body a.phg-app-open:hover,body a.phg-app-open:focus-visible{animation:phg-app-sh
 
 /* Keep every dropdown entry reachable on shorter screens. */
 .b21StickyBrand.phg-compact-header #navlinks.open {
+  justify-content:flex-start!important;
+  align-content:start!important;
   max-height:calc(100vh - 92px)!important;
   max-height:calc(100dvh - 92px)!important;
   overflow-y:auto!important;
   overscroll-behavior:contain;
+  overflow-anchor:none;
+  scroll-behavior:auto!important;
 }
 .b21StickyBrand.phg-compact-header #navlinks.open > * { flex-shrink:0; }

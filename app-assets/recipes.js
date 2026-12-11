@@ -1,0 +1,365 @@
+(() => {
+  'use strict';
+
+  const byId = id => document.getElementById(id);
+  const catalog = window.PHGRecipeCatalog;
+  const index = new Map(catalog.map(recipe => [recipe.id, recipe]));
+  const alphabetized = [...catalog].sort((a, b) => a.title.localeCompare(b.title));
+  const reader = byId('rk-recipe');
+  const query = byId('rk-query');
+  const category = byId('rk-category');
+  const count = byId('rk-count');
+  const letters = byId('rk-letters');
+  const results = byId('rk-results');
+  const more = byId('rk-more');
+  const feedback = byId('rk-feedback');
+  const key = 'phg.recipeCookbook.v1';
+  const pageSize = 36;
+  let letter = '';
+  let limit = pageSize;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function action(label, handler) {
+    const button = element('button', label, 'hp-btn hp-secondary');
+    button.type = 'button';
+    button.addEventListener('click', handler);
+    return button;
+  }
+
+  function link(label, url, className) {
+    const anchor = element('a', label, className);
+    anchor.href = url;
+    return anchor;
+  }
+
+  function list(tag, items) {
+    const node = element(tag);
+    for (const item of items) node.append(element('li', item));
+    return node;
+  }
+
+  function recipeLink(recipe) {
+    const anchor = link(recipe.title, '#' + recipe.id);
+    anchor.append(element('small', recipe.time + ' min · ' + recipe.category));
+    return anchor;
+  }
+
+  byId('rk-featured').append(...catalog.filter(recipe => recipe.featured).map(recipeLink));
+  for (const value of [...new Set(catalog.map(recipe => recipe.category))].sort()) {
+    category.add(new Option(value, value));
+  }
+  const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  const searchText = new Map(catalog.map(recipe => [recipe.id, normalize([
+    recipe.title, recipe.tags, ...recipe.ingredients.map(([, item]) => item),
+  ].join(' '))]));
+
+  for (const option of ['', ...new Set(alphabetized.map(recipe => recipe.title[0].toUpperCase()))]) {
+    const button = element('button', option || 'All');
+    button.type = 'button';
+    button.dataset.letter = option;
+    button.addEventListener('click', () => {
+      letter = option;
+      limit = pageSize;
+      showResults();
+    });
+    letters.append(button);
+  }
+
+  function showResults() {
+    const words = normalize(query.value.trim()).match(/[a-z0-9]+/g) || [];
+    const found = alphabetized.filter(recipe =>
+      (!letter || recipe.title.toUpperCase().startsWith(letter)) &&
+      (!category.value || recipe.category === category.value) &&
+      words.every(word => searchText.get(recipe.id).includes(word))
+    );
+    count.textContent = found.length === 1 ? '1 recipe found' : found.length + ' recipes found';
+    if (!found.length) count.textContent = 'No matches. Try a different ingredient or choose All types.';
+    results.replaceChildren(...found.slice(0, limit).map(recipeLink));
+    for (const button of letters.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.letter === letter));
+    }
+    more.hidden = found.length <= limit;
+  }
+
+  function resetResults() {
+    letter = '';
+    limit = pageSize;
+    showResults();
+  }
+  query.addEventListener('input', resetResults);
+  category.addEventListener('change', resetResults);
+  byId('rk-search').addEventListener('submit', event => {
+    event.preventDefault();
+    resetResults();
+    byId('recipe-index').scrollIntoView();
+  });
+  more.addEventListener('click', () => {
+    const firstNew = limit;
+    limit += pageSize;
+    showResults();
+    results.children[firstNew]?.focus();
+  });
+  showResults();
+
+  const fractions = new Map([[.125,'⅛'],[.25,'¼'],[.375,'⅜'],[.5,'½'],[.625,'⅝'],[.75,'¾'],[.875,'⅞']]);
+  function amountText(amount) {
+    const whole = Math.floor(amount);
+    const remainder = amount - whole;
+    if (!remainder) return String(whole);
+    if (fractions.has(remainder)) return (whole ? whole + ' ' : '') + fractions.get(remainder);
+    for (const denominator of [3, 6, 12]) {
+      const numerator = Math.round(remainder * denominator);
+      if (Math.abs(remainder - numerator / denominator) < 1e-8) {
+        return (whole ? whole + ' ' : '') + numerator + '/' + denominator;
+      }
+    }
+    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(amount);
+  }
+
+  let activeId = '';
+  const servingById = new Map();
+  function renderRecipe(recipe) {
+    const title = element('h2', recipe.title);
+    title.tabIndex = -1;
+    const tools = element('div', '', 'rk-serving');
+    const label = element('label', 'Servings');
+    const servings = element('select');
+    label.append(servings);
+    for (const number of [2, 4, 6, 8]) servings.add(new Option(String(number), number));
+    servings.value = servingById.get(recipe.id) || '4';
+
+    const favorite = action('', () => {
+      const book = readBook();
+      book.saved = book.saved.includes(recipe.id) ? book.saved.filter(id => id !== recipe.id) : [...book.saved, recipe.id];
+      if (writeBook(book)) feedback.textContent = book.saved.includes(recipe.id) ? 'Saved to My Cookbook.' : 'Removed from My Cookbook.';
+      refreshFavorite();
+    });
+    function refreshFavorite() {
+      const saved = readBook().saved.includes(recipe.id);
+      favorite.textContent = saved ? 'Remove from My Cookbook' : 'Save to My Cookbook';
+      favorite.setAttribute('aria-pressed', String(saved));
+    }
+    refreshFavorite();
+    tools.append(label, favorite, link('My Cookbook', '#my-cookbook', 'hp-source'));
+
+    const instructions = element('div', '', 'rk-instructions');
+    const ingredients = element('section');
+    const steps = element('section');
+    const updated = element('ul');
+    updated.setAttribute('aria-label', 'Ingredients for ' + servings.value + ' servings');
+    function scale() {
+      const size = Number(servings.value);
+      servingById.set(recipe.id, servings.value);
+      updated.setAttribute('aria-label', 'Ingredients for ' + size + ' servings');
+      updated.replaceChildren(...recipe.ingredients.map(([base, singular, plural]) => {
+        if (base === null) return element('li', singular);
+        const value = base * size / 4;
+        return element('li', amountText(value) + ' ' + (value > 1 && plural ? plural : singular));
+      }));
+    }
+    servings.addEventListener('change', scale);
+    scale();
+    ingredients.append(element('h3', 'Ingredients'), updated);
+    steps.append(element('h3', 'Directions'), list('ol', recipe.steps));
+    instructions.append(ingredients, steps);
+
+    reader.replaceChildren(title, element('p', recipe.time + ' min · ' + recipe.category + ' · ' + recipe.description), tools);
+    if (recipe.video) reader.append(videoPanel(recipe.video));
+    reader.append(instructions, element('p', 'Ingredient amounts scale. Cooking time stays approximate. Use a larger pan or cook in batches if needed.'));
+    if (recipe.reference) {
+      const [source, rating, url] = recipe.reference;
+      const reference = element('p', 'Related recipe on ' + source + ' · ' + rating + '. ', 'rk-ref');
+      reference.append(link('View the source recipe', url, 'hp-source'));
+      reader.append(reference);
+    }
+    reader.hidden = false;
+    requestAnimationFrame(() => {
+      reader.scrollIntoView({ block:'start' });
+      title.focus({ preventScroll:true });
+    });
+  }
+
+  function videoPanel(data) {
+    const [videoId, creator, title] = data;
+    const panel = element('details', '', 'rk-video');
+    const summary = element('summary', 'Watch a related technique · ' + creator);
+    const container = element('div');
+    const external = link('Open video on YouTube', 'https://www.youtube.com/watch?v=' + videoId, 'hp-source');
+    external.target = '_blank';
+    external.rel = 'noopener';
+    panel.append(summary, container, external);
+    panel.addEventListener('toggle', () => {
+      if (!panel.open) {
+        container.replaceChildren();
+        return;
+      }
+      const frame = element('iframe');
+      frame.title = title + ' by ' + creator;
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + videoId;
+      frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      container.append(frame);
+    });
+    return panel;
+  }
+
+  function openFromHash() {
+    const id = location.hash.slice(1);
+    if (id === activeId && id) {
+      reader.scrollIntoView({ block:'start' });
+      return;
+    }
+    const recipe = index.get(id);
+    if (recipe) {
+      activeId = id;
+      renderRecipe(recipe);
+    }
+  }
+  addEventListener('hashchange', openFromHash);
+  openFromHash();
+
+  function validEntry(value) {
+    return value && typeof value.id === 'string' && /^[\w-]{1,80}$/.test(value.id) &&
+      typeof value.title === 'string' && value.title.trim() && value.title.length <= 100 &&
+      typeof value.ingredients === 'string' && value.ingredients.trim() && value.ingredients.length <= 2500 &&
+      typeof value.steps === 'string' && value.steps.trim() && value.steps.length <= 4500 &&
+      typeof value.notes === 'string' && value.notes.length <= 1200;
+  }
+
+  function readBook() {
+    try {
+      const book = JSON.parse(localStorage.getItem(key));
+      if (book && Array.isArray(book.saved) && Array.isArray(book.recipes)) {
+        return { saved:book.saved.filter(id => index.has(id)), recipes:book.recipes.filter(validEntry) };
+      }
+    } catch {
+      // Browse and adjust public recipes even if storage is blocked.
+    }
+    return { saved:[], recipes:[] };
+  }
+
+  function writeBook(book) {
+    try {
+      localStorage.setItem(key, JSON.stringify(book));
+    } catch {
+      feedback.textContent = 'This browser could not save your cookbook. Check whether site storage is available.';
+      return false;
+    }
+    drawBook();
+    return true;
+  }
+
+  const form = byId('rk-personal');
+  let editing = null;
+  const fields = ['title','ingredients','steps','notes'];
+  const lines = value => value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const submit = form.querySelector('button[type="submit"]');
+  function clearEdit() {
+    editing = null;
+    form.reset();
+    submit.textContent = 'Save Family Recipe';
+    cancel.hidden = true;
+  }
+  const cancel = action('Cancel edit', clearEdit);
+  cancel.hidden = true;
+  form.append(cancel);
+
+  function drawBook() {
+    const book = readBook();
+    const output = byId('rk-saved');
+    output.replaceChildren();
+    if (!book.saved.length && !book.recipes.length) output.append(element('p', 'Save a recipe you like or add one of your own.'));
+    if (book.saved.length) {
+      const saved = element('div', '', 'rk-results');
+      saved.append(...book.saved.map(id => recipeLink(index.get(id))));
+      output.append(element('h3', 'Saved recipes'), saved);
+    }
+    if (book.recipes.length) output.append(element('h3', 'Family recipes'));
+    for (const entry of book.recipes) {
+      const recipe = element('details', '', 'rk-personal-card');
+      recipe.append(element('summary', entry.title), element('h3', 'Ingredients'), list('ul', lines(entry.ingredients)), element('h3', 'Directions'), list('ol', lines(entry.steps)));
+      if (entry.notes) recipe.append(element('p', entry.notes));
+      const tools = element('div', '', 'hp-actions');
+      tools.append(action('Edit recipe', () => {
+        editing = entry.id;
+        for (const field of fields) byId('rk-' + field).value = entry[field];
+        byId('rk-add').open = true;
+        submit.textContent = 'Update Family Recipe';
+        cancel.hidden = false;
+        byId('rk-title').focus();
+      }), action('Delete recipe', () => {
+        if (!confirm('Delete this family recipe?')) return;
+        const current = readBook();
+        current.recipes = current.recipes.filter(item => item.id !== entry.id);
+        if (writeBook(current)) {
+          if (editing === entry.id) clearEdit();
+          feedback.textContent = 'Family recipe deleted.';
+        }
+      }));
+      recipe.append(tools);
+      output.append(recipe);
+    }
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const entry = { id:editing || crypto.randomUUID() };
+    for (const field of fields) entry[field] = byId('rk-' + field).value.trim();
+    if (!validEntry(entry)) {
+      feedback.textContent = 'Enter a name, ingredients, and directions.';
+      return;
+    }
+    const book = readBook();
+    if (editing && !book.recipes.some(item => item.id === editing)) {
+      feedback.textContent = 'That recipe was removed. Cancel the edit to add it again.';
+      return;
+    }
+    book.recipes = editing ? book.recipes.map(item => item.id === editing ? entry : item) : [...book.recipes, entry];
+    if (writeBook(book)) {
+      feedback.textContent = editing ? 'Family recipe updated.' : 'Family recipe saved.';
+      clearEdit();
+      byId('rk-add').open = false;
+    }
+  });
+
+  byId('rk-export').addEventListener('click', () => {
+    const file = new Blob([JSON.stringify({ version:1, ...readBook() }, null, 2)], { type:'application/json' });
+    const url = URL.createObjectURL(file);
+    const anchor = link('', url);
+    anchor.download = 'perennial-cookbook.json';
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  const input = byId('rk-file');
+  byId('rk-import').addEventListener('click', () => input.click());
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    input.value = '';
+    if (!file) return;
+    try {
+      if (file.size > 5 * 1024 * 1024) throw Error();
+      const backup = JSON.parse(await file.text());
+      if (!backup || backup.version !== 1 || !Array.isArray(backup.saved) ||
+          !Array.isArray(backup.recipes) || !backup.recipes.every(validEntry) ||
+          !backup.saved.every(id => typeof id === 'string')) throw Error();
+      const book = readBook();
+      const recipes = new Map(backup.recipes.map(entry => [entry.id, entry]));
+      for (const entry of book.recipes) recipes.set(entry.id, entry);
+      const saved = [...new Set([...book.saved, ...backup.saved.filter(id => index.has(id))])];
+      if (writeBook({ saved, recipes:[...recipes.values()] })) feedback.textContent = 'Cookbook restored. Current family recipes were kept.';
+    } catch {
+      feedback.textContent = 'Could not read this cookbook backup. Choose a file downloaded from My Cookbook.';
+    }
+  });
+  addEventListener('storage', event => {
+    if (event.key === null || event.key === key) drawBook();
+  });
+  drawBook();
+})();
