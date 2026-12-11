@@ -220,3 +220,31 @@ main#top {
 @media (max-width: 620px) {
   #top .b20Hero { --home-seasonal-position: 64% center; }
 }
+
+#top #home-care .home-tier-intro {
+  max-width: none;
+  margin-bottom: 4px;
+}
+
+#top #home-care .home-recipe-link {
+  margin: 0 0 18px;
+  font-size: .875rem;
+}
+
+#top #home-care .home-recipe-link a {
+  display: inline-block;
+  padding-block: 3px;
+  color: var(--home-green);
+  text-underline-offset: .17em;
+}
+
+@media (min-width: 641px) {
+  #top #home-care .home-tier-grid {
+    grid-auto-rows: 1fr;
+  }
+
+  #top #home-care .home-tier-card .home-tier-link {
+    min-block-size: calc(2.7em + 12px);
+    padding-block: 5px;
+  }
+}
