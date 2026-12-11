@@ -38,12 +38,7 @@ window.PHGRecipeCatalog = [
       "Whisk lemon juice, olive oil, salt, and pepper in a bowl.",
       "Add the cucumbers and mint. Toss and let sit for 5 minutes before serving."
     ],
-    "featured": true,
-    "video": [
-      "DcmmJoTJOfs",
-      "RecipeTin Eats",
-      "Mediterranean cucumber salad"
-    ]
+    "featured": true
   },
   {
     "id": "rosemary-potatoes",
@@ -79,17 +74,7 @@ window.PHGRecipeCatalog = [
       "Toss with olive oil, rosemary, salt, and pepper. Set them cut side down on a rimmed sheet pan with space between pieces.",
       "Roast for 25 to 30 minutes, until the cut sides are golden and a fork slides through the centers."
     ],
-    "featured": true,
-    "video": [
-      "9MXyLL_M_5w",
-      "RecipeTin Eats",
-      "Easy roast potatoes"
-    ],
-    "reference": [
-      "Good Food",
-      "4.8 / 5 from 21 ratings",
-      "https://www.bbcgoodfood.com/recipes/roast-potatoes"
-    ]
+    "featured": true
   },
   {
     "id": "skillet-squash",
@@ -131,12 +116,7 @@ window.PHGRecipeCatalog = [
       "Cook in a single layer for 6 to 8 minutes per batch, turning once. Stir in garlic for the final 30 seconds.",
       "Take the skillet off the heat. Toss with basil and lemon and season to taste."
     ],
-    "featured": true,
-    "video": [
-      "Q27RLTSBY7A",
-      "The Chopping Block",
-      "How to cook summer squash"
-    ]
+    "featured": true
   },
   {
     "id": "acorn-squash",
@@ -173,12 +153,7 @@ window.PHGRecipeCatalog = [
       "Rub the wedges with oil and salt. Roast on a rimmed sheet for 25 minutes, flipping once.",
       "Brush the tender wedges with maple syrup and roast 5 to 8 minutes more. Finish with crumbled bacon."
     ],
-    "featured": true,
-    "video": [
-      "LSpJfxcrCG0",
-      "F.N. Sharp",
-      "How to cut and roast acorn squash"
-    ]
+    "featured": true
   },
   {
     "id": "tomato-bruschetta",
@@ -221,17 +196,7 @@ window.PHGRecipeCatalog = [
       "Brush the bread with the remaining oil and toast at 425°F for 5 to 8 minutes.",
       "Rub the warm toast lightly with the cut garlic clove. Spoon on the tomatoes just before serving."
     ],
-    "featured": true,
-    "video": [
-      "yFRQwusnloA",
-      "Food Wishes",
-      "Tomato salad bruschetta"
-    ],
-    "reference": [
-      "Allrecipes",
-      "Nearly 3,000 five-star ratings",
-      "https://www.allrecipes.com/our-most-popular-tomato-recipe-12019922"
-    ]
+    "featured": true
   },
   {
     "id": "zucchini-fritters",
@@ -279,17 +244,7 @@ window.PHGRecipeCatalog = [
       "Mix the zucchini with scallions, eggs, flour, and Parmesan until the batter holds together.",
       "Heat a thin layer of oil in a skillet over medium heat. Flatten spoonfuls of batter and cook in batches for 3 to 4 minutes per side, until browned and cooked through."
     ],
-    "featured": true,
-    "video": [
-      "4SYRdNHfEkI",
-      "RecipeTin Eats",
-      "Zucchini fritters"
-    ],
-    "reference": [
-      "RecipeTin Eats",
-      "4.92 / 5 from 133 votes",
-      "https://www.recipetineats.com/crispy-zucchini-fritters/"
-    ]
+    "featured": true
   },
   {
     "id": "apple-crisp",
@@ -341,17 +296,7 @@ window.PHGRecipeCatalog = [
       "Mix oats, flour, brown sugar, and salt. Rub in the butter in small pieces until clumps form, then scatter over the apples.",
       "Bake for 35 to 40 minutes, until the topping is browned and the fruit is bubbling. Rest for 10 minutes before serving."
     ],
-    "featured": true,
-    "video": [
-      "mkmCeXb-FNE",
-      "Preppy Kitchen",
-      "Easy apple crisp"
-    ],
-    "reference": [
-      "Allrecipes",
-      "More than 6,000 five-star ratings",
-      "https://www.allrecipes.com/best-apple-recipe-12001266"
-    ]
+    "featured": true
   },
   {
     "id": "jalapeno-mac",
@@ -400,17 +345,7 @@ window.PHGRecipeCatalog = [
       "Spoon the macaroni into the baking dish. Scatter the remaining cheddar evenly over the top and nestle the jalapeño rings into it.",
       "Bake uncovered for 15 to 20 minutes, until the edges bubble and the cheese is lightly browned in spots. Rest for 5 minutes before scooping."
     ],
-    "featured": true,
-    "video": [
-      "VvWdQ3azF94",
-      "RecipeTin Eats",
-      "Baked mac and cheese"
-    ],
-    "reference": [
-      "RecipeTin Eats",
-      "4.97 / 5 from 601 votes",
-      "https://www.recipetineats.com/baked-mac-and-cheese/comment-page-15/"
-    ]
+    "featured": true
   },
   {
     "id": "broccoli-pasta",
@@ -457,17 +392,7 @@ window.PHGRecipeCatalog = [
       "Reserve a mug of cooking water, then drain. Warm garlic in olive oil for 30 seconds in the same pot.",
       "Toss the pasta and broccoli with lemon zest, juice, and Parmesan. Add cooking water a splash at a time until glossy, then season."
     ],
-    "featured": true,
-    "video": [
-      "DCbjFOSYttQ",
-      "RecipeTin Eats",
-      "Broccoli pasta"
-    ],
-    "reference": [
-      "RecipeTin Eats",
-      "4.95 / 5 from 169 votes",
-      "https://www.recipetineats.com/quick-broccoli-pasta/"
-    ]
+    "featured": true
   },
   {
     "id": "basil-pesto",
@@ -516,12 +441,7 @@ window.PHGRecipeCatalog = [
       "With the motor running, drizzle in oil until it forms a spoonable sauce.",
       "Stir in lemon juice and season to taste. Serve with pasta or spoon over roasted vegetables."
     ],
-    "featured": true,
-    "video": [
-      "A-_orpDa0Pg",
-      "Healthy Rasoi",
-      "Basil walnut pesto"
-    ]
+    "featured": true
   },
   {
     "id": "radish-toast",

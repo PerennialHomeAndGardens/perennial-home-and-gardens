@@ -136,6 +136,46 @@
     return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(amount);
   }
 
+  const ingredientSymbols = [
+    [/\beggs?\b/i, '🥚'],
+    [/\b(cheddar|parmesan|cheese)\b/i, '🧀'],
+    [/\bbutter\b/i, '🧈'],
+    [/\bmilk\b/i, '🥛'],
+    [/\bgarlic\b/i, '🧄'],
+    [/\b(onion|scallion)\b/i, '🧅'],
+    [/\b(rosemary|basil|chives|cilantro|parsley|mint|thyme)\b/i, '🌿'],
+    [/\blemon\b/i, '🍋'],
+    [/\bsalt\b/i, '🧂'],
+    [/\b(tomato|tomatoes)\b/i, '🍅'],
+    [/\bpotatoes\b/i, '🥔'],
+    [/\bcarrots?\b/i, '🥕'],
+  ];
+
+  function ingredientRow(base, singular, plural, servings) {
+    const row = element('li');
+    const symbol = element('span', ingredientSymbols.find(([match]) => match.test(singular))?.[1] || '•', 'rk-ingredient-symbol');
+    symbol.setAttribute('aria-hidden', 'true');
+    row.append(symbol);
+    if (base === null) row.append(document.createTextNode(singular));
+    else {
+      const amount = base * servings / 4;
+      row.append(element('strong', amountText(amount)), document.createTextNode(' ' + (amount > 1 && plural ? plural : singular)));
+    }
+    return row;
+  }
+
+  function ingredientPhoto(recipe) {
+    const figure = element('figure', '', 'rk-ingredient-photo');
+    const photo = element('img');
+    photo.src = '/app-assets/recipe-ingredients/' + recipe.id + '.webp';
+    photo.alt = 'Overhead view of the prepared ingredients for ' + recipe.title;
+    photo.width = 480;
+    photo.height = 320;
+    photo.decoding = 'async';
+    figure.append(photo, element('figcaption', 'Approximate portions for 4 servings'));
+    return figure;
+  }
+
   let activeId = '';
   const servingById = new Map();
   function renderRecipe(recipe) {
@@ -171,57 +211,22 @@
       const size = Number(servings.value);
       servingById.set(recipe.id, servings.value);
       updated.setAttribute('aria-label', 'Ingredients for ' + size + ' servings');
-      updated.replaceChildren(...recipe.ingredients.map(([base, singular, plural]) => {
-        if (base === null) return element('li', singular);
-        const value = base * size / 4;
-        return element('li', amountText(value) + ' ' + (value > 1 && plural ? plural : singular));
-      }));
+      updated.replaceChildren(...recipe.ingredients.map(([base, singular, plural]) => ingredientRow(base, singular, plural, size)));
     }
     servings.addEventListener('change', scale);
     scale();
-    ingredients.append(element('h3', 'Ingredients'), updated);
+    ingredients.classList.add('rk-ingredients');
+    ingredients.append(element('h3', 'Ingredients'), ingredientPhoto(recipe), updated);
     steps.append(element('h3', 'Directions'), list('ol', recipe.steps));
     instructions.append(ingredients, steps);
 
     reader.replaceChildren(title, element('p', recipe.time + ' min · ' + recipe.category + ' · ' + recipe.description), tools);
-    if (recipe.video) reader.append(videoPanel(recipe.video));
     reader.append(instructions, element('p', 'Ingredient amounts scale. Cooking time stays approximate. Use a larger pan or cook in batches if needed.'));
-    if (recipe.reference) {
-      const [source, rating, url] = recipe.reference;
-      const reference = element('p', 'Related recipe on ' + source + ' · ' + rating + '. ', 'rk-ref');
-      reference.append(link('View the source recipe', url, 'hp-source'));
-      reader.append(reference);
-    }
     reader.hidden = false;
     requestAnimationFrame(() => {
       reader.scrollIntoView({ block:'start' });
       title.focus({ preventScroll:true });
     });
-  }
-
-  function videoPanel(data) {
-    const [videoId, creator, title] = data;
-    const panel = element('details', '', 'rk-video');
-    const summary = element('summary', 'Watch a related technique · ' + creator);
-    const container = element('div');
-    const external = link('Open video on YouTube', 'https://www.youtube.com/watch?v=' + videoId, 'hp-source');
-    external.target = '_blank';
-    external.rel = 'noopener';
-    panel.append(summary, container, external);
-    panel.addEventListener('toggle', () => {
-      if (!panel.open) {
-        container.replaceChildren();
-        return;
-      }
-      const frame = element('iframe');
-      frame.title = title + ' by ' + creator;
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + videoId;
-      frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      container.append(frame);
-    });
-    return panel;
   }
 
   function openFromHash() {
