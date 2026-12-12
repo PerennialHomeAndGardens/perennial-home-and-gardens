@@ -17,7 +17,7 @@
   const more = byId('rk-more');
   const feedback = byId('rk-feedback');
   const key = 'phg.recipeCookbook.v1';
-  const pageSize = 36;
+  const pageSize = 15;
   let letter = '';
   let limit = pageSize;
 
@@ -69,8 +69,38 @@
     anchor.append(photo, copy);
     return anchor;
   }
-  byId('rk-featured').append(...catalog.filter(recipe => recipe.featured).map(photoRecipeLink));
-  byId('rk-winter').append(...catalog.filter(recipe => recipe.collection === 'winter').map(photoRecipeLink));
+  function renderCollection(id, recipes, preview) {
+    const grid = byId(id);
+    const section = grid.closest('section');
+    const controls = section.querySelector('.rk-collection-more');
+    const heading = section.querySelector('h2').textContent;
+    grid.append(...recipes.slice(0, preview).map(photoRecipeLink));
+    if (preview >= recipes.length) return;
+
+    const toggle = element('button', 'See more', 'rk-text-button');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-controls', id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'See more in ' + heading);
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      if (expanded) {
+        while (grid.children.length > preview) grid.lastElementChild.remove();
+      } else {
+        grid.append(...recipes.slice(preview).map(photoRecipeLink));
+        grid.children[preview]?.focus();
+      }
+      toggle.textContent = expanded ? 'See more' : 'Show less';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      toggle.setAttribute('aria-label', (expanded ? 'See more in ' : 'Show less in ') + heading);
+    });
+    controls.append(toggle);
+  }
+
+  renderCollection('rk-featured', catalog.filter(recipe => recipe.featured), 5);
+  for (const [id, preview] of [['winter',5],['gravy',2],['italian',2],['soul',2]]) {
+    renderCollection('rk-' + id, catalog.filter(recipe => recipe.collection === id), preview);
+  }
   const recipeTypes = [...new Set(catalog.map(recipe => recipe.category))].sort();
   for (const value of recipeTypes) category.add(new Option(value, value));
   for (const value of ['', ...recipeTypes]) {
@@ -255,6 +285,7 @@
     steps.append(element('h3', 'Directions'), list('ol', recipe.steps));
     instructions.append(ingredients, steps);
 
+    if (recipe.id === 'garden-spatchcock-chicken') tools.append(link('Make chicken pan gravy', '#chicken-pan-gravy', 'hp-source'));
     reader.replaceChildren(title, element('p', timing(recipe) + ' · ' + recipe.category + ' · ' + recipe.description), tools);
     reader.append(instructions, element('p', 'Ingredient amounts scale. Cooking time stays approximate. Use a larger pan or cook in batches if needed.'));
     if (recipe.timeLabel) reader.append(element('p', 'Use thawed meat and a slow cooker sized for the batch. Follow the cooker’s fill guidelines.'));

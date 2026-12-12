@@ -69,3 +69,17 @@
 .rk-page #rk-reset { margin-top:8px; }
 
 .rk-winter { background:#fcf5e8; }
+
+.rk-collection-jumps { display:flex;flex-wrap:wrap;gap:4px 15px;margin-top:16px; }
+.rk-collection-jumps a,.rk-text-button { color:var(--hp-green);text-decoration:underline;text-underline-offset:.18em; }
+.rk-collection-jumps a { padding-block:5px;font-size:.88rem; }
+.rk-gravy { background:#edf2e8; }
+.rk-italy { background:#fcf2e7; }
+.rk-soul { background:#eef1f4; }
+.rk-collection-more { display:flex;justify-content:flex-end; }
+.rk-collection-more:empty { display:none; }
+.rk-text-button { padding:7px 1px;margin-top:7px;border:0;background:none;font:600 .9rem Georgia,serif;cursor:pointer; }
+.rk-gravy-tutorial { margin:14px 0 16px; }
+.rk-gravy-tutorial summary { font-weight:700;color:var(--hp-green);cursor:pointer;padding:6px 0; }
+.rk-gravy-tutorial video { display:block;width:min(100%,560px);aspect-ratio:16/9;background:#223e2e;border-radius:8px; }
+.rk-gravy-tutorial ol { padding-left:1.5em;max-width:62ch; }

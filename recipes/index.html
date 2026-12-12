@@ -15,9 +15,9 @@
 <script defer src="/app-assets/houseplant-navigation.js"></script>
 
 
-<link rel="stylesheet" href="/app-assets/recipes.css?v=winter-recipes">
-<script defer src="/app-assets/recipe-catalog.js?v=recipe-pdfs"></script>
-<script defer src="/app-assets/recipes.js?v=recipe-pdfs"></script>
+<link rel="stylesheet" href="/app-assets/recipes.css?v=collection-previews">
+<script defer src="/app-assets/recipe-catalog.js?v=collection-previews"></script>
+<script defer src="/app-assets/recipes.js?v=collection-previews"></script>
 <link rel="icon" type="image/png" sizes="64x64" href="../app-assets/icon-64-large-20261015.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../app-assets/icon-180-large-20261015.png">
 </head>
@@ -54,15 +54,52 @@
   <h1>Perennial Recipes</h1>
   <p>Find something to cook with what’s growing. Keep your favorites and family recipes in one place.</p>
   <div class="hp-actions"><a class="hp-btn" href="#find-recipes">Find a Recipe</a><a class="hp-btn hp-secondary" href="#my-cookbook">My Cookbook</a></div>
+  <nav class="rk-collection-jumps" aria-label="Recipe collections">
+    <a href="#winter-recipes">Winter Soups &amp; Stews</a>
+    <a href="#gravy-guide">How to Make Gravy</a>
+    <a href="#little-italy">Little Italy’s Garden</a>
+    <a href="#soul-food-sunday">Soul Food Sunday</a>
+  </nav>
 </header>
 <section id="featured-recipes" class="hp-panel">
   <h2>Featured recipes</h2>
   <div id="rk-featured" class="rk-photo-grid"></div>
+  <div class="rk-collection-more"></div>
 </section>
 <section id="winter-recipes" class="hp-panel rk-winter" aria-labelledby="winter-recipes-title">
   <h2 id="winter-recipes-title">Winter Soups &amp; Stews</h2>
   <p>Warm up with stovetop soups, slow-cooker stews, and a smoky turkey chili.</p>
   <div id="rk-winter" class="rk-photo-grid"></div>
+  <div class="rk-collection-more"></div>
+</section>
+<section id="gravy-guide" class="hp-panel rk-gravy" aria-labelledby="gravy-title">
+  <h2 id="gravy-title">How to Make Gravy</h2>
+  <p>Start with 2 tablespoons of fat, 2 tablespoons of flour, and 1½ cups of liquid. Use chicken drippings or olive oil and vegetable broth.</p>
+  <details class="rk-gravy-tutorial">
+    <summary>Watch the 30-second gravy tutorial</summary>
+    <video controls playsinline preload="none" aria-label="How to make gravy, a three-step visual tutorial">
+      <source src="/recipes/media/how-to-make-gravy.mp4" type="video/mp4">
+    </video>
+    <ol aria-label="Gravy tutorial transcript">
+      <li>Whisk 2 tablespoons of flour into 2 tablespoons of warm fat. Cook for 1–2 minutes.</li>
+      <li>Gradually whisk in 1½ cups of broth or broth and defatted drippings. Smooth out each splash before adding the next.</li>
+      <li>Simmer until the gravy coats a spoon. Taste, season, and add a splash of broth if needed.</li>
+    </ol>
+  </details>
+  <div id="rk-gravy" class="rk-photo-grid"></div>
+  <div class="rk-collection-more"></div>
+</section>
+<section id="little-italy" class="hp-panel rk-italy" aria-labelledby="italy-title">
+  <h2 id="italy-title">Little Italy’s Garden</h2>
+  <p>Garden lasagnas, fresh tomato-basil sauce, and crispy baked eggplant.</p>
+  <div id="rk-italian" class="rk-photo-grid"></div>
+  <div class="rk-collection-more"></div>
+</section>
+<section id="soul-food-sunday" class="hp-panel rk-soul" aria-labelledby="soul-title">
+  <h2 id="soul-title">Soul Food Sunday</h2>
+  <p>Baked mac and cheese, sautéed greens, and a lemon-rosemary roast chicken for the Sunday table.</p>
+  <div id="rk-soul" class="rk-photo-grid"></div>
+  <div class="rk-collection-more"></div>
 </section>
 <section id="find-recipes" class="hp-panel">
   <h2>What do you want to make?</h2>

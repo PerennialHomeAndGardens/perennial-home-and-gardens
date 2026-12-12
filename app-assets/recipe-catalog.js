@@ -345,7 +345,8 @@ window.PHGRecipeCatalog = [
       "Spoon the macaroni into the baking dish. Scatter the remaining cheddar evenly over the top and nestle the jalapeño rings into it.",
       "Bake uncovered for 15 to 20 minutes, until the edges bubble and the cheese is lightly browned in spots. Rest for 5 minutes before scooping."
     ],
-    "featured": true
+    "featured": true,
+    "collection": "soul"
   },
   {
     "id": "broccoli-pasta",
@@ -1527,6 +1528,467 @@ window.PHGRecipeCatalog = [
       "Pour in the broth and cover. Simmer for 8 to 12 minutes, stirring once, until the kale is tender. Uncover and cook off any excess broth.",
       "Fold the squash back in and warm it through. Season with salt and stir in the optional vinegar just before serving."
     ],
-    "featured": false
+    "featured": false,
+    "collection": "soul"
+  },
+  {
+    "id": "white-garden-lasagna",
+    "title": "Garden Vegetable Lasagna with White Sauce",
+    "category": "Mains",
+    "time": 80,
+    "tags": "vegetable vegetarian lasagna white sauce bechamel orange carrots yellow squash zucchini broccoli spinach",
+    "description": "Thin orange carrots, yellow squash, zucchini, broccoli, and spinach layered in creamy white sauce.",
+    "ingredients": [
+      [
+        6.0,
+        "lasagna noodle",
+        "lasagna noodles"
+      ],
+      [
+        2.0,
+        "medium orange carrot, sliced paper-thin",
+        "medium orange carrots, sliced paper-thin"
+      ],
+      [
+        1.0,
+        "small yellow summer squash, thinly sliced"
+      ],
+      [
+        1.0,
+        "small green zucchini, thinly sliced"
+      ],
+      [
+        4.0,
+        "oz broccoli, cut into small florets"
+      ],
+      [
+        3.0,
+        "oz baby spinach"
+      ],
+      [
+        1.0,
+        "tbsp olive oil"
+      ],
+      [
+        2.0,
+        "tbsp unsalted butter"
+      ],
+      [
+        2.0,
+        "tbsp all-purpose flour"
+      ],
+      [
+        2.0,
+        "cup whole milk",
+        "cups whole milk"
+      ],
+      [
+        0.125,
+        "tsp ground nutmeg"
+      ],
+      [
+        0.5,
+        "tsp fine salt, divided"
+      ],
+      [
+        1.0,
+        "cup ricotta",
+        "cups ricotta"
+      ],
+      [
+        1.0,
+        "cup shredded mozzarella",
+        "cups shredded mozzarella"
+      ],
+      [
+        0.25,
+        "cup grated vegetarian Parmesan-style cheese",
+        "cups grated vegetarian Parmesan-style cheese"
+      ]
+    ],
+    "steps": [
+      "Heat oven to 400°F. Toss the carrots, yellow squash, zucchini, and broccoli with the oil and half the salt. Roast in one layer for 12–16 minutes, until tender and mostly dry. Wilt the spinach in a skillet, squeeze out excess water, then chop it. Cook the noodles just shy of tender and drain.",
+      "Melt the butter over medium heat. Whisk in flour for 1 minute, then whisk in milk a little at a time. Simmer until it coats a spoon. Season with nutmeg and remaining salt.",
+      "Lower oven to 375°F. In an 8-inch square baking dish, layer a spoonful of sauce, noodles, ricotta, vegetables, and sauce. Repeat and finish with noodles, remaining sauce, mozzarella, and Parmesan-style cheese.",
+      "Cover loosely with foil and bake 25 minutes. Uncover and bake 12–18 minutes more, until browned in spots and 165°F in the center. Rest 10 minutes."
+    ],
+    "featured": false,
+    "collection": "italian"
+  },
+  {
+    "id": "turkey-sausage-lasagna",
+    "title": "Garden Tomato, Turkey & Italian Sausage Lasagna",
+    "category": "Mains",
+    "time": 100,
+    "tags": "red tomato meat sauce garden vegetables ricotta turkey sausage lasagna",
+    "description": "Fresh tomato ragù with ground turkey, thin slices of Italian sausage, summer vegetables, and ricotta.",
+    "ingredients": [
+      [
+        6.0,
+        "lasagna noodle",
+        "lasagna noodles"
+      ],
+      [
+        2.0,
+        "lb ripe tomatoes, grated or finely chopped"
+      ],
+      [
+        0.5,
+        "lb lean ground turkey"
+      ],
+      [
+        0.5,
+        "lb Italian pork sausage links"
+      ],
+      [
+        1.0,
+        "small zucchini, finely diced"
+      ],
+      [
+        1.0,
+        "red bell pepper, finely diced",
+        "red bell peppers, finely diced"
+      ],
+      [
+        1.0,
+        "small onion, finely diced",
+        "small onions, finely diced"
+      ],
+      [
+        3.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        1.0,
+        "tbsp olive oil"
+      ],
+      [
+        0.25,
+        "cup basil, torn",
+        "cups basil, torn"
+      ],
+      [
+        1.0,
+        "cup ricotta",
+        "cups ricotta"
+      ],
+      [
+        1.0,
+        "cup shredded mozzarella",
+        "cups shredded mozzarella"
+      ],
+      [
+        0.5,
+        "tsp fine salt, plus more to taste"
+      ]
+    ],
+    "steps": [
+      "Brown the sausage links in a skillet, then lower the heat and cook to 160°F. Rest briefly and slice into thin rounds. Brown the turkey in oil, breaking it up, until it reaches 165°F. Add onion, zucchini, and pepper and cook until their liquid mostly evaporates, about 8 minutes.",
+      "Add garlic and stir for 30 seconds. Add tomatoes and salt. Simmer uncovered for 25–35 minutes, until thick and spoonable. Fold in the sausage and basil. Boil the noodles just shy of tender and drain.",
+      "Heat oven to 375°F. In an 8-inch square dish, layer sauce, noodles, ricotta, and more sauce. Repeat, finishing with noodles, sauce, and mozzarella.",
+      "Cover loosely and bake 25 minutes. Uncover and bake 12–18 minutes more, until bubbling and 165°F in the center. Rest 10 minutes before slicing."
+    ],
+    "featured": false,
+    "collection": "italian"
+  },
+  {
+    "id": "garden-spatchcock-chicken",
+    "title": "Lemon-Rosemary Spatchcock Chicken & Roots",
+    "category": "Mains",
+    "time": 75,
+    "tags": "split flattened whole roast chicken sheet pan lemon rosemary carrots potatoes sweet potatoes",
+    "description": "A whole chicken opened flat and roasted with lemon, rosemary, carrots, and two kinds of potatoes.",
+    "ingredients": [
+      [
+        1.0,
+        "whole chicken (about 3½–4 lb)",
+        "whole chickens (about 3½–4 lb each)"
+      ],
+      [
+        0.75,
+        "lb baby potatoes, halved"
+      ],
+      [
+        0.75,
+        "lb sweet potatoes, cubed"
+      ],
+      [
+        0.5,
+        "lb carrots, cut in thick pieces"
+      ],
+      [
+        3.0,
+        "tbsp olive oil, divided"
+      ],
+      [
+        1.0,
+        "lemon, zested and halved",
+        "lemons, zested and halved"
+      ],
+      [
+        3.0,
+        "garlic clove, grated",
+        "garlic cloves, grated"
+      ],
+      [
+        1.0,
+        "tbsp chopped fresh rosemary"
+      ],
+      [
+        1.25,
+        "tsp fine salt, divided"
+      ],
+      [
+        0.5,
+        "tsp black pepper"
+      ]
+    ],
+    "steps": [
+      "Heat oven to 425°F. On a poultry board, pat the chicken dry. With kitchen shears, cut along both sides of the backbone and remove it. Turn breast-side up and press firmly on the breastbone until the bird lies flat. Wash hands and clean the work surface after handling raw chicken.",
+      "Mix two-thirds of the oil with the lemon zest, garlic, rosemary, most of the salt, and pepper. Rub over the chicken. Toss the vegetables and lemon halves with the remaining oil and salt.",
+      "Place the chicken skin-side up on a rimmed sheet and spread the vegetables around it. Roast about 40–55 minutes, until the thickest breast and innermost thigh and wing reach 165°F away from bone and the vegetables are tender. Move vegetables to a separate pan if crowded.",
+      "Rest the chicken 10 minutes. Add a splash of hot water to the warm sheet pan and scrape up the browned juices. Spoon them over the vegetables with the roasted lemon, or save them for gravy. For smaller batches use a split chicken half and check early. Roast additional birds on separate pans."
+    ],
+    "featured": false,
+    "collection": "soul"
+  },
+  {
+    "id": "chicken-pan-gravy",
+    "title": "Rosemary-Herb Chicken Pan Gravy",
+    "category": "Sauces",
+    "time": 15,
+    "tags": "meat gravy pan drippings roux chicken stock thyme rosemary",
+    "description": "A silky golden gravy built from roasted chicken drippings and fresh herbs.",
+    "ingredients": [
+      [
+        2.0,
+        "tbsp reserved chicken fat from the drippings, or unsalted butter"
+      ],
+      [
+        2.0,
+        "tbsp all-purpose flour"
+      ],
+      [
+        1.5,
+        "cup defatted chicken drippings plus low-sodium chicken broth, combined",
+        "cups defatted chicken drippings plus low-sodium chicken broth, combined"
+      ],
+      [
+        0.5,
+        "tsp finely chopped rosemary"
+      ],
+      [
+        0.5,
+        "tsp fresh thyme leaves"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Pour the drippings through a strainer into a cup. Let the fat rise. Spoon off the fat, then add broth to the defatted juices to reach the listed liquid amount.",
+      "Heat the measured fat in a small saucepan over medium heat. Whisk in the flour and cook for 1–2 minutes until lightly golden and nutty. Whisk in the liquid a little at a time, smoothing out each addition.",
+      "Add rosemary and thyme. Simmer gently for 4–6 minutes, whisking often, until the gravy coats a spoon. Add a splash of broth if too thick. Taste before salting."
+    ],
+    "featured": false,
+    "collection": "gravy"
+  },
+  {
+    "id": "mushroom-thyme-gravy",
+    "title": "Plant-Based Mushroom & Thyme Gravy",
+    "category": "Sauces",
+    "time": 25,
+    "tags": "vegan vegetarian plant gravy roux mushrooms vegetable broth",
+    "description": "Deeply browned mushrooms and thyme make a savory plant-based gravy.",
+    "ingredients": [
+      [
+        6.0,
+        "oz cremini mushrooms, sliced"
+      ],
+      [
+        1.0,
+        "small shallot, minced",
+        "small shallots, minced"
+      ],
+      [
+        2.0,
+        "tbsp olive oil"
+      ],
+      [
+        2.0,
+        "tbsp all-purpose flour"
+      ],
+      [
+        1.5,
+        "cup low-sodium vegetable broth",
+        "cups low-sodium vegetable broth"
+      ],
+      [
+        1.0,
+        "tsp soy sauce"
+      ],
+      [
+        1.0,
+        "tsp fresh thyme leaves"
+      ],
+      [
+        null,
+        "black pepper and fine salt, to taste"
+      ]
+    ],
+    "steps": [
+      "Warm the oil in a skillet over medium-high heat. Brown the mushrooms for 6–8 minutes, stirring occasionally, until most of their liquid cooks off. Add the shallot and cook 2 minutes.",
+      "Reduce to medium. Sprinkle in the flour and stir for 1 minute. Pour in broth in small additions, whisking around the mushrooms. Add soy sauce and thyme.",
+      "Simmer for 5–7 minutes until glossy and thick enough to coat a spoon. Season to taste. For smooth gravy, blend off the heat with an immersion blender."
+    ],
+    "featured": false,
+    "collection": "gravy"
+  },
+  {
+    "id": "garden-spaghetti-meatballs",
+    "title": "Spaghetti & Meatballs with Fresh Tomato-Basil Sauce",
+    "category": "Mains",
+    "time": 65,
+    "tags": "beef italian pork sausage meatballs spaghetti basil tomatoes fresh tomato sauce",
+    "description": "Tender beef and Italian sausage meatballs and spaghetti tossed with fresh garden tomato sauce and basil.",
+    "ingredients": [
+      [
+        8.0,
+        "oz spaghetti"
+      ],
+      [
+        0.75,
+        "lb ground beef"
+      ],
+      [
+        0.25,
+        "lb sweet ground Italian pork sausage, casings removed"
+      ],
+      [
+        1.0,
+        "egg",
+        "eggs"
+      ],
+      [
+        0.3333333333333333,
+        "cup plain breadcrumbs",
+        "cups plain breadcrumbs"
+      ],
+      [
+        3.0,
+        "tbsp milk"
+      ],
+      [
+        0.25,
+        "cup grated Parmesan",
+        "cups grated Parmesan"
+      ],
+      [
+        2.0,
+        "lb ripe tomatoes, grated or finely chopped"
+      ],
+      [
+        1.0,
+        "small onion, chopped",
+        "small onions, chopped"
+      ],
+      [
+        3.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        0.25,
+        "cup torn fresh basil",
+        "cups torn fresh basil"
+      ],
+      [
+        2.0,
+        "tbsp olive oil, divided"
+      ],
+      [
+        1.0,
+        "tsp fine salt, divided"
+      ]
+    ],
+    "steps": [
+      "Soften the onion in half the oil. Add about two-thirds of the garlic, stir for 30 seconds, then add tomatoes and half the salt. Simmer uncovered for 30–40 minutes, until saucy. Stir in basil at the end.",
+      "Heat oven to 425°F. Let the breadcrumbs soak in the milk for 5 minutes. Mix gently with beef, sausage, egg, Parmesan, remaining garlic and remaining salt. Shape into 1¼-inch meatballs, brush with remaining oil, and bake 12–16 minutes until 160°F in the center.",
+      "Cook spaghetti until al dente and save a splash of its water before draining. Toss in sauce with a little pasta water if needed. Add the meatballs and spoon extra sauce over them."
+    ],
+    "featured": false,
+    "collection": "italian"
+  },
+  {
+    "id": "garden-eggplant-parmesan",
+    "title": "Oven-Crisp Garden Eggplant Parmesan",
+    "category": "Mains",
+    "time": 75,
+    "tags": "eggplant aubergine vegetarian parmesan fresh tomato basil casserole",
+    "description": "Golden breaded eggplant rounds layered with fresh tomato-basil sauce and bubbly mozzarella.",
+    "ingredients": [
+      [
+        1.0,
+        "large globe eggplant, cut into ½-inch rounds",
+        "large globe eggplants, cut into ½-inch rounds"
+      ],
+      [
+        2.0,
+        "egg",
+        "eggs"
+      ],
+      [
+        0.3333333333333333,
+        "cup all-purpose flour",
+        "cups all-purpose flour"
+      ],
+      [
+        1.0,
+        "cup panko breadcrumbs",
+        "cups panko breadcrumbs"
+      ],
+      [
+        0.3333333333333333,
+        "cup grated vegetarian Parmesan-style cheese",
+        "cups grated vegetarian Parmesan-style cheese"
+      ],
+      [
+        1.0,
+        "cup shredded mozzarella",
+        "cups shredded mozzarella"
+      ],
+      [
+        1.5,
+        "lb ripe tomatoes, grated or finely chopped"
+      ],
+      [
+        2.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        0.25,
+        "cup torn basil",
+        "cups torn basil"
+      ],
+      [
+        3.0,
+        "tbsp olive oil, divided"
+      ],
+      [
+        1.0,
+        "tsp fine salt, divided"
+      ]
+    ],
+    "steps": [
+      "Heat oven to 425°F. Set the eggplant rounds on a rack, sprinkle with half the salt, wait 15 minutes, then blot dry. Dip in flour, beaten eggs, and panko mixed with half the Parmesan-style cheese.",
+      "Brush a rimmed sheet with part of the oil. Lay out the rounds and lightly brush their tops. Bake 20–25 minutes, turning halfway, until crisp outside and tender inside.",
+      "In a saucepan, soften garlic in the remaining oil for 30 seconds. Add tomatoes and remaining salt. Simmer 25–35 minutes until thick, then stir in basil.",
+      "Lower oven to 400°F. Layer sauce, eggplant, and mozzarella with the remaining Parmesan-style cheese. Bake 15–20 minutes until browned and the center reaches 165°F. Rest 5 minutes."
+    ],
+    "featured": false,
+    "collection": "italian"
   }
 ];
