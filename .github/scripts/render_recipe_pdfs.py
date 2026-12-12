@@ -22,7 +22,7 @@ WIDTH, HEIGHT = letter
 MARGIN = 36
 
 TITLE = ParagraphStyle('Title', fontName='Times-Bold', fontSize=27, leading=29, textColor=GREEN)
-BODY = ParagraphStyle('Body', fontName='Helvetica', fontSize=10, leading=14, textColor=INK)
+BODY = ParagraphStyle('Body', fontName='Helvetica', fontSize=10, leading=13, textColor=INK)
 INTRO = ParagraphStyle('Intro', parent=BODY, fontSize=10.5, leading=14)
 FOOTNOTE = ParagraphStyle('Note', parent=BODY, fontSize=8.4, leading=11, textColor=GREEN)
 
@@ -115,9 +115,13 @@ def render(root, recipe):
         pdf.setFillColor(GREEN)
         pdf.setFont('Helvetica-Bold',8)
         pdf.drawCentredString(right+7,direction_y-9,str(number))
-        direction_y=draw_text(pdf,step,right+20,direction_y,direction_width-20)-7
+        direction_y=draw_text(pdf,step,right+20,direction_y,direction_width-20)-6
     if recipe.get('timeLabel'):
         direction_y=draw_text(pdf,'Use thawed meat and a slow cooker sized for the batch. Follow the cooker’s fill guidelines.',right,direction_y,direction_width,FOOTNOTE)
+
+    if recipe.get('variation'):
+        direction_y = draw_text(pdf, '<b>Make it your own</b> ' + escape(recipe['variation']),
+                                right, direction_y-4, direction_width, FOOTNOTE, markup=True)
 
     if min(item_y,direction_y) < 52:
         raise ValueError(f"{recipe['id']} does not fit on one page")

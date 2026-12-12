@@ -83,3 +83,7 @@
 .rk-gravy-tutorial summary { font-weight:700;color:var(--hp-green);cursor:pointer;padding:6px 0; }
 .rk-gravy-tutorial video { display:block;width:min(100%,560px);aspect-ratio:16/9;background:#223e2e;border-radius:8px; }
 .rk-gravy-tutorial ol { padding-left:1.5em;max-width:62ch; }
+
+.rk-recipe-variation { padding:11px 14px;margin-top:13px;background:#eaf0e5;border-radius:8px;color:var(--hp-green); }
+.rk-recipe-variation h3 { margin:0; }
+.rk-recipe-variation p { margin:5px 0 0; }

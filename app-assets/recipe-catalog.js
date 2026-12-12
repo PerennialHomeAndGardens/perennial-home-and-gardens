@@ -38,7 +38,8 @@ window.PHGRecipeCatalog = [
       "Whisk lemon juice, olive oil, salt, and pepper in a bowl.",
       "Add the cucumbers and mint. Toss and let sit for 5 minutes before serving."
     ],
-    "featured": true
+    "featured": true,
+    "variation": "Make a pita salad. Add cherry tomatoes and tuck the salad into warm pita with a spoonful of plain yogurt."
   },
   {
     "id": "rosemary-potatoes",
@@ -74,7 +75,8 @@ window.PHGRecipeCatalog = [
       "Toss with olive oil, rosemary, salt, and pepper. Set them cut side down on a rimmed sheet pan with space between pieces.",
       "Roast for 25 to 30 minutes, until the cut sides are golden and a fork slides through the centers."
     ],
-    "featured": true
+    "featured": true,
+    "variation": "Make a breakfast hash. Dice the roasted potatoes and crisp them in a skillet with bell peppers and onions."
   },
   {
     "id": "skillet-squash",
@@ -116,7 +118,8 @@ window.PHGRecipeCatalog = [
       "Cook in a single layer for 6 to 8 minutes per batch, turning once. Stir in garlic for the final 30 seconds.",
       "Take the skillet off the heat. Toss with basil and lemon and season to taste."
     ],
-    "featured": true
+    "featured": true,
+    "variation": "Make a pasta toss. Fold the squash into cooked short pasta with Parmesan and a splash of pasta water."
   },
   {
     "id": "acorn-squash",
@@ -153,7 +156,8 @@ window.PHGRecipeCatalog = [
       "Rub the wedges with oil and salt. Roast on a rimmed sheet for 25 minutes, flipping once.",
       "Brush the tender wedges with maple syrup and roast 5 to 8 minutes more. Finish with crumbled bacon."
     ],
-    "featured": true
+    "featured": true,
+    "variation": "Make a warm harvest salad. Scoop the squash off its skin and toss with arugula, toasted pecans, and a little cider vinegar."
   },
   {
     "id": "tomato-bruschetta",
@@ -196,7 +200,8 @@ window.PHGRecipeCatalog = [
       "Brush the bread with the remaining oil and toast at 425°F for 5 to 8 minutes.",
       "Rub the warm toast lightly with the cut garlic clove. Spoon on the tomatoes just before serving."
     ],
-    "featured": true
+    "featured": true,
+    "variation": "Make caprese toast. Add thin mozzarella slices to the toast before spooning on the tomatoes and basil."
   },
   {
     "id": "zucchini-fritters",
@@ -244,7 +249,8 @@ window.PHGRecipeCatalog = [
       "Mix the zucchini with scallions, eggs, flour, and Parmesan until the batter holds together.",
       "Heat a thin layer of oil in a skillet over medium heat. Flatten spoonfuls of batter and cook in batches for 3 to 4 minutes per side, until browned and cooked through."
     ],
-    "featured": true
+    "featured": true,
+    "variation": "Make fritter sliders. Serve the baked-through fritters on small rolls with lettuce and yogurt mixed with lemon."
   },
   {
     "id": "apple-crisp",
@@ -296,7 +302,8 @@ window.PHGRecipeCatalog = [
       "Mix oats, flour, brown sugar, and salt. Rub in the butter in small pieces until clumps form, then scatter over the apples.",
       "Bake for 35 to 40 minutes, until the topping is browned and the fruit is bubbling. Rest for 10 minutes before serving."
     ],
-    "featured": true
+    "featured": true,
+    "variation": "Make individual crisps in ovenproof ramekins. Check them early and bake until the apples are tender and bubbling."
   },
   {
     "id": "jalapeno-mac",
@@ -346,7 +353,8 @@ window.PHGRecipeCatalog = [
       "Bake uncovered for 15 to 20 minutes, until the edges bubble and the cheese is lightly browned in spots. Rest for 5 minutes before scooping."
     ],
     "featured": true,
-    "collection": "soul"
+    "collection": "soul",
+    "variation": "Make a broccoli mac casserole. Fold small, steamed, well-drained broccoli florets into the sauce before baking."
   },
   {
     "id": "broccoli-pasta",
@@ -393,7 +401,8 @@ window.PHGRecipeCatalog = [
       "Reserve a mug of cooking water, then drain. Warm garlic in olive oil for 30 seconds in the same pot.",
       "Toss the pasta and broccoli with lemon zest, juice, and Parmesan. Add cooking water a splash at a time until glossy, then season."
     ],
-    "featured": true
+    "featured": true,
+    "variation": "Make a creamy lemon pasta. Off the heat, fold in ricotta and a splash of warm pasta water to loosen it."
   },
   {
     "id": "basil-pesto",
@@ -442,7 +451,8 @@ window.PHGRecipeCatalog = [
       "With the motor running, drizzle in oil until it forms a spoonable sauce.",
       "Stir in lemon juice and season to taste. Serve with pasta or spoon over roasted vegetables."
     ],
-    "featured": true
+    "featured": true,
+    "variation": "Make a pesto dressing. Whisk a spoonful with extra olive oil and lemon juice for a green salad."
   },
   {
     "id": "radish-toast",
@@ -480,7 +490,8 @@ window.PHGRecipeCatalog = [
       "Spread butter over the toast and layer on the radishes.",
       "Scatter chives and a little flaky salt over the top."
     ],
-    "featured": false
+    "featured": false,
+    "variation": "Make radish tartines. Swap butter for whipped goat cheese and top with the radishes and chives."
   },
   {
     "id": "green-beans",
@@ -517,7 +528,8 @@ window.PHGRecipeCatalog = [
       "Heat oil in a skillet, add garlic for 30 seconds, and toss in the beans for 2 minutes.",
       "Finish off the heat with lemon and seasoning."
     ],
-    "featured": false
+    "featured": false,
+    "variation": "Make a chilled bean salad. Cool the cooked beans promptly in the refrigerator and dress with lemon and toasted almonds before serving."
   },
   {
     "id": "corn-salsa",
@@ -561,7 +573,8 @@ window.PHGRecipeCatalog = [
       "Add lime juice and salt and mix well.",
       "Let it sit for 5 minutes, then taste and serve."
     ],
-    "featured": false
+    "featured": false,
+    "variation": "Make a taco filling. Toss the salsa with warm black beans and spoon into soft corn tortillas."
   },
   {
     "id": "roasted-carrots",
@@ -597,7 +610,8 @@ window.PHGRecipeCatalog = [
       "Toss with oil and salt. Roast on a sheet pan for 20 to 25 minutes, turning once.",
       "Drizzle with honey, toss with thyme, and serve warm."
     ],
-    "featured": false
+    "featured": false,
+    "variation": "Make a carrot side spread. Blend the roasted carrots with a spoonful of yogurt and enough water to loosen it."
   },
   {
     "id": "pepper-chickpeas",
@@ -644,7 +658,8 @@ window.PHGRecipeCatalog = [
       "Toss peppers and chickpeas with oil, paprika, and salt. Spread on a sheet pan and roast for 20 to 25 minutes.",
       "Spoon over warm rice and scatter with parsley."
     ],
-    "featured": false
+    "featured": false,
+    "variation": "Make pita pockets. Stuff the roasted peppers and chickpeas into warmed pitas with shredded lettuce and lemon yogurt."
   },
   {
     "id": "kale-white-beans",
@@ -692,7 +707,8 @@ window.PHGRecipeCatalog = [
       "Warm garlic in oil over medium heat. Add kale in handfuls and stir until it wilts.",
       "Add beans and broth and simmer for 8 to 10 minutes until the kale is tender. Finish with lemon and seasoning."
     ],
-    "featured": false
+    "featured": false,
+    "variation": "Make a bean and greens soup. Add vegetable broth and simmer briefly, then serve with toasted bread."
   },
   {
     "id": "pea-spread",
@@ -729,7 +745,8 @@ window.PHGRecipeCatalog = [
       "Mash roughly with oil, mint, lemon, and salt. Add a little cooking water as needed.",
       "Serve warm or chilled on toast or alongside crackers."
     ],
-    "featured": false
+    "featured": false,
+    "variation": "Make an herbed pea crostini. Spread over small toasted baguette slices and top with a dab of ricotta."
   },
   {
     "id": "beet-salad",
@@ -770,7 +787,8 @@ window.PHGRecipeCatalog = [
       "When cool enough to handle, slip off the skins and cut into wedges. Peel and slice the oranges.",
       "Toss beets and oranges with oil, vinegar, and salt. Finish with parsley."
     ],
-    "featured": false
+    "featured": false,
+    "variation": "Make a beet and orange grain bowl. Pile it over warm farro and add toasted walnuts."
   },
   {
     "id": "cabbage-slaw",
@@ -817,7 +835,8 @@ window.PHGRecipeCatalog = [
       "Whisk vinegar, oil, mustard, and salt in a large bowl.",
       "Toss with cabbage, apple, and carrot. Let soften for 5 minutes before serving."
     ],
-    "featured": false
+    "featured": false,
+    "variation": "Make a crunchy sandwich topping. Drain off excess dressing before adding a spoonful to a roast chicken sandwich."
   },
   {
     "id": "berry-cups",
@@ -856,7 +875,8 @@ window.PHGRecipeCatalog = [
       "Spoon the yogurt into serving glasses and top with blueberries.",
       "Add granola just before serving to keep it crisp."
     ],
-    "featured": false
+    "featured": false,
+    "variation": "Make frozen yogurt bites. Spoon small clusters onto parchment, freeze until firm, and serve straight from the freezer."
   },
   {
     "id": "winter-butternut-soup",
@@ -908,7 +928,8 @@ window.PHGRecipeCatalog = [
       "Take off the heat and purée with an immersion blender. Stir in the vinegar, then taste for salt. Thin with a splash of hot broth if you prefer a looser soup."
     ],
     "featured": false,
-    "collection": "winter"
+    "collection": "winter",
+    "variation": "Make a spiced squash soup. Stir a pinch of ground cumin into the soup and finish with plain yogurt."
   },
   {
     "id": "winter-sausage-kale-soup",
@@ -965,7 +986,8 @@ window.PHGRecipeCatalog = [
       "Stir in the kale and simmer for 3 to 5 minutes until tender. Lower the heat, add cream, and warm gently. Finish with vinegar, pepper, and salt to taste."
     ],
     "featured": false,
-    "collection": "winter"
+    "collection": "winter",
+    "variation": "Make a creamy white bean stew. Stir drained cannellini beans into the hot soup and simmer uncovered to thicken."
   },
   {
     "id": "winter-chicken-rice-soup",
@@ -1026,7 +1048,8 @@ window.PHGRecipeCatalog = [
       "Lift out the chicken, shred it, and return it to the pot. Take off the heat, stir in the lemon juice and dill, and season."
     ],
     "featured": false,
-    "collection": "winter"
+    "collection": "winter",
+    "variation": "Make lemon chicken noodle soup. Cook egg noodles separately and add them to the broth in place of rice."
   },
   {
     "id": "winter-mushroom-barley-soup",
@@ -1087,7 +1110,8 @@ window.PHGRecipeCatalog = [
       "Simmer partially covered for 35 to 45 minutes, until the barley is tender. Add the vinegar and season to taste."
     ],
     "featured": false,
-    "collection": "winter"
+    "collection": "winter",
+    "variation": "Make a mushroom-barley bowl. Spoon the thickened leftovers over sautéed greens and reheat to 165°F."
   },
   {
     "id": "winter-carrot-ginger-soup",
@@ -1142,7 +1166,8 @@ window.PHGRecipeCatalog = [
       "Take off the heat and blend smooth with an immersion blender. Stir in most of the coconut milk and the lime. Drizzle the remaining coconut milk over the soup just before serving."
     ],
     "featured": false,
-    "collection": "winter"
+    "collection": "winter",
+    "variation": "Make a curry-style soup. Warm a little mild curry powder with the ginger before adding the carrots."
   },
   {
     "id": "winter-turkey-chili",
@@ -1215,7 +1240,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "timeLabel": "3–6 hr + prep"
+    "timeLabel": "3–6 hr + prep",
+    "variation": "Make baked sweet potato boats. Split roasted sweet potatoes, top with hot chili, and finish with scallions."
   },
   {
     "id": "winter-beef-stew",
@@ -1281,7 +1307,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "timeLabel": "4–8 hr + prep"
+    "timeLabel": "4–8 hr + prep",
+    "variation": "Make beef and roots over noodles. Shred the tender meat and spoon the gravy and vegetables over egg noodles."
   },
   {
     "id": "winter-rosemary-chicken-stew",
@@ -1339,7 +1366,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "timeLabel": "3–6 hr + prep"
+    "timeLabel": "3–6 hr + prep",
+    "variation": "Make rosemary chicken toast. Spoon the thick stew over toasted sourdough and finish with fresh lemon."
   },
   {
     "id": "winter-sweet-potato-stew",
@@ -1408,7 +1436,8 @@ window.PHGRecipeCatalog = [
       "Fold in the spinach and cook for 2 minutes. Add the lemon juice and season to taste."
     ],
     "featured": false,
-    "collection": "winter"
+    "collection": "winter",
+    "variation": "Make a stuffed squash dinner. Fill roasted acorn squash halves with the hot stew and top with chopped parsley."
   },
   {
     "id": "winter-lentil-parsnip-stew",
@@ -1473,7 +1502,8 @@ window.PHGRecipeCatalog = [
       "Mash a ladleful against the side of the pot for a thicker texture. Stir in the Dijon and parsley, then adjust the salt and pepper."
     ],
     "featured": false,
-    "collection": "winter"
+    "collection": "winter",
+    "variation": "Make a lentil cottage pie. Top the stew with mashed potatoes and bake until the center reaches 165°F."
   },
   {
     "id": "elephant-kale-yellow-squash",
@@ -1529,7 +1559,8 @@ window.PHGRecipeCatalog = [
       "Fold the squash back in and warm it through. Season with salt and stir in the optional vinegar just before serving."
     ],
     "featured": false,
-    "collection": "soul"
+    "collection": "soul",
+    "variation": "Make a greens omelet. Chop the cooked vegetables, drain excess liquid, and fold them into an omelet before serving."
   },
   {
     "id": "white-garden-lasagna",
@@ -1613,7 +1644,8 @@ window.PHGRecipeCatalog = [
       "Cover loosely with foil and bake 25 minutes. Uncover and bake 12–18 minutes more, until browned in spots and 165°F in the center. Rest 10 minutes."
     ],
     "featured": false,
-    "collection": "italian"
+    "collection": "italian",
+    "variation": "Make vegetable lasagna rolls. Spread the ricotta and vegetables on cooked noodles, roll them up, and bake in the white sauce to 165°F."
   },
   {
     "id": "turkey-sausage-lasagna",
@@ -1690,7 +1722,8 @@ window.PHGRecipeCatalog = [
       "Cover loosely and bake 25 minutes. Uncover and bake 12–18 minutes more, until bubbling and 165°F in the center. Rest 10 minutes before slicing."
     ],
     "featured": false,
-    "collection": "italian"
+    "collection": "italian",
+    "variation": "Make a baked rigatoni. Toss cooked rigatoni with the ragù, dot with ricotta, top with mozzarella, and bake to 165°F."
   },
   {
     "id": "garden-spatchcock-chicken",
@@ -1751,7 +1784,8 @@ window.PHGRecipeCatalog = [
       "Rest the chicken 10 minutes. Add a splash of hot water to the warm sheet pan and scrape up the browned juices. Spoon them over the vegetables with the roasted lemon, or save them for gravy. For smaller batches use a split chicken half and check early. Roast additional birds on separate pans."
     ],
     "featured": false,
-    "collection": "soul"
+    "collection": "soul",
+    "variation": "Make a roast chicken grain bowl. Carve the chicken and serve with the roasted roots and pan juices over brown rice."
   },
   {
     "id": "chicken-pan-gravy",
@@ -1793,7 +1827,8 @@ window.PHGRecipeCatalog = [
       "Add rosemary and thyme. Simmer gently for 4–6 minutes, whisking often, until the gravy coats a spoon. Add a splash of broth if too thick. Taste before salting."
     ],
     "featured": false,
-    "collection": "gravy"
+    "collection": "gravy",
+    "variation": "Make a lemon pan sauce. Thin the finished gravy with a little warm chicken broth and finish with a squeeze of lemon."
   },
   {
     "id": "mushroom-thyme-gravy",
@@ -1844,7 +1879,8 @@ window.PHGRecipeCatalog = [
       "Simmer for 5–7 minutes until glossy and thick enough to coat a spoon. Season to taste. For smooth gravy, blend off the heat with an immersion blender."
     ],
     "featured": false,
-    "collection": "gravy"
+    "collection": "gravy",
+    "variation": "Make a mushroom pasta sauce. Thin the gravy with hot pasta water and toss it with cooked noodles."
   },
   {
     "id": "garden-spaghetti-meatballs",
@@ -1919,7 +1955,8 @@ window.PHGRecipeCatalog = [
       "Cook spaghetti until al dente and save a splash of its water before draining. Toss in sauce with a little pasta water if needed. Add the meatballs and spoon extra sauce over them."
     ],
     "featured": false,
-    "collection": "italian"
+    "collection": "italian",
+    "variation": "Make meatball subs. Tuck the cooked meatballs and sauce into sturdy toasted rolls and melt mozzarella over the top."
   },
   {
     "id": "garden-eggplant-parmesan",
@@ -1989,6 +2026,493 @@ window.PHGRecipeCatalog = [
       "Lower oven to 400°F. Layer sauce, eggplant, and mozzarella with the remaining Parmesan-style cheese. Bake 15–20 minutes until browned and the center reaches 165°F. Rest 5 minutes."
     ],
     "featured": false,
-    "collection": "italian"
+    "collection": "italian",
+    "variation": "Make eggplant Parmesan sandwiches. Layer crisp baked rounds, fresh tomato sauce, and melted mozzarella in toasted rolls."
+  },
+  {
+    "id": "ricotta-garden-bruschetta",
+    "title": "Blistered Tomato & Basil Ricotta Bruschetta",
+    "category": "Starters",
+    "time": 30,
+    "tags": "tomato basil bruschetta crostini lemon ricotta appetizer",
+    "description": "Lemony whipped ricotta, warm blistered tomatoes, and garden basil on garlic-rubbed toast.",
+    "ingredients": [
+      [
+        8.0,
+        "baguette slice",
+        "baguette slices"
+      ],
+      [
+        12.0,
+        "oz cherry tomatoes"
+      ],
+      [
+        0.75,
+        "cup ricotta",
+        "cups ricotta"
+      ],
+      [
+        1.0,
+        "tsp finely grated lemon zest"
+      ],
+      [
+        1.0,
+        "garlic clove, halved",
+        "garlic cloves, halved"
+      ],
+      [
+        2.0,
+        "tbsp extra-virgin olive oil, divided"
+      ],
+      [
+        1.0,
+        "tsp balsamic vinegar"
+      ],
+      [
+        0.25,
+        "cup torn basil",
+        "cups torn basil"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Heat oven to 425°F. Toss the tomatoes with half the oil and a pinch of salt. Roast on a rimmed tray for 14–18 minutes, until blistered and some split. Drizzle with balsamic vinegar.",
+      "Brush the bread with the remaining oil and toast for 6–8 minutes, turning once, until crisp. Rub one face of each slice with the cut garlic while warm.",
+      "Whisk the ricotta with lemon zest, salt, and pepper. Spread on each toast, spoon over tomatoes and a little of their juices, then finish with basil just before serving."
+    ],
+    "featured": true,
+    "collection": "italian",
+    "variation": "Make a warm ricotta dip. Spread the whipped ricotta on a platter, spoon over the warm tomatoes and basil, and serve the garlic toast alongside."
+  },
+  {
+    "id": "pepperoni-garden-patch-pizza",
+    "title": "Pepperoni Garden Patch Pizza",
+    "category": "Mains",
+    "time": 100,
+    "tags": "pepperoni pizza pie from scratch simple yeast dough garden vegetables peppers zucchini basil",
+    "description": "A simple homemade crust topped with pepperoni, sweet peppers, zucchini, and basil.",
+    "ingredients": [
+      [
+        2.0,
+        "cup all-purpose flour",
+        "cups all-purpose flour"
+      ],
+      [
+        1.0,
+        "tsp instant yeast"
+      ],
+      [
+        1.0,
+        "tsp sugar"
+      ],
+      [
+        0.75,
+        "tsp fine salt"
+      ],
+      [
+        0.6666666666666666,
+        "cup warm water",
+        "cups warm water"
+      ],
+      [
+        2.0,
+        "tbsp olive oil, divided"
+      ],
+      [
+        0.5,
+        "cup fresh marinara",
+        "cups fresh marinara"
+      ],
+      [
+        1.0,
+        "cup shredded low-moisture mozzarella",
+        "cups shredded low-moisture mozzarella"
+      ],
+      [
+        2.0,
+        "oz sliced pepperoni"
+      ],
+      [
+        0.5,
+        "cup thinly sliced bell pepper",
+        "cups thinly sliced bell pepper"
+      ],
+      [
+        0.5,
+        "cup thinly sliced zucchini",
+        "cups thinly sliced zucchini"
+      ],
+      [
+        0.25,
+        "cup torn fresh basil",
+        "cups torn fresh basil"
+      ]
+    ],
+    "steps": [
+      "Mix flour, yeast, sugar, and salt. Stir in warm water and half the oil, then knead 5–7 minutes until smooth and slightly tacky. Cover and let rise about 45–60 minutes, until puffy.",
+      "Heat oven to 475°F. Pat the vegetables dry. Oil a 12-inch pizza pan with the rest of the oil. Stretch the dough to fit, resting it for 5 minutes if it springs back. Use separate pans for larger batches.",
+      "Spread marinara thinly, leaving a rim. Top with mozzarella, vegetables, and pepperoni. Bake 13–17 minutes, until the edge is golden and the underside is firm and browned. Finish with fresh basil."
+    ],
+    "featured": true,
+    "collection": "italian",
+    "variation": "Make garden calzones. Divide the dough into four rounds. Use half the fillings, pinch the seams shut, and bake at 425°F until golden. Serve marinara alongside."
+  },
+  {
+    "id": "fresh-basil-marinara",
+    "title": "Fresh Garden Tomato & Basil Marinara",
+    "category": "Sauces",
+    "time": 55,
+    "tags": "marinara pasta tomato sauce fresh plum tomatoes basil homemade pizza dipping sauce",
+    "description": "Ripe tomatoes simmer with garlic and onions for a fresh sauce to spoon over pasta or spread on pizza.",
+    "ingredients": [
+      [
+        2.0,
+        "lb ripe plum tomatoes"
+      ],
+      [
+        0.5,
+        "cup diced yellow onion",
+        "cups diced yellow onion"
+      ],
+      [
+        3.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        2.0,
+        "tbsp extra-virgin olive oil"
+      ],
+      [
+        0.125,
+        "tsp crushed red pepper"
+      ],
+      [
+        0.5,
+        "tsp fine salt, plus more to taste"
+      ],
+      [
+        0.25,
+        "cup torn fresh basil",
+        "cups torn fresh basil"
+      ]
+    ],
+    "steps": [
+      "Halve the tomatoes and grate the cut sides on the largest holes of a box grater. Discard the skins left in your hand.",
+      "Soften the onion in oil over medium heat for 5–7 minutes. Stir in garlic and crushed red pepper for 30 seconds. Add the tomato pulp and salt.",
+      "Simmer uncovered for 30–40 minutes, stirring occasionally, until a spoon drawn through leaves a trail. Stir in basil off the heat and adjust the salt."
+    ],
+    "featured": true,
+    "collection": "italian",
+    "variation": "Turn it into pizza sauce. Simmer a portion longer until spreadable, then cool before putting it on the dough."
+  },
+  {
+    "id": "maple-yams-rainbow-carrots",
+    "title": "Maple-Thyme Yams & Long Rainbow Carrots",
+    "category": "Sides",
+    "time": 55,
+    "tags": "southern yams sweet potatoes roast long purple yellow orange carrots maple thyme",
+    "description": "Orange sweet potato wedges and long rainbow carrots roasted with a light maple-thyme glaze.",
+    "ingredients": [
+      [
+        1.5,
+        "lb orange sweet potatoes, peeled and cut into thick wedges"
+      ],
+      [
+        1.0,
+        "lb long rainbow carrots, trimmed and halved lengthwise"
+      ],
+      [
+        2.0,
+        "tbsp olive oil"
+      ],
+      [
+        2.0,
+        "tbsp maple syrup"
+      ],
+      [
+        1.0,
+        "tsp apple cider vinegar"
+      ],
+      [
+        2.0,
+        "tsp fresh thyme leaves"
+      ],
+      [
+        0.5,
+        "tsp fine salt"
+      ],
+      [
+        null,
+        "black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Heat oven to 425°F. Cut thick carrots lengthwise into quarters so they cook evenly. Toss carrots and sweet potatoes with oil, salt, and pepper. Arrange in a single layer with the carrots running lengthwise.",
+      "Roast for 24–30 minutes, turning once, until nearly tender. Stir together maple syrup, vinegar, and thyme. Brush over the vegetables.",
+      "Roast 7–10 minutes more until the edges caramelize and a fork slides in easily. Arrange the long carrots alongside the sweet potato wedges and spoon over any glaze left in the pan."
+    ],
+    "featured": true,
+    "collection": "soul",
+    "variation": "Make a warm grain bowl. Cut leftover wedges and carrots into bite-size pieces and serve over farro with a little cider vinegar."
+  },
+  {
+    "id": "sunday-chive-potato-salad",
+    "title": "Sunday Potato Salad with Eggs & Chives",
+    "category": "Sides",
+    "time": 90,
+    "tags": "southern cold potato salad egg red onion celery mayonnaise yellow mustard relish picnic",
+    "description": "A cool, creamy potato salad with hard-cooked eggs, red onion, crisp celery, mustard, and garden chives.",
+    "ingredients": [
+      [
+        1.5,
+        "lb Yukon Gold potatoes, cut in ¾-inch pieces"
+      ],
+      [
+        3.0,
+        "large egg",
+        "large eggs"
+      ],
+      [
+        0.3333333333333333,
+        "cup finely diced red onion",
+        "cups finely diced red onion"
+      ],
+      [
+        0.5,
+        "cup finely diced celery",
+        "cups finely diced celery"
+      ],
+      [
+        0.3333333333333333,
+        "cup mayonnaise",
+        "cups mayonnaise"
+      ],
+      [
+        1.0,
+        "tbsp yellow mustard"
+      ],
+      [
+        2.0,
+        "tbsp dill pickle relish, drained"
+      ],
+      [
+        1.0,
+        "tbsp apple cider vinegar"
+      ],
+      [
+        2.0,
+        "tbsp snipped chives"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Simmer the potatoes in salted water for 10–14 minutes, until tender but intact. Drain well, toss with the vinegar, and let steam-dry briefly.",
+      "Cover the eggs with water, bring to a boil, then turn off the heat. Cover for 12 minutes, then cool in ice water. Peel and chop the eggs once the whites and yolks are firm.",
+      "Stir mayonnaise, mustard, and relish together. Fold the dressing, chopped eggs, red onion, celery, and most of the chives into the potatoes. Season to taste.",
+      "Refrigerate promptly in a covered container for at least 1 hour. Serve cold with the remaining chives."
+    ],
+    "featured": true,
+    "collection": "soul",
+    "variation": "Make a deli-style sandwich filling. Roughly mash a portion, then pile it onto toast with crisp lettuce."
+  },
+  {
+    "id": "thyme-smothered-pork-chops",
+    "title": "Thyme & Onion Smothered Pork Chops",
+    "category": "Mains",
+    "time": 45,
+    "tags": "southern skillet pork chops smothered onion gravy thyme meat",
+    "description": "Seared bone-in pork chops finished in silky onion gravy with garlic and thyme.",
+    "ingredients": [
+      [
+        4.0,
+        "bone-in pork chop, about ¾ inch thick",
+        "bone-in pork chops, about ¾ inch thick"
+      ],
+      [
+        0.5,
+        "tsp fine salt, plus more to taste"
+      ],
+      [
+        0.5,
+        "tsp black pepper"
+      ],
+      [
+        2.0,
+        "tbsp neutral oil"
+      ],
+      [
+        2.0,
+        "medium yellow onion, thinly sliced",
+        "medium yellow onions, thinly sliced"
+      ],
+      [
+        2.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        2.0,
+        "tbsp all-purpose flour"
+      ],
+      [
+        1.5,
+        "cup low-sodium chicken broth",
+        "cups low-sodium chicken broth"
+      ],
+      [
+        2.0,
+        "tsp fresh thyme leaves"
+      ]
+    ],
+    "steps": [
+      "Pat the chops dry and season with salt and pepper. Heat oil in a wide skillet over medium-high heat. Sear the chops in batches until browned, about 2–3 minutes per side, then set aside.",
+      "Reduce heat to medium. Cook the onions in the skillet for 9–12 minutes until soft and golden. Stir in garlic and flour for 1 minute. Pour in the broth gradually, scraping up browned bits, and add thyme.",
+      "Return the chops and their juices to the skillet. Gently simmer until the thickest part of each chop reaches 145°F away from the bone. Rest the chops for at least 3 minutes before serving. Taste and adjust the gravy."
+    ],
+    "featured": true,
+    "collection": "soul",
+    "variation": "Make an open-faced pork sandwich. Slice the cooked pork off the bone, lay it on thick toast, and spoon the hot onion gravy over it."
+  },
+  {
+    "id": "black-pepper-chive-white-gravy",
+    "title": "Creamy Black Pepper & Chive White Gravy",
+    "category": "Sauces",
+    "time": 15,
+    "tags": "white country milk cream sauce gravy roux biscuits peppers chives",
+    "description": "A smooth country-style white gravy with cracked black pepper and a fresh chive finish.",
+    "ingredients": [
+      [
+        2.0,
+        "tbsp unsalted butter"
+      ],
+      [
+        2.0,
+        "tbsp all-purpose flour"
+      ],
+      [
+        1.5,
+        "cup whole milk",
+        "cups whole milk"
+      ],
+      [
+        0.5,
+        "tsp coarsely ground black pepper"
+      ],
+      [
+        0.25,
+        "tsp fine salt, or to taste"
+      ],
+      [
+        1.0,
+        "tbsp snipped chives"
+      ]
+    ],
+    "steps": [
+      "Melt butter over medium heat. Whisk in flour and cook 1 minute, keeping it pale.",
+      "Whisk in the milk gradually, smoothing out each splash. Bring to a gentle simmer and cook 4–6 minutes, whisking often, until it coats a spoon.",
+      "Stir in pepper, salt, and chives. Thin with a little more milk if needed."
+    ],
+    "featured": true,
+    "collection": "gravy",
+    "variation": "Make breakfast sausage gravy. Brown crumbled pork sausage to 160°F, then fold it in and serve over split biscuits."
+  },
+  {
+    "id": "beef-onion-thyme-gravy",
+    "title": "Brown Beef Gravy with Golden Onions & Thyme",
+    "category": "Sauces",
+    "time": 30,
+    "tags": "brown beef gravy roast beef meat browned onion stock thyme",
+    "description": "A deep brown beef-stock gravy with golden onions and fresh garden thyme.",
+    "ingredients": [
+      [
+        1.0,
+        "medium yellow onion, thinly sliced",
+        "medium yellow onions, thinly sliced"
+      ],
+      [
+        2.0,
+        "tbsp unsalted butter"
+      ],
+      [
+        2.0,
+        "tbsp all-purpose flour"
+      ],
+      [
+        1.5,
+        "cup low-sodium beef stock",
+        "cups low-sodium beef stock"
+      ],
+      [
+        1.0,
+        "tsp Worcestershire sauce"
+      ],
+      [
+        1.0,
+        "tsp fresh thyme leaves"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Melt butter over medium heat. Cook onion 12–15 minutes, stirring often, until golden. Lower the heat if it browns too quickly.",
+      "Sprinkle flour over the onions and stir 1–2 minutes. Whisk in stock a little at a time, then stir in Worcestershire and thyme.",
+      "Simmer 5–7 minutes until the gravy thickens. Season to taste. For a smooth finish, strain out the onion just before serving."
+    ],
+    "featured": true,
+    "collection": "gravy",
+    "variation": "Make a roast-beef sandwich dip. Keep the onions and loosen the finished gravy with warm beef stock."
+  },
+  {
+    "id": "apple-cider-sage-turkey-gravy",
+    "title": "Apple Cider & Sage Turkey Pan Gravy",
+    "category": "Sauces",
+    "time": 20,
+    "tags": "brown turkey gravy pan drippings sage apple cider stock holiday",
+    "description": "Savory turkey drippings, a splash of apple cider, and sage for roast turkey or mashed potatoes.",
+    "ingredients": [
+      [
+        2.0,
+        "tbsp separated turkey roasting fat, or unsalted butter"
+      ],
+      [
+        2.0,
+        "tbsp all-purpose flour"
+      ],
+      [
+        1.25,
+        "cup defatted turkey drippings plus unsalted turkey stock, combined",
+        "cups defatted turkey drippings plus unsalted turkey stock, combined"
+      ],
+      [
+        0.25,
+        "cup unsweetened apple cider",
+        "cups unsweetened apple cider"
+      ],
+      [
+        1.0,
+        "tsp minced fresh sage"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Strain the drippings and let the fat rise. Skim and measure the fat. Add stock to the defatted drippings to reach the listed amount.",
+      "Warm the measured fat over medium heat. Whisk in flour and cook 1–2 minutes until lightly golden. Gradually whisk in the drippings mixture, then the cider.",
+      "Simmer 5–7 minutes until the sauce coats a spoon. Stir in sage for the last minute. Taste before adding salt and pepper."
+    ],
+    "featured": true,
+    "collection": "gravy",
+    "variation": "Turn it into a turkey pot pie filling. Toss a portion with cooked turkey, peas, and carrots and bake until the center reaches 165°F."
   }
 ];

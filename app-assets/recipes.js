@@ -98,8 +98,15 @@
   }
 
   renderCollection('rk-featured', catalog.filter(recipe => recipe.featured), 5);
-  for (const [id, preview] of [['winter',5],['gravy',2],['italian',2],['soul',2]]) {
-    renderCollection('rk-' + id, catalog.filter(recipe => recipe.collection === id), preview);
+  const collectionHighlights = {
+    italian: ['ricotta-garden-bruschetta', 'pepperoni-garden-patch-pizza', 'fresh-basil-marinara', 'garden-eggplant-parmesan', 'turkey-sausage-lasagna'],
+    soul: ['garden-spatchcock-chicken', 'maple-yams-rainbow-carrots', 'sunday-chive-potato-salad', 'thyme-smothered-pork-chops', 'jalapeno-mac'],
+  };
+  for (const id of ['winter', 'gravy', 'italian', 'soul']) {
+    const picks = collectionHighlights[id] || [];
+    const recipes = [...picks.map(id => index.get(id)),
+      ...catalog.filter(recipe => recipe.collection === id && !picks.includes(recipe.id))];
+    renderCollection('rk-' + id, recipes, 5);
   }
   const recipeTypes = [...new Set(catalog.map(recipe => recipe.category))].sort();
   for (const value of recipeTypes) category.add(new Option(value, value));
@@ -286,8 +293,14 @@
     instructions.append(ingredients, steps);
 
     if (recipe.id === 'garden-spatchcock-chicken') tools.append(link('Make chicken pan gravy', '#chicken-pan-gravy', 'hp-source'));
+    if (recipe.id === 'pepperoni-garden-patch-pizza') tools.append(link('Make fresh marinara', '#fresh-basil-marinara', 'hp-source'));
     reader.replaceChildren(title, element('p', timing(recipe) + ' · ' + recipe.category + ' · ' + recipe.description), tools);
     reader.append(instructions, element('p', 'Ingredient amounts scale. Cooking time stays approximate. Use a larger pan or cook in batches if needed.'));
+    if (recipe.variation) {
+      const variation = element('aside', '', 'rk-recipe-variation');
+      variation.append(element('h3', 'Make it your own'), element('p', recipe.variation));
+      reader.append(variation);
+    }
     if (recipe.timeLabel) reader.append(element('p', 'Use thawed meat and a slow cooker sized for the batch. Follow the cooker’s fill guidelines.'));
 
     reader.hidden = false;
