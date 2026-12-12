@@ -231,7 +231,9 @@
       favorite.setAttribute('aria-pressed', String(saved));
     }
     refreshFavorite();
-    tools.append(label, favorite, link('My Cookbook', '#my-cookbook', 'hp-source'));
+    const pdf = link('Download Recipe PDF · 4 servings', '/recipes/pdfs/' + recipe.id + '.pdf', 'hp-btn hp-secondary');
+    pdf.download = recipe.id + '.pdf';
+    tools.append(label, favorite, pdf, link('My Cookbook', '#my-cookbook', 'hp-source'));
 
     const instructions = element('div', '', 'rk-instructions');
     const ingredients = element('section');
@@ -248,7 +250,7 @@
     scale();
     ingredients.classList.add('rk-ingredients');
     ingredients.append(element('h3', 'Ingredients'));
-    if (recipe.ingredientPhoto !== false) ingredients.append(ingredientPhoto(recipe));
+    ingredients.append(ingredientPhoto(recipe));
     ingredients.append(updated);
     steps.append(element('h3', 'Directions'), list('ol', recipe.steps));
     instructions.append(ingredients, steps);

@@ -907,8 +907,7 @@ window.PHGRecipeCatalog = [
       "Take off the heat and purée with an immersion blender. Stir in the vinegar, then taste for salt. Thin with a splash of hot broth if you prefer a looser soup."
     ],
     "featured": false,
-    "collection": "winter",
-    "ingredientPhoto": false
+    "collection": "winter"
   },
   {
     "id": "winter-sausage-kale-soup",
@@ -965,8 +964,7 @@ window.PHGRecipeCatalog = [
       "Stir in the kale and simmer for 3 to 5 minutes until tender. Lower the heat, add cream, and warm gently. Finish with vinegar, pepper, and salt to taste."
     ],
     "featured": false,
-    "collection": "winter",
-    "ingredientPhoto": false
+    "collection": "winter"
   },
   {
     "id": "winter-chicken-rice-soup",
@@ -1027,8 +1025,7 @@ window.PHGRecipeCatalog = [
       "Lift out the chicken, shred it, and return it to the pot. Take off the heat, stir in the lemon juice and dill, and season."
     ],
     "featured": false,
-    "collection": "winter",
-    "ingredientPhoto": false
+    "collection": "winter"
   },
   {
     "id": "winter-mushroom-barley-soup",
@@ -1089,8 +1086,7 @@ window.PHGRecipeCatalog = [
       "Simmer partially covered for 35 to 45 minutes, until the barley is tender. Add the vinegar and season to taste."
     ],
     "featured": false,
-    "collection": "winter",
-    "ingredientPhoto": false
+    "collection": "winter"
   },
   {
     "id": "winter-carrot-ginger-soup",
@@ -1145,8 +1141,7 @@ window.PHGRecipeCatalog = [
       "Take off the heat and blend smooth with an immersion blender. Stir in most of the coconut milk and the lime. Drizzle the remaining coconut milk over the soup just before serving."
     ],
     "featured": false,
-    "collection": "winter",
-    "ingredientPhoto": false
+    "collection": "winter"
   },
   {
     "id": "winter-turkey-chili",
@@ -1219,7 +1214,6 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "ingredientPhoto": false,
     "timeLabel": "3–6 hr + prep"
   },
   {
@@ -1286,7 +1280,6 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "ingredientPhoto": false,
     "timeLabel": "4–8 hr + prep"
   },
   {
@@ -1345,7 +1338,6 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "ingredientPhoto": false,
     "timeLabel": "3–6 hr + prep"
   },
   {
@@ -1415,8 +1407,7 @@ window.PHGRecipeCatalog = [
       "Fold in the spinach and cook for 2 minutes. Add the lemon juice and season to taste."
     ],
     "featured": false,
-    "collection": "winter",
-    "ingredientPhoto": false
+    "collection": "winter"
   },
   {
     "id": "winter-lentil-parsnip-stew",
@@ -1481,7 +1472,61 @@ window.PHGRecipeCatalog = [
       "Mash a ladleful against the side of the pot for a thicker texture. Stir in the Dijon and parsley, then adjust the salt and pepper."
     ],
     "featured": false,
-    "collection": "winter",
-    "ingredientPhoto": false
+    "collection": "winter"
+  },
+  {
+    "id": "elephant-kale-yellow-squash",
+    "title": "Garlic Sautéed Elephant Kale & Yellow Squash",
+    "category": "Sides",
+    "time": 25,
+    "tags": "elephant kale yellow summer squash garlic sauteed greens red pepper chicken broth white vinegar",
+    "description": "Tender elephant kale and golden yellow squash with garlic and a little red pepper heat.",
+    "ingredients": [
+      [
+        1,
+        "lb edible elephant kale, tough ribs removed and leaves chopped"
+      ],
+      [
+        1,
+        "medium yellow summer squash, cut into ½-inch half-moons",
+        "medium yellow summer squash, cut into ½-inch half-moons"
+      ],
+      [
+        1,
+        "tbsp extra-virgin olive oil, for the squash"
+      ],
+      [
+        1,
+        "tsp extra-virgin olive oil, for the kale"
+      ],
+      [
+        1,
+        "cup low-sodium chicken broth",
+        "cups low-sodium chicken broth"
+      ],
+      [
+        1.5,
+        "tsp minced garlic"
+      ],
+      [
+        0.25,
+        "tsp crushed red pepper flakes"
+      ],
+      [
+        0.25,
+        "tsp fine salt, or to taste"
+      ],
+      [
+        1,
+        "tsp distilled white vinegar (optional)"
+      ]
+    ],
+    "steps": [
+      "Heat the tablespoon of oil in a wide skillet over medium-high heat. Sear the squash in a single layer for 4 to 6 minutes, turning once, until golden and just tender. Transfer it to a plate.",
+      "Reduce the heat to medium. Add the remaining oil, garlic, and pepper flakes. Stir for about 30 seconds, then add the kale in handfuls and toss until it starts to wilt.",
+      "Pour in the broth and cover. Simmer for 8 to 12 minutes, stirring once, until the kale is tender. Uncover and cook off any excess broth.",
+      "Fold the squash back in and warm it through. Season with salt and stir in the optional vinegar just before serving."
+    ],
+    "featured": false
   }
 ];
