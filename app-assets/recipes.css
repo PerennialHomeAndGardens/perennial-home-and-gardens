@@ -87,3 +87,43 @@
 .rk-recipe-variation { padding:11px 14px;margin-top:13px;background:#eaf0e5;border-radius:8px;color:var(--hp-green); }
 .rk-recipe-variation h3 { margin:0; }
 .rk-recipe-variation p { margin:5px 0 0; }
+.rk-drinks { background:#edf5f3; }
+.rk-pantry { margin-top:16px;padding:10px 13px;border:1px solid var(--hp-line);border-radius:8px;background:#eef4e9; }
+.rk-pantry summary,.rk-book-details summary,.rk-cook summary { cursor:pointer;min-height:44px;align-content:center;font-weight:700; }
+.rk-pantry form,.rk-book-details form { max-width:38rem;display:grid;gap:8px; }
+.rk-pantry form p { margin:0; }
+.rk-pantry form .hp-btn,.rk-book-details form .hp-btn { justify-self:start; }
+.rk-photo-copy small.rk-match { color:#254c35;font-weight:700; }
+.rk-book-tools { display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:12px; }
+.rk-book-tools label { flex:0 1 20rem; }
+.rk-book-tools select { margin:0; }
+.rk-book-tools[hidden],.rk-cook [hidden] { display:none; }
+.rk-cookbook-item { padding:12px 0;border-top:1px solid var(--hp-line); }
+.rk-cookbook-item > a { display:inline-flex;flex-direction:column;font-weight:700;color:var(--hp-green); }
+.rk-book-details { margin:5px 0 10px;padding:0 10px;border:1px solid var(--hp-line);border-radius:8px; }
+.rk-book-details[open] { padding-bottom:10px; }
+.rk-book-note { white-space:pre-wrap;overflow-wrap:anywhere; }
+.rk-book-label { font-weight:700;overflow-wrap:anywhere; }
+.rk-book-print { display:none; }
+.rk-cook { width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:clamp(12px,4vw,24px);border:1px solid var(--hp-line);border-radius:12px;box-sizing:border-box;color:#203a2c;background:#fffcf5;overscroll-behavior:contain; }
+.rk-cook::backdrop { background:rgba(20,35,25,.72); }
+.rk-cook-header,.rk-cook-buttons { display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:10px; }
+.rk-cook-header h2 { flex:1 1 180px;margin:0; }
+.rk-cook .hp-btn { min-height:44px; }
+.rk-cook section { margin:15px 0; }
+.rk-cook-step p { font-size:clamp(1.1rem,3.2vw,1.35rem);line-height:1.55; }
+.rk-cook-step h3 { margin:0 0 6px; }
+.rk-cook-checklist { list-style:none;padding:0;margin:0; }
+.rk-cook-screen,.rk-cook-checklist label { display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer; }
+.rk-cook-screen input,.rk-cook-checklist input { width:1.2rem;height:1.2rem;flex-shrink:0;margin:0; }
+.rk-cook-checklist input:checked + span { text-decoration:line-through; }
+.rk-cook output { font-size:1.35rem;font-variant-numeric:tabular-nums;font-weight:700; }
+@media print {
+  body:has(> .rk-book-print) > :not(.rk-book-print) { display:none!important; }
+  .rk-book-print { display:block!important;color:#16251b;background:#fff;font:11pt/1.45 serif; }
+  .rk-book-print section + section { break-before:page; }
+  .rk-book-print h2,.rk-book-print h3 { break-after:avoid; }
+  .rk-book-print li { break-inside:avoid; }
+}
+.rk-quick-label { display:flex;align-items:center;gap:8px;min-height:38px; }
+.rk-pantry .rk-quick-label input { width:1.15rem;height:1.15rem;margin:0; }

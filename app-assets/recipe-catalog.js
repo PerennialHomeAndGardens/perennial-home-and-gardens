@@ -2514,5 +2514,574 @@ window.PHGRecipeCatalog = [
     "featured": true,
     "collection": "gravy",
     "variation": "Turn it into a turkey pot pie filling. Toss a portion with cooked turkey, peas, and carrots and bake until the center reaches 165°F."
+  },
+  {
+    "id": "strawberry-basil-lemonade",
+    "title": "Strawberry & Basil Lemonade",
+    "category": "Drinks",
+    "time": 20,
+    "collection": "drinks",
+    "tags": "strawberry basil lemonade lemon pitcher mocktail",
+    "description": "A rosy pitcher of fresh lemonade with crushed strawberries and fragrant basil.",
+    "ingredients": [
+      [
+        1.0,
+        "cup water, for syrup",
+        "cups water, for syrup"
+      ],
+      [
+        0.3333333333333333,
+        "cup sugar",
+        "cups sugar"
+      ],
+      [
+        1.0,
+        "cup sliced strawberries",
+        "cups sliced strawberries"
+      ],
+      [
+        0.25,
+        "cup basil leaves",
+        "cups basil leaves"
+      ],
+      [
+        0.75,
+        "cup fresh lemon juice",
+        "cups fresh lemon juice"
+      ],
+      [
+        2.0,
+        "cup cold water",
+        "cups cold water"
+      ],
+      [
+        null,
+        "ice, to serve"
+      ]
+    ],
+    "steps": [
+      "Warm the syrup water with the sugar, stirring until dissolved. Take off the heat and let the syrup cool.",
+      "Mash the strawberries and basil lightly in a pitcher. Add the syrup, lemon juice, and cold water. Strain if you prefer a clear drink.",
+      "Pour over ice. Taste and add cold water if you like it milder."
+    ],
+    "variation": "Make lemonade ice pops. Strain, pour into molds, and freeze until firm.",
+    "featured": false
+  },
+  {
+    "id": "peach-thyme-iced-tea",
+    "title": "Peach & Garden Thyme Iced Tea",
+    "category": "Drinks",
+    "time": 35,
+    "collection": "drinks",
+    "tags": "peach thyme iced tea black tea summer pitcher",
+    "description": "Amber black tea with ripe peaches and a light thyme syrup.",
+    "ingredients": [
+      [
+        2.0,
+        "cup just-boiled water",
+        "cups just-boiled water"
+      ],
+      [
+        4.0,
+        "black tea bag",
+        "black tea bags"
+      ],
+      [
+        2.0,
+        "ripe peach, pitted and sliced",
+        "ripe peaches, pitted and sliced"
+      ],
+      [
+        0.3333333333333333,
+        "cup sugar",
+        "cups sugar"
+      ],
+      [
+        0.5,
+        "cup water, for syrup",
+        "cups water, for syrup"
+      ],
+      [
+        4.0,
+        "fresh thyme sprig",
+        "fresh thyme sprigs"
+      ],
+      [
+        2.0,
+        "cup cold water",
+        "cups cold water"
+      ],
+      [
+        null,
+        "ice, to serve"
+      ]
+    ],
+    "steps": [
+      "Steep the tea bags in the just-boiled water for 4 minutes. Lift them out and let the tea cool.",
+      "Simmer the peaches, sugar, the syrup water, and thyme for 8–10 minutes. Mash gently, strain, and cool the syrup.",
+      "Combine the tea and cold water. Add the syrup to taste and pour over ice."
+    ],
+    "variation": "Make a peach Arnold Palmer. Replace half the cold water in the last step with lemonade and adjust the syrup to taste.",
+    "featured": false
+  },
+  {
+    "id": "watermelon-mint-agua-fresca",
+    "title": "Watermelon, Mint & Lime Agua Fresca",
+    "category": "Drinks",
+    "time": 15,
+    "collection": "drinks",
+    "tags": "watermelon mint lime agua fresca summer cooler",
+    "description": "Cold, lightly sweet watermelon with fresh lime and garden mint.",
+    "ingredients": [
+      [
+        4.0,
+        "cup cold seedless watermelon cubes",
+        "cups cold seedless watermelon cubes"
+      ],
+      [
+        1.0,
+        "cup cold water",
+        "cups cold water"
+      ],
+      [
+        0.25,
+        "cup fresh lime juice",
+        "cups fresh lime juice"
+      ],
+      [
+        0.25,
+        "cup loosely packed mint leaves",
+        "cups loosely packed mint leaves"
+      ],
+      [
+        null,
+        "ice, to serve"
+      ]
+    ],
+    "steps": [
+      "Blend the watermelon, cold water, and lime juice until smooth. Strain through a fine sieve for a lighter drink.",
+      "Gently press the mint in the bottom of the pitcher. Add the watermelon mixture and let stand for 5 minutes.",
+      "Pour over ice and stir again just before serving."
+    ],
+    "variation": "Make a watermelon slush. Freeze part of the strained drink in an ice cube tray and blend the cubes with the rest.",
+    "featured": false
+  },
+  {
+    "id": "cucumber-lime-cooler",
+    "title": "Sparkling Cucumber & Lime Cooler",
+    "category": "Drinks",
+    "time": 15,
+    "collection": "drinks",
+    "tags": "cucumber lime cooler sparkling soda mocktail",
+    "description": "A crisp, pale cucumber cooler with lime and sparkling water.",
+    "ingredients": [
+      [
+        1.0,
+        "English cucumber, chopped",
+        "English cucumbers, chopped"
+      ],
+      [
+        0.25,
+        "cup fresh lime juice",
+        "cups fresh lime juice"
+      ],
+      [
+        2.0,
+        "tbsp sugar"
+      ],
+      [
+        0.25,
+        "cup cold water",
+        "cups cold water"
+      ],
+      [
+        2.0,
+        "cup cold plain sparkling water",
+        "cups cold plain sparkling water"
+      ],
+      [
+        null,
+        "ice, to serve"
+      ]
+    ],
+    "steps": [
+      "Blend cucumber, lime juice, sugar, and cold water until smooth. Strain into a pitcher and press the pulp to release the juice.",
+      "Divide over ice and top with sparkling water just before serving. Stir gently."
+    ],
+    "variation": "Make a frozen cucumber granita. Freeze the strained base in a shallow dish and scrape with a fork every 30 minutes until flaky.",
+    "featured": false
+  },
+  {
+    "id": "cranberry-rosemary-fizz",
+    "title": "Cranberry, Orange & Rosemary Fizz",
+    "category": "Drinks",
+    "time": 30,
+    "collection": "drinks",
+    "tags": "cranberry orange rosemary fizz holiday soda mocktail spritz",
+    "description": "Tart cranberry and orange with fragrant rosemary and plenty of bubbles.",
+    "ingredients": [
+      [
+        0.25,
+        "cup water",
+        "cups water"
+      ],
+      [
+        0.25,
+        "cup sugar",
+        "cups sugar"
+      ],
+      [
+        2.0,
+        "rosemary sprig",
+        "rosemary sprigs"
+      ],
+      [
+        1.0,
+        "cup unsweetened 100% cranberry juice",
+        "cups unsweetened 100% cranberry juice"
+      ],
+      [
+        0.5,
+        "cup fresh orange juice",
+        "cups fresh orange juice"
+      ],
+      [
+        2.0,
+        "cup cold plain sparkling water",
+        "cups cold plain sparkling water"
+      ],
+      [
+        null,
+        "ice, to serve"
+      ]
+    ],
+    "steps": [
+      "Simmer water and sugar until clear. Take off the heat, add the rosemary, and steep for 8 minutes. Remove the sprigs and cool.",
+      "Combine cranberry juice and orange juice. Sweeten with the rosemary syrup to taste.",
+      "Divide over ice and top with sparkling water."
+    ],
+    "variation": "Make a warm cranberry punch. Use still water in place of sparkling water, warm gently, and serve in mugs.",
+    "featured": false
+  },
+  {
+    "id": "spinach-artichoke-dip",
+    "title": "Baked Garden Spinach & Artichoke Dip",
+    "category": "Starters",
+    "time": 35,
+    "collection": "italian",
+    "tags": "spinach artichoke dip Italian appetizer hot cheesy party starter",
+    "description": "A bubbling spinach and artichoke dip with a golden Parmesan top and toasted baguette for scooping.",
+    "ingredients": [
+      [
+        4.0,
+        "oz baby spinach"
+      ],
+      [
+        1.0,
+        "cup drained chopped artichoke hearts",
+        "cups drained chopped artichoke hearts"
+      ],
+      [
+        4.0,
+        "oz cream cheese, softened"
+      ],
+      [
+        0.5,
+        "cup plain Greek yogurt",
+        "cups plain Greek yogurt"
+      ],
+      [
+        0.5,
+        "cup shredded mozzarella",
+        "cups shredded mozzarella"
+      ],
+      [
+        0.25,
+        "cup finely grated Parmesan, divided",
+        "cups finely grated Parmesan, divided"
+      ],
+      [
+        2.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        1.0,
+        "tsp fresh lemon juice"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ],
+      [
+        8.0,
+        "baguette slice",
+        "baguette slices"
+      ]
+    ],
+    "steps": [
+      "Heat oven to 400°F. Wilt spinach in a skillet with a splash of water. Cool, squeeze very dry, and chop.",
+      "Stir cream cheese, yogurt, mozzarella, half the Parmesan, garlic, and lemon juice together. Fold in spinach and artichokes. Season to taste.",
+      "Spread in a small baking dish and top with the rest of the Parmesan. Bake for 18–22 minutes until bubbling and golden at the edges. Serve with toasted baguette slices."
+    ],
+    "variation": "Make spinach-artichoke toast. Spread the dip thinly on baguette slices and bake until hot and the edges are crisp.",
+    "featured": false
+  },
+  {
+    "id": "rosemary-garlic-knots",
+    "title": "Rosemary, Garlic & Parmesan Knots",
+    "category": "Starters",
+    "time": 40,
+    "collection": "italian",
+    "tags": "garlic knots pizza dough rosemary appetizer bread rolls Parmesan",
+    "description": "Golden garlic knots brushed with rosemary butter and finished with Parmesan.",
+    "ingredients": [
+      [
+        1.0,
+        "lb prepared pizza dough"
+      ],
+      [
+        1.0,
+        "tbsp olive oil"
+      ],
+      [
+        3.0,
+        "tbsp unsalted butter"
+      ],
+      [
+        3.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        1.0,
+        "tsp finely chopped rosemary"
+      ],
+      [
+        2.0,
+        "tbsp finely grated Parmesan"
+      ],
+      [
+        null,
+        "flaky salt, to taste"
+      ]
+    ],
+    "steps": [
+      "Heat oven to 425°F. Cut the dough into eight pieces. Roll each into a short rope and tie a loose knot. Set on a lightly oiled sheet and brush with the remaining oil.",
+      "Rest the knots for 10 minutes while the oven heats. Bake for 14–17 minutes until golden.",
+      "Melt butter over low heat and stir in garlic and rosemary for about 1 minute. Brush over the hot knots and finish with Parmesan and a pinch of flaky salt."
+    ],
+    "variation": "Make pizza breadsticks. Leave the ropes straight and serve the baked sticks with the fresh basil marinara.",
+    "featured": false
+  },
+  {
+    "id": "smoked-turkey-collards",
+    "title": "Southern Collard Greens with Smoked Turkey",
+    "category": "Sides",
+    "time": 110,
+    "collection": "soul",
+    "tags": "collard greens southern soul food smoked turkey pot liquor",
+    "description": "Slow-simmered collards with shredded smoked turkey and a splash of cider vinegar.",
+    "ingredients": [
+      [
+        2.0,
+        "lb collard greens"
+      ],
+      [
+        1.0,
+        "fully cooked smoked turkey leg",
+        "fully cooked smoked turkey legs"
+      ],
+      [
+        1.0,
+        "tbsp olive oil"
+      ],
+      [
+        1.0,
+        "medium yellow onion, diced",
+        "medium yellow onions, diced"
+      ],
+      [
+        3.0,
+        "garlic clove, minced",
+        "garlic cloves, minced"
+      ],
+      [
+        3.0,
+        "cup low-sodium chicken broth",
+        "cups low-sodium chicken broth"
+      ],
+      [
+        0.25,
+        "tsp crushed red pepper"
+      ],
+      [
+        1.0,
+        "tbsp apple cider vinegar"
+      ],
+      [
+        null,
+        "black pepper and salt, to taste"
+      ]
+    ],
+    "steps": [
+      "Remove the thick stems from the collards. Rinse the leaves well, drain, and slice into ribbons.",
+      "Soften onion in oil over medium heat for 5 minutes. Stir in garlic for 30 seconds. Add broth, pepper flakes, and the turkey leg. Cover and simmer for 35–45 minutes.",
+      "Add the greens by handfuls. Cover and simmer another 35–45 minutes until tender. Pull the turkey meat from the bone and stir it back in. Discard the bone and skin.",
+      "Finish with cider vinegar and black pepper. Taste before adding salt."
+    ],
+    "variation": "Make turkey and greens soup. Add broth and drained white beans to a portion and bring to a simmer.",
+    "featured": false
+  },
+  {
+    "id": "chive-skillet-cornbread",
+    "title": "Buttermilk Skillet Cornbread with Garden Chives",
+    "category": "Sides",
+    "time": 35,
+    "collection": "soul",
+    "tags": "cornbread cast iron buttermilk chives southern bread soul food",
+    "description": "A buttery skillet cornbread with crisp edges, a tender middle, and fresh chives.",
+    "ingredients": [
+      [
+        1.25,
+        "cup yellow cornmeal",
+        "cups yellow cornmeal"
+      ],
+      [
+        0.75,
+        "cup all-purpose flour",
+        "cups all-purpose flour"
+      ],
+      [
+        2.0,
+        "tsp baking powder"
+      ],
+      [
+        0.5,
+        "tsp baking soda"
+      ],
+      [
+        0.75,
+        "tsp fine salt"
+      ],
+      [
+        2.0,
+        "large egg",
+        "large eggs"
+      ],
+      [
+        1.25,
+        "cup buttermilk",
+        "cups buttermilk"
+      ],
+      [
+        4.0,
+        "tbsp unsalted butter, for batter"
+      ],
+      [
+        1.0,
+        "tbsp unsalted butter, for skillet"
+      ],
+      [
+        0.25,
+        "cup snipped fresh chives",
+        "cups snipped fresh chives"
+      ]
+    ],
+    "steps": [
+      "Heat oven to 425°F with a 9-inch cast-iron skillet inside. Whisk cornmeal, flour, baking powder, baking soda, and salt.",
+      "Whisk eggs and buttermilk, then stir in the melted, slightly cooled batter butter. Fold wet into dry just until blended and stir in chives.",
+      "Carefully swirl the skillet butter in the hot skillet. Add the batter and bake for 18–23 minutes until the center springs back and a toothpick comes out clean. Cool 10 minutes before slicing."
+    ],
+    "variation": "Make crisp soup croutons. Cube leftover cornbread and toast at 375°F until crisp at the edges.",
+    "featured": false
+  },
+  {
+    "id": "rosemary-chicken-and-dumplings",
+    "title": "Rosemary Chicken & Fluffy Drop Dumplings",
+    "category": "Soups & Stews",
+    "time": 55,
+    "collection": "winter",
+    "tags": "chicken and dumplings rosemary carrots peas winter soup stew comfort food",
+    "description": "A chicken and garden vegetable stew under fluffy rosemary-scented dumplings.",
+    "ingredients": [
+      [
+        2.0,
+        "tbsp unsalted butter, for stew"
+      ],
+      [
+        2.0,
+        "tbsp unsalted butter, for dumplings"
+      ],
+      [
+        1.0,
+        "medium yellow onion, diced",
+        "medium yellow onions, diced"
+      ],
+      [
+        2.0,
+        "carrot, diced",
+        "carrots, diced"
+      ],
+      [
+        2.0,
+        "celery stalk, diced",
+        "celery stalks, diced"
+      ],
+      [
+        0.25,
+        "cup all-purpose flour, for stew",
+        "cups all-purpose flour, for stew"
+      ],
+      [
+        1.0,
+        "cup all-purpose flour, for dumplings",
+        "cups all-purpose flour, for dumplings"
+      ],
+      [
+        4.0,
+        "cup low-sodium chicken broth",
+        "cups low-sodium chicken broth"
+      ],
+      [
+        2.0,
+        "cup cooked shredded chicken",
+        "cups cooked shredded chicken"
+      ],
+      [
+        0.5,
+        "cup frozen peas",
+        "cups frozen peas"
+      ],
+      [
+        2.0,
+        "tsp baking powder"
+      ],
+      [
+        1.0,
+        "tsp chopped rosemary"
+      ],
+      [
+        0.5,
+        "tsp fine salt, divided"
+      ],
+      [
+        0.5,
+        "cup whole milk",
+        "cups whole milk"
+      ],
+      [
+        null,
+        "black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Soften onion, carrots, and celery in the butter listed for the stew for 6–8 minutes. Stir in the flour listed for the stew for 1 minute. Add broth gradually and simmer for 10 minutes.",
+      "Stir in chicken and peas. Return to a gentle simmer and season with pepper and half the salt.",
+      "Mix the flour listed for the dumplings, baking powder, rosemary, and remaining salt. Stir in milk and the melted butter listed for the dumplings just until a soft dough forms.",
+      "Drop heaping spoonfuls onto the gently simmering stew. Cover and cook 14–17 minutes without lifting the lid before 14 minutes. The dumplings should be fluffy and cooked through, and the chicken should reach 165°F."
+    ],
+    "variation": "Make a chicken pot pie. Skip the dumplings, spoon the hot stew into a baking dish, cover with pastry, and bake until golden and the filling reaches 165°F.",
+    "featured": false
   }
 ];
