@@ -1,0 +1,55 @@
+footer.phg-site-footer {
+  margin:0;
+  padding:16px clamp(12px,3vw,32px) 12px;
+  border-top:1px solid #ced3c6;
+  background:#f4f2e8;
+  color:#25392b;
+  text-align:left;
+  font:14px/1.35 system-ui,sans-serif;
+  width:auto;
+  max-width:none;
+  box-sizing:border-box;
+}
+.phg-site-footer-inner { max-width:1240px;margin:0 auto; }
+.phg-site-footer-brand { display:flex;flex-direction:column;align-items:flex-start;gap:3px; }
+.phg-site-footer-brand a { display:block;padding:4px 8px;border-radius:6px;background:#254334; }
+.phg-site-footer-brand img { display:block;width:112px;height:auto; }
+.phg-site-footer .phg-site-footer-brand p { margin:0;color:#3f5044; }
+.phg-site-footer .phg-site-footer-links,.phg-site-footer .phg-site-footer-social {
+  position:static;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  padding:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+  gap:0 clamp(10px,1.65vw,22px);
+  margin:5px 0 0;
+}
+.phg-site-footer .phg-site-footer-social { justify-content:center;gap:13px;margin-top:2px; }
+.phg-site-footer nav a,.phg-site-footer nav button.site-app-footer-text {
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  color:#25392b;
+  font:inherit;
+  font-weight:600;
+  letter-spacing:normal;
+  text-decoration:none;
+  text-transform:none;
+  white-space:nowrap;
+}
+.phg-site-footer nav button.site-app-footer-text { cursor:pointer; }
+.phg-site-footer nav button.site-app-footer-text[hidden] { display:none; }
+.phg-site-footer nav a:hover,.phg-site-footer nav button:hover { text-decoration:underline;text-underline-offset:3px; }
+.phg-site-footer a:focus-visible,.phg-site-footer button:focus-visible { outline:2px solid #426750;outline-offset:3px; }
+.phg-site-footer .phg-site-footer-social a { min-width:32px;min-height:32px;justify-content:center; }
+.phg-site-footer-social svg { display:block;width:17px;height:17px;fill:currentColor; }
+.phg-site-footer .phg-site-footer-copy { margin:5px 0 0;color:#4a594e;text-align:center;font-size:12px; }

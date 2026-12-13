@@ -2,6 +2,8 @@
   if (window.__siteAppSupport || window.top !== window.self) return;
   window.__siteAppSupport = true;
   const brand = {"name": "Perennial Home & Gardens", "high": "#dce4bf", "mid": "#a3b27d", "low": "#7c915d", "ink": "#203218", "desktop": ".newActions", "mobile": "#navlinks", "paper": "#f0eee8", "copy": "#242424", "header": ".newActions", "mediaTrigger": "#music", "audioSources": "#audio", "generic": true, "slug": "perennial-home-and-gardens", "divider": 8};
+  const loader = new URL(document.currentScript.src);
+  const footerOnly = document.currentScript.hasAttribute('data-footer-only');
   let pending = null, installed = false;
   const controls = [];
   const standalone = () => installed || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -65,17 +67,46 @@
   }
   window.siteInstallApp=install;
   window.__siteExperienceConfig=brand;
-  const experience=document.createElement("script");experience.src=new URL("site-experience.js"+new URL(document.currentScript.src).search,document.currentScript.src).href;document.head.append(experience);
-  function init() {
-    const mobileHost = document.querySelector(brand.mobile);
-    const menuInstall = makeButton('Install App','site-app-menu');
-    if(mobileHost){const join=mobileHost.querySelector('.joinDrop');if(join)join.after(menuInstall);else mobileHost.prepend(menuInstall);}
-    const legacy = document.querySelectorAll('[data-pwa-install], [onclick*="installBasketballBrilliance"]');
-    legacy.forEach(b => { b.hidden=true;b.style.setProperty('display','none','important'); });
-    document.querySelectorAll('.site-app-footer').forEach(n=>n.remove());
-    const footer=document.querySelector('footer');
-    if(footer){const host=footer.querySelector('.footerLegal,.footer-word-links,.footer-links,.footer-nav,.legal-links,nav')||footer;const link=document.createElement('button');link.type='button';link.className='site-app-footer-text';link.textContent='Install App';link.addEventListener('click',install);host.append(link);controls.push(link);}
+  if (!footerOnly) {
+    const experience = document.createElement('script');
+    experience.src = new URL('site-experience.js' + loader.search, loader).href;
+    document.head.append(experience);
+  }
+  function fallbackInstall(footer) {
+    if (!footer) return;
+    const host = footer.querySelector('.footerLegal,.footer-word-links,.footer-links,.footer-nav,.legal-links,nav') || footer;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'site-app-footer-text';
+    button.textContent = 'Install App';
+    host.append(button);
+    bindFooterInstall(button);
+  }
+  function bindFooterInstall(button) {
+    button.addEventListener('click', install);
+    controls.push(button);
     sync();
+  }
+  function initFooter() {
+    const button = document.querySelector('[data-phg-footer-install]');
+    if (button) bindFooterInstall(button);
+    else if (!footerOnly) fallbackInstall(document.querySelector('footer.phg-footer') || document.querySelector('footer'));
+  }
+  function init() {
+    if (!footerOnly) {
+      const mobileHost = document.querySelector(brand.mobile);
+      const menuInstall = makeButton('Install App', 'site-app-menu');
+      if (mobileHost) {
+        const join = mobileHost.querySelector('.joinDrop');
+        if (join) join.after(menuInstall);
+        else mobileHost.prepend(menuInstall);
+      }
+      const legacy = document.querySelectorAll('[data-pwa-install], [onclick*="installBasketballBrilliance"]');
+      legacy.forEach(button => { button.hidden = true; button.style.setProperty('display', 'none', 'important'); });
+      document.querySelectorAll('.site-app-footer').forEach(node => node.remove());
+    }
+    sync();
+    initFooter();
   }
   // Keep older install buttons on the same prompt, without duplicate prompts.
   document.addEventListener('click', event => {

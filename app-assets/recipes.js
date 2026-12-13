@@ -81,6 +81,7 @@
     const heading = section.querySelector('h2').textContent;
     grid.append(...recipes.slice(0, preview).map(photoRecipeLink));
     if (preview >= recipes.length) return;
+    controls.replaceChildren();
 
     const toggle = element('button', 'See more', 'rk-text-button');
     toggle.type = 'button';
@@ -115,6 +116,8 @@
   }
   const recipeTypes = [...new Set(catalog.map(recipe => recipe.category))].sort();
   for (const value of recipeTypes) category.add(new Option(value, value));
+  const initialCategory = new URLSearchParams(location.search).get('category');
+  if (recipeTypes.includes(initialCategory)) category.value = initialCategory;
   for (const value of ['', ...recipeTypes]) {
     const button = element('button', value || 'All recipes');
     button.type = 'button';
