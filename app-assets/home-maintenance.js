@@ -54,15 +54,16 @@
     }
   };
   const $ = (id) => document.getElementById(id);
-  const empty = () => ({ tenure: '', areas: ['water'], records: {} });
+  const followUpLimit = 200;
+  const empty = () => ({ tenure: '', areas: ['water'], records: {}, followUps: [] });
   const formatDate = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
   const localDate = (date = new Date()) => [
     date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0'),
   ].join('-');
   const dateObject = (value) => new Date(value + 'T12:00:00');
   const displayDate = (value) => formatDate.format(dateObject(value));
-  const validDate = (value) => {
-    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value < '1900-01-01' || value > localDate()) return false;
+  const validDate = (value, latest = localDate()) => {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value < '1900-01-01' || value > latest) return false;
     const parsed = dateObject(value);
     return Number.isFinite(parsed.getTime()) && localDate(parsed) === value;
   };
@@ -86,11 +87,24 @@
       }
       records[area] = { last: record.last, note: record.note };
     }
-    return { tenure: raw.tenure, areas: [...new Set(raw.areas)], records };
+    const followUps = raw.followUps === undefined ? [] : raw.followUps;
+    if (!Array.isArray(followUps) || followUps.length > followUpLimit) throw new Error('Invalid follow-ups');
+    const ids = new Set();
+    const safeFollowUps = followUps.map(item => {
+      if (!item || typeof item.id !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(item.id) || ids.has(item.id)
+          || typeof item.action !== 'string' || !item.action.trim() || item.action.length > 140
+          || typeof item.who !== 'string' || item.who.length > 60
+          || (item.due !== '' && !validDate(item.due, '9999-12-31'))
+          || (item.completed !== '' && !validDate(item.completed))) throw new Error('Invalid follow-up');
+      ids.add(item.id);
+      return { id:item.id, action:item.action.trim(), who:item.who.trim(), due:item.due, completed:item.completed };
+    });
+    return { tenure: raw.tenure, areas: [...new Set(raw.areas)], records, followUps:safeFollowUps };
   }
 
   let state = empty();
   let pendingBackup;
+  let editingFollowUp;
   function announce(message) { $('notice').textContent = message; }
   try {
     const saved = localStorage.getItem(key);
@@ -108,6 +122,7 @@
     }
     state = next;
     renderTasks();
+    renderFollowUps();
     announce(message);
     return true;
   }
@@ -230,12 +245,12 @@
     pendingBackup = undefined;
     if (!file) return;
     try {
-      if (file.size > 32768) throw new Error('Large file');
+      if (file.size > 262144) throw new Error('Large file');
       const data = JSON.parse(await file.text());
       if (event.target.files[0] !== file) return;
       if (data.format !== backupFormat) throw new Error('Wrong format');
       pendingBackup = validate(data.state);
-      $('restore-description').textContent = 'This will replace your current maintenance setup and records. Download a copy of your current plan first if you want to keep it.';
+      $('restore-description').textContent = 'This will replace your current checklist, records, and follow-ups. Download a backup first if you want to keep a copy.';
       $('restore').hidden = false;
     } catch {
       if (event.target.files[0] !== file) return;
@@ -250,7 +265,109 @@
       $('restore').hidden = true;
       $('restore-description').textContent = '';
       readSetup();
+      clearFollowUpForm();
       $('checklist-title').focus();
+    }
+  });
+
+  function clearFollowUpForm() {
+    editingFollowUp = undefined;
+    $('follow-up-form').reset();
+    $('follow-up-save').textContent = 'Add follow-up';
+    $('follow-up-cancel').hidden = true;
+  }
+
+  function editFollowUp(item) {
+    editingFollowUp = item.id;
+    $('follow-up-action').value = item.action;
+    $('follow-up-who').value = item.who;
+    $('follow-up-due').value = item.due;
+    $('follow-up-save').textContent = 'Save follow-up';
+    $('follow-up-cancel').hidden = false;
+    $('follow-up-action').focus();
+  }
+
+  function finishFollowUp(item) {
+    const completed = item.completed ? '' : localDate();
+    const followUps = state.followUps.map(record => record.id === item.id ? { ...record, completed } : record);
+    if (save({ ...state, followUps }, completed ? 'Follow-up marked complete.' : 'Follow-up reopened.')) {
+      if (editingFollowUp === item.id) clearFollowUpForm();
+      $('follow-up-title').focus();
+    }
+  }
+
+  function makeFollowUp(item) {
+    const card = el('li', '', 'follow-up-card');
+    card.append(el('h3', item.action));
+    if (item.who) card.append(el('p', 'Handled by ' + item.who));
+    if (item.due) {
+      const overdue = !item.completed && item.due < localDate();
+      const label = overdue ? 'Overdue · ' : 'Follow up · ';
+      card.append(el('p', label + displayDate(item.due), overdue ? 'follow-up-overdue' : ''));
+    }
+    if (item.completed) card.append(el('p', 'Completed ' + displayDate(item.completed)));
+    const controls = el('div', '', 'buttons follow-up-buttons');
+    const edit = el('button', 'Edit');
+    edit.type = 'button';
+    edit.setAttribute('aria-label', 'Edit ' + item.action);
+    edit.addEventListener('click', () => editFollowUp(item));
+    const done = el('button', item.completed ? 'Reopen' : 'Mark complete');
+    done.type = 'button';
+    done.setAttribute('aria-label', (item.completed ? 'Reopen ' : 'Mark complete: ') + item.action);
+    done.addEventListener('click', () => finishFollowUp(item));
+    controls.append(edit, done);
+    if (item.completed) {
+      const remove = el('button', 'Remove');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'Remove ' + item.action);
+      remove.addEventListener('click', () => {
+        if (!confirm('Remove this completed follow-up from this browser?')) return;
+        const followUps = state.followUps.filter(record => record.id !== item.id);
+        if (save({ ...state, followUps }, 'Completed follow-up removed.')) {
+          if (editingFollowUp === item.id) clearFollowUpForm();
+          $('follow-up-title').focus();
+        }
+      });
+      controls.append(remove);
+    }
+    card.append(controls);
+    return card;
+  }
+
+  function renderFollowUps() {
+    const open = state.followUps.filter(item => !item.completed)
+      .sort((a,b) => (a.due || '9999-12-31').localeCompare(b.due || '9999-12-31'));
+    const done = state.followUps.filter(item => item.completed)
+      .sort((a,b) => b.completed.localeCompare(a.completed));
+    $('follow-up-empty').hidden = open.length > 0;
+    $('follow-up-empty').textContent = done.length ? 'You have no open follow-ups.' : 'Your open follow-ups will appear here.';
+    $('follow-up-open').replaceChildren(...open.map(makeFollowUp));
+    $('follow-up-done').replaceChildren(...done.map(makeFollowUp));
+    $('follow-up-closed').hidden = !done.length;
+    $('follow-up-count').textContent = '(' + done.length + ')';
+  }
+
+  $('follow-up-cancel').addEventListener('click', () => {
+    clearFollowUpForm();
+    $('follow-up-action').focus();
+  });
+  $('follow-up-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const action = fields.get('action').trim();
+    const who = fields.get('who').trim();
+    const due = fields.get('due');
+    if (!action) return announce('Enter the next action for this follow-up.');
+    if (due && !validDate(due, '9999-12-31')) return announce('Choose a valid follow-up date.');
+    if (!editingFollowUp && state.followUps.length >= followUpLimit) {
+      return announce('This planner holds up to ' + followUpLimit + ' follow-ups. You can still edit the entries you have.');
+    }
+    const current = state.followUps.find(item => item.id === editingFollowUp);
+    const item = { id:current?.id || crypto.randomUUID(), action, who, due, completed:current?.completed || '' };
+    const followUps = current ? state.followUps.map(record => record.id === current.id ? item : record) : [...state.followUps, item];
+    if (save({ ...state, followUps }, current ? 'Follow-up updated.' : 'Follow-up added.')) {
+      clearFollowUpForm();
+      $('follow-up-title').focus();
     }
   });
 
@@ -263,5 +380,6 @@
   $('print').addEventListener('click', () => window.print());
   readSetup();
   renderTasks();
+  renderFollowUps();
   $('workspace').hidden = false;
 })();

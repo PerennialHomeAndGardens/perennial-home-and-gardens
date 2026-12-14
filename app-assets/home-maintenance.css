@@ -92,3 +92,30 @@ summary { cursor: pointer; min-height: 44px; padding: .55rem 0; font-weight: 700
 .maintenance-guides summary::-webkit-details-marker { display:none; }
 .maintenance-guides summary::after { content:'+';font:700 1.2rem/1 Georgia,serif;color:#254333; }
 .maintenance-guides details[open] summary::after { content:'−'; }
+
+.phg-added-header .phg-maintenance-shortcuts { grid-template-columns:repeat(4,minmax(0,1fr)); }
+#monthly-home-check,#follow-up-title { scroll-margin-top:var(--hp-jump,145px); }
+.maintenance-worksheet { display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:0 0 1rem;background:#f1eee4; }
+.maintenance-worksheet p { margin-bottom:0; }
+.worksheet-download { display:inline-block;flex:none;padding:.65rem .9rem;border-radius:7px;background:#254333;color:#fff;font-weight:700;text-align:center; }
+.maintenance-follow-up { grid-column:1/-1;background:#eff5f7; }
+#follow-up-form { display:grid;grid-template-columns:2fr 1.1fr minmax(150px,1fr);gap:.7rem;align-items:start; }
+#follow-up-form label { min-width:0;font-weight:700; }
+#follow-up-form label span { font-weight:400;color:var(--muted); }
+#follow-up-form input { display:block;width:100%;min-width:0;min-height:44px;margin:.3rem 0 .5rem;padding:.45rem;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink); }
+#follow-up-form .follow-up-buttons { grid-column:1/-1; }
+.follow-up-list { list-style:none;padding:0;margin:.8rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem; }
+.follow-up-card { padding:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:9px;overflow-wrap:anywhere; }
+.follow-up-card p { margin:.35rem 0; }
+.follow-up-overdue { color:#8b3934;font-weight:700; }
+.follow-up-card .buttons { margin-top:.55rem; }
+@media(max-width:720px) {
+ .maintenance-worksheet { align-items:flex-start;flex-direction:column; }
+ #follow-up-form,.follow-up-list { grid-template-columns:1fr; }
+ .phg-added-header .phg-maintenance-shortcuts a { font-size:.76rem; }
+}
+@media print {
+ .maintenance-worksheet,#follow-up-form,#follow-up-closed { display:none!important; }
+ .maintenance-follow-up { margin-top:1rem; }
+ .follow-up-card { break-inside:avoid; }
+}

@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#2c3d2e">
   <title>My Home Maintenance | Perennial Home &amp; Gardens</title>
   
-  <link rel="stylesheet" href="/app-assets/home-maintenance.css?v=home-planner">
-  <script src="/app-assets/home-maintenance.js?v=home-planner" defer></script>
+  <link rel="stylesheet" href="/app-assets/home-maintenance.css?v=repair-follow-up">
+  <script src="/app-assets/home-maintenance.js?v=repair-follow-up" defer></script>
 
 
 <script defer data-footer-only src="/app-assets/install.js?v=31f6e8f2ec2c"></script>
@@ -51,6 +51,7 @@
 <nav class="phg-maintenance-shortcuts" aria-label="Home maintenance shortcuts">
     <a href="#learn">Learn</a>
     <a href="#setup-title">My Checklist</a>
+    <a href="#follow-up-title">Follow-ups</a>
     <a href="#records-title">Backup</a>
   </nav>
   </div>
@@ -80,6 +81,13 @@
         <details><summary>Inspect from ground level</summary><p>Look for loose siding, damaged trim, or visibly clogged gutters. Photograph anything that needs a closer look.</p></details>
         <details><summary>Follow up on open repairs</summary><p>Review outstanding repairs, service calls, quotes, and the next person to contact.</p></details>
       </div>
+    </section>
+    <section class="panel maintenance-worksheet" id="monthly-home-check" aria-labelledby="worksheet-title">
+      <div>
+        <h2 id="worksheet-title">Monthly Home Check</h2>
+        <p>A free one-page checklist for routine checks, notes, and follow-up dates. Prints on US Letter paper.</p>
+      </div>
+      <a class="worksheet-download" href="/tools/home-maintenance/monthly-home-check.pdf" download="Monthly-Home-Check.pdf">Download free PDF</a>
     </section>
     <noscript><p>Turn on JavaScript to use your checklist. You can still open the maintenance guides at the bottom of this page.</p></noscript>
     <div class="workspace" hidden id="workspace">
@@ -122,7 +130,7 @@
 
       <section class="panel actions" aria-labelledby="records-title">
         <h2 id="records-title">Keep a copy</h2>
-        <p class="hint">Your records are saved in this browser. Download a backup before clearing site data or switching devices.</p>
+        <p class="hint">Your checklist and follow-ups are saved in this browser. Download a backup before clearing site data or switching devices.</p>
         <div class="buttons">
           <button type="button" id="print">Print checklist</button>
           <button type="button" id="export">Download backup</button>
@@ -133,6 +141,25 @@
           <input id="backup" type="file" accept=".json,application/json">
           <p id="restore-description" class="hint"></p>
           <button id="restore" type="button" hidden>Replace with this backup</button>
+        </details>
+      </section>
+      <section class="panel maintenance-follow-up" aria-labelledby="follow-up-title">
+        <h2 id="follow-up-title" tabindex="-1">Repairs and follow-ups</h2>
+        <p class="hint">Keep track of things like a quote you’re waiting for, a repair appointment, or a spot you want to check again.</p>
+        <form id="follow-up-form">
+          <label for="follow-up-action">What needs to happen?<input id="follow-up-action" name="action" maxlength="140" required></label>
+          <label for="follow-up-who">Who’s handling it? <span>(optional)</span><input id="follow-up-who" name="who" maxlength="60"></label>
+          <label for="follow-up-due">Follow-up date <span>(optional)</span><input id="follow-up-due" name="due" type="date" min="1900-01-01" max="9999-12-31"></label>
+          <div class="buttons follow-up-buttons">
+            <button type="submit" class="primary" id="follow-up-save">Add follow-up</button>
+            <button type="button" id="follow-up-cancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <p id="follow-up-empty">Your open follow-ups will appear here.</p>
+        <ul class="follow-up-list" id="follow-up-open" aria-label="Open follow-ups"></ul>
+        <details id="follow-up-closed" hidden>
+          <summary>Completed follow-ups <span id="follow-up-count"></span></summary>
+          <ul class="follow-up-list" id="follow-up-done" aria-label="Completed follow-ups"></ul>
         </details>
       </section>
       <p class="notice" id="notice" role="status" aria-live="polite"></p>
