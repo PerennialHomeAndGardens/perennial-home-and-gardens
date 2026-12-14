@@ -28,7 +28,7 @@
   let evidenceProfiles;
 
   function updateObservations() {
-    const crop = window.PHGPlantHealth.find(plant.value)?.name;
+    const crop = window.PHGPlantHealth?.find(plant.value)?.name;
     const choices = evidenceProfiles?.[crop] ?? [];
     const selection = observationField.value;
     observationField.replaceChildren(new Option('Choose a visible clue', ''));
@@ -51,7 +51,8 @@
   const upload = $('identifierUpload');
   let cameraStream;
   let cameraRequest = 0;
-  let photoLoad;
+  const webcamOpen = $('identifierWebcamOpen');
+  webcamOpen.hidden = !navigator.mediaDevices?.getUserMedia;
   let scanInProgress = false;
   let scanRevision = 0;
 
@@ -71,15 +72,32 @@
 
   $('identifierCancelCamera').addEventListener('click', () => {
     closeCamera();
-    $('identifierTake').focus();
+    status.textContent = '';
+    webcamOpen.focus();
   });
   window.addEventListener('pagehide', closeCamera);
+  $('identifierAngleLink').addEventListener('click', () => {
+    $('identifierExtra').open = true;
+  });
 
   const guidance = {
     plant: ['Photograph a plant', 'Start with a clear flower, fruit or leaf photo. For a tree, you can also photograph the bark.', 'Identify from photo'],
     disease: ['Show the affected area', 'Start with a close-up of the damage. A whole-plant photo can help show where it’s spreading.', 'Check photo for disease'],
     pest: ['Check signs of garden pests', 'Choose the signs you see below. You can add a close-up for your notes.', '']
   };
+
+  function activePhoto() {
+    return mode === 'plant' ? 'whole' : 'close';
+  }
+
+  function refreshPhoto() {
+    const photo = photos[activePhoto()];
+    $('identifierPreview').hidden = !photo;
+    $('identifierPhotoTips').hidden = Boolean(photo);
+    if (photo) $('identifierPreviewImage').src = photo.data;
+    else $('identifierPreviewImage').removeAttribute('src');
+    scan.disabled = scanInProgress || readingPhotos.size > 0;
+  }
 
   function updateMode() {
     scanRevision++;
@@ -97,6 +115,7 @@
     modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     guide.hidden = mode === 'plant';
     $('identifierManual').hidden = mode !== 'plant';
+    $('identifierLibrary').hidden = mode !== 'plant';
     $('identifierAttribution').hidden = !scanAvailable;
     $('identifierHealthNote').hidden = mode !== 'disease' || diseasePhotoEnabled;
     $('identifierExternal').hidden = mode !== 'plant' || Boolean(endpoint);
@@ -115,6 +134,7 @@
     status.textContent = '';
     clearPhotoResult();
     $('results').classList.remove('show');
+    refreshPhoto();
   }
 
   modes.forEach(button => button.addEventListener('click', updateMode));
@@ -128,45 +148,29 @@
   }
   updateMode();
 
-  async function loadPhoto(file) {
-    if (!file) return;
-    const photoMode = mode;
-    const slot = photoMode === 'plant' ? 'whole' : 'close';
-    const load = Symbol();
-    photoLoad = load;
-    if (photoMode === 'disease' && automaticDiseaseTrial) clearPhotoResult();
-    $('identifierExtra').open = true;
-    status.textContent = 'Reading photo…';
-    scan.disabled = true;
-    try {
-      await readPhoto(slot, file);
-      if (photoLoad === load && mode === photoMode) status.textContent = $('photo-status-' + slot).textContent;
-    } finally {
-      if (photoLoad === load) {
-        photoLoad = undefined;
-        scan.disabled = scanInProgress;
-      }
-    }
-  }
+  document.addEventListener('phg-photo-update', ({detail}) => {
+    scanRevision++;
+    clearPhotoResult();
+    status.textContent = detail.message;
+    refreshPhoto();
+  });
+
+  $('identifierRemove').addEventListener('click', () => {
+    removePhoto(activePhoto());
+    upload.focus();
+  });
 
   for (const input of [$('identifierCamera'), upload]) {
     input.addEventListener('change', () => {
       const file = input.files?.[0];
       input.value = '';
-      void loadPhoto(file);
+      if (!file) return;
+      closeCamera();
+      void readPhoto(activePhoto(), file);
     });
   }
 
-  $('identifierChoose').addEventListener('click', () => {
-    closeCamera();
-    upload.click();
-  });
-
-  $('identifierTake').addEventListener('click', async () => {
-    if (matchMedia('(pointer: coarse)').matches || !navigator.mediaDevices?.getUserMedia) {
-      $('identifierCamera').click();
-      return;
-    }
+  webcamOpen.addEventListener('click', async () => {
     if (!cameraPanel.hidden) return;
     const request = ++cameraRequest;
     status.textContent = 'Opening camera…';
@@ -193,19 +197,22 @@
 
   capture.addEventListener('click', async () => {
     if (!video.videoWidth || !video.videoHeight) return;
+    const request = cameraRequest;
+    const slot = activePhoto();
     capture.disabled = true;
     const canvas = document.createElement('canvas');
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     canvas.getContext('2d').drawImage(video, 0, 0);
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .9));
+    if (request !== cameraRequest) return;
     closeCamera();
     if (!blob) {
       status.textContent = 'Could not capture a photo. Try again or choose Upload Photo.';
       return;
     }
-    await loadPhoto(new File([blob], 'camera.jpg', {type: 'image/jpeg'}));
-    if (!scan.hidden) scan.focus();
+    await readPhoto(slot, new File([blob], 'camera.jpg', {type: 'image/jpeg'}));
+    if (slot === activePhoto() && !scan.hidden) scan.focus();
   });
 
   function addText(parent, tag, value, className) {
@@ -245,7 +252,7 @@
       : 'In bright shade, fill the frame with one leaf. Show the spots and some of the green tissue around them.';
     addText(photoResults, 'p', hint);
     const actions = addText(photoResults, 'div', '', 'identifier-actions identifier-retake');
-    for (const [label, target] of [['Retake photo', 'identifierTake'], ['Upload another photo', 'identifierChoose']]) {
+    for (const [label, target] of [['Retake photo', 'identifierCamera'], ['Upload another photo', 'identifierUpload']]) {
       const button = addText(actions, 'button', label, 'btn secondary');
       button.type = 'button';
       button.addEventListener('click', () => $(target).click());
@@ -257,6 +264,64 @@
     }
     photoResults.hidden = false;
   }
+
+  let glossaryRequest;
+  let lookupRevision = 0;
+
+  function loadGlossary() {
+    glossaryRequest ??= fetch('../garden-library/glossary.json').then(response => {
+      if (!response.ok) throw Error('glossary');
+      return response.json();
+    }).catch(error => {
+      glossaryRequest = undefined;
+      throw error;
+    });
+    return glossaryRequest;
+  }
+
+  const searchable = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  $('identifierLookup').addEventListener('submit', async event => {
+    event.preventDefault();
+    const query = searchable($('identifierQuery').value);
+    if (!query) return;
+    const revision = ++lookupRevision;
+    const lookupStatus = $('identifierLookupStatus');
+    const results = $('identifierLookupResults');
+    results.replaceChildren();
+    results.hidden = true;
+    lookupStatus.hidden = false;
+    lookupStatus.textContent = 'Searching the Garden Library…';
+    const [, glossary] = await Promise.allSettled([libraryReady, loadGlossary()]);
+    if (revision !== lookupRevision) return;
+
+    const records = libraryProfiles.map(profile => ({
+      title: profile.displayName || profile.scientificName,
+      detail: profile.scientificName,
+      names: [profile.displayName, profile.scientificName, ...(profile.commonNames || []), ...(profile.synonyms || [])],
+      anchor: 'plant-' + encodeURIComponent(profile.id)
+    }));
+    for (const term of glossary.value || []) {
+      records.push({title: term.term, detail: term.definition, names: [term.term],
+        anchor: term.term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')});
+    }
+    const words = query.split(/\s+/);
+    const matches = records.map(record => {
+      const names = record.names.filter(name => typeof name === 'string').map(searchable);
+      const score = names.includes(query) ? 3 : names.some(name => name.startsWith(query)) ? 2
+        : names.some(name => words.every(word => name.includes(word))) ? 1 : 0;
+      return {record, score};
+    }).filter(match => match.score).sort((a, b) => b.score - a.score || a.record.title.localeCompare(b.record.title));
+    for (const {record} of matches.slice(0, 8)) {
+      const item = addText(results, 'li', '');
+      addLink(item, record.title, '/tools/garden-library/#' + record.anchor);
+      if (record.detail !== record.title) addText(item, 'p', record.detail);
+    }
+    results.hidden = !matches.length;
+    lookupStatus.textContent = matches.length
+      ? (matches.length > 8 ? 'Showing the top 8 matches.' : matches.length === 1 ? '1 match found.' : matches.length + ' matches found.')
+      : !records.length ? 'The search is temporarily unavailable. Try the full Garden Library below.'
+        : 'No matches found. Try a shorter name or a different spelling.';
+  });
 
   let careProfiles;
 
@@ -302,10 +367,11 @@
     addText(photoResults, 'h3', 'Possible plant matches');
     addText(photoResults, 'p', 'Compare the leaf shape, flowers or fruit before choosing a match.');
     const list = document.createElement('ul');
-    for (const {name, scientificName, photos: references = []} of matches) {
+    list.className = 'identifier-plant-matches';
+    for (const [index, {name, scientificName, photos: references = []}] of matches.entries()) {
       const row = addText(list, 'li', '');
-      addText(row, 'strong', name || scientificName);
-      if (name && name !== scientificName) addText(row, 'em', ' · ' + scientificName);
+      addText(row, 'h4', name || scientificName);
+      if (name && name !== scientificName) addText(row, 'em', scientificName);
       const choose = addText(row, 'button', 'Check this plant’s health');
       choose.type = 'button';
       choose.addEventListener('click', () => {
@@ -314,12 +380,13 @@
         plant.focus();
       });
       row.append(document.createTextNode(' '));
-      const profile = libraryProfiles.find(entry => entry.scientificName?.toLowerCase() === scientificName.toLowerCase());
+      const profile = libraryProfiles.find(entry => entry.scientificName?.toLowerCase() === scientificName?.toLowerCase());
       addLink(row, profile?.id ? 'View PHG plant profile' : 'Open Garden Library',
         '/tools/garden-library/' + (profile?.id ? '#plant-' + encodeURIComponent(profile.id) : ''));
       if (profile?.id) addCareSummary(row, profile);
       if (references.length) {
         const details = addText(row, 'details', '', 'identifier-references');
+        details.open = index === 0;
         addText(details, 'summary', 'Compare reference photos');
         const gallery = addText(details, 'div', '', 'identifier-gallery');
         for (const reference of references) {
@@ -364,7 +431,7 @@
     }
     const usable = images.filter(({analysis}) => analysis.edge >= photoMinimumEdge && analysis.brightness >= 45 && analysis.brightness <= 220);
     const savedPlant = plant.value;
-    const crop = window.PHGPlantHealth.find(savedPlant)?.name;
+    const crop = window.PHGPlantHealth?.find(savedPlant)?.name;
     const automaticPhoto = scanMode === 'disease' && automaticDiseaseTrial;
     if (!usable.length) {
       status.textContent = 'Try a sharper, well-lit photo. Hold the phone steady and tap the plant to focus.';
@@ -440,10 +507,13 @@
       }
       photoResults.hidden = false;
     } catch {
-      if (isCurrentScan()) status.textContent = 'Photo scans are temporarily unavailable. You can still look up a plant or check symptoms.';
+      if (isCurrentScan()) {
+        status.textContent = 'Photo scans are temporarily unavailable. You can still look up a plant or check symptoms.';
+        if (scanMode === 'plant') $('identifierExternal').hidden = false;
+      }
     } finally {
       scanInProgress = false;
-      scan.disabled = Boolean(photoLoad);
+      refreshPhoto();
     }
   });
 
@@ -478,7 +548,7 @@
   identify = function () {
     if (mode === 'pest') return identifyPest();
     if (mode !== 'disease') return legacyIdentify();
-    const crop = window.PHGPlantHealth.find(plant.value);
+    const crop = window.PHGPlantHealth?.find(plant.value);
     const cards = $('cards');
     cards.replaceChildren();
     lastMatches = crop ? window.PHGPlantHealth.rank(crop, plant.value, state) : [];
