@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#2c3d2e">
   <title>My Home Maintenance | Perennial Home &amp; Gardens</title>
   
-  <link rel="stylesheet" href="/app-assets/home-maintenance.css">
-  <script src="/app-assets/home-maintenance.js?v=maintenance-reminders" defer></script>
+  <link rel="stylesheet" href="/app-assets/home-maintenance.css?v=home-planner">
+  <script src="/app-assets/home-maintenance.js?v=home-planner" defer></script>
 
 
 <script defer data-footer-only src="/app-assets/install.js?v=31f6e8f2ec2c"></script>
@@ -49,32 +49,61 @@
 <a href="/#contact">Contact</a></div>
 <a href="/help/">Help &amp; Tutorials</a></nav></div></div>
 <nav class="phg-maintenance-shortcuts" aria-label="Home maintenance shortcuts">
-    <a href="#setup-title">Set Up</a>
-    <a href="#checklist-title">What’s Due</a>
+    <a href="#learn">Learn</a>
+    <a href="#setup-title">My Checklist</a>
     <a href="#records-title">Backup</a>
   </nav>
   </div>
   <main class="wrap" id="main">
-    <header class="intro">
-      <h1>My Home Maintenance</h1>
-      <p>See what’s due, keep track of what you’ve done, and know what to follow up on.</p>
+    <header class="intro maintenance-hero">
+      <div>
+        <p class="maintenance-kicker">Home and Living</p>
+        <h1>My Home Maintenance</h1>
+        <p>Learn what to check, see what’s due, and keep a record of the work that keeps your home in good shape.</p>
+        <div class="maintenance-start">
+          <a href="#learn">Learn a task</a>
+          <a href="#setup-title">Track my maintenance</a>
+        </div>
+      </div>
+      <img src="/app-assets/home-maintenance-banner.webp" width="960" height="640" alt="An open logbook and neatly organized tools on a home workbench">
     </header>
+    <section class="panel maintenance-learn" id="learn" aria-labelledby="learn-title">
+      <h2 id="learn-title">Learn a task</h2>
+      <p>Open any guide. You can browse these without setting up a checklist.</p>
+      <div class="maintenance-guides">
+        <details><summary>Look for leaks</summary><p>Look for dampness under sinks, dripping faucets, or a toilet that keeps running. Record what you see and where.</p><a href="https://www.epa.gov/watersense/home-maintenance">Read the official guide</a></details>
+        <details><summary>Check the HVAC filter</summary><p>Record the filter size and last change date. Follow the equipment manual, or ask whoever services the system.</p><a href="https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist">Read the official guide</a></details>
+        <details><summary>Watch where rainwater goes</summary><p>From ground level, note pooling near the house or water from a downspout that drains toward it.</p></details>
+        <details><summary>Test smoke alarms</summary><p>Use the test button and follow the manufacturer’s directions. Record missing alarms or units that need attention.</p><a href="https://www.usfa.fema.gov/downloads/fief/up_in_smoke_home_checklist.pdf">Read the official guide</a></details>
+        <details><summary>Review appliance service</summary><p>Record the model, last service, and any unusual behavior. Use the manufacturer’s care instructions.</p></details>
+        <details><summary>Check floors, walls, and seals</summary><p>Look for water stains, soft flooring, or gaps around tubs and sinks. Note the location and whether it changes.</p></details>
+        <details><summary>Inspect from ground level</summary><p>Look for loose siding, damaged trim, or visibly clogged gutters. Photograph anything that needs a closer look.</p></details>
+        <details><summary>Follow up on open repairs</summary><p>Review outstanding repairs, service calls, quotes, and the next person to contact.</p></details>
+      </div>
+    </section>
     <noscript><p>Turn on JavaScript to use your checklist. You can still open the maintenance guides at the bottom of this page.</p></noscript>
     <div class="workspace" hidden id="workspace">
       <section class="panel" aria-labelledby="setup-title">
-        <h2 id="setup-title">Set up your home</h2>
+        <h2 id="setup-title">Track my maintenance</h2>
+        <p class="hint">Choose the checks to follow. You’ll see what’s due and can record who handled it or what comes next.</p>
         <form id="setup">
           <fieldset>
             <legend>Do you rent or own?</legend>
+            <p class="hint">This adds a note about who you may need to contact. You can still track the same checks.</p>
             <label class="choice"><input type="radio" name="tenure" value="rent" required> I rent</label>
             <label class="choice"><input type="radio" name="tenure" value="own" required> I own</label>
           </fieldset>
           <fieldset>
             <legend>What do you want reminders for?</legend>
             <p class="hint">Track the work even if someone else handles it. You can change your reminders anytime.</p>
-            <label class="choice"><input type="checkbox" name="area" value="water" checked> Check sinks and toilets for leaks</label>
-            <label class="choice"><input type="checkbox" name="area" value="filter"> Check or log a heating and cooling filter change</label>
-            <label class="choice"><input type="checkbox" name="area" value="outside"> Check for pooling near the house and downspouts</label>
+            <label class="choice"><input type="checkbox" name="area" value="water" checked> Look for leaks</label>
+            <label class="choice"><input type="checkbox" name="area" value="filter"> Check the HVAC filter</label>
+            <label class="choice"><input type="checkbox" name="area" value="outside"> Watch where rainwater goes</label>
+            <label class="choice"><input type="checkbox" name="area" value="alarms"> Test smoke alarms</label>
+            <label class="choice"><input type="checkbox" name="area" value="appliances"> Review appliance service</label>
+            <label class="choice"><input type="checkbox" name="area" value="fixtures"> Check floors, walls, and seals</label>
+            <label class="choice"><input type="checkbox" name="area" value="exterior"> Inspect from ground level</label>
+            <label class="choice"><input type="checkbox" name="area" value="projects"> Follow up on open repairs</label>
           </fieldset>
           <button class="primary" type="submit">Show my checklist</button>
         </form>

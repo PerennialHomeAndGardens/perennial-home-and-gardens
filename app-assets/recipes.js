@@ -301,7 +301,64 @@
     return figure;
   }
 
+  function scaledSteps(recipe, servings) {
+    const steps = [...recipe.steps];
+    if (servings === 4) return steps;
+    if (recipe.id === 'jalapeno-mac') {
+      const dish = {2:'a shallow 1-quart dish',6:'a shallow 3-quart dish',8:'two shallow 2-quart dishes'}[servings];
+      steps[0] = steps[0].replace('a shallow 2-quart ovenproof dish for 4 servings', dish + ' for ' + servings + ' servings');
+      if (servings === 8) steps[3] = steps[3].replace('into the baking dish', 'evenly between the baking dishes');
+    }
+    if (recipe.id === 'garden-spatchcock-chicken') {
+      if (servings === 2) {
+        steps[0] = 'Heat oven to 425°F. Pat one split chicken half dry on a poultry board. Wash hands and clean the work surface after handling raw chicken.';
+        steps[2] = steps[2].replace('Roast about 40–55 minutes, until', 'Begin checking earlier than the whole-bird timing. Roast until');
+      } else {
+        const pieces = servings === 6 ? 'one whole bird and one split half' : 'two whole birds';
+        steps[0] += ' For ' + servings + ' servings, prepare ' + pieces + '.';
+        steps[2] += ' Use separate pans if crowded and check each piece with the thermometer.';
+      }
+      steps[3] = steps[3].split(' For smaller batches')[0];
+    }
+    if (recipe.id === 'elephant-kale-yellow-squash') {
+      steps[0] = steps[0].replace('the tablespoon of oil', 'the listed oil for the squash');
+    }
+    if (recipe.id === 'rosemary-garlic-knots') {
+      steps[0] = steps[0].replace('eight pieces', (servings * 2) + ' pieces');
+    }
+    return steps;
+  }
+
+  function plainIngredient(ingredient, servings) {
+    const row = ingredientRow(ingredient[0], ingredient[1], ingredient[2], servings);
+    row.firstChild.remove();
+    return row.textContent;
+  }
+
+  const stepPhotography = {
+    'jalapeno-mac': [
+      'Partially cooked elbow macaroni draining next to a buttered baking dish.',
+      'Diced jalapeño softening in butter, with thin pepper rings reserved for topping.',
+      'Cooked macaroni being folded into a smooth cheddar sauce.',
+      'Unbaked macaroni topped with shredded cheddar and sliced jalapeño.',
+      'Baked jalapeño cheddar macaroni with bubbly browned cheese.',
+    ],
+    'sunday-chive-potato-salad': [
+      'Diced potatoes steam-drying after draining.',
+      'Hard-cooked eggs, cooled and chopped for the salad.',
+      'Potatoes, eggs, onion, celery, and chives being folded into the creamy dressing.',
+      'Chilled potato salad finished with snipped fresh chives.',
+    ],
+    'garden-spatchcock-chicken': [
+      'A raw spatchcocked chicken opened flat on a dedicated poultry board, with kitchen shears beside it.',
+      'A seasoned flattened chicken and a separate bowl of prepared root vegetables.',
+      'The chicken and root vegetables on a rimmed roasting pan, with a thermometer checking the breast.',
+      'Chicken resting on a platter as the pan juices are spooned over the vegetables.',
+    ],
+  };
+
   function openCook(recipe, servings) {
+    const steps = scaledSteps(recipe, servings);
     let step = 0;
     let wakeLock;
     let timer;
@@ -321,9 +378,7 @@
       const label = element('label');
       const box = element('input');
       box.type = 'checkbox';
-      const text = ingredientRow(ingredient[0], ingredient[1], ingredient[2], servings);
-      text.firstChild.remove();
-      label.append(box, element('span', text.textContent));
+      label.append(box, element('span', plainIngredient(ingredient, servings)));
       row.append(label);
       items.append(row);
     }
@@ -333,7 +388,16 @@
     const heading = element('h3');
     const directions = element('p');
     const timerChoices = element('div', '', 'rk-cook-buttons');
-    stage.append(heading, directions, timerChoices);
+    const photos = stepPhotography[recipe.id];
+    const stepPhoto = photos ? element('img', '', 'rk-cook-step-image') : null;
+    if (stepPhoto) {
+      stepPhoto.width = 720;
+      stepPhoto.height = 480;
+      stepPhoto.decoding = 'async';
+    }
+    stage.append(heading);
+    if (stepPhoto) stage.append(stepPhoto);
+    stage.append(directions, timerChoices);
     const timerBox = element('div', '', 'rk-cook-buttons');
     timerBox.hidden = true;
     const timerText = element('output');
@@ -367,7 +431,7 @@
     const nav = element('div', '', 'rk-cook-buttons');
     const previous = action('Previous step', () => showStep(step - 1, true));
     const next = action('Next step', () => {
-      if (step + 1 === recipe.steps.length) cookDialog.close();
+      if (step + 1 === steps.length) cookDialog.close();
       else showStep(step + 1, true);
     });
     previous.classList.add('rk-cook-previous');
@@ -375,8 +439,12 @@
     nav.append(previous, next);
     function showStep(number, focus) {
       step = number;
-      heading.textContent = 'Step ' + (step + 1) + ' of ' + recipe.steps.length;
-      directions.textContent = recipe.steps[step];
+      heading.textContent = 'Step ' + (step + 1) + ' of ' + steps.length;
+      directions.textContent = steps[step];
+      if (stepPhoto) {
+        stepPhoto.alt = photos[step];
+        stepPhoto.src = '/app-assets/recipe-steps/' + recipe.id + '-' + (step + 1) + '.webp';
+      }
       const durations = new Map();
       for (const match of directions.textContent.matchAll(/(?:(?:\d+)\s*[–-]\s*)?(\d+)\s*(seconds?|minutes?|hours?)\b/gi)) {
         const length = Number(match[1]);
@@ -387,7 +455,7 @@
       timerChoices.replaceChildren(...Array.from(durations, ([seconds, label]) =>
         action('Set timer · ' + label, () => startTimer(seconds))));
       previous.disabled = step === 0;
-      next.textContent = step + 1 === recipe.steps.length ? 'Finish cooking' : 'Next step';
+      next.textContent = step + 1 === steps.length ? 'Finish cooking' : 'Next step';
       if (focus) stage.focus();
     }
     const screen = element('label', '', 'rk-cook-screen');
@@ -453,16 +521,42 @@
     refreshFavorite();
     const pdf = link('Download Recipe PDF · 4 servings', '/recipes/pdfs/' + recipe.id + '.pdf', 'hp-btn hp-secondary');
     pdf.download = recipe.id + '.pdf';
-    tools.append(label, action('Start Cooking', () => openCook(recipe, Number(servings.value))), favorite, pdf, link('My Cookbook', '#my-cookbook', 'hp-source'));
+    const pdfMessage = element('p');
+    pdfMessage.setAttribute('role','status');
+    const customPdf = action('Download Recipe PDF', async () => {
+      const size = Number(servings.value);
+      if (customPdf.getAttribute('aria-busy') === 'true') return;
+      customPdf.setAttribute('aria-busy','true');
+      pdfMessage.textContent = 'Preparing the ' + size + '-serving PDF…';
+      try {
+        await window.downloadPHGRecipe({
+          recipe, servings:size,
+          ingredients:recipe.ingredients.map(ingredient => plainIngredient(ingredient,size)),
+          steps:scaledSteps(recipe,size),
+        });
+        pdfMessage.textContent = size + '-serving PDF downloaded.';
+      } catch {
+        pdfMessage.textContent = 'The ' + size + '-serving PDF could not download. Please try again.';
+      } finally {
+        customPdf.removeAttribute('aria-busy');
+      }
+    });
+    tools.append(label, action('Start Cooking', () => openCook(recipe, Number(servings.value))), favorite, pdf, customPdf, link('My Cookbook', '#my-cookbook', 'hp-source'));
 
     const instructions = element('div', '', 'rk-instructions');
     const ingredients = element('section');
     const steps = element('section');
     const updated = element('ul');
+    const directionList = element('ol');
     updated.setAttribute('aria-label', 'Ingredients for ' + servings.value + ' servings');
     function scale() {
       const size = Number(servings.value);
       servingById.set(recipe.id, servings.value);
+      pdf.hidden = size !== 4;
+      customPdf.hidden = size === 4;
+      customPdf.textContent = 'Download Recipe PDF · ' + size + ' servings';
+      pdfMessage.textContent = '';
+      directionList.replaceChildren(...scaledSteps(recipe,size).map(step => element('li',step)));
       updated.setAttribute('aria-label', 'Ingredients for ' + size + ' servings');
       updated.replaceChildren(...recipe.ingredients.map(([base, singular, plural]) => ingredientRow(base, singular, plural, size)));
     }
@@ -472,13 +566,13 @@
     ingredients.append(element('h3', 'Ingredients'));
     ingredients.append(ingredientPhoto(recipe));
     ingredients.append(updated);
-    steps.append(element('h3', 'Directions'), list('ol', recipe.steps));
+    steps.append(element('h3', 'Directions'), directionList);
     instructions.append(ingredients, steps);
 
     if (recipe.id === 'garden-spatchcock-chicken') tools.append(link('Make chicken pan gravy', '#chicken-pan-gravy', 'hp-source'));
     if (recipe.id === 'pepperoni-garden-patch-pizza') tools.append(link('Make fresh marinara', '#fresh-basil-marinara', 'hp-source'));
     reader.replaceChildren(title, element('p', timing(recipe) + ' · ' + recipe.category + ' · ' + recipe.description), tools);
-    reader.append(instructions, element('p', 'Ingredient amounts scale. Cooking time stays approximate. Use a larger pan or cook in batches if needed.'));
+    reader.append(pdfMessage, instructions, element('p', 'Ingredient amounts scale. Cooking time stays approximate. Use a larger pan or cook in batches if needed.'));
     if (recipe.variation) {
       const variation = element('aside', '', 'rk-recipe-variation');
       variation.append(element('h3', 'Make it your own'), element('p', recipe.variation));

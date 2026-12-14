@@ -4,24 +4,54 @@
   const key = 'phg.home-maintenance.v1';
   const backupFormat = 'phg-home-maintenance-v1';
   const definitions = {
-    water: {
-      title: 'Look for leaks',
-      days: 30,
-      description: 'Look under sinks for damp spots. Check for dripping faucets and listen for a toilet that keeps running.',
-      rent: 'Note where the leak is and let your landlord or property manager know.',
+    "water": {
+      "title": "Look for leaks",
+      "days": 30,
+      "description": "Look for dampness under sinks, dripping faucets, or a toilet that keeps running. Record what you see and where.",
+      "rent": "If the owner or building handles this, record whom you contacted and when."
     },
-    filter: {
-      title: 'Check the heating and cooling filter',
-      days: 30,
-      description: 'If you’re responsible for an accessible filter, look up its size and follow the equipment instructions for checking or changing it.',
-      rent: 'If the building handles filter changes, ask when it was last serviced and record the date.',
+    "filter": {
+      "title": "Check the HVAC filter",
+      "days": 30,
+      "description": "Record the filter size and last change date. Follow the equipment manual, or ask whoever services the system.",
+      "rent": "If the owner or building handles this, record whom you contacted and when."
     },
-    outside: {
-      title: 'Check where rainwater goes',
-      days: 90,
-      description: 'From ground level, look for pooling near the house or a downspout that drains against it. Note where you see the problem.',
-      rent: 'Share the location and a photo with your landlord or property manager if you notice repeated pooling.',
+    "outside": {
+      "title": "Watch where rainwater goes",
+      "days": 90,
+      "description": "From ground level, note pooling near the house or water from a downspout that drains toward it.",
+      "rent": "If the owner or building handles this, record whom you contacted and when."
     },
+    "alarms": {
+      "title": "Test smoke alarms",
+      "days": 30,
+      "description": "Use the test button and follow the manufacturer’s directions. Record missing alarms or units that need attention.",
+      "rent": "If the owner or building handles this, record whom you contacted and when."
+    },
+    "appliances": {
+      "title": "Review appliance service",
+      "days": 90,
+      "description": "Record the model, last service, and any unusual behavior. Use the manufacturer’s care instructions.",
+      "rent": "If the owner or building handles this, record whom you contacted and when."
+    },
+    "fixtures": {
+      "title": "Check floors, walls, and seals",
+      "days": 90,
+      "description": "Look for water stains, soft flooring, or gaps around tubs and sinks. Note the location and whether it changes.",
+      "rent": "If the owner or building handles this, record whom you contacted and when."
+    },
+    "exterior": {
+      "title": "Inspect from ground level",
+      "days": 90,
+      "description": "Look for loose siding, damaged trim, or visibly clogged gutters. Photograph anything that needs a closer look.",
+      "rent": "If the owner or building handles this, record whom you contacted and when."
+    },
+    "projects": {
+      "title": "Follow up on open repairs",
+      "days": 30,
+      "description": "Review outstanding repairs, service calls, quotes, and the next person to contact.",
+      "rent": "If the owner or building handles this, record whom you contacted and when."
+    }
   };
   const $ = (id) => document.getElementById(id);
   const empty = () => ({ tenure: '', areas: ['water'], records: {} });
@@ -129,7 +159,7 @@
     const date = addField(form, 'date-' + area, 'Date last done', 'date', record.last);
     date.min = '1900-01-01';
     date.max = localDate();
-    const note = addField(form, 'note-' + area, 'Note (filter size, model, or follow-up)', 'text', record.note);
+    const note = addField(form, 'note-' + area, 'Who handled it, model, or next step', 'text', record.note);
     note.maxLength = 160;
     const submit = el('button', 'Save date and note', 'details-save');
     submit.type = 'submit';

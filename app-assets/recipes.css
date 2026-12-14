@@ -141,3 +141,7 @@
 .rk-cook :is(.rk-cook-close,.rk-cook-previous,.rk-cook-next):hover { filter:brightness(1.15); }
 .rk-cook .rk-cook-previous:disabled { opacity:.55;cursor:default; }
 .rk-cook-checklist-note { margin:4px 0 8px; }
+
+.rk-cook-step-image { display:block;width:min(100%, 430px);max-height:clamp(150px,37dvh,280px);height:auto;object-fit:contain;object-position:left;border-radius:9px;margin:8px 0 12px; }
+.rk-reader [role="status"]:empty { display:none; }
+.rk-serving [hidden] { display:none!important; }
