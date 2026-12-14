@@ -357,6 +357,45 @@
     ],
   };
 
+  const cookingVideos = {
+    'jalapeno-mac': 'jalapeno-mac.mp4',
+    'sunday-chive-potato-salad': 'sunday-chive-potato-salad.mp4',
+    'garden-spatchcock-chicken': 'garden-spatchcock-chicken.mp4',
+  };
+
+  function cookingVideo(recipe) {
+    if (!Object.hasOwn(cookingVideos, recipe.id)) return null;
+    const tutorial = element('details', '', 'rk-cook-video');
+    const player = element('video');
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = 'none';
+    player.width = 640;
+    player.height = 608;
+    player.setAttribute('aria-label', recipe.title + ' visual walkthrough');
+    const status = element('p');
+    status.setAttribute('role', 'status');
+    status.hidden = true;
+    player.addEventListener('error', () => {
+      status.textContent = 'The video could not load. Follow the written steps below.';
+      status.hidden = false;
+    });
+    tutorial.append(
+      element('summary', 'Watch the recipe'),
+      element('p', 'A short visual walkthrough with on-screen instructions.'),
+      player,
+      status
+    );
+    tutorial.addEventListener('toggle', () => {
+      if (!tutorial.open) {
+        player.pause();
+        return;
+      }
+      if (!player.hasAttribute('src')) player.src = '/recipes/media/' + cookingVideos[recipe.id];
+    });
+    return {tutorial, player};
+  }
+
   function openCook(recipe, servings) {
     const steps = scaledSteps(recipe, servings);
     let step = 0;
@@ -383,6 +422,7 @@
       items.append(row);
     }
     checklist.append(element('p', 'Check off what you have. Leave what you need unchecked.', 'rk-cook-checklist-note'), items);
+    const video = cookingVideo(recipe);
     const stage = element('section', '', 'rk-cook-step');
     stage.tabIndex = -1;
     const heading = element('h3');
@@ -483,11 +523,12 @@
     });
     cookDialog.addEventListener('close', () => {
       keepAwake = false;
+      video?.player.pause();
       clearInterval(timer);
       wakeLock?.release().catch(() => {});
       document.removeEventListener('visibilitychange', requestWake);
     }, { once:true });
-    cookDialog.replaceChildren(header, checklist, stage, nav, timerBox, screen, screenStatus);
+    cookDialog.replaceChildren(header, checklist, ...(video ? [video.tutorial] : []), stage, nav, timerBox, screen, screenStatus);
     showStep(0, false);
     cookDialog.showModal();
     stage.focus();
