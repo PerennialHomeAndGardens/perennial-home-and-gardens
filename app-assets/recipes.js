@@ -367,6 +367,9 @@
     if (!canReadAloud) return null;
     const details = element('details', '', 'rk-audio');
     const summary = element('summary', 'Read Aloud', 'hp-btn hp-secondary');
+    const speaker = element('span', '🔊︎');
+    speaker.setAttribute('aria-hidden', 'true');
+    summary.prepend(speaker);
     const controls = element('div', '', 'rk-audio-controls');
     const status = element('p');
     status.setAttribute('role', 'status');
@@ -565,6 +568,53 @@
       "Shredded chicken and green peas simmering in the stew.",
       "Thick rosemary dumpling dough in a mixing bowl.",
       "Fluffy drop dumplings on top of the chicken stew.",
+    ],
+    "rosemary-potatoes": [
+      "Halved baby potatoes resting on a clean kitchen towel.",
+      "Rosemary-seasoned potato halves arranged on a sheet pan.",
+      "Roasted baby potatoes with golden cut sides and rosemary.",
+    ],
+    "skillet-squash": [
+      "Yellow summer squash sliced into rounds on a cutting board.",
+      "Squash rounds browning in a skillet with chopped garlic.",
+      "Golden summer squash finished with fresh basil and lemon.",
+    ],
+    "acorn-squash": [
+      "Green-skinned acorn squash cut into wedges with the seeds removed.",
+      "Acorn squash wedges roasting on a rimmed pan.",
+      "Maple-glazed acorn squash topped with crumbled bacon.",
+    ],
+    "green-beans": [
+      "Bright green beans draining after a brief boil.",
+      "Green beans and minced garlic in a hot skillet.",
+      "Sautéed green beans served with lemon.",
+    ],
+    "roasted-carrots": [
+      "Raw carrots cut into evenly sized sticks.",
+      "Carrot sticks roasting in a single layer on a sheet pan.",
+      "Roasted carrot sticks with honey glaze and thyme.",
+    ],
+    "elephant-kale-yellow-squash": [
+      "Yellow summer squash browning in a single layer in a skillet.",
+      "Chopped kale beginning to wilt with garlic and red pepper flakes.",
+      "Wilted kale simmering in a little broth.",
+      "Sautéed kale folded together with golden slices of yellow squash.",
+    ],
+    "maple-yams-rainbow-carrots": [
+      "Long rainbow carrots and sweet potato wedges arranged on a sheet pan.",
+      "Maple-thyme glaze being brushed onto roasted rainbow carrots and sweet potatoes.",
+      "Caramelized rainbow carrots and sweet potato wedges on a platter.",
+    ],
+    "smoked-turkey-collards": [
+      "Destemmed collard leaves sliced into ribbons.",
+      "A smoked turkey leg simmering in broth with aromatics.",
+      "Tender collard greens simmering with shredded smoked turkey.",
+      "Cooked collard greens and smoked turkey served with their broth.",
+    ],
+    "chive-skillet-cornbread": [
+      "Cornmeal and flour being whisked beside a cast-iron skillet.",
+      "Cornbread batter flecked with chopped chives.",
+      "Golden baked chive cornbread in a cast-iron skillet.",
     ],
   };
 
@@ -817,7 +867,9 @@
       null,
       () => startCooking(true)
     );
-    tools.append(label, action('Start Cooking', () => startCooking()), favorite, pdf, customPdf);
+    const cook = action('Start Cooking', () => startCooking());
+    for (const button of [cook, pdf, customPdf]) button.classList.add('rk-recipe-primary');
+    tools.append(label, cook, favorite, pdf, customPdf);
     if (recipePageAudio) tools.append(recipePageAudio.details);
     tools.append(link('My Cookbook', '#my-cookbook', 'hp-source'));
 

@@ -21,7 +21,10 @@
 .rk-serving select { width:fit-content;min-width:56px;min-height:44px;margin:0;padding:4px 6px;font-size:inherit; }
 .rk-serving .hp-btn,.rk-serving .hp-source,.rk-audio-controls .hp-btn { min-height:44px;padding:5px 9px;font-size:.875rem;box-sizing:border-box; }
 .rk-serving .hp-source { display:inline-flex;align-items:center; }
-.rk-audio > summary { display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer; }
+.rk-serving .hp-btn.rk-recipe-primary { background:#def1d7;border-color:#84ab7b;color:#204525!important; }
+.rk-serving .hp-btn.rk-recipe-primary:hover { background:#cfe7c6; }
+.rk-audio > .hp-btn.hp-secondary { display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer;background:#e7e9eb;border-color:#909ca4;color:#26343d!important; }
+.rk-audio > .hp-btn.hp-secondary:hover { background:#dbe0e4; }
 .rk-audio > summary::-webkit-details-marker { display:none; }
 .rk-audio > summary::after { content:"";width:5px;height:5px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg); }
 .rk-audio[open] > summary::after { transform:rotate(225deg); }
