@@ -1,0 +1,12 @@
+.phg-added-header { position:sticky;top:0;z-index:100;background:#302015; }
+.phg-added-header .b20WoodBar { display:flex;align-items:center;justify-content:center;background:url('/app-assets/header-wood.webp') center / cover; }
+.phg-added-header .b20Logo { display:flex;align-items:center;justify-content:center;height:100%; }
+.phg-added-header .b20Logo img { display:block;width:auto;object-fit:contain; }
+.phg-added-header .cleanMusic,.phg-added-header .cleanMenu { color:#fff4df;background:transparent; }
+.phg-maintenance-shortcuts { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#e5eee2;border-bottom:1px solid #bfd1bf; }
+.phg-maintenance-shortcuts a { display:grid;min-height:32px;place-items:center;padding:0 4px;text-align:center;text-decoration:none;color:#274736;font:700 .88rem Georgia,serif; }
+.phg-maintenance-shortcuts a:hover,.phg-maintenance-shortcuts a:focus-visible { text-decoration:underline;text-underline-offset:.24em; }
+body:has(.phg-maintenance-shortcuts) :is(#main,#setup-title,#checklist-title,#records-title) { scroll-margin-top:var(--hp-jump,145px); }
+body.phg-studio-page { height:100dvh;display:flex;flex-direction:column; }
+body.phg-studio-page > .shell { position:relative;flex:1;min-height:0;height:auto; }
+@media print { .phg-added-header { display:none!important; } }

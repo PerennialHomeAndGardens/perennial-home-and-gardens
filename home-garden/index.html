@@ -154,7 +154,35 @@ header{height:60px;gap:8px}#mobileToolsBtn{display:inline-flex;align-items:cente
 <link rel="stylesheet" href="/app-assets/phg-harvest-controls.css">
 <link rel="icon" type="image/png" sizes="64x64" href="../app-assets/icon-64-large-20261015.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../app-assets/icon-180-large-20261015.png">
-</head><body>
+<link rel="stylesheet" href="/app-assets/site-experience.css?v=20261021-organized">
+<link rel="stylesheet" href="/app-assets/app-navigation.css?v=20261211-drop-down">
+<link rel="stylesheet" href="/app-assets/tool-site-header.css?v=20261214">
+<script defer src="/app-assets/app-navigation.js?v=winter-recipes"></script>
+<script defer src="/app-assets/houseplant-navigation.js"></script>
+</head><body class="phg-studio-page" data-site-slug="perennial-home-and-gardens">
+<div class="hp-sticky phg-added-header"><div class="b21StickyBrand phg-compact-header"><div class="b20WoodBar">
+<a aria-label="Perennial Home &amp; Gardens home" class="b20Logo" href="/#top">
+<img alt="Perennial Home &amp; Gardens" src="/app-assets/header-logo.webp"/>
+</a>
+<div class="actions newActions">
+<button aria-label="Open Perennial Home and Gardens jukebox" class="cleanMusic" data-phg-tooltip="Jukebox" id="music" aria-pressed="false"><span aria-hidden="true" class="phg-equalizer"><i></i><i></i><i></i></span></button>
+<button aria-controls="navlinks" aria-expanded="false" aria-label="Open navigation" class="cleanMenu" data-phg-tooltip="Menu"><span></span><span></span><span></span></button>
+</div><nav class="navlinks" id="navlinks" aria-label="Perennial site navigation">
+<button class="mobileNavAction" data-houseplant-share>Share</button>
+<button class="mobileNavAction joinDrop" data-houseplant-join>Join</button>
+<div class="navSide navSideLeft"><a href="/tools/home-maintenance/">Home Maintenance</a>
+<a href="/recipes/">Recipes</a>
+<a href="/home-living/houseplant-care/">Houseplants</a>
+<a href="/emergency-preparation/">Emergency Preparation</a>
+<a href="/tools/">Garden Apps</a><a href="/tools/garden-library/">Home and Garden Library</a>
+<a href="/#services">Services</a>
+<a href="/#courses">Courses</a>
+<a href="/#shop">Garden Structures</a></div>
+<a class="navCenterFree" href="/#free-resources">RESOURCES</a><div class="navSide navSideRight"><a href="/#products">Perennial Collection</a>
+<a href="/articles/">Articles</a>
+<a href="/#about">About</a>
+<a href="/#contact">Contact</a></div>
+<a href="/help/">Help &amp; Tutorials</a></nav></div></div></div>
 <div class="shell leftClosed rightClosed">
 <header><div><div class="logo">🌿 Perennial <span>Home &amp; Gardens</span></div><div class="tag">Personal garden planner • experimental orchard</div></div>
 <button id="mobileToolsBtn" aria-label="Open garden tools" aria-expanded="false">☰ Tools</button><div class="toolbar"><button id="allPanelsBtn" title="Open or collapse both side panels">☰ Show panels</button><button id="openLib">🌱 Library</button><button id="jukeboxBtn" title="Play original garden ambience">♫ Garden Jukebox</button><button id="newImgsBtn" title="Show the ten newly added plants and gate">✨ New images</button><button id="centerBtn">⌖ Center</button><button id="fitBtn" title="Fit the garden vertically to your screen">⛶ Fit height</button><button id="fitAllBtn" title="Display the entire garden panorama without scrolling">▣ Show whole garden</button><button id="multiBtn" title="Select several objects: turn on then tap or Shift-click items">▦ Select multiple</button><button id="unlockGroupBtn" title="Unlock selected objects">🔓 Unlock selection</button><button id="lockGroupBtn" title="Lock selected objects">🔒 Lock selection</button><button id="clearSelectBtn" title="Deselect all selected garden items">✕ Deselect</button><span id="selectedCount" class="pill">0 selected</span><button id="undoBtn" title="Undo last change">↶ Undo</button><button id="redoBtn" title="Redo last undone change">↷ Redo</button><button id="imageExportBtn" title="Save the complete garden design, including the panoramic landscape, as a PNG image">📷 Download image</button><button id="exportBtn" aria-describedby="studioStorageNote" title="Save an editable layout backup (JSON)">⇩ Backup layout</button><button id="importBtn" title="Import an editable JSON garden layout">⇧ Import layout</button><button id="phgBackupOpen" type="button">Backup &amp; Restore My Garden</button><input type="file" id="importFile" accept=".json" hidden><button id="backgroundBtn" title="Upload your own background photograph">▧ Background</button><input type="file" id="backgroundFile" accept="image/png,image/jpeg,image/webp" hidden><button id="backgroundResetBtn" title="Restore the original garden panorama">↺ Original scene</button><button id="detailsBtn">Details</button></div></header>

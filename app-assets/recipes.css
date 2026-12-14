@@ -132,3 +132,12 @@
 .rk-sticky-shortcuts .hp-wrap { display:grid;grid-template-columns:1fr 1fr; }
 .rk-sticky-shortcuts a { display:grid;min-height:32px;place-items:center;padding:0 6px;color:#274736;font-weight:700;font-size:.87rem;text-align:center;text-decoration:none; }
 .rk-sticky-shortcuts a:hover,.rk-sticky-shortcuts a:focus-visible { text-decoration:underline;text-underline-offset:.24em; }
+
+.rk-cook-header { align-items:flex-start;flex-wrap:nowrap; }
+.rk-cook-header h2 { min-width:0;overflow-wrap:anywhere; }
+.rk-cook .rk-cook-close { margin-left:auto;background:#57242e;border-color:#57242e;color:#fff; }
+.rk-cook .rk-cook-previous { background:#254f6d;border-color:#254f6d;color:#fff; }
+.rk-cook .rk-cook-next { background:linear-gradient(110deg,#1c3d30,#315a44,#1c3d30);border-color:#1c3d30;color:#fff; }
+.rk-cook :is(.rk-cook-close,.rk-cook-previous,.rk-cook-next):hover { filter:brightness(1.15); }
+.rk-cook .rk-cook-previous:disabled { opacity:.55;cursor:default; }
+.rk-cook-checklist-note { margin:4px 0 8px; }

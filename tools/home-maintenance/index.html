@@ -15,15 +15,43 @@
 <link id="phg-site-footer-css" rel="stylesheet" href="/app-assets/site-footer.css?v=31f6e8f2ec2c">
 <link rel="icon" type="image/png" sizes="64x64" href="../../app-assets/icon-64-large-20261015.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../app-assets/icon-180-large-20261015.png">
+<link rel="stylesheet" href="/app-assets/site-experience.css?v=20261021-organized">
+<link rel="stylesheet" href="/app-assets/app-navigation.css?v=20261211-drop-down">
+<link rel="stylesheet" href="/app-assets/tool-site-header.css?v=20261214">
+<script defer src="/app-assets/app-navigation.js?v=winter-recipes"></script>
+<script defer src="/app-assets/houseplant-navigation.js"></script>
 </head>
-<body>
+<body data-site-slug="perennial-home-and-gardens">
   <a class="skip" href="#main">Skip to checklist</a>
-  <header class="brand">
-    <div class="wrap brand-inner">
-      <a href="/" aria-label="Perennial Home and Gardens homepage"><img src="/app-assets/header-logo.webp" alt="Perennial Home &amp; Gardens" width="103" height="52"></a>
-      <nav aria-label="Home links"><a href="/#home-care">Home &amp; Living</a> · <a href="/recipes/">Recipes</a></nav>
-    </div>
-  </header>
+  <div class="hp-sticky phg-added-header"><div class="b21StickyBrand phg-compact-header"><div class="b20WoodBar">
+<a aria-label="Perennial Home &amp; Gardens home" class="b20Logo" href="/#top">
+<img alt="Perennial Home &amp; Gardens" src="/app-assets/header-logo.webp"/>
+</a>
+<div class="actions newActions">
+<button aria-label="Open Perennial Home and Gardens jukebox" class="cleanMusic" data-phg-tooltip="Jukebox" id="music" aria-pressed="false"><span aria-hidden="true" class="phg-equalizer"><i></i><i></i><i></i></span></button>
+<button aria-controls="navlinks" aria-expanded="false" aria-label="Open navigation" class="cleanMenu" data-phg-tooltip="Menu"><span></span><span></span><span></span></button>
+</div><nav class="navlinks" id="navlinks" aria-label="Perennial site navigation">
+<button class="mobileNavAction" data-houseplant-share>Share</button>
+<button class="mobileNavAction joinDrop" data-houseplant-join>Join</button>
+<div class="navSide navSideLeft"><a href="/tools/home-maintenance/">Home Maintenance</a>
+<a href="/recipes/">Recipes</a>
+<a href="/home-living/houseplant-care/">Houseplants</a>
+<a href="/emergency-preparation/">Emergency Preparation</a>
+<a href="/tools/">Garden Apps</a><a href="/tools/garden-library/">Home and Garden Library</a>
+<a href="/#services">Services</a>
+<a href="/#courses">Courses</a>
+<a href="/#shop">Garden Structures</a></div>
+<a class="navCenterFree" href="/#free-resources">RESOURCES</a><div class="navSide navSideRight"><a href="/#products">Perennial Collection</a>
+<a href="/articles/">Articles</a>
+<a href="/#about">About</a>
+<a href="/#contact">Contact</a></div>
+<a href="/help/">Help &amp; Tutorials</a></nav></div></div>
+<nav class="phg-maintenance-shortcuts" aria-label="Home maintenance shortcuts">
+    <a href="#setup-title">Set Up</a>
+    <a href="#checklist-title">What’s Due</a>
+    <a href="#records-title">Backup</a>
+  </nav>
+  </div>
   <main class="wrap" id="main">
     <header class="intro">
       <h1>My Home Maintenance</h1>
@@ -40,19 +68,19 @@
             <label class="choice"><input type="radio" name="tenure" value="own" required> I own</label>
           </fieldset>
           <fieldset>
-            <legend>What do you look after?</legend>
-            <p class="hint">Choose the areas relevant to you. You can change these anytime.</p>
-            <label class="choice"><input type="checkbox" name="area" value="water" checked> Sinks and toilets</label>
-            <label class="choice"><input type="checkbox" name="area" value="filter"> Heating and cooling filter</label>
-            <label class="choice"><input type="checkbox" name="area" value="outside"> Outside and drainage</label>
+            <legend>What do you want reminders for?</legend>
+            <p class="hint">Track the work even if someone else handles it. You can change your reminders anytime.</p>
+            <label class="choice"><input type="checkbox" name="area" value="water" checked> Check sinks and toilets for leaks</label>
+            <label class="choice"><input type="checkbox" name="area" value="filter"> Check or log a heating and cooling filter change</label>
+            <label class="choice"><input type="checkbox" name="area" value="outside"> Check for pooling near the house and downspouts</label>
           </fieldset>
-          <button class="primary" type="submit">Save my setup</button>
+          <button class="primary" type="submit">Show my checklist</button>
         </form>
       </section>
 
       <section class="panel checklist" aria-labelledby="checklist-title">
         <h2 id="checklist-title" tabindex="-1">What’s due</h2>
-        <p id="summary">Choose what you look after to start your checklist.</p>
+        <p id="summary">Choose reminders to see what’s due.</p>
         <div id="tasks"></div>
         <details id="completed-panel" hidden>
           <summary>Coming up <span id="completed-count"></span></summary>

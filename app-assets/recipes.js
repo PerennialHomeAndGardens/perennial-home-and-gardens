@@ -311,9 +311,10 @@
     const title = element('h2', recipe.title);
     title.id = 'rk-cook-title';
     const close = action('Close', () => cookDialog.close());
+    close.classList.add('rk-cook-close');
     header.append(title, close);
     const checklist = element('details');
-    checklist.append(element('summary', 'Ingredients · ' + servings + ' servings'));
+    checklist.append(element('summary', 'View ingredient checklist · ' + servings + ' servings'));
     const items = element('ul', '', 'rk-cook-checklist');
     for (const ingredient of recipe.ingredients) {
       const row = element('li');
@@ -326,7 +327,7 @@
       row.append(label);
       items.append(row);
     }
-    checklist.append(items);
+    checklist.append(element('p', 'Check off what you have. Leave what you need unchecked.', 'rk-cook-checklist-note'), items);
     const stage = element('section', '', 'rk-cook-step');
     stage.tabIndex = -1;
     const heading = element('h3');
@@ -369,6 +370,8 @@
       if (step + 1 === recipe.steps.length) cookDialog.close();
       else showStep(step + 1, true);
     });
+    previous.classList.add('rk-cook-previous');
+    next.classList.add('rk-cook-next');
     nav.append(previous, next);
     function showStep(number, focus) {
       step = number;
@@ -502,6 +505,14 @@
       renderRecipe(recipe);
     }
   }
+  document.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !activeId || link.hash !== location.hash || link.hash !== '#' + activeId) return;
+    event.preventDefault();
+    reader.scrollIntoView({ block:'start' });
+    reader.querySelector('h2')?.focus({ preventScroll:true });
+  });
   addEventListener('hashchange', openFromHash);
   openFromHash();
 
