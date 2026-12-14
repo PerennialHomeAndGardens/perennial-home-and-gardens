@@ -16,9 +16,22 @@
 .rk-letters [aria-pressed=true] { color:white;background:var(--hp-green); }
 #rk-more { margin-top:14px; }
 .rk-reader { background:#fcf8ee; }
-.rk-serving { display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-bottom:10px; }
-.rk-serving label { display:flex;align-items:center;gap:8px; }
-.rk-serving select { width:fit-content;min-width:68px;margin:0; }
+.rk-serving { position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-bottom:10px;font-size:.9rem; }
+.rk-serving label { display:flex;align-items:center;gap:5px; }
+.rk-serving select { width:fit-content;min-width:56px;min-height:44px;margin:0;padding:4px 6px;font-size:inherit; }
+.rk-serving .hp-btn,.rk-serving .hp-source,.rk-audio-controls .hp-btn { min-height:44px;padding:5px 9px;font-size:.875rem;box-sizing:border-box; }
+.rk-serving .hp-source { display:inline-flex;align-items:center; }
+.rk-audio > summary { display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer; }
+.rk-audio > summary::-webkit-details-marker { display:none; }
+.rk-audio > summary::after { content:"";width:5px;height:5px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg); }
+.rk-audio[open] > summary::after { transform:rotate(225deg); }
+.rk-audio-controls { display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--hp-line);border-radius:8px;background:#fffdf8; }
+.rk-audio-controls p { flex-basis:100%;margin:0;font-size:.875rem; }
+.rk-audio-controls p:empty { display:none; }
+.rk-audio-controls button:disabled { opacity:.6;cursor:default; }
+.rk-serving .rk-audio-controls { position:absolute;z-index:2;top:calc(100% + 4px);right:0;width:max-content;max-width:100%;box-sizing:border-box;box-shadow:0 5px 16px #234b3026; }
+.rk-cook .rk-audio { margin-bottom:8px; }
+.rk-cook .rk-audio-controls { margin-top:6px; }
 .rk-instructions { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px; }
 .rk-instructions section { background:#fffdf8;border:1px solid var(--hp-line);border-radius:9px;padding:12px 16px; }
 .rk-instructions section+section { background:#edf2f4; }

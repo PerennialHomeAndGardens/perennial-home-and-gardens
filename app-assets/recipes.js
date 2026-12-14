@@ -335,6 +335,113 @@
     return row.textContent;
   }
 
+  const speech = window.speechSynthesis;
+  const canReadAloud = speech && typeof window.SpeechSynthesisUtterance === 'function';
+  const fractionParts = { '⅛':'1/8', '¼':'1/4', '⅜':'3/8', '½':'1/2', '⅝':'5/8', '¾':'3/4', '⅞':'7/8' };
+  const fractionUnits = {
+    2:['half', 'halves'], 3:['third', 'thirds'], 4:['quarter', 'quarters'],
+    6:['sixth', 'sixths'], 8:['eighth', 'eighths'], 12:['twelfth', 'twelfths'],
+  };
+  const spokenUnits = { tbsp:'tablespoon', tsp:'teaspoon', oz:'ounce', lb:'pound' };
+
+  function spokenRecipeText(text) {
+    return text
+      .replace(/(\d)?([⅛¼⅜½⅝¾⅞])/g, (_, digit, fraction) =>
+        (digit ? digit + ' ' : '') + fractionParts[fraction])
+      .replace(/(?:(\d+)\s+)?(\d+)\/(2|3|4|6|8|12)\b/g, (_, whole, top, bottom) => {
+        const [singular, plural] = fractionUnits[bottom];
+        const fraction = top === '1' ? (whole ? 'a ' : 'one ') + singular : top + ' ' + plural;
+        return whole ? whole + ' and ' + fraction : fraction;
+      })
+      .replace(/\b(tbsp|tsp|oz|lb)\b/gi, (unit, _, offset, line) => {
+        const amount = line.slice(0, offset);
+        const single = /(?:^|[^\d.])1\s*$/.test(amount) || /^one (half|third|quarter|sixth|eighth|twelfth)\s+$/.test(amount);
+        return spokenUnits[unit.toLowerCase()] + (single ? '' : 's');
+      })
+      .replace(/(\d)\s*°\s*([FC])\b/g, (_, digit, scale) =>
+        digit + ' degrees ' + (scale === 'F' ? 'Fahrenheit' : 'Celsius'))
+      .replace(/(\d)\s*[–—-]\s*(?=\d)/g, '$1 to ');
+  }
+
+  function recipeAudio(getIngredients, getDirections, openDirections) {
+    if (!canReadAloud) return null;
+    const details = element('details', '', 'rk-audio');
+    const summary = element('summary', 'Read Aloud', 'hp-btn hp-secondary');
+    const controls = element('div', '', 'rk-audio-controls');
+    const status = element('p');
+    status.setAttribute('role', 'status');
+    let mode = '';
+    let utterance;
+    let paused = false;
+    const pause = action('Pause', () => {
+      if (paused) speech.resume();
+      else speech.pause();
+      paused = !paused;
+      update();
+    });
+    const replay = action('Replay', () => read(mode));
+    const stopButton = action('Stop', () => stop());
+
+    function update() {
+      pause.disabled = !utterance;
+      pause.textContent = paused ? 'Resume' : 'Pause';
+      replay.disabled = !mode;
+      stopButton.disabled = !mode;
+    }
+
+    function stop() {
+      if (utterance) {
+        utterance = null;
+        speech.cancel();
+        if (paused) speech.resume();
+      }
+      mode = '';
+      paused = false;
+      status.textContent = '';
+      update();
+    }
+
+    function read(section) {
+      stop();
+      mode = section;
+      const lines = section === 'ingredients' ? getIngredients() : getDirections();
+      const queue = lines.map(spokenRecipeText);
+      function speakNext() {
+        if (!queue.length) {
+          utterance = null;
+          status.textContent = 'Reading complete.';
+          update();
+          return;
+        }
+        const part = new SpeechSynthesisUtterance(queue.shift());
+        utterance = part;
+        part.lang = 'en-US';
+        part.rate = .95;
+        part.onend = () => {
+          if (utterance === part) speakNext();
+        };
+        part.onerror = () => {
+          if (utterance !== part) return;
+          stop();
+          status.textContent = 'Your browser couldn’t play the audio. Try Read Aloud again.';
+        };
+        speech.speak(part);
+        update();
+      }
+      speakNext();
+    }
+
+    controls.append(
+      action('Ingredients', () => read('ingredients')),
+      action('Directions', openDirections || (() => read('directions'))),
+      pause, replay, stopButton, status
+    );
+    details.append(summary, controls);
+    details.addEventListener('toggle', () => { if (!details.open) stop(); });
+    update();
+    return { details, read, stop, readingDirections: () => mode === 'directions' };
+  }
+
   const stepPhotography = {
     'jalapeno-mac': [
       'Partially cooked elbow macaroni draining next to a buttered baking dish.',
@@ -403,6 +510,62 @@
       'Golden onions simmering with thyme in a skillet gravy.',
       'Finished pork chops covered in golden onion and thyme gravy.',
     ],
+    "winter-butternut-soup": [
+      "Butternut squash, apple, and onion roasting on a sheet pan.",
+      "Roasted squash, apple, and sage simmering in a soup pot.",
+      "Smooth orange squash soup topped with sage.",
+    ],
+    "winter-sausage-kale-soup": [
+      "Crumbled sausage and chopped onion browning in a soup pot.",
+      "Potatoes and browned sausage cooking in broth.",
+      "Creamy sausage and potato soup with wilted kale.",
+    ],
+    "winter-chicken-rice-soup": [
+      "Chopped onion, carrot, and celery softening in a pot.",
+      "Rice cooking in broth with chicken and vegetables.",
+      "Lemon chicken and rice soup with shredded chicken and dill.",
+    ],
+    "winter-mushroom-barley-soup": [
+      "Sliced mushrooms browning in a soup pot.",
+      "Browned mushrooms, carrots, and barley ready for broth.",
+      "Finished soup with browned mushrooms and plump barley.",
+    ],
+    "winter-carrot-ginger-soup": [
+      "Chopped onion cooking with ginger and turmeric.",
+      "Sliced carrots simmering in broth.",
+      "Purée of carrot and ginger with a coconut milk drizzle.",
+    ],
+    "winter-turkey-chili": [
+      "Browning ground turkey with prepared peppers and onions nearby.",
+      "Turkey, black beans, tomatoes, and peppers in a slow cooker.",
+      "Turkey and black bean chili finished with cilantro.",
+    ],
+    "winter-beef-stew": [
+      "Seared beef cubes and chopped root vegetables.",
+      "Broth and thyme over beef and roots in the slow cooker.",
+      "Finished beef stew with glossy broth and root vegetables.",
+    ],
+    "winter-rosemary-chicken-stew": [
+      "Chicken, rosemary, carrots, and broth in the slow cooker.",
+      "Shredded chicken and white beans in the slow cooker.",
+      "Rosemary chicken and white bean stew ready to serve.",
+    ],
+    "winter-sweet-potato-stew": [
+      "Onion, garlic, and spices warming in oil.",
+      "Sweet potatoes, chickpeas, and tomatoes simmering in broth.",
+      "Sweet potato and chickpea stew with wilted spinach.",
+    ],
+    "winter-lentil-parsnip-stew": [
+      "Chopped carrots, parsnips, and onion softening with thyme.",
+      "Lentils and root vegetables simmering in broth.",
+      "Finished lentil and parsnip stew with parsley.",
+    ],
+    "rosemary-chicken-and-dumplings": [
+      "Onion, carrot, and celery cooking as broth is added to the stew pot.",
+      "Shredded chicken and green peas simmering in the stew.",
+      "Thick rosemary dumpling dough in a mixing bowl.",
+      "Fluffy drop dumplings on top of the chicken stew.",
+    ],
   };
 
   function cookingVideo(recipe) {
@@ -438,7 +601,7 @@
     return {tutorial, player};
   }
 
-  function openCook(recipe, servings) {
+  function openCook(recipe, servings, readFirstStep = false) {
     const steps = scaledSteps(recipe, servings);
     let step = 0;
     let wakeLock;
@@ -473,6 +636,10 @@
     stage.tabIndex = -1;
     const heading = element('h3');
     const directions = element('p');
+    const audio = recipeAudio(
+      () => recipe.ingredients.map(ingredient => plainIngredient(ingredient, servings)),
+      () => ['Step ' + (step + 1) + '. ' + steps[step]]
+    );
     const timerChoices = element('div', '', 'rk-cook-buttons');
     const photos = stepPhotography[recipe.id];
     const stepPhoto = photos ? element('img', '', 'rk-cook-step-image') : null;
@@ -544,6 +711,7 @@
         action('Set timer · ' + label, () => startTimer(seconds))));
       previous.disabled = step === 0;
       next.textContent = step + 1 === steps.length ? 'Finish cooking' : 'Next step';
+      if (focus && audio?.readingDirections()) audio.read('directions');
       if (focus) stage.focus();
     }
     const screen = element('label', '', 'rk-cook-screen');
@@ -571,23 +739,32 @@
     });
     cookDialog.addEventListener('close', () => {
       keepAwake = false;
+      audio?.stop();
       video?.player.pause();
       clearInterval(timer);
       wakeLock?.release().catch(() => {});
       document.removeEventListener('visibilitychange', requestWake);
     }, { once:true });
-    cookDialog.replaceChildren(header, resources, stage, nav, timerBox, screen, screenStatus);
+    cookDialog.replaceChildren(header, resources, stage, nav);
+    if (audio) cookDialog.append(audio.details);
+    cookDialog.append(timerBox, screen, screenStatus);
     showStep(0, false);
     cookDialog.showModal();
     stage.focus({preventScroll:true});
     cookDialog.scrollTop = 0;
     document.addEventListener('visibilitychange', requestWake);
+    if (readFirstStep && audio) {
+      audio.details.open = true;
+      audio.read('directions');
+    }
     requestWake();
   }
 
-  let activeId = ''
+  let activeId = '';
+  let recipePageAudio;
   const servingById = new Map();
   function renderRecipe(recipe) {
+    recipePageAudio?.stop();
     const title = element('h2', recipe.title);
     title.tabIndex = -1;
     const tools = element('div', '', 'rk-serving');
@@ -631,7 +808,18 @@
         customPdf.removeAttribute('aria-busy');
       }
     });
-    tools.append(label, action('Start Cooking', () => openCook(recipe, Number(servings.value))), favorite, pdf, customPdf, link('My Cookbook', '#my-cookbook', 'hp-source'));
+    function startCooking(readFirstStep = false) {
+      recipePageAudio?.stop();
+      openCook(recipe, Number(servings.value), readFirstStep);
+    }
+    recipePageAudio = recipeAudio(
+      () => recipe.ingredients.map(ingredient => plainIngredient(ingredient, Number(servings.value))),
+      null,
+      () => startCooking(true)
+    );
+    tools.append(label, action('Start Cooking', () => startCooking()), favorite, pdf, customPdf);
+    if (recipePageAudio) tools.append(recipePageAudio.details);
+    tools.append(link('My Cookbook', '#my-cookbook', 'hp-source'));
 
     const instructions = element('div', '', 'rk-instructions');
     const ingredients = element('section');
@@ -640,6 +828,7 @@
     const directionList = element('ol');
     updated.setAttribute('aria-label', 'Ingredients for ' + servings.value + ' servings');
     function scale() {
+      recipePageAudio?.stop();
       const size = Number(servings.value);
       servingById.set(recipe.id, servings.value);
       pdf.hidden = size !== 4;
@@ -679,6 +868,7 @@
 
   function openFromHash() {
     const id = location.hash.slice(1);
+    if (id !== activeId) recipePageAudio?.stop();
     if (id === activeId && id) {
       reader.scrollIntoView({ block:'start' });
       return;
@@ -698,6 +888,10 @@
     reader.querySelector('h2')?.focus({ preventScroll:true });
   });
   addEventListener('hashchange', openFromHash);
+  addEventListener('pagehide', () => {
+    if (cookDialog.open) cookDialog.close();
+    recipePageAudio?.stop();
+  });
   openFromHash();
 
   function validEntry(value) {
