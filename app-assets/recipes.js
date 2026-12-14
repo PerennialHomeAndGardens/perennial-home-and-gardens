@@ -616,6 +616,46 @@
       "Cornbread batter flecked with chopped chives.",
       "Golden baked chive cornbread in a cast-iron skillet.",
     ],
+    "chicken-pan-gravy": [
+      "Chicken drippings being strained into a measuring cup.",
+      "Lightly golden roux being whisked with broth in a saucepan.",
+      "Rosemary and thyme chicken gravy coating a spoon.",
+    ],
+    "mushroom-thyme-gravy": [
+      "Browned sliced mushrooms and chopped shallots in a skillet.",
+      "Broth being whisked into flour and browned mushrooms.",
+      "Thick mushroom and thyme gravy coating a spoon.",
+    ],
+    "black-pepper-chive-white-gravy": [
+      "A whisk in pale butter-and-flour roux.",
+      "Smooth white gravy clinging to the back of a spoon.",
+      "White gravy speckled with black pepper and chopped chives.",
+    ],
+    "beef-onion-thyme-gravy": [
+      "Thinly sliced onions turning golden in butter.",
+      "Beef stock going into a skillet of golden onions.",
+      "Glossy beef gravy with golden onions coating a spoon.",
+    ],
+    "apple-cider-sage-turkey-gravy": [
+      "Roast turkey drippings straining into a clear measuring cup.",
+      "Apple cider going into the turkey drippings mixture.",
+      "Amber turkey gravy coating a spoon beside a sprig of sage.",
+    ],
+    "fresh-basil-marinara": [
+      "A box grater and freshly grated tomato pulp.",
+      "Fresh grated tomatoes simmering with chopped onions.",
+      "Thick garden tomato marinara with a spoon trail and torn basil.",
+    ],
+    "basil-pesto": [
+      "Basil, walnuts, Parmesan, and garlic in a food processor.",
+      "Olive oil being drizzled into bright green basil and walnut pesto.",
+      "Finished basil and walnut pesto with fresh lemon nearby.",
+    ],
+    "corn-salsa": [
+      "Sweet corn, diced onion, jalapeño, and cilantro in a bowl.",
+      "A fresh lime half over the corn and jalapeño salsa.",
+      "Finished corn and jalapeño salsa ready to serve.",
+    ],
   };
 
   function cookingVideo(recipe) {
