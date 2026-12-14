@@ -167,7 +167,7 @@
       }
     }
     $('summary').textContent = !state.tenure || !state.areas.length
-      ? 'Choose what you look after to start your checklist.'
+      ? 'Choose reminders to see what’s due.'
       : due === 0 ? 'You’re caught up. See your next dates below.' : due === 1 ? '1 check due.' : due + ' checks due.';
     $('completed-panel').hidden = coming === 0;
     $('completed-count').textContent = '(' + coming + ')';
@@ -178,8 +178,8 @@
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const areas = data.getAll('area');
-    if (!areas.length) return announce('Choose at least one area to make a checklist.');
-    if (save({ ...state, tenure: data.get('tenure'), areas }, 'Your home setup is saved.')) $('checklist-title').focus();
+    if (!areas.length) return announce('Choose at least one reminder to see your checklist.');
+    if (save({ ...state, tenure: data.get('tenure'), areas }, 'Your checklist is ready.')) $('checklist-title').focus();
   });
 
   $('export').addEventListener('click', () => {
