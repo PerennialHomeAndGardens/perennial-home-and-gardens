@@ -355,16 +355,58 @@
       'The chicken and root vegetables on a rimmed roasting pan, with a thermometer checking the breast.',
       'Chicken resting on a platter as the pan juices are spooned over the vegetables.',
     ],
-  };
-
-  const cookingVideos = {
-    'jalapeno-mac': 'jalapeno-mac.mp4',
-    'sunday-chive-potato-salad': 'sunday-chive-potato-salad.mp4',
-    'garden-spatchcock-chicken': 'garden-spatchcock-chicken.mp4',
+    'broccoli-pasta': [
+      'Chopped broccoli on a board beside a pot of boiling pasta.',
+      'Sliced garlic warming in olive oil next to a mug of reserved pasta water.',
+      'Lemon broccoli pasta finished with Parmesan and lemon zest.',
+    ],
+    'pepper-chickpeas': [
+      'Sliced bell peppers and chickpeas ready to roast.',
+      'Paprika-seasoned bell peppers and chickpeas on a sheet pan.',
+      'Roasted peppers and chickpeas over rice with chopped parsley.',
+    ],
+    'kale-white-beans': [
+      'Destemmed curly kale chopped on a board.',
+      'Curly kale wilting in a skillet with garlic.',
+      'Tender kale and white beans in broth.',
+    ],
+    'white-garden-lasagna': [
+      'Roasted garden vegetables beside wilted spinach and lasagna noodles.',
+      'White sauce coating a spoon above a saucepan.',
+      'Noodles, roasted vegetables, ricotta and white sauce layered in a square dish.',
+      'Baked vegetable lasagna with a golden top and visible vegetable layers.',
+    ],
+    'turkey-sausage-lasagna': [
+      'Ground turkey browning beside sliced cooked sausage and diced vegetables.',
+      'Thick tomato sauce with turkey, sausage rounds and basil.',
+      'Tomato sauce, lasagna noodles, ricotta and mozzarella in a square dish.',
+      'Baked turkey and sausage lasagna with browned mozzarella.',
+    ],
+    'garden-spaghetti-meatballs': [
+      'Fresh tomato sauce simmering in a saucepan.',
+      'Oven-browned meatballs on a sheet pan.',
+      'Spaghetti and meatballs coated with tomato-basil sauce.',
+    ],
+    'garden-eggplant-parmesan': [
+      'Eggplant rounds beside separate bowls of flour, egg and breadcrumbs.',
+      'Golden breaded eggplant rounds on a baking sheet.',
+      'Thick tomato and basil sauce in a saucepan.',
+      'Baked eggplant Parmesan with melted mozzarella.',
+    ],
+    'pepperoni-garden-patch-pizza': [
+      'A risen ball of pizza dough in a mixing bowl.',
+      'Pizza dough stretched in a round pan beside the prepared vegetables.',
+      'Pepperoni and garden vegetable pizza with a golden crust and fresh basil.',
+    ],
+    'thyme-smothered-pork-chops': [
+      'Bone-in pork chops searing in a skillet.',
+      'Golden onions simmering with thyme in a skillet gravy.',
+      'Finished pork chops covered in golden onion and thyme gravy.',
+    ],
   };
 
   function cookingVideo(recipe) {
-    if (!Object.hasOwn(cookingVideos, recipe.id)) return null;
+    if (!Object.hasOwn(stepPhotography, recipe.id)) return null;
     const tutorial = element('details', '', 'rk-cook-video');
     const player = element('video');
     player.controls = true;
@@ -391,7 +433,7 @@
         player.pause();
         return;
       }
-      if (!player.hasAttribute('src')) player.src = '/recipes/media/' + cookingVideos[recipe.id];
+      if (!player.hasAttribute('src')) player.src = '/recipes/media/' + recipe.id + '.mp4';
     });
     return {tutorial, player};
   }
@@ -406,10 +448,11 @@
     const header = element('div', '', 'rk-cook-header');
     const title = element('h2', recipe.title);
     title.id = 'rk-cook-title';
-    const close = action('Close', () => cookDialog.close());
+    const close = action('×', () => cookDialog.close());
+    close.setAttribute('aria-label', 'Close');
     close.classList.add('rk-cook-close');
     header.append(title, close);
-    const checklist = element('details');
+    const checklist = element('details', '', 'rk-cook-ingredients');
     checklist.append(element('summary', 'View ingredient checklist · ' + servings + ' servings'));
     const items = element('ul', '', 'rk-cook-checklist');
     for (const ingredient of recipe.ingredients) {
@@ -421,8 +464,11 @@
       row.append(label);
       items.append(row);
     }
-    checklist.append(element('p', 'Check off what you have. Leave what you need unchecked.', 'rk-cook-checklist-note'), items);
+    checklist.append(items);
     const video = cookingVideo(recipe);
+    const resources = element('div', '', 'rk-cook-resources');
+    resources.append(checklist);
+    if (video) resources.append(video.tutorial);
     const stage = element('section', '', 'rk-cook-step');
     stage.tabIndex = -1;
     const heading = element('h3');
@@ -468,7 +514,7 @@
       updateTimer();
       timer = setInterval(updateTimer, 250);
     }
-    const nav = element('div', '', 'rk-cook-buttons');
+    const nav = element('div', '', 'rk-cook-buttons rk-cook-nav');
     const previous = action('Previous step', () => showStep(step - 1, true));
     const next = action('Next step', () => {
       if (step + 1 === steps.length) cookDialog.close();
@@ -476,6 +522,8 @@
     });
     previous.classList.add('rk-cook-previous');
     next.classList.add('rk-cook-next');
+    previous.classList.remove('hp-secondary');
+    next.classList.remove('hp-secondary');
     nav.append(previous, next);
     function showStep(number, focus) {
       step = number;
@@ -528,10 +576,11 @@
       wakeLock?.release().catch(() => {});
       document.removeEventListener('visibilitychange', requestWake);
     }, { once:true });
-    cookDialog.replaceChildren(header, checklist, ...(video ? [video.tutorial] : []), stage, nav, timerBox, screen, screenStatus);
+    cookDialog.replaceChildren(header, resources, stage, nav, timerBox, screen, screenStatus);
     showStep(0, false);
     cookDialog.showModal();
-    stage.focus();
+    stage.focus({preventScroll:true});
+    cookDialog.scrollTop = 0;
     document.addEventListener('visibilitychange', requestWake);
     requestWake();
   }

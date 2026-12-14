@@ -89,7 +89,7 @@
 .rk-recipe-variation p { margin:5px 0 0; }
 .rk-drinks { background:#edf5f3; }
 .rk-pantry { margin-top:16px;padding:10px 13px;border:1px solid var(--hp-line);border-radius:8px;background:#eef4e9; }
-.rk-pantry summary,.rk-book-details summary,.rk-cook summary { cursor:pointer;min-height:44px;align-content:center;font-weight:700; }
+.rk-pantry summary,.rk-book-details summary { cursor:pointer;min-height:44px;align-content:center;font-weight:700; }
 .rk-pantry form,.rk-book-details form { max-width:38rem;display:grid;gap:8px; }
 .rk-pantry form p { margin:0; }
 .rk-pantry form .hp-btn,.rk-book-details form .hp-btn { justify-self:start; }
@@ -107,15 +107,48 @@
 .rk-book-print { display:none; }
 .rk-cook { width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:clamp(12px,4vw,24px);border:1px solid var(--hp-line);border-radius:12px;box-sizing:border-box;color:#203a2c;background:#fffcf5;overscroll-behavior:contain; }
 .rk-cook::backdrop { background:rgba(20,35,25,.72); }
-.rk-cook-header,.rk-cook-buttons { display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:10px; }
-.rk-cook-header h2 { flex:1 1 180px;margin:0; }
-.rk-cook .hp-btn { min-height:44px; }
-.rk-cook section { margin:15px 0; }
-.rk-cook-step p { font-size:clamp(1.1rem,3.2vw,1.35rem);line-height:1.55; }
-.rk-cook-step h3 { margin:0 0 6px; }
-.rk-cook-checklist { list-style:none;padding:0;margin:0; }
-.rk-cook-screen,.rk-cook-checklist label { display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer; }
-.rk-cook-screen input,.rk-cook-checklist input { width:1.2rem;height:1.2rem;flex-shrink:0;margin:0; }
+.rk-cook-header,.rk-cook-buttons { display:flex;align-items:center;gap:8px;margin-bottom:8px; }
+.rk-cook-buttons { flex-wrap:wrap; }
+.rk-cook-header { container-type:inline-size; }
+.rk-cook-header h2 { flex:1;min-width:0;margin:0;font-size:clamp(.875rem,4cqi,1.4rem);line-height:1.15;text-wrap:balance;overflow-wrap:anywhere; }
+.rk-cook .rk-cook-close { flex:none;background:#57242e;border-color:#57242e;color:#fff!important;width:36px;min-height:36px;padding:0;font:700 1.35rem/1 system-ui,sans-serif; }
+.rk-cook .rk-cook-close:hover { filter:brightness(1.15); }
+.rk-cook-resources { border:1px solid #c5d4c6;border-radius:8px;background:#eef4ec; }
+.rk-cook-resources details + details { border-top:1px solid #c5d4c6; }
+.rk-cook-resources summary { box-sizing:border-box;display:flex;align-items:center;gap:9px;min-height:34px;padding:5px 10px;color:#203e31;font-size:.89rem;font-weight:700;cursor:pointer;list-style:none; }
+.rk-cook-resources summary::-webkit-details-marker { display:none; }
+.rk-cook-resources summary::before { content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg); }
+.rk-cook-resources details[open] summary::before { transform:rotate(45deg); }
+.rk-cook-checklist { list-style:none;padding:0 9px 7px;margin:0;max-height:min(34dvh,240px);overflow:auto;font-size:.9rem; }
+.rk-cook-screen,.rk-cook-checklist label { display:flex;align-items:center;gap:8px;cursor:pointer; }
+.rk-cook-screen { min-height:38px; }
+.rk-cook-checklist label { min-height:29px;padding:2px 0;line-height:1.25; }
+.rk-cook-screen input,.rk-cook-checklist input { width:1.05rem;height:1.05rem;flex-shrink:0;margin:0; }
+.rk-cook-step { margin:10px 0; }
+.rk-cook-step h3 { margin:0 0 4px;font-size:1.05rem; }
+.rk-cook-step p { margin:0 0 7px;font-size:clamp(1rem,3.1vw,1.17rem);line-height:1.42; }
+.rk-cook-step .rk-cook-buttons { margin-bottom:0; }
+.rk-cook-step-image { display:block;width:auto;max-width:100%;max-height:min(25dvh,190px);height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;margin:0 0 7px; }
+@media (min-width:540px) {
+  .rk-cook-checklist { display:grid;grid-template-columns:1fr 1fr;column-gap:12px; }
+  .rk-cook-step:has(.rk-cook-step-image) { display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 12px;align-items:start; }
+  .rk-cook-step:has(.rk-cook-step-image) h3 { grid-column:1/-1; }
+  .rk-cook-step-image { grid-row:2/4;width:100%;margin:0; }
+  .rk-cook-step:has(.rk-cook-step-image) .rk-cook-buttons { grid-column:2; }
+}
+.rk-cook-nav { gap:8px; }
+.rk-cook .rk-cook-previous { background:#d9ebfa;border-color:#84a7c4;color:#173b59!important; }
+.rk-cook .rk-cook-next { background:#def1d7;border-color:#84ab7b;color:#204525!important; }
+.rk-cook .rk-cook-previous:disabled { opacity:.65;cursor:default; }
+.rk-cook-nav button:hover,.rk-cook-nav button:focus-visible { text-decoration:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .rk-cook-nav button:enabled:is(:hover,:focus-visible) { animation:rk-cook-step-bounce 370ms ease-out; }
+}
+@keyframes rk-cook-step-bounce {
+  30% { transform:translateY(-2px) rotate(-1deg); }
+  58% { transform:translateY(1px) rotate(1deg); }
+  80% { transform:translateY(-1px); }
+}
 .rk-cook-checklist input:checked + span { text-decoration:line-through; }
 .rk-cook output { font-size:1.35rem;font-variant-numeric:tabular-nums;font-weight:700; }
 @media print {
@@ -133,21 +166,8 @@
 .rk-sticky-shortcuts a { display:grid;min-height:32px;place-items:center;padding:0 6px;color:#274736;font-weight:700;font-size:.87rem;text-align:center;text-decoration:none; }
 .rk-sticky-shortcuts a:hover,.rk-sticky-shortcuts a:focus-visible { text-decoration:underline;text-underline-offset:.24em; }
 
-.rk-cook-header { align-items:flex-start;flex-wrap:nowrap; }
-.rk-cook-header h2 { min-width:0;overflow-wrap:anywhere; }
-.rk-cook .rk-cook-close { margin-left:auto;background:#57242e;border-color:#57242e;color:#fff; }
-.rk-cook .rk-cook-previous { background:#254f6d;border-color:#254f6d;color:#fff; }
-.rk-cook .rk-cook-next { background:linear-gradient(110deg,#1c3d30,#315a44,#1c3d30);border-color:#1c3d30;color:#fff; }
-.rk-cook :is(.rk-cook-close,.rk-cook-previous,.rk-cook-next):hover { filter:brightness(1.15); }
-.rk-cook .rk-cook-previous:disabled { opacity:.55;cursor:default; }
-.rk-cook-checklist-note { margin:4px 0 8px; }
-
-.rk-cook-step-image { display:block;width:min(100%, 430px);max-height:clamp(150px,37dvh,280px);height:auto;object-fit:contain;object-position:left;border-radius:9px;margin:8px 0 12px; }
 .rk-reader [role="status"]:empty { display:none; }
 .rk-serving [hidden] { display:none!important; }
 
-
-.rk-cook-video { margin:.55rem 0 0; border:1px solid #c5d4c6; border-radius:9px; background:#eef4ec; padding:0 .75rem; }
-.rk-cook-video summary { min-height:44px; align-content:center; color:#203e31; font-weight:700; cursor:pointer; }
-.rk-cook-video p { margin:.1rem 0 .65rem; }
-.rk-cook-video video { display:block; width:min(100%,420px); height:auto; aspect-ratio:640/608; margin:0 auto .75rem; background:#203e31; border-radius:8px; }
+.rk-cook-video p { margin:0 10px 6px;font-size:.9rem; }
+.rk-cook-video video { display:block;width:min(calc(100% - 20px),420px);height:auto;aspect-ratio:640/608;margin:0 auto 8px;background:#203e31;border-radius:8px; }
