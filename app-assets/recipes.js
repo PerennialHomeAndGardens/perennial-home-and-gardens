@@ -142,7 +142,7 @@
       ...recipes.filter(recipe => !highlights.includes(recipe.id))];
   }
 
-  for (const id of ['drinks', 'winter', 'gravy', 'italian', 'soul']) {
+  for (const id of ['drinks', 'winter', 'gravy', 'italian', 'soul', 'seafood']) {
     const picks = collectionHighlights[id] || [];
     const recipes = prioritize(catalog.filter(recipe => recipe.collection === id), picks);
     renderCollection('rk-' + id, recipes, 5);
@@ -810,6 +810,31 @@
       "A strip of orange peel and a small rosemary sprig steeping in warm milk.",
       "Dark chocolate cocoa being whisked smooth after the orange peel and rosemary have been strained out.",
       "Dark hot chocolate in a clear mug with an orange twist hooked outside the rim.",
+    ],
+    "shrimp-grits-bites-tomato-okra": [
+      "Cheddar and chive grits spread in a parchment-lined pan to chill.",
+      "Crisp grit squares on a sheet pan beside tomato and okra dip.",
+      "Shrimp searing in a single layer, with the flesh turning pearly and opaque.",
+    ],
+    "garden-stuffed-flounder-packets": [
+      "Sautéed spinach and leeks mixed with parsley, lemon zest, and panko.",
+      "Stacked flounder fillets with filling and thin vegetable ribbons in an open packet.",
+      "An open baked flounder packet and a thermometer checking the stuffing.",
+    ],
+    "maryland-jumbo-lump-crab-cakes-garden-parsley": [
+      "Large lumps of blue crab being folded into the binder.",
+      "Unbaked lump crab cakes shaped on a parchment-lined pan.",
+      "Golden baked Maryland crab cakes with visible lump crab.",
+    ],
+    "pepper-jack-tuna-cucumber-cups": [
+      "Thick cucumber rounds with shallow wells scooped into them.",
+      "Flaked tuna mixed with egg, celery, and red onion.",
+      "Cucumber cups filled with tuna salad and topped with thin pepper Jack.",
+    ],
+    "seared-scallops-charred-scallion-corn-relish": [
+      "Sweet corn, chopped scallions, and red pepper browning in a skillet.",
+      "Sea scallops searing with space between them in a hot skillet.",
+      "Golden seared scallops served over scallion and corn relish.",
     ],
   };
 

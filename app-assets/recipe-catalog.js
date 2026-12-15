@@ -3502,5 +3502,313 @@ window.PHGRecipeCatalog = [
       "For a decorated mug, dip half the rim in melted chocolate, sprinkle with candied orange, and let set. Pour in the cocoa. Add whipped cream if using. Hook a long orange-peel spiral over the outside of the rim, with a little rosemary tucked into it if you like. Lift off the garnish before sipping."
     ],
     "variation": "For a stronger orange note, add another strip of peel to the milk. Keep the rosemary steep at 3 minutes for a light herbal aroma."
+  },
+  {
+    "id": "shrimp-grits-bites-tomato-okra",
+    "title": "Shrimp & Cheesy Chive Grits Bites with Tomato-Okra Dip",
+    "category": "Starters",
+    "time": 155,
+    "collection": "seafood",
+    "tags": "shrimp and grits bites southern appetizers finger food cheese chives tomato okra basil",
+    "description": "A juicy shrimp on a crisp cheddar-chive grit cake with a creamy center. Serve the tomato, skillet-seared okra, and basil dip on the side. Best served right after the shrimp comes out of the skillet.",
+    "ingredients": [
+      [
+        0.5,
+        "cup stone-ground grits",
+        "cups stone-ground grits"
+      ],
+      [
+        2,
+        "cup low-sodium broth, or the amount on the grits package",
+        "cups low-sodium broth, or the amount on the grits package"
+      ],
+      [
+        0.5,
+        "cup grated sharp cheddar",
+        "cups grated sharp cheddar"
+      ],
+      [
+        2,
+        "tbsp chopped fresh chives"
+      ],
+      [
+        2,
+        "tbsp olive oil, divided"
+      ],
+      [
+        0.5,
+        "cup fresh okra, thinly sliced",
+        "cups fresh okra, thinly sliced"
+      ],
+      [
+        1,
+        "small shallot, minced",
+        "small shallots, minced"
+      ],
+      [
+        1,
+        "cup diced ripe tomatoes",
+        "cups diced ripe tomatoes"
+      ],
+      [
+        2,
+        "tbsp torn fresh basil"
+      ],
+      [
+        12,
+        "large raw shrimp, peeled, deveined, and tails removed"
+      ],
+      [
+        1,
+        "tsp lemon juice"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Cook grits in broth according to the package. Stir in cheddar and chives. Spread 3/4 inch thick on parchment and refrigerate until firm, about 90 minutes.",
+      "Heat oven to 425°F. Cut grits into 1 1/2-inch squares, brush with oil, and bake 20 to 25 minutes, flipping once. Sear okra in a little oil, then add shallot and tomatoes. Simmer until spoonable, about 8 minutes. Stir in basil.",
+      "Pat thawed shrimp dry. With grits and dip ready, sear shrimp in the remaining oil over medium-high heat in one layer. Turn when edges turn opaque, about 1 to 2 minutes. Cook the second side just until pearly and opaque throughout. Finish with lemon, pin one shrimp to each square, and serve with the dip."
+    ],
+    "variation": "Thaw frozen shrimp in the refrigerator. Serve the bites just after cooking, while the shrimp are juicy and the grit cakes are crisp."
+  },
+  {
+    "id": "garden-stuffed-flounder-packets",
+    "title": "Spinach & Leek Stuffed Flounder Garden Packet",
+    "category": "Mains",
+    "time": 45,
+    "collection": "seafood",
+    "tags": "stuffed flounder thin fillets stacked fish foil packet parchment baked spinach leek squash carrot bell pepper parsley lemon",
+    "description": "Two thin flounder fillets sandwich lemony spinach and leeks. Open the parcel at the table to share the fish with tender garden vegetable ribbons.",
+    "ingredients": [
+      [
+        2,
+        "thin boneless skinless flounder fillet (4–5 oz each)",
+        "thin boneless skinless flounder fillets (4–5 oz each)"
+      ],
+      [
+        2,
+        "cup loosely packed baby spinach",
+        "cups loosely packed baby spinach"
+      ],
+      [
+        0.5,
+        "cup thinly sliced leek, dark tops removed",
+        "cups thinly sliced leek, dark tops removed"
+      ],
+      [
+        0.25,
+        "cup panko breadcrumbs",
+        "cups panko breadcrumbs"
+      ],
+      [
+        2,
+        "tbsp chopped parsley"
+      ],
+      [
+        1,
+        "lemon, for zest and serving",
+        "lemons, for zest and serving"
+      ],
+      [
+        2,
+        "tbsp olive oil, divided"
+      ],
+      [
+        1,
+        "small summer squash",
+        "small summer squash"
+      ],
+      [
+        1,
+        "medium carrot",
+        "medium carrots"
+      ],
+      [
+        0.5,
+        "sweet bell pepper",
+        "sweet bell peppers"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Heat oven to 400°F. Sauté leek in a little oil until soft. Wilt spinach, squeeze dry, and chop. Mix leek and spinach with panko, parsley, and lemon zest.",
+      "Shave squash and carrot into thin ribbons and slice the pepper thinly. Lay a fillet on oiled parchment over foil. Spread a thin layer of filling, leaving a 1/2-inch border. Lay the other fillet on top. Arrange vegetables around the fish and drizzle with remaining oil. Season and crimp the foil closed.",
+      "Set on a rimmed sheet and bake 18 to 25 minutes, checking at 18. Bake until the center of the stuffing reaches 165°F. Open away from your face to release steam. Finish with lemon and cut into small portions to share."
+    ],
+    "variation": "Pair similar-size fillets. If you have an odd fillet, fold it over a small spoonful of filling and wrap it separately."
+  },
+  {
+    "id": "maryland-jumbo-lump-crab-cakes-garden-parsley",
+    "title": "Maryland Jumbo Lump Crab Cakes with Garden Parsley",
+    "category": "Starters",
+    "time": 50,
+    "collection": "seafood",
+    "tags": "Maryland crab cakes Chesapeake blue crab Old Bay jumbo lump parsley baked seafood appetizers",
+    "description": "Chesapeake-style jumbo lump crab cakes with a light hand on the binder, a little garden parsley, and lemon at the table.",
+    "ingredients": [
+      [
+        1,
+        "lb cooked jumbo lump blue crab meat, picked over for shell"
+      ],
+      [
+        1,
+        "large egg",
+        "large eggs"
+      ],
+      [
+        3,
+        "tbsp mayonnaise"
+      ],
+      [
+        2,
+        "tsp Dijon mustard"
+      ],
+      [
+        1,
+        "tsp Chesapeake seafood seasoning"
+      ],
+      [
+        1,
+        "tsp Worcestershire sauce"
+      ],
+      [
+        2,
+        "tbsp finely chopped flat-leaf parsley"
+      ],
+      [
+        0.25,
+        "cup finely crushed saltines",
+        "cups finely crushed saltines"
+      ],
+      [
+        2,
+        "tsp olive oil"
+      ],
+      [
+        1,
+        "lemon, cut into wedges",
+        "lemons, cut into wedges"
+      ]
+    ],
+    "steps": [
+      "Whisk egg, mayonnaise, Dijon, seafood seasoning, Worcestershire, and parsley. Put the crab in a separate bowl, scatter over crushed saltines, and gently fold in the binder. Keep the large lumps intact.",
+      "Shape into four cakes for four servings. Press just enough to hold together. Chill on a parchment-lined sheet for 25 minutes. Heat oven to 425°F and lightly brush the cakes with oil.",
+      "Bake 12 to 16 minutes, until golden and the centers reach 160°F. Lift with a thin spatula and serve with lemon. For appetizers, make smaller cakes and check for doneness earlier."
+    ],
+    "variation": "Use lump blue crab if jumbo lump is unavailable. Fold the mixture gently either way."
+  },
+  {
+    "id": "pepper-jack-tuna-cucumber-cups",
+    "title": "Pepper Jack Tuna & Garden Cucumber Cups",
+    "category": "Starters",
+    "time": 20,
+    "collection": "seafood",
+    "tags": "canned tuna cucumber cups pepper jack celery red onion hard cooked egg appetizer no cook",
+    "description": "Cool cucumber cups hold lemony flaked tuna, a little hard-cooked egg, crisp celery and red onion, and a thin slice of pepper Jack.",
+    "ingredients": [
+      [
+        1,
+        "large English cucumber",
+        "large English cucumbers"
+      ],
+      [
+        1,
+        "5-oz can light tuna in water, drained",
+        "5-oz cans light tuna in water, drained"
+      ],
+      [
+        1,
+        "hard-cooked large egg, cooled and chopped",
+        "hard-cooked large eggs, cooled and chopped"
+      ],
+      [
+        2,
+        "tbsp finely diced celery"
+      ],
+      [
+        1,
+        "tbsp finely diced red onion"
+      ],
+      [
+        2,
+        "tbsp mayonnaise"
+      ],
+      [
+        2,
+        "tsp lemon juice"
+      ],
+      [
+        1,
+        "oz pepper Jack cheese, thinly sliced"
+      ],
+      [
+        null,
+        "black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Cut cucumber into 3/4-inch rounds. Scoop a shallow well in each with a small spoon, leaving a solid base. Blot the cut surfaces dry.",
+      "Flake the drained tuna. Fold in chopped egg, celery, onion, mayonnaise, and lemon juice. Season with black pepper.",
+      "Spoon tuna salad into the cucumber wells. Tuck a thin pepper Jack triangle into each cup. Serve chilled. If making ahead, chill the filling separately and assemble just before serving."
+    ],
+    "variation": "For fresh tuna, cook a small steak to 145°F, then chill and flake it. Use about 4 ounces of cooked tuna per can called for."
+  },
+  {
+    "id": "seared-scallops-charred-scallion-corn-relish",
+    "title": "Seared Sea Scallops with Charred Scallion & Corn Relish",
+    "category": "Starters",
+    "time": 25,
+    "collection": "seafood",
+    "tags": "scallops seared scallions sweet corn red bell pepper parsley lemon relish seafood appetizer",
+    "description": "Caramelized sea scallops over a bright skillet relish of sweet corn, charred garden scallions, and red pepper.",
+    "ingredients": [
+      [
+        8,
+        "large dry-packed sea scallops"
+      ],
+      [
+        1,
+        "cup sweet corn kernels",
+        "cups sweet corn kernels"
+      ],
+      [
+        3,
+        "scallion, thinly sliced",
+        "scallions, thinly sliced"
+      ],
+      [
+        0.5,
+        "sweet red bell pepper, finely diced",
+        "sweet red bell peppers, finely diced"
+      ],
+      [
+        2,
+        "tbsp olive oil, divided"
+      ],
+      [
+        1,
+        "tbsp lemon juice"
+      ],
+      [
+        2,
+        "tbsp chopped flat-leaf parsley"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Heat a wide skillet over medium-high heat. Sear corn and red pepper in half the oil until spotted with brown, about 4 minutes. Stir in scallions for the last minute. Transfer to a bowl and toss with lemon, parsley, and a little salt.",
+      "Remove any small side muscles from the scallops and pat very dry. Wipe out the pan. Heat the rest of the oil over medium-high heat. Season the scallops and set them in the pan with space between them.",
+      "Sear undisturbed about 2 minutes, until golden underneath. Flip and cook another 1 to 2 minutes, until pearly and opaque throughout. Set the scallops over the relish and serve immediately."
+    ],
+    "variation": "Use thawed, well-drained frozen corn when fresh corn is out of season. Pat the kernels dry so they brown in the pan."
   }
 ];

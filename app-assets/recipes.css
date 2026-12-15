@@ -107,6 +107,7 @@
 .rk-gravy { background:#edf2e8; }
 .rk-italy { background:#fcf2e7; }
 .rk-soul { background:#eef1f4; }
+.rk-seafood { background:#edf4ef; }
 .rk-collection-more { display:flex;justify-content:flex-end; }
 .rk-collection-more:empty { display:none; }
 .rk-text-button { padding:7px 1px;margin-top:7px;border:0;background:none;font:600 .9rem Georgia,serif;cursor:pointer; }
