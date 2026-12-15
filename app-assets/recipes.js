@@ -117,14 +117,21 @@
   }
 
   renderCollection('rk-featured', catalog.filter(recipe => recipe.featured), 5);
+  const dessertHighlights = ['peach-cobbler-thyme', 'pink-lemonade-blueberry-tartlets', 'berry-cups', 'apple-crisp'];
   const collectionHighlights = {
-    italian: ['ricotta-garden-bruschetta', 'pepperoni-garden-patch-pizza', 'fresh-basil-marinara', 'garden-eggplant-parmesan', 'turkey-sausage-lasagna'],
-    soul: ['garden-spatchcock-chicken', 'maple-yams-rainbow-carrots', 'sunday-chive-potato-salad', 'thyme-smothered-pork-chops', 'jalapeno-mac'],
+    italian: ['garden-spaghetti-meatballs', 'white-garden-lasagna', 'garden-eggplant-parmesan', 'fresh-basil-marinara', 'turkey-sausage-lasagna'],
+    soul: ['garden-spatchcock-chicken', 'elephant-kale-yellow-squash', 'jalapeno-mac', 'maple-yams-rainbow-carrots', 'chive-skillet-cornbread'],
   };
+
+  function prioritize(recipes, highlights) {
+    const byRecipeId = new Map(recipes.map(recipe => [recipe.id, recipe]));
+    return [...highlights.filter(id => byRecipeId.has(id)).map(id => byRecipeId.get(id)),
+      ...recipes.filter(recipe => !highlights.includes(recipe.id))];
+  }
+
   for (const id of ['drinks', 'winter', 'gravy', 'italian', 'soul']) {
     const picks = collectionHighlights[id] || [];
-    const recipes = [...picks.map(id => index.get(id)),
-      ...catalog.filter(recipe => recipe.collection === id && !picks.includes(recipe.id))];
+    const recipes = prioritize(catalog.filter(recipe => recipe.collection === id), picks);
     renderCollection('rk-' + id, recipes, 5);
   }
   const recipeTypes = [...new Set(catalog.map(recipe => recipe.category))].sort();
@@ -181,7 +188,10 @@
       return found.length > 0;
     });
     if (pantryTerms.length) matchingRecipes.sort((a, b) => matches.get(b.id).length - matches.get(a.id).length);
-    const found = letter ? matchingRecipes.filter(recipe => firstLetter(recipe) === letter) : matchingRecipes;
+    const orderedRecipes = category.value === 'Desserts' && !pantryTerms.length
+      ? prioritize(matchingRecipes, dessertHighlights)
+      : matchingRecipes;
+    const found = letter ? orderedRecipes.filter(recipe => firstLetter(recipe) === letter) : orderedRecipes;
     const message = found.length === 1 ? '1 recipe found' : found.length + ' recipes found';
     const status = found.length ? message : 'No recipes match these filters.';
     count.textContent = status;
@@ -979,6 +989,7 @@
 
   let activeId = '';
   let recipePageAudio;
+  let updateRecipeFavorite;
   const servingById = new Map();
   function renderRecipe(recipe) {
     recipePageAudio?.stop();
@@ -995,14 +1006,13 @@
       const book = readBook();
       book.saved = book.saved.includes(recipe.id) ? book.saved.filter(id => id !== recipe.id) : [...book.saved, recipe.id];
       if (writeBook(book)) feedback.textContent = book.saved.includes(recipe.id) ? 'Saved to My Cookbook.' : 'Removed from My Cookbook.';
-      refreshFavorite();
     });
-    function refreshFavorite() {
-      const saved = readBook().saved.includes(recipe.id);
+    updateRecipeFavorite = book => {
+      const saved = book.saved.includes(recipe.id);
       favorite.textContent = saved ? 'Remove from My Cookbook' : 'Save to My Cookbook';
       favorite.setAttribute('aria-pressed', String(saved));
-    }
-    refreshFavorite();
+    };
+    updateRecipeFavorite(readBook());
     const pdf = link('Download Recipe PDF · 4 servings', '/recipes/pdfs/' + recipe.id + '.pdf', 'hp-btn hp-secondary');
     pdf.download = recipe.id + '.pdf';
     const pdfMessage = element('p');
@@ -1254,6 +1264,7 @@
 
   function drawBook() {
     const book = readBook();
+    updateRecipeFavorite?.(book);
     const output = byId('rk-saved');
     output.replaceChildren();
     if (!book.saved.length && !book.recipes.length) output.append(element('p', 'Save a recipe you like or add one of your own.'));
