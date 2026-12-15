@@ -12,12 +12,18 @@ function updateMainMenu() {
   garden.href = '/tools/';
   garden.textContent = 'Garden Apps';
 
+  menu.querySelectorAll([
+    'a[href="/"]',
+    'a[href="/#top"]',
+    'a[href="/tools/home-maintenance/"]',
+    'a[href="/recipes/#winter-recipes"]',
+    'a[href="/home-living/houseplant-care/"]',
+    'a[href="/emergency-preparation/"]',
+  ].join(',')).forEach(link => link.remove());
+
   const destinations = [
-    ['/tools/home-maintenance/', 'Home Maintenance'],
+    ['/#home-care', 'Home and Living'],
     ['/recipes/', 'Recipes'],
-    ['/recipes/#winter-recipes', 'Winter Soups & Stews'],
-    ['/home-living/houseplant-care/', 'Houseplants'],
-    ['/emergency-preparation/', 'Emergency Preparation'],
   ];
   for (const [path, title] of destinations) {
     const link = menu.querySelector('a[href="' + path + '"]') || document.createElement('a');

@@ -132,13 +132,6 @@ function gardenNavigation(){
  if(!nav||!host||!music||!menu)return;
  const desktop=nav.cloneNode(true);desktop.id='phg-desktop-links';desktop.setAttribute('aria-label','Main navigation');
  desktop.querySelectorAll('button').forEach(n=>n.remove());nav.before(desktop);
- const emergencyPath='/emergency-preparation/';
- if(!nav.querySelector(`a[href="${emergencyPath}"]`)){
-  const emergency=el('a','','Emergency Preparation');
-  emergency.href=emergencyPath;
-  const resources=nav.querySelector('.navCenterFree');
-  if(resources)resources.after(emergency);else nav.append(emergency);
- }
  host.querySelectorAll('.desktopShare,.desktopJoin,.site-app-desktop').forEach(n=>n.remove());
  music.innerHTML='<span class="phg-equalizer" aria-hidden="true"><i></i><i></i><i></i></span>';
  music.setAttribute('aria-label','Open Perennial Home and Gardens jukebox');music.removeAttribute('onclick');

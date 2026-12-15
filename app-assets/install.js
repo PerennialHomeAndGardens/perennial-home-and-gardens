@@ -95,12 +95,7 @@
   function init() {
     if (!footerOnly) {
       const mobileHost = document.querySelector(brand.mobile);
-      const menuInstall = makeButton('Install App', 'site-app-menu');
-      if (mobileHost) {
-        const join = mobileHost.querySelector('.joinDrop');
-        if (join) join.after(menuInstall);
-        else mobileHost.prepend(menuInstall);
-      }
+      if (mobileHost) mobileHost.append(makeButton('Install App', 'site-app-menu'));
       const legacy = document.querySelectorAll('[data-pwa-install], [onclick*="installBasketballBrilliance"]');
       legacy.forEach(button => { button.hidden = true; button.style.setProperty('display', 'none', 'important'); });
       document.querySelectorAll('.site-app-footer').forEach(node => node.remove());
