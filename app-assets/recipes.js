@@ -656,6 +656,56 @@
       "A fresh lime half over the corn and jalapeño salsa.",
       "Finished corn and jalapeño salsa ready to serve.",
     ],
+    "cucumber-salad": [
+      "Thin rounds of cucumber on a cutting board.",
+      "Lemon juice, olive oil, salt, and pepper being whisked into a dressing.",
+      "Cucumber rounds tossed with fresh mint and lemon dressing.",
+    ],
+    "tomato-bruschetta": [
+      "Diced fresh tomatoes and basil tossed with olive oil.",
+      "Baguette slices toasted on a rimmed sheet pan.",
+      "Garlic-rubbed baguette toasts topped with diced tomatoes and basil.",
+    ],
+    "zucchini-fritters": [
+      "Coarsely grated zucchini draining in a clean kitchen towel.",
+      "Thick zucchini and scallion fritter batter in a bowl.",
+      "Flat zucchini and scallion fritters browning in a skillet.",
+    ],
+    "radish-toast": [
+      "Thin radish slices beside freshly toasted bread.",
+      "Butter and thin radish rounds layered on toast.",
+      "Radish toast finished with chopped chives and flaky salt.",
+    ],
+    "pea-spread": [
+      "Green peas draining after cooking.",
+      "Cooked green peas being mashed with lemon and fresh mint.",
+      "Chunky minted pea spread served on toast.",
+    ],
+    "beet-salad": [
+      "Roasted beets resting in opened foil packets.",
+      "Peeled beet wedges and sliced oranges on a cutting board.",
+      "Roasted beet and orange salad topped with parsley.",
+    ],
+    "cabbage-slaw": [
+      "Apple matchsticks and grated carrot on a cutting board.",
+      "Vinegar, mustard, oil, and salt being whisked together.",
+      "Shredded cabbage tossed with apple matchsticks and grated carrot.",
+    ],
+    "ricotta-garden-bruschetta": [
+      "Blistered cherry tomatoes on a rimmed tray.",
+      "Golden toasts and a cut garlic clove.",
+      "Ricotta bruschetta topped with blistered cherry tomatoes and basil.",
+    ],
+    "spinach-artichoke-dip": [
+      "Fresh spinach wilting in a skillet.",
+      "Wilted spinach and artichoke pieces folded into the creamy dip mixture.",
+      "Baked spinach and artichoke dip with browned edges and baguette toast.",
+    ],
+    "rosemary-garlic-knots": [
+      "Loose, unbaked dough knots spread out on an oiled sheet pan.",
+      "Golden garlic knots fresh from the oven.",
+      "Baked garlic knots brushed with melted rosemary-garlic butter.",
+    ],
   };
 
   function cookingVideo(recipe) {
