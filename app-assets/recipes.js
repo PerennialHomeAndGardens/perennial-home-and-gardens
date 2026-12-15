@@ -706,6 +706,40 @@
       "Golden garlic knots fresh from the oven.",
       "Baked garlic knots brushed with melted rosemary-garlic butter.",
     ],
+    "apple-crisp": [
+      "Thin cinnamon-coated apple slices in a baking dish.",
+      "An oat and brown sugar crumble scattered over the sliced apples.",
+      "Baked apple crisp with a golden oat topping and bubbling fruit.",
+    ],
+    "berry-cups": [
+      "Honey and lemon zest being stirred into yogurt.",
+      "Serving glasses layered with lemon yogurt and fresh blueberries.",
+      "Blueberry lemon yogurt cups topped with crisp granola.",
+    ],
+    "strawberry-basil-lemonade": [
+      "Clear sugar syrup warming in a small saucepan.",
+      "Lightly crushed strawberries and basil in a pitcher of lemonade.",
+      "Strawberry basil lemonade served over ice.",
+    ],
+    "peach-thyme-iced-tea": [
+      "Tea bags steeping in freshly boiled water.",
+      "Peach slices and thyme simmering in syrup.",
+      "Finished peach and thyme iced tea served over ice.",
+    ],
+    "watermelon-mint-agua-fresca": [
+      "Watermelon blended into a pink juice, with lime nearby.",
+      "Fresh mint and blended watermelon in a glass pitcher.",
+      "Watermelon and mint agua fresca served over ice.",
+    ],
+    "cucumber-lime-cooler": [
+      "Blended cucumber and lime juice straining into a pitcher.",
+      "Sparkling cucumber and lime cooler served over ice.",
+    ],
+    "cranberry-rosemary-fizz": [
+      "Rosemary steeping in clear sugar syrup.",
+      "Cranberry and orange juices combined in a glass pitcher.",
+      "Cranberry and orange fizz with ice and a rosemary sprig.",
+    ],
   };
 
   function cookingVideo(recipe) {
