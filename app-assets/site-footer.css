@@ -5,13 +5,13 @@ footer.phg-site-footer {
   background:#254334;
   color:#fff;
   text-align:center;
-  font:12px/1.35 system-ui,sans-serif;
+  font:0.6875rem/1.35 system-ui,sans-serif;
   width:auto;
   max-width:none;
   box-sizing:border-box;
 }
 .phg-site-footer-inner { max-width:1240px;margin:0 auto; }
-.phg-site-footer .phg-site-footer-links {
+.phg-site-footer :is(.phg-site-footer-social,.phg-site-footer-links) {
   position:static;
   display:flex;
   align-items:center;
@@ -36,7 +36,7 @@ footer.phg-site-footer {
   box-shadow:none;
   color:#fff;
   font:inherit;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:normal;
   text-decoration:none;
   text-transform:none;
@@ -46,6 +46,6 @@ footer.phg-site-footer {
 .phg-site-footer nav button.site-app-footer-text[hidden] { display:none; }
 .phg-site-footer nav a:hover,.phg-site-footer nav button:hover { text-decoration:underline;text-underline-offset:3px; }
 .phg-site-footer a:focus-visible,.phg-site-footer button:focus-visible { outline:2px solid #fff;outline-offset:3px; }
-.phg-site-footer a.phg-site-footer-icon { min-width:24px;justify-content:center; }
+.phg-site-footer a.phg-site-footer-icon { min-width:28px;justify-content:center; }
 .phg-site-footer-icon svg { display:block;width:15px;height:15px;fill:currentColor; }
 .phg-site-footer .phg-site-footer-copy { margin:2px 0 0;color:inherit;text-align:center;font-size:11px; }
