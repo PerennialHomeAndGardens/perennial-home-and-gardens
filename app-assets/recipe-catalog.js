@@ -3083,5 +3083,363 @@ window.PHGRecipeCatalog = [
     ],
     "variation": "Make a chicken pot pie. Skip the dumplings, spoon the hot stew into a baking dish, cover with pastry, and bake until golden and the filling reaches 165°F.",
     "featured": false
+  },
+  {
+    "id": "peach-cobbler-thyme",
+    "title": "Peach Cobbler Thyme",
+    "category": "Desserts",
+    "time": 55,
+    "tags": "peach peaches thyme summer orchard biscuit cobbler",
+    "description": "Juicy peaches and a little fresh thyme under a golden drop-biscuit topping.",
+    "ingredients": [
+      [
+        3,
+        "cup sliced ripe peaches",
+        "cups sliced ripe peaches"
+      ],
+      [
+        3,
+        "tbsp granulated sugar for the filling"
+      ],
+      [
+        1,
+        "tbsp lemon juice"
+      ],
+      [
+        1,
+        "tbsp cornstarch"
+      ],
+      [
+        1,
+        "tsp finely chopped fresh thyme leaves"
+      ],
+      [
+        1,
+        "cup all-purpose flour",
+        "cups all-purpose flour"
+      ],
+      [
+        1,
+        "tbsp granulated sugar for the topping"
+      ],
+      [
+        1.5,
+        "tsp baking powder"
+      ],
+      [
+        0.25,
+        "tsp fine salt"
+      ],
+      [
+        4,
+        "tbsp cold unsalted butter, cubed"
+      ],
+      [
+        0.3333333333333333,
+        "cup cold whole milk",
+        "cups cold whole milk"
+      ]
+    ],
+    "steps": [
+      "Heat the oven to 375°F. Toss the peaches with the filling sugar, lemon juice, cornstarch, and thyme. Spread in a small baking dish, about 8 inches square for 4 servings.",
+      "Whisk flour, topping sugar, baking powder, and salt. Rub in the cold butter until the pieces are pea-sized. Stir in the milk just until a soft dough forms. Drop spoonfuls over the peaches, leaving small gaps.",
+      "Bake for 32 to 38 minutes, until the biscuits are golden and the filling bubbles in the gaps. Rest for 10 minutes before serving."
+    ],
+    "featured": false,
+    "variation": "To bring the thyme forward, rub the chopped leaves into the filling sugar before tossing it with the peaches."
+  },
+  {
+    "id": "strawberry-rhubarb-crumble",
+    "title": "Strawberry Rhubarb Crumble",
+    "category": "Desserts",
+    "time": 60,
+    "tags": "strawberry strawberries rhubarb orange oats crumble spring",
+    "description": "Sweet strawberries and tart rhubarb under a buttery oat topping with a little orange zest.",
+    "ingredients": [
+      [
+        2,
+        "cup hulled, halved strawberries",
+        "cups hulled, halved strawberries"
+      ],
+      [
+        2,
+        "cup sliced rhubarb stalks",
+        "cups sliced rhubarb stalks"
+      ],
+      [
+        0.5,
+        "cup granulated sugar",
+        "cups granulated sugar"
+      ],
+      [
+        2,
+        "tbsp cornstarch"
+      ],
+      [
+        1,
+        "tsp orange zest"
+      ],
+      [
+        0.75,
+        "cup rolled oats",
+        "cups rolled oats"
+      ],
+      [
+        0.5,
+        "cup all-purpose flour",
+        "cups all-purpose flour"
+      ],
+      [
+        0.25,
+        "cup packed light brown sugar",
+        "cups packed light brown sugar"
+      ],
+      [
+        0.25,
+        "tsp fine salt"
+      ],
+      [
+        5,
+        "tbsp cold unsalted butter, cubed"
+      ]
+    ],
+    "steps": [
+      "Heat the oven to 375°F. Toss strawberries and sliced rhubarb stalks with granulated sugar, cornstarch, and orange zest. Spread in an 8-inch square baking dish for 4 servings.",
+      "Stir together oats, flour, brown sugar, and salt. Rub in the butter until the mixture holds in small clumps. Scatter over the fruit.",
+      "Bake for 35 to 45 minutes, until the topping is golden and the filling is bubbling in the center. Rest for 15 minutes before serving."
+    ],
+    "featured": false,
+    "variation": "Use lemon zest in place of orange for a sharper citrus note."
+  },
+  {
+    "id": "pink-lemonade-blueberry-tartlets",
+    "title": "Pink Lemonade Blueberry Tartlets",
+    "category": "Desserts",
+    "time": 30,
+    "tags": "pink lemonade blueberries blueberry mascarpone lemon mini tart tartlets no bake",
+    "description": "Lemon mascarpone cream in crisp shells, topped with your garden’s ripe pink blueberries and a light honey-lemon glaze.",
+    "ingredients": [
+      [
+        8,
+        "small ready-to-fill baked tart shell",
+        "small ready-to-fill baked tart shells"
+      ],
+      [
+        0.5,
+        "cup mascarpone",
+        "cups mascarpone"
+      ],
+      [
+        0.3333333333333333,
+        "cup cold heavy whipping cream",
+        "cups cold heavy whipping cream"
+      ],
+      [
+        1,
+        "tbsp powdered sugar"
+      ],
+      [
+        1,
+        "tsp finely grated lemon zest"
+      ],
+      [
+        1,
+        "cup ripe Pink Lemonade blueberries",
+        "cups ripe Pink Lemonade blueberries"
+      ],
+      [
+        2,
+        "tsp honey"
+      ],
+      [
+        1,
+        "tsp lemon juice"
+      ]
+    ],
+    "steps": [
+      "Stir mascarpone and lemon zest until smooth. In another bowl, whip the cold cream and powdered sugar to soft peaks, then fold into the mascarpone.",
+      "Spoon the lemon cream into the baked tart shells. Chill for 15 minutes. Pat the washed berries dry while the shells chill.",
+      "Stir together honey and lemon juice. Top the tartlets with the fresh berries and lightly brush with the glaze just before serving."
+    ],
+    "featured": false,
+    "variation": "Use standard blueberries if that’s what you’ve harvested. Keep the berries fresh and add them just before serving so their color and shape stand out."
+  },
+  {
+    "id": "pear-ginger-galette",
+    "title": "Pear and Ginger Galette",
+    "category": "Desserts",
+    "time": 60,
+    "tags": "pear pears fresh ginger orchard fall rustic free-form tart galette",
+    "description": "A free-form pear tart with fresh ginger and a golden pie crust folded around the fruit.",
+    "ingredients": [
+      [
+        1,
+        "9-inch round of refrigerated pie dough",
+        "9-inch rounds of refrigerated pie dough"
+      ],
+      [
+        2,
+        "medium firm-ripe pear",
+        "medium firm-ripe pears"
+      ],
+      [
+        2,
+        "tbsp granulated sugar"
+      ],
+      [
+        1,
+        "tbsp all-purpose flour"
+      ],
+      [
+        1,
+        "tbsp lemon juice"
+      ],
+      [
+        1,
+        "tsp grated fresh ginger"
+      ],
+      [
+        1,
+        "tbsp cold unsalted butter, diced"
+      ],
+      [
+        1,
+        "large egg, beaten for brushing",
+        "large eggs, beaten for brushing"
+      ],
+      [
+        1,
+        "tsp coarse sugar for the crust"
+      ]
+    ],
+    "steps": [
+      "Heat the oven to 400°F. Unroll the pie dough on a parchment-lined baking sheet. Core and thinly slice the pears. Toss with granulated sugar, flour, lemon juice, and ginger.",
+      "Arrange the pears over the center of the dough, leaving a 2-inch border. Dot the pears with butter. Fold the border up over the fruit, pleating as you go. Brush the crust with beaten egg and sprinkle with coarse sugar.",
+      "Bake for 30 to 38 minutes, until the crust is golden brown and the pears are tender. Cool for 15 minutes before slicing."
+    ],
+    "featured": false,
+    "variation": "Make two small galettes from the same dough. Start checking earlier and bake until the crusts are deeply golden."
+  },
+  {
+    "id": "sweet-potato-kale-maple-dijon-salad",
+    "title": "Roasted Sweet Potato & Kale Salad with Maple-Dijon Dressing",
+    "category": "Salads",
+    "time": 40,
+    "tags": "sweet potatoes yams curly kale fall greens pepitas maple dijon vinaigrette",
+    "description": "Caramelized sweet potatoes, tender kale, and crunchy pepitas in a sweet-tangy maple-Dijon dressing.",
+    "ingredients": [
+      [
+        2,
+        "medium sweet potato",
+        "medium sweet potatoes"
+      ],
+      [
+        1,
+        "tbsp olive oil for roasting"
+      ],
+      [
+        0.25,
+        "tsp fine salt for roasting"
+      ],
+      [
+        1,
+        "bunch curly kale",
+        "bunches curly kale"
+      ],
+      [
+        2,
+        "tbsp extra-virgin olive oil for the dressing"
+      ],
+      [
+        1,
+        "tbsp apple cider vinegar"
+      ],
+      [
+        2,
+        "tsp pure maple syrup"
+      ],
+      [
+        2,
+        "tsp Dijon mustard"
+      ],
+      [
+        1,
+        "small shallot, thinly sliced",
+        "small shallots, thinly sliced"
+      ],
+      [
+        0.25,
+        "cup toasted pepitas",
+        "cups toasted pepitas"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Heat the oven to 425°F. Cut the sweet potatoes into 3/4-inch cubes. Toss with the roasting oil and salt. Roast in a single layer for 22 to 28 minutes, turning once, until tender and browned at the edges.",
+      "Remove the kale stems and tear the leaves into bite-size pieces. Whisk the dressing oil, vinegar, maple syrup, and Dijon. Massage about half of the dressing into the kale for 1 to 2 minutes, until it softens.",
+      "Fold the warm sweet potatoes and shallot into the kale. Toss with the remaining dressing, season with salt and pepper, and scatter the pepitas on top."
+    ],
+    "featured": false,
+    "variation": "Add cooked farro or chickpeas to turn the salad into a larger lunch."
+  },
+  {
+    "id": "grilled-zucchini-white-bean-salad",
+    "title": "Grilled Zucchini & White Bean Salad with Parsley",
+    "category": "Salads",
+    "time": 25,
+    "tags": "summer squash zucchini cannellini beans parsley lemon garlic grilling",
+    "description": "Charred zucchini, creamy cannellini beans, and plenty of garden parsley with a lemon-garlic dressing.",
+    "ingredients": [
+      [
+        2,
+        "medium zucchini",
+        "medium zucchini"
+      ],
+      [
+        1,
+        "tbsp olive oil for grilling"
+      ],
+      [
+        0.25,
+        "tsp fine salt for grilling"
+      ],
+      [
+        1,
+        "15-oz can cannellini beans, drained and rinsed",
+        "15-oz cans cannellini beans, drained and rinsed"
+      ],
+      [
+        0.3333333333333333,
+        "cup chopped flat-leaf parsley",
+        "cups chopped flat-leaf parsley"
+      ],
+      [
+        2,
+        "tbsp extra-virgin olive oil for the dressing"
+      ],
+      [
+        2,
+        "tbsp lemon juice"
+      ],
+      [
+        1,
+        "small garlic clove, grated",
+        "small garlic cloves, grated"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Heat the grill or a grill pan over medium-high heat. Cut zucchini lengthwise into 1/2-inch planks. Brush with the grilling oil and season with salt. Grill for 3 to 4 minutes per side, until marked and just tender.",
+      "Whisk dressing oil, lemon juice, and garlic in a bowl. Add the drained cannellini beans and chopped parsley, and toss to coat.",
+      "Cut the warm zucchini into bite-size pieces and gently fold into the beans. Taste and adjust the salt and pepper. Serve warm or at room temperature."
+    ],
+    "featured": false,
+    "variation": "Use Great Northern beans in place of cannellini, or add a handful of chopped garden basil with the parsley."
   }
 ];

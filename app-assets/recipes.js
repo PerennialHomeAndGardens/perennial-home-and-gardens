@@ -2,7 +2,15 @@
   'use strict';
 
   const byId = id => document.getElementById(id);
-  const catalog = window.PHGRecipeCatalog;
+  const groupedCategories = new Map([
+    ['Soups', 'Soups & Stews'],
+    ['Stews & Chili', 'Soups & Stews'],
+  ]);
+  const categoryName = value => groupedCategories.get(value) || value;
+  const catalog = window.PHGRecipeCatalog.map(recipe => {
+    const category = categoryName(recipe.category);
+    return category === recipe.category ? recipe : { ...recipe, category };
+  });
   const index = new Map(catalog.map(recipe => [recipe.id, recipe]));
   const alphabetized = [...catalog].sort((a, b) => a.title.localeCompare(b.title));
   const reader = byId('rk-recipe');
@@ -116,10 +124,10 @@
   }
   const recipeTypes = [...new Set(catalog.map(recipe => recipe.category))].sort();
   for (const value of recipeTypes) category.add(new Option(value, value));
-  const initialCategory = new URLSearchParams(location.search).get('category');
+  const initialCategory = categoryName(new URLSearchParams(location.search).get('category'));
   if (recipeTypes.includes(initialCategory)) category.value = initialCategory;
-  for (const value of ['', ...recipeTypes]) {
-    const button = element('button', value || 'All recipes');
+  for (const value of ['', 'Starters', ...recipeTypes.filter(type => type !== 'Starters')]) {
+    const button = element('button', value || 'All');
     button.type = 'button';
     button.dataset.category = value;
     button.addEventListener('click', () => {
@@ -739,6 +747,36 @@
       "Rosemary steeping in clear sugar syrup.",
       "Cranberry and orange juices combined in a glass pitcher.",
       "Cranberry and orange fizz with ice and a rosemary sprig.",
+    ],
+    "peach-cobbler-thyme": [
+      "Sliced peaches with fresh thyme in a small baking dish.",
+      "Unbaked drop biscuit dough spaced over the peach filling.",
+      "Golden biscuits over bubbling peach filling in the baked cobbler.",
+    ],
+    "strawberry-rhubarb-crumble": [
+      "Strawberries and sliced rhubarb in the baking dish.",
+      "Oat and butter crumble topping scattered over the fruit.",
+      "Golden strawberry rhubarb crumble with ruby fruit filling.",
+    ],
+    "pink-lemonade-blueberry-tartlets": [
+      "Lemon zest and mascarpone beside softly whipped cream.",
+      "Small baked tart shells filled with lemon mascarpone cream.",
+      "Tartlets topped with fresh rose-pink blueberries.",
+    ],
+    "pear-ginger-galette": [
+      "Sliced pears with lemon and ginger beside a round of pie dough.",
+      "Unbaked galette with the dough folded up around the pears.",
+      "Finished pear galette with a golden folded pastry edge.",
+    ],
+    "sweet-potato-kale-maple-dijon-salad": [
+      "Roasted sweet potato cubes browned at the edges.",
+      "Curly kale being tossed with maple-Dijon dressing.",
+      "Sweet potato and kale salad finished with shallots and pepitas.",
+    ],
+    "grilled-zucchini-white-bean-salad": [
+      "Zucchini planks cooking with visible grill marks.",
+      "Cannellini beans and chopped parsley tossed with lemon dressing.",
+      "Grilled zucchini, white beans, and flat-leaf parsley in a serving bowl.",
     ],
   };
 
