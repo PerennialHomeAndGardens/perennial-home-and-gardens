@@ -68,15 +68,20 @@
     return anchor;
   }
 
-  function photoRecipeLink(recipe) {
-    const anchor = link('', '#' + recipe.id);
+  function recipePhoto(recipe, alt = '') {
     const photo = element('img');
     photo.src = '/app-assets/recipe-images/' + recipe.id + '.webp';
-    photo.alt = '';
+    photo.alt = alt;
     photo.width = 480;
     photo.height = 320;
-    photo.loading = 'lazy';
     photo.decoding = 'async';
+    return photo;
+  }
+
+  function photoRecipeLink(recipe) {
+    const anchor = link('', '#' + recipe.id);
+    const photo = recipePhoto(recipe);
+    photo.loading = 'lazy';
     const copy = element('span', '', 'rk-photo-copy');
     copy.append(element('span', recipe.title), element('small', timing(recipe) + ' · ' + recipe.category));
     anchor.append(photo, copy);
@@ -1064,7 +1069,13 @@
 
     if (recipe.id === 'garden-spatchcock-chicken') tools.append(link('Make chicken pan gravy', '#chicken-pan-gravy', 'hp-source'));
     if (recipe.id === 'pepperoni-garden-patch-pizza') tools.append(link('Make fresh marinara', '#fresh-basil-marinara', 'hp-source'));
-    reader.replaceChildren(title, element('p', timing(recipe) + ' · ' + recipe.category + ' · ' + recipe.description), tools);
+    const overview = element('div', '', 'rk-recipe-overview');
+    const photo = recipePhoto(recipe, recipe.title + ', ready to serve');
+    photo.className = 'rk-finished-photo';
+    const summary = element('div', '', 'rk-recipe-summary');
+    summary.append(element('p', timing(recipe) + ' · ' + recipe.category + ' · ' + recipe.description), tools);
+    overview.append(photo, summary);
+    reader.replaceChildren(title, overview);
     reader.append(pdfMessage, instructions, element('p', 'Ingredient amounts scale. Cooking time stays approximate. Use a larger pan or cook in batches if needed.'));
     if (recipe.variation) {
       const variation = element('aside', '', 'rk-recipe-variation');

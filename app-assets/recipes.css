@@ -16,6 +16,21 @@
 .rk-letters [aria-pressed=true] { color:white;background:var(--hp-green); }
 #rk-more { margin-top:14px; }
 .rk-reader { background:#fcf8ee; }
+.rk-recipe-overview { display:grid;gap:12px;align-items:center;margin:10px 0 14px; }
+.rk-finished-photo {
+  display:block;width:min(100%,330px);height:auto;aspect-ratio:3/2;
+  border-radius:9px;object-fit:cover;background:#f4ead9;
+}
+.rk-recipe-summary { min-width:0;display:flex;flex-direction:column;gap:10px; }
+.rk-recipe-summary > p { margin:0; }
+.rk-recipe-summary .rk-serving { margin-bottom:0; }
+@media(max-width:699px) {
+  .rk-recipe-summary .rk-serving { order:-1; }
+}
+@media(min-width:700px) {
+  .rk-recipe-overview { grid-template-columns:minmax(0,min(37%,360px)) minmax(0,1fr);gap:clamp(18px,3vw,36px); }
+  .rk-finished-photo { width:100%; }
+}
 .rk-serving { position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-bottom:10px;font-size:.9rem; }
 .rk-serving label { display:flex;align-items:center;gap:5px; }
 .rk-serving select { width:fit-content;min-width:56px;min-height:44px;margin:0;padding:4px 6px;font-size:inherit; }
