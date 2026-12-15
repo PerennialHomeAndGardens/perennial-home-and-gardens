@@ -3441,5 +3441,66 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "variation": "Use Great Northern beans in place of cannellini, or add a handful of chopped garden basil with the parsley."
+  },
+  {
+    "id": "orange-rosemary-dark-chocolate-cocoa",
+    "title": "Orange & Rosemary Dark Chocolate Cocoa",
+    "category": "Drinks",
+    "time": 20,
+    "collection": "drinks",
+    "tags": "orange rosemary dark chocolate hot cocoa hot chocolate winter chocolate rim garden drinks",
+    "description": "Dark hot chocolate with bright orange and a soft rosemary aroma. The peel and rosemary are strained out of the milk. Lift the spiral garnish off the rim before sipping.",
+    "ingredients": [
+      [
+        4,
+        "cup whole milk",
+        "cups whole milk"
+      ],
+      [
+        1,
+        "large orange, for peel and optional twists",
+        "large oranges, for peel and optional twists"
+      ],
+      [
+        2,
+        "small sprig fresh rosemary, about 2 inches long",
+        "small sprigs fresh rosemary, about 2 inches long"
+      ],
+      [
+        2,
+        "tbsp unsweetened cocoa powder"
+      ],
+      [
+        2,
+        "tbsp packed light brown sugar, or to taste"
+      ],
+      [
+        4,
+        "oz dark chocolate (60–70%), finely chopped"
+      ],
+      [
+        null,
+        "pinch of fine sea salt"
+      ],
+      [
+        1,
+        "oz dark chocolate for dipping the rims (optional)"
+      ],
+      [
+        2,
+        "tbsp finely chopped candied orange peel (optional)"
+      ],
+      [
+        0.5,
+        "cup whipped cream for serving (optional)",
+        "cups whipped cream for serving (optional)"
+      ]
+    ],
+    "steps": [
+      "Cut thin strips of orange peel with a vegetable peeler, leaving the bitter white pith behind. Reserve a long strip for the spiral, if desired. Heat the milk, two wide strips of peel, and the rosemary until the milk steams. Take it off the heat, steep for 3 minutes, and strain out the peel and rosemary.",
+      "Whisk cocoa powder, brown sugar, and salt with a splash of the infused milk to make a paste. Whisk it into the rest of the milk and warm gently. Take off the heat and stir in the chopped dark chocolate until smooth. Taste and adjust sweetness.",
+      "For a decorated mug, dip half the rim in melted chocolate, sprinkle with candied orange, and let set. Pour in the cocoa. Add whipped cream if using. Hook a long orange-peel spiral over the outside of the rim, with a little rosemary tucked into it if you like. Lift off the garnish before sipping."
+    ],
+    "variation": "For a stronger orange note, add another strip of peel to the milk. Keep the rosemary steep at 3 minutes for a light herbal aroma."
   }
 ];

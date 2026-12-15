@@ -93,7 +93,7 @@
     const controls = section.querySelector('.rk-collection-more');
     const heading = section.querySelector('h2').textContent;
     grid.append(...recipes.slice(0, preview).map(photoRecipeLink));
-    if (preview >= recipes.length) return;
+    if (preview >= recipes.length || controls.querySelector('a[href]')) return;
     controls.replaceChildren();
 
     const toggle = element('button', 'See more', 'rk-text-button');
@@ -116,9 +116,22 @@
     controls.append(toggle);
   }
 
-  renderCollection('rk-featured', catalog.filter(recipe => recipe.featured), 5);
+  const featuredRecipes = [
+    'orange-rosemary-dark-chocolate-cocoa',
+    'peach-cobbler-thyme',
+    'white-garden-lasagna',
+    'maple-yams-rainbow-carrots',
+    'chive-skillet-cornbread',
+    'winter-sausage-kale-soup',
+    'jalapeno-mac',
+    'rosemary-chicken-and-dumplings',
+    'apple-cider-sage-turkey-gravy',
+    'sunday-chive-potato-salad',
+  ];
+  renderCollection('rk-featured', featuredRecipes.map(id => index.get(id)), featuredRecipes.length);
   const dessertHighlights = ['peach-cobbler-thyme', 'pink-lemonade-blueberry-tartlets', 'berry-cups', 'apple-crisp'];
   const collectionHighlights = {
+    drinks: ['orange-rosemary-dark-chocolate-cocoa'],
     italian: ['garden-spaghetti-meatballs', 'white-garden-lasagna', 'garden-eggplant-parmesan', 'fresh-basil-marinara', 'turkey-sausage-lasagna'],
     soul: ['garden-spatchcock-chicken', 'elephant-kale-yellow-squash', 'jalapeno-mac', 'maple-yams-rainbow-carrots', 'chive-skillet-cornbread'],
   };
@@ -792,6 +805,11 @@
       "Zucchini planks cooking with visible grill marks.",
       "Cannellini beans and chopped parsley tossed with lemon dressing.",
       "Grilled zucchini, white beans, and flat-leaf parsley in a serving bowl.",
+    ],
+    "orange-rosemary-dark-chocolate-cocoa": [
+      "A strip of orange peel and a small rosemary sprig steeping in warm milk.",
+      "Dark chocolate cocoa being whisked smooth after the orange peel and rosemary have been strained out.",
+      "Dark hot chocolate in a clear mug with an orange twist hooked outside the rim.",
     ],
   };
 
