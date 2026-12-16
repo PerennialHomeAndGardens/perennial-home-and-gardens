@@ -245,30 +245,31 @@ function gardenContactAndJoin(){
    status.textContent='We couldn’t send your message. Your details are still here. Please try again.';
   }finally{submit.disabled=false;}
  });
- window.openJoin=()=>{
-  const existing=$('#phg-join-dialog');
-  if(existing){existing.showModal();return;}
-  const d=dialog('x-jukebox','Join the Perennial community');
-  d.id='phg-join-dialog';
-  d.insertAdjacentHTML('beforeend',`<p>Get Perennial Living Magazine, seasonal garden ideas, and occasional offers.</p>
-   <form id="phg-join-form" action="https://formsubmit.co/perennialhomeandgardens@gmail.com" method="post">
-    <input type="hidden" name="_subject" value="[Perennial Website] Community signup">
-    <input type="hidden" name="_next" value="https://perennialhomeandgardens.com/?joined=received">
-    <input type="hidden" name="_autoresponse" value="Thanks for joining the Perennial Home &amp; Gardens community. We’ve received your signup for Perennial Living Magazine, seasonal garden ideas, and occasional offers.">
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
-    <div class="field"><label for="phg-join-name">Name</label><input id="phg-join-name" name="name" autocomplete="name" maxlength="120" required></div>
-    <div class="field"><label for="phg-join-email">Email</label><input id="phg-join-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
-    <label class="phg-join-consent"><input type="checkbox" name="subscription_consent" value="Yes, send me Perennial Living Magazine and occasional offers" required><span>Send me Perennial Living Magazine and occasional offers. I can unsubscribe at any time.</span></label>
-    <button class="btn sage" type="submit">Join the Community</button>
-    <p class="phg-join-privacy"><a href="/legal/privacy.html">Privacy policy</a></p>
-   </form>`);
-  d.showModal();
- };
+ window.openJoin=()=>showCommunitySignup('phg-join-dialog','Join the Perennial community','Join the Community');
  if(params.get('joined')==='received'){
   const d=dialog('x-jukebox','Thanks for joining Perennial');
   d.append(el('p','','Your signup was submitted. Look for a confirmation at the email address you entered.'));
   d.showModal();
  }else if(params.get('join')==='1')window.openJoin();
+}
+function showCommunitySignup(id,title,label){
+ const existing=document.getElementById(id);
+ if(existing){existing.showModal();return;}
+ const d=dialog('x-jukebox',title);
+ d.id=id;
+  d.insertAdjacentHTML('beforeend',`<p>Get Perennial Living Magazine, seasonal garden ideas, and occasional offers.</p>
+   <form class="phg-newsletter-form phg-community-form" data-phg-community action="https://formsubmit.co/perennialhomeandgardens@gmail.com" method="post">
+    <input type="hidden" name="_subject" value="[Perennial Website] Community signup">
+    <input type="hidden" name="_next" value="https://perennialhomeandgardens.com/?joined=received">
+    <input type="hidden" name="_autoresponse" value="Thanks for joining the Perennial Home &amp; Gardens community. We’ve received your signup for Perennial Living Magazine, seasonal garden ideas, and occasional offers.">
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+    <div class="field"><label for="${id}-name">Name</label><input id="${id}-name" name="name" autocomplete="name" maxlength="120" required></div>
+    <div class="field"><label for="${id}-email">Email</label><input id="${id}-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+    <label class="phg-join-consent"><input type="checkbox" name="subscription_consent" value="Yes, send me Perennial Living Magazine and occasional offers" required><span>Send me Perennial Living Magazine and occasional offers. I can unsubscribe at any time.</span></label>
+    <button class="btn sage" type="submit">${label}</button>
+    <p class="phg-join-privacy"><a href="/legal/privacy.html">Privacy policy</a></p>
+   </form>`);
+ d.showModal();
 }
 const gardenEmail='perennialhomeandgardens@gmail.com';
 const gardenDownloads='https://drive.google.com/drive/folders/1Z8FywZpky3tPu-j7M_tYHOgGP5ZXG8bc?usp=drive_link';
@@ -331,12 +332,7 @@ function gardenPrompts(){
   }
   if(elapsed>=120000&&!read('phg-b3-tool-offer')&&!localStorage.getItem('phg_magazine_signed')&&!busy()){
    save('phg-b3-tool-offer');
-   const d=dialog('x-jukebox','Perennial Living Magazine');d.id='phg-newsletter-prompt';
-   d.append(el('p','','Monthly garden ideas, gifts and coupons. A seasonal newsletter from Perennial Home & Gardens. Subscribe by sending your request to Perennial.'));
-   const form=el('form','phg-newsletter-form'),label=el('label','','Email address'),input=el('input');input.type='email';input.name='email';input.required=true;input.autocomplete='email';input.id='phg-newsletter-email';label.htmlFor=input.id;label.append(input);
-   const submit=action('Subscribe by email',()=>{});submit.type='submit';form.append(label,submit,el('small','','Opens your email app. Send the message to request a subscription.'));
-   form.onsubmit=e=>{e.preventDefault();if(!form.reportValidity())return;d.close();gardenEmailDraft('Perennial Living Magazine newsletter signup','Please subscribe this address to Perennial Living Magazine, the monthly newsletter with garden ideas, gifts and coupons. Email: '+input.value.trim());};
-   d.append(form);d.showModal();
+   showCommunitySignup('phg-newsletter-prompt','Perennial Living Magazine','Sign Me Up');
   }
   if(read('phg-b3-resource-offer')&&read('phg-b3-tool-offer'))clearInterval(tick);
  };
@@ -362,7 +358,7 @@ function init(){
  if(cfg.slug==='perennial-home-and-gardens') window.PHGJukeboxReady=jukebox;
  if(body.hasAttribute('data-emergency-preparation'))return;
  gardenRefinements();
- const capture=el('script');capture.src=asset('gift-capture.js?v=20261027');document.body.append(capture);
+ const capture=el('script');capture.src=asset('gift-capture.js?v=20261216-community');document.body.append(capture);
  if(document.getElementById("ap")){const t=el("script");t.src=asset("tanya-assistant.js?v=20261021-organized");document.body.append(t);}
  // ETP creates its jukebox on demand, so apply the same branding when it appears.
  if(cfg.slug==='examine-the-past-home')new MutationObserver(()=>{if($('.etp-jukebox-card:not(.x-native-panel)'))brandNative();}).observe(document.body,{childList:true,subtree:true});

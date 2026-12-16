@@ -60,6 +60,7 @@ function bindPrompts(){
  form.querySelector('small')?.remove();
  const cover=make('div');cover.className='phg-magazine-cover';cover.setAttribute('role','img');cover.setAttribute('aria-label','Perennial Living Magazine cover preview: a flourishing home garden');
  cover.innerHTML='<span>PERENNIAL HOME &amp; GARDENS</span><strong>Perennial<br>Living</strong><em>MAGAZINE</em><div>Grow something<br>beautiful.</div><small>HOME • GARDEN • SEASONAL LIVING<br>Cover preview</small>';magazine.insertBefore(cover,form);
+ if(form.hasAttribute('data-phg-community'))return;
  const label=make('label','Your name'),name=make('input');name.required=true;name.name='name';name.autocomplete='name';label.append(name);form.prepend(label);
  const permission=make('label'),checkbox=make('input');checkbox.type='checkbox';checkbox.name='magazine_consent';checkbox.required=true;permission.className='phg-consent';permission.append(checkbox,make('span',consentText));form.insertBefore(permission,form.querySelector('[type=submit]'));form.querySelector('[type=submit]').textContent='Sign Me Up';
  honeypot(form);form.onsubmit=e=>{e.preventDefault();submit(magazine,name,email,'newsletter',form.querySelector('[type=submit]'));};}}
