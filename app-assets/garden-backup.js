@@ -17,7 +17,12 @@ const label=k=>exact[k]|| (k.startsWith('phg-cal-')?'Calendar checked tasks':k.i
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 function walk(v,depth=0,field=''){
  if(depth>18)throw Error('This file contains data nested too deeply.');
- if(typeof v==='string'){if(v.length>200000)throw Error('A text entry is too large.');if((field==='id'||field.endsWith('Id'))&&!/^[\w.:-]{0,160}$/.test(v))throw Error('An entry has an invalid identifier.');return;}
+ if(typeof v==='string'){
+  if(v.length>200000)throw Error('A text entry is too large.');
+  const artworkPath=field==='artworkId'&&v.length<=240&&/^[\w-]+\/[\w-]+\.(?:webp|png|jpe?g)$/i.test(v);
+  if((field==='id'||field.endsWith('Id'))&&!artworkPath&&!/^[\w.:-]{0,160}$/.test(v))throw Error('An entry has an invalid identifier.');
+  return;
+ }
  if(typeof v==='number'){if(!Number.isFinite(v))throw Error('A number is invalid.');return;}
  if(v===null||typeof v==='boolean')return;
  if(Array.isArray(v)){if(v.length>30000)throw Error('A collection is too large.');v.forEach(x=>walk(x,depth+1));return;}
