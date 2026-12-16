@@ -197,7 +197,7 @@ function gardenRefinements(){
  const contact=$('#contact');
  if(contact){
   const intro=contact.querySelector('.contactGrid>div');
-  if(intro){const h=intro.querySelector('h2'),p=intro.querySelector('p'),meta=intro.querySelector('.contactMeta');if(h)h.textContent='How can we help?';if(p)p.textContent='Choose a topic and send us a message.';if(meta)meta.textContent='Garden help, products and partnerships are welcome.';}
+  if(intro){const h=intro.querySelector('h2'),p=intro.querySelector('p'),meta=intro.querySelector('.contactMeta');if(h)h.textContent='How can we help?';if(p)p.textContent='Choose a topic and prepare an email to send to Perennial.';if(meta)meta.textContent='Garden help, products and partnerships are welcome.';}
   for(const id of ['reason','cn','ce','cm']){const input=document.getElementById(id);const label=input?.closest('.field')?.querySelector('label');if(label)label.htmlFor=id;}
   $('#cn')?.setAttribute('autocomplete','name');$('#ce')?.setAttribute('autocomplete','email');
   const reasonLabel=$('#reason')?.closest('.field')?.querySelector('label');if(reasonLabel)reasonLabel.textContent='Topic';

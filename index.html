@@ -1611,7 +1611,7 @@
 <div class="kicker">Digital planner</div>
 <h3>Homestead Gardening</h3>
 <p>A structured visual planner for mapping projects, keeping records and turning garden ideas into repeatable action.</p>
-<div class="plannerActions"><button class="btn dark" onclick="etsy()">View Sample</button><button class="btn white" onclick="etsy()">Explore on Etsy</button></div>
+<div class="plannerActions"><a class="btn dark" href="/assets/a575eb86f180.mp4" target="_blank" rel="noopener">Watch Homestead Gardening preview</a><a class="btn white" href="https://perennialhomegardens.etsy.com">Browse our Etsy shop</a></div>
 </div>
 </article>
 <article class="plannerCard card">
@@ -1620,7 +1620,7 @@
 <div class="kicker">Digital planner</div>
 <h3>Houseplant Planner</h3>
 <p>A calmer planning tool for indoor plant care, routines, troubleshooting notes and long-term tracking.</p>
-<div class="plannerActions"><button class="btn dark" onclick="etsy()">View Sample</button><button class="btn white" onclick="etsy()">Explore on Etsy</button></div>
+<div class="plannerActions"><a class="btn dark" href="/assets/35c819735ac6.mp4" target="_blank" rel="noopener">Watch Houseplant Planner preview</a><a class="btn white" href="https://perennialhomegardens.etsy.com">Browse our Etsy shop</a></div>
 </div>
 </article>
 </div>
@@ -1840,7 +1840,7 @@ Garden questions • service inquiries • product questions • statuary inquir
 </div>
 <form onsubmit="contact(event)">
 <div class="field">
-<label>What can we help with?</label>
+<label for="reason">What can we help with?</label>
 <select id="reason" onchange="updateContactPrompt()">
 <option>General Question</option>
 <option>Garden Coaching</option>
@@ -1856,14 +1856,15 @@ Garden questions • service inquiries • product questions • statuary inquir
 </select>
 </div>
 <div class="grid g2">
-<div class="field"><label>Name</label><input id="cn" required=""/></div>
-<div class="field"><label>Email</label><input id="ce" required="" type="email"/></div>
+<div class="field"><label for="cn">Name</label><input id="cn" autocomplete="name" required=""/></div>
+<div class="field"><label for="ce">Email</label><input id="ce" autocomplete="email" required="" type="email"/></div>
 </div>
 <div class="field">
-<label id="contactMessageLabel">Message</label>
-<textarea id="cm" placeholder="Tell us how we can help." required=""></textarea>
+<label for="cm" id="contactMessageLabel">Message</label>
+<textarea id="cm" placeholder="Tell us how we can help." aria-describedby="phg-contact-delivery-note" required=""></textarea>
 </div>
-<button class="btn sage" type="submit">Send to Perennial</button>
+<button class="btn sage" type="submit">Open email draft</button>
+<p id="phg-contact-delivery-note">Review your draft, then send it from your email app. You can copy the message if you use webmail.</p>
 </form>
 </div>
 </section></main><footer class="phg-site-footer" data-phg-site-footer>
@@ -2228,7 +2229,6 @@ function updateContactPrompt(){
     'Media / Collaboration':'Tell us about the collaboration, audience or request.'
   };
   const prompt=prompts[reason.value] || 'Tell us how we can help.';
-  if(message.value.trim()==='' || Object.values(prompts).includes(message.value.trim())) message.value=prompt;
   message.placeholder=prompt;
 }
 window.addEventListener('load',()=>{try{updateContactPrompt()}catch(e){}})
