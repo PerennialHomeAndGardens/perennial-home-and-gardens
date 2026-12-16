@@ -1334,6 +1334,24 @@
 <link id="phg-site-footer-css" rel="stylesheet" href="/app-assets/site-footer.css?v=319d5f1ffa26">
 <link rel="icon" type="image/png" sizes="64x64" href="app-assets/icon-64-large-20261015.png">
 <link rel="apple-touch-icon" sizes="180x180" href="app-assets/icon-180-large-20261015.png">
+<style id="phg-contact-form-style">
+#contact{scroll-margin-top:clamp(104px,14vh,148px);padding-block:clamp(24px,4vw,48px)}
+#contact .contactGrid{max-width:1040px;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)!important;align-items:start;gap:clamp(16px,3vw,30px)!important}
+#contact .phg-contact-intro h2{font-size:clamp(24px,3vw,34px);margin:0 0 8px}
+#contact .phg-contact-intro p{margin:0;max-width:34ch}
+#phg-contact-form{padding:clamp(14px,2vw,22px)!important}
+#phg-contact-form .field{margin:0 0 10px}
+#phg-contact-form textarea{min-height:92px;resize:vertical}
+.phg-contact-actions{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+#phg-contact-status{color:#394638;font-size:.91rem;margin:0}
+#phg-contact-status:empty{display:none}
+#phg-contact-status[data-error]{color:#8b3020}
+#phg-join-form .field{margin-bottom:12px}
+#phg-join-form .phg-join-consent{display:flex;gap:8px;align-items:flex-start;margin:14px 0;font-size:.92rem;line-height:1.5}
+#phg-join-form .phg-join-consent input{width:auto;flex:none;margin-top:4px}
+#phg-join-form .phg-join-privacy{font-size:.85rem;margin:12px 0 0}
+@media(max-width:690px){#contact .contactGrid{grid-template-columns:1fr!important}}
+</style>
 </head><body data-site-slug="perennial-home-and-gardens">
 <div class="announce">Practical help for your home and garden</div>
 <div class="b21StickyBrand phg-compact-header"><div class="b20WoodBar">
@@ -1827,21 +1845,19 @@
 </div>
 </section>
 <section class="section about" id="about"><div class="wrap aboutGrid"><img loading="lazy" decoding="async" alt="Decorative bird figure near variegated plant" src="/assets/47e240df141e.webp"/><div><div class="kicker">About Perennial</div><h2>A garden can be beautiful and productive at the same time.</h2><p>Perennial Home &amp; Gardens combines practical growing help, planning tools, education, digital products and local garden support. Food, flowers, herbs, habitat and outdoor living all belong in the same conversation.</p><p id="phg-perennial-meaning">Rooted in the meaning of perennial, we believe in creating gardens, outdoor spaces, and lasting home experiences that renew, endure, and bring beauty, nourishment, and value for generations.</p><p>Digital resources are designed for gardeners across U.S. growing zones; local services focus on the Washington metropolitan area and Southern Maryland.</p></div></div></section>
-<section class="section contact" id="contact">
+<section class="section contact" id="contact" aria-labelledby="phg-contact-heading" tabindex="-1">
 <div class="wrap contactGrid">
-<div>
-<div class="kicker" style="color:#d7c9bb">Contact Perennial</div>
-<h2>Tell us what you need.</h2>
-<p>Choose a reason from the menu first. The rest of the form stays simple and gives us enough context to route the message correctly.</p>
-<div class="contactMeta">
-<b>We welcome:</b><br/>
-Garden questions • service inquiries • product questions • statuary inquiries • course questions • affiliate and partnership opportunities • careers • media and collaboration requests
+<div class="phg-contact-intro">
+<h2 id="phg-contact-heading">Contact Perennial</h2>
+<p>Have a question about your garden, an order, or working with us? Send us a message.</p>
 </div>
-</div>
-<form onsubmit="contact(event)">
+<form id="phg-contact-form" action="https://formsubmit.co/perennialhomeandgardens@gmail.com" method="post">
+<input type="hidden" name="_subject" value="[Perennial Website] Contact message">
+<input type="hidden" name="_next" value="https://perennialhomeandgardens.com/?contact=received#contact">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
 <div class="field">
 <label for="reason">What can we help with?</label>
-<select id="reason" onchange="updateContactPrompt()">
+<select id="reason" name="topic" onchange="updateContactPrompt()">
 <option>General Question</option>
 <option>Garden Coaching</option>
 <option>Garden Design Templates</option>
@@ -1856,15 +1872,17 @@ Garden questions • service inquiries • product questions • statuary inquir
 </select>
 </div>
 <div class="grid g2">
-<div class="field"><label for="cn">Name</label><input id="cn" autocomplete="name" required=""/></div>
-<div class="field"><label for="ce">Email</label><input id="ce" autocomplete="email" required="" type="email"/></div>
+<div class="field"><label for="cn">Name</label><input id="cn" name="name" maxlength="120" autocomplete="name" required=""/></div>
+<div class="field"><label for="ce">Email</label><input id="ce" name="email" maxlength="254" autocomplete="email" required="" type="email"/></div>
 </div>
 <div class="field">
 <label for="cm" id="contactMessageLabel">Message</label>
-<textarea id="cm" placeholder="Tell us how we can help." aria-describedby="phg-contact-delivery-note" required=""></textarea>
+<textarea id="cm" name="message" maxlength="5000" rows="4" placeholder="Tell us how we can help." required=""></textarea>
 </div>
-<button class="btn sage" type="submit">Open email draft</button>
-<p id="phg-contact-delivery-note">Review your draft, then send it from your email app. You can copy the message if you use webmail.</p>
+<div class="phg-contact-actions">
+<button class="btn sage" type="submit">Send Message</button>
+<p id="phg-contact-status" role="status"></p>
+</div>
 </form>
 </div>
 </section></main><footer class="phg-site-footer" data-phg-site-footer>
@@ -2022,10 +2040,8 @@ function scrollRail(id,d){document.getElementById(id).scrollBy({left:d*360,behav
 function saveZone(){let z=zone.value;if(!z&&zip.value)z=(+zip.value>=20000&&+zip.value<=21999)?'7b':'7a';if(!z){zmsg.textContent='Choose a zone or confirm it on the USDA map.';return}localStorage.phg_zone=z;zone.value=z;zm.textContent=z;zmsg.textContent='Zone '+z+' saved on this device.'}
 function drawGardens(){const gc=document.getElementById('gc'),gardens=document.getElementById('gardens');if(!gc||!gardens)return;let g=JSON.parse(localStorage.phg_gardens||'[]');gc.textContent=g.length;gardens.innerHTML=g.length?g.map((x,i)=>'<div style="padding:10px;border-bottom:1px solid #ddd">'+x+' <button onclick="removeGarden('+i+')" style="float:right">remove</button></div>').join(''):'No saved garden spaces yet.'}function addGarden(){let n=prompt('Name this garden space');if(!n)return;let g=JSON.parse(localStorage.phg_gardens||'[]');g.push(n);localStorage.phg_gardens=JSON.stringify(g);drawGardens()}function removeGarden(i){let g=JSON.parse(localStorage.phg_gardens||'[]');g.splice(i,1);localStorage.phg_gardens=JSON.stringify(g);drawGardens()}
 function tool(t){let z=localStorage.phg_zone||'your zone';let h={plant:'<h2>What Can I Plant Now?</h2><p>Saved zone: <b>'+z+'</b></p><p>Start with cool-season greens, herbs or season-appropriate flowers, then confirm your local frost window and cultivar requirements.</p>',calc:'<h2>Raised-Bed Soil Calculator</h2><p>An 8 × 4 × 1 ft bed holds about <b>32 cubic feet</b>, or <b>1.19 cubic yards</b>, before settling.</p>',comp:'<h2>Companion Finder</h2><p><b>Tomatoes:</b> basil, chives, marigolds, nasturtium.</p><p><b>Cucumbers:</b> dill, nasturtium, radish, beans.</p><p><b>Lavender:</b> rosemary, thyme, sage.</p>',dry:'<h2>Cut & Dry Flower Guide</h2><p><b>Lavender:</b> cut when some buds have opened and air-dry in loose bundles.</p><p><b>Strawflower:</b> harvest before centers fully expose.</p><p><b>Celosia:</b> harvest mature plumes before browning.</p>',planner:'<h2>Garden Planner</h2><p>The full planner is being shaped into a saved workspace for beds, crops, flowers, paths and structures.</p>',scan:'<h2>Plant Scan</h2><p>Take a new photo or choose one from your library.</p><input type="file" accept="image/*" capture="environment"><p class="small">The camera/upload interface works in compatible browsers. Reliable plant identification requires the production plant-ID service that will be connected later.</p>',season:'<h2>Planting Calendar</h2><p>Saved zone: <b>'+z+'</b></p><p>Use this month to observe, harvest, weed, record, refresh and plan the next planting window.</p>'};show(h[t])}
-function inquire(s){show('<h2>'+s+'</h2><div class="field"><label>Name</label><input id="sn"></div><div class="field"><label>Email</label><input id="se"></div><div class="field"><label>ZIP</label><input id="sz"></div><div class="field"><label>What would you like help with?</label><textarea id="sm"></textarea></div><button class="btn dark" onclick="sendInquiry(\''+s+'\')">Send Inquiry</button>')}function sendInquiry(s){location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('[Perennial Website] '+s+' — '+sn.value)+'&body='+encodeURIComponent('Name: '+sn.value+'\nEmail: '+se.value+'\nZIP: '+sz.value+'\n\n'+sm.value)}function contact(e){e.preventDefault();location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('[Perennial Website] '+reason.value+' — '+cn.value)+'&body='+encodeURIComponent('Name: '+cn.value+'\nEmail: '+ce.value+'\n\n'+cm.value)}
+function inquire(s){show('<h2>'+s+'</h2><div class="field"><label>Name</label><input id="sn"></div><div class="field"><label>Email</label><input id="se"></div><div class="field"><label>ZIP</label><input id="sz"></div><div class="field"><label>What would you like help with?</label><textarea id="sm"></textarea></div><button class="btn dark" onclick="sendInquiry(\''+s+'\')">Send Inquiry</button>')}function sendInquiry(s){location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('[Perennial Website] '+s+' — '+sn.value)+'&body='+encodeURIComponent('Name: '+sn.value+'\nEmail: '+se.value+'\nZIP: '+sz.value+'\n\n'+sm.value)}
 
-function openJoin(){show('<h2 style="font-size:30px;margin-bottom:8px">Become a Founding Gardener</h2><p style="margin-top:0">Join free during the founding preview. As the full membership grows, it is expected to become a paid program, so early access is the best value.</p><div class="field"><label>Name</label><input id="jn"></div><div class="field"><label>Email</label><input id="je" type="email"></div><div style="text-align:right"><button class="btn sage" onclick="joinSend()">Join Free</button></div>')}
-function joinSend(){location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('[Perennial Website] Founding Gardener Signup — '+jn.value)+'&body='+encodeURIComponent('Name: '+jn.value+'\nEmail: '+je.value)}
 async function shareSite(){let data={title:'Perennial Home & Gardens',text:'Plan it. Grow it. Live it.',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);alert('Website link copied.')}else prompt('Copy this website link:',location.href)}catch(e){}}
 function toggleMusic(){let a=document.getElementById('audio'),b=document.getElementById('music');if(a.paused){a.play();b.classList.add('musicOn');b.textContent='❚❚'}else{a.pause();b.classList.remove('musicOn');b.textContent='♫'}}
 function toggleAssistant(){ap.classList.toggle('on')}function quickAsk(t){q.value=t;ask()}function ask(){let s=q.value.trim();if(!s)return;chat.innerHTML+='<div class="bubble"><b>You:</b> '+s.replace(/</g,'&lt;')+'</div>';q.value='';let x=s.toLowerCase(),r='For a stronger answer, start with your growing zone, sun exposure, soil/drainage and whether you are growing in-ground, containers or raised beds. ';if(x.includes('tomato'))r='Tomatoes generally want strong sun, consistent moisture, good airflow and support. Avoid large swings between bone-dry and soaked soil. The Companion Finder can help with nearby herbs and flowers.';else if(x.includes('lavender'))r='Lavender usually performs best with strong sun and excellent drainage. Avoid keeping the crown wet. For drying, cut stems when some buds have opened and hang small bundles in a dry, shaded, ventilated place.';else if(x.includes('raised bed')||x.includes('soil'))r='For raised beds, calculate volume before ordering soil. The Garden Calculator is the fastest place to start, then use the Garden Planner to map the bed before buying materials.';else if(x.includes('planner')||x.includes('journal'))r='The Elegant Homestead Gardening Planner includes layouts, calendars, plant profiles, seed-starting records, maintenance logs and harvest tracking. You can open it from the Digital Products section.';else if(x.includes('help')||x.includes('consult'))r='If you want a person to look at your garden problem, start with Garden Coaching & Seasonal Reset. It is the simplest service path and can be handled virtually for many questions.';else if(x.includes('greenhouse')||x.includes('tunnel'))r='Start by deciding whether you need a compact backyard greenhouse or a larger season-extension tunnel. The Garden Market section has examples of both, and the Blog includes a greenhouse-buying guide.';r+=' You can also ask me another specific garden question.';chat.innerHTML+='<div class="bubble"><b>Perennial:</b> '+r+'</div>';chat.scrollTop=chat.scrollHeight}
@@ -2150,21 +2166,6 @@ function showLegal(type){
 function jumpTool(id){
   const el = document.getElementById(id);
   if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
-}
-
-/* Friendlier join modal */
-function openJoin(){
-  show(`<div class="joinFriendly"><h2 style="font-size:30px;margin-bottom:8px">Join the Perennial community</h2><p style="margin-top:0">Stay connected for free resources, thoughtful garden tools, seasonal ideas and future releases. This is meant to feel welcoming, not formal.</p><div class="joinNote">Tell us a little about what brings you here so future messages can be more useful.</div><div class="joinGrid"><div class="field"><label>Name</label><input id="jn" placeholder="Your name"></div><div class="field"><label>Email</label><input id="je" type="email" placeholder="you@example.com"></div><div class="field"><label>What do you hope to grow?</label><input id="jg" placeholder="Vegetables, flowers, herbs, houseplants..."></div><div class="field"><label>What do you hope to gain from joining?</label><input id="jh" placeholder="Ideas, support, tools, inspiration..."></div></div><div style="text-align:right;margin-top:16px"><button class="btn sage" onclick="joinSend()">Join the Community</button></div></div>`);
-}
-function joinSend(){
-  const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const n=(document.getElementById('jn')||{}).value||'';
-  const e=(document.getElementById('je')||{}).value||'';
-  const g=(document.getElementById('jg')||{}).value||'';
-  const h=(document.getElementById('jh')||{}).value||'';
-  if(!valid.test(e.trim())){alert('Please enter a valid email address.'); return;}
-  try{localStorage.setItem('phg_join_interest', JSON.stringify({name:n,email:e,grow:g,hope:h,time:new Date().toISOString()}));}catch(err){}
-  location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('[Perennial Website] Community Signup — '+n)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\nWhat they hope to grow: '+g+'\nWhat they hope to gain: '+h);
 }
 
 /* Better freebie timing */

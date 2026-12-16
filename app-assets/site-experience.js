@@ -191,26 +191,10 @@ function gardenRefinements(){
  if(/^\/(tools|articles|legal)\//.test(location.pathname)){
   window.toggleShare=async()=>{const data={title:'Perennial Home & Gardens',url:location.origin+'/'};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(data.url);alert('Website link copied.');}else prompt('Copy this website link:',data.url);}catch{}};
   window.openJoin=()=>location.assign('/?join=1');
- }else if(new URLSearchParams(location.search).get('join')==='1')window.openJoin?.();
+ }
  for(const [selector,label] of [['#music','Jukebox'],['.cleanMenu','Menu']]){const n=$(selector);if(n){n.removeAttribute('title');n.dataset.phgTooltip=label;}}
  all('a[href="/tools/plant-identifier/"] p').forEach(p=>{if(p.textContent.includes('Scan, identify, diagnose'))p.textContent='Organize photos and symptoms, compare possible causes and find trusted next steps.';});
- const contact=$('#contact');
- if(contact){
-  const intro=contact.querySelector('.contactGrid>div');
-  if(intro){const h=intro.querySelector('h2'),p=intro.querySelector('p'),meta=intro.querySelector('.contactMeta');if(h)h.textContent='How can we help?';if(p)p.textContent='Choose a topic and prepare an email to send to Perennial.';if(meta)meta.textContent='Garden help, products and partnerships are welcome.';}
-  for(const id of ['reason','cn','ce','cm']){const input=document.getElementById(id);const label=input?.closest('.field')?.querySelector('label');if(label)label.htmlFor=id;}
-  $('#cn')?.setAttribute('autocomplete','name');$('#ce')?.setAttribute('autocomplete','email');
-  const reasonLabel=$('#reason')?.closest('.field')?.querySelector('label');if(reasonLabel)reasonLabel.textContent='Topic';
-  const button=contact.querySelector('[type=submit]');if(button)button.textContent='Open email draft';
-  const form=contact.querySelector('form');
-  if(form&&!document.getElementById('phg-contact-delivery-note')){
-   const note=el('p','','Your email app opens a draft. You can review and copy your draft if your email app does not open. Press Send in your email app to deliver it.');
-   note.id='phg-contact-delivery-note';note.style.cssText='font-size:.85rem;line-height:1.5;margin:12px 0 0';
-   const input=$('#cm');if(input)input.setAttribute('aria-describedby',note.id);form.append(note);
-  }
-  const old=window.updateContactPrompt;
-  if(old){window.updateContactPrompt=()=>{old();const m=$('#cm');if(m&&m.value===m.placeholder)m.value='';};window.updateContactPrompt();}
- }
+ gardenContactAndJoin();
  const footer=$('footer');const install=footer?.querySelector('.site-app-footer-text');if(install)footer.querySelector('.footerLegal')?.append(install);
  const header=$('.b21StickyBrand');
  if(header){
@@ -223,6 +207,68 @@ function gardenRefinements(){
  gardenManualEmail();
  if(!location.pathname.includes('/tools/'))gardenPrompts();
  if(window.openFreebie&&!window.openFreebie.phgPolished){const previous=window.openFreebie;const polished=(...args)=>{previous(...args);const modal=document.getElementById('freebieModal')||document.getElementById('phg-resource-prompt');if(modal){const walker=document.createTreeWalker(modal,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(!['SCRIPT','STYLE'].includes(n.parentElement.tagName))n.textContent=n.textContent.replace(/\bfree(?:[- ]+)?/gi,'');}}};polished.phgPolished=true;window.openFreebie=polished;}
+}
+function gardenContactAndJoin(){
+ const form=$('#phg-contact-form');
+ if(!form)return;
+ const params=new URLSearchParams(location.search);
+ const status=$('#phg-contact-status');
+ const submit=form.querySelector('button[type="submit"]');
+ if(params.get('contact')==='received')status.textContent='Thanks. Your message was submitted.';
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(submit.disabled)return;
+  const data=Object.fromEntries(new FormData(form));
+  if(data._honey)return;
+  delete data._next;
+  for(const field of ['name','email','message'])data[field]=data[field].trim();
+  if(!data.name||!data.message){
+   status.dataset.error='';
+   status.textContent='Please enter your name and a message.';
+   (data.name?form.elements.message:form.elements.name).focus();
+   return;
+  }
+  delete status.dataset.error;
+  status.textContent='Sending your message…';
+  submit.disabled=true;
+  const endpoint=new URL(form.action);
+  endpoint.pathname='/ajax'+endpoint.pathname;
+  try{
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
+   const result=await response.json();
+   if(!response.ok||!(result.success===true||result.success==='true')||/activat|confirm your email/i.test(result.message||''))throw Error('Message not accepted');
+   form.reset();
+   window.updateContactPrompt?.();
+   status.textContent='Thanks. Your message was submitted.';
+  }catch{
+   status.dataset.error='';
+   status.textContent='We couldn’t send your message. Your details are still here. Please try again.';
+  }finally{submit.disabled=false;}
+ });
+ window.openJoin=()=>{
+  const existing=$('#phg-join-dialog');
+  if(existing){existing.showModal();return;}
+  const d=dialog('x-jukebox','Join the Perennial community');
+  d.id='phg-join-dialog';
+  d.insertAdjacentHTML('beforeend',`<p>Get Perennial Living Magazine, seasonal garden ideas, and occasional offers.</p>
+   <form id="phg-join-form" action="https://formsubmit.co/perennialhomeandgardens@gmail.com" method="post">
+    <input type="hidden" name="_subject" value="[Perennial Website] Community signup">
+    <input type="hidden" name="_next" value="https://perennialhomeandgardens.com/?joined=received">
+    <input type="hidden" name="_autoresponse" value="Thanks for joining the Perennial Home &amp; Gardens community. We’ve received your signup for Perennial Living Magazine, seasonal garden ideas, and occasional offers.">
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+    <div class="field"><label for="phg-join-name">Name</label><input id="phg-join-name" name="name" autocomplete="name" maxlength="120" required></div>
+    <div class="field"><label for="phg-join-email">Email</label><input id="phg-join-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+    <label class="phg-join-consent"><input type="checkbox" name="subscription_consent" value="Yes, send me Perennial Living Magazine and occasional offers" required><span>Send me Perennial Living Magazine and occasional offers. I can unsubscribe at any time.</span></label>
+    <button class="btn sage" type="submit">Join the Community</button>
+    <p class="phg-join-privacy"><a href="/legal/privacy.html">Privacy policy</a></p>
+   </form>`);
+  d.showModal();
+ };
+ if(params.get('joined')==='received'){
+  const d=dialog('x-jukebox','Thanks for joining Perennial');
+  d.append(el('p','','Your signup was submitted. Look for a confirmation at the email address you entered.'));
+  d.showModal();
+ }else if(params.get('join')==='1')window.openJoin();
 }
 const gardenEmail='perennialhomeandgardens@gmail.com';
 const gardenDownloads='https://drive.google.com/drive/folders/1Z8FywZpky3tPu-j7M_tYHOgGP5ZXG8bc?usp=drive_link';
@@ -251,7 +297,6 @@ function gardenResourcesReady(email='',name=''){
 }
 function gardenManualEmail(){
  const value=id=>document.getElementById(id)?.value.trim()||'';
- window.contact=e=>{e?.preventDefault();const f=$('#contact form');if(f&&!f.reportValidity())return;gardenEmailDraft('[Perennial Website] '+value('reason')+' — '+value('cn'),'Name: '+value('cn')+'\nEmail: '+value('ce')+'\n\n'+value('cm'));};
  if(typeof window.sendInquiry==='function')window.sendInquiry=service=>{const email=$('#se');if(email&&!email.reportValidity())return;gardenEmailDraft('[Perennial Website] '+service+' — '+value('sn'),'Name: '+value('sn')+'\nEmail: '+value('se')+'\nZIP: '+value('sz')+'\n\n'+value('sm'));};
  const claim=(emailId,nameId)=>{const email=document.getElementById(emailId);if(email&&!email.reportValidity())return;gardenResourcesReady(value(emailId),value(nameId));};
  window.claimFreebie=()=>claim('freebieEmail','freebieName');
