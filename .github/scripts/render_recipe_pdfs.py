@@ -91,10 +91,12 @@ def render(root, recipe):
     top=draw_text(pdf, f"{recipe['category']}  ·  {clock}  ·  4 servings",MARGIN,top,WIDTH-2*MARGIN,FOOTNOTE)-6
     top=draw_text(pdf,recipe['description'],MARGIN,top,WIDTH-2*MARGIN,INTRO)-12
 
-    photo_width=(WIDTH-2*MARGIN-14)/2
+    photo_column_width=(WIDTH-2*MARGIN-14)/2
+    photo_width=min(recipe.get("printPhotoWidth", photo_column_width), photo_column_width)
+    photo_inset=(photo_column_width-photo_width)/2
     for col,(folder,label) in enumerate([('recipe-images','FINISHED DISH'),('recipe-ingredients','INGREDIENTS AT A GLANCE')]):
         file=root/'app-assets'/folder/f"{recipe['id']}.webp"
-        photo_bottom=draw_photo(pdf,file,MARGIN+col*(photo_width+14),top,photo_width,label)
+        photo_bottom=draw_photo(pdf,file,MARGIN+photo_inset+col*(photo_column_width+14),top,photo_width,label)
     top=photo_bottom-21
 
     ingredients_width=194
@@ -122,6 +124,9 @@ def render(root, recipe):
     if recipe.get('variation'):
         direction_y = draw_text(pdf, '<b>Make it your own</b> ' + escape(recipe['variation']),
                                 right, direction_y-4, direction_width, FOOTNOTE, markup=True)
+
+    if recipe.get('credit'):
+        direction_y = draw_text(pdf, recipe['credit'], right, direction_y-5, direction_width, FOOTNOTE)
 
     if min(item_y,direction_y) < 52:
         raise ValueError(f"{recipe['id']} does not fit on one page")

@@ -117,6 +117,7 @@
   }
 
   const featuredRecipes = [
+    'smothered-garden-string-beans',
     'orange-rosemary-dark-chocolate-cocoa',
     'peach-cobbler-thyme',
     'white-garden-lasagna',
@@ -126,14 +127,13 @@
     'jalapeno-mac',
     'rosemary-chicken-and-dumplings',
     'apple-cider-sage-turkey-gravy',
-    'sunday-chive-potato-salad',
   ];
   renderCollection('rk-featured', featuredRecipes.map(id => index.get(id)), featuredRecipes.length);
   const dessertHighlights = ['peach-cobbler-thyme', 'pink-lemonade-blueberry-tartlets', 'berry-cups', 'apple-crisp'];
   const collectionHighlights = {
     drinks: ['orange-rosemary-dark-chocolate-cocoa'],
     italian: ['garden-spaghetti-meatballs', 'white-garden-lasagna', 'garden-eggplant-parmesan', 'fresh-basil-marinara', 'turkey-sausage-lasagna'],
-    soul: ['garden-spatchcock-chicken', 'elephant-kale-yellow-squash', 'jalapeno-mac', 'maple-yams-rainbow-carrots', 'chive-skillet-cornbread'],
+    soul: ['smothered-garden-string-beans', 'garden-spatchcock-chicken', 'jalapeno-mac', 'maple-yams-rainbow-carrots', 'chive-skillet-cornbread'],
   };
 
   function prioritize(recipes, highlights) {
@@ -836,6 +836,14 @@
       "Sea scallops searing with space between them in a hot skillet.",
       "Golden seared scallops served over scallion and corn relish.",
     ],
+    'smothered-garden-string-beans': [
+      "Trimmed string beans, halved baby gold potatoes and cherry tomatoes, chopped aromatics, bacon and smoked beef sausage ready to cook.",
+      "Smoked beef sausage coins browning in an enamel Dutch oven beside crisp bacon.",
+      "Diced onion and red bell pepper softening with garlic and tomato paste in a Dutch oven.",
+      "String beans and thyme beginning to simmer in light brown gravy in a Dutch oven.",
+      "Golden potatoes, sausage, green beans and halved cherry tomatoes simmering gently in gravy.",
+      "A bowl of tender string beans, golden potatoes, smoked sausage and cherry tomatoes topped with crisp bacon.",
+    ],
   };
 
   function cookingVideo(recipe) {
@@ -1135,6 +1143,7 @@
       variation.append(element('h3', 'Make it your own'), element('p', recipe.variation));
       reader.append(variation);
     }
+    if (recipe.credit) reader.append(element('small', recipe.credit));
     if (recipe.timeLabel) reader.append(element('p', 'Use thawed meat and a slow cooker sized for the batch. Follow the cooker’s fill guidelines.'));
 
     reader.hidden = false;

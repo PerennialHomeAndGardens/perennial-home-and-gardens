@@ -3810,5 +3810,92 @@ window.PHGRecipeCatalog = [
       "Sear undisturbed about 2 minutes, until golden underneath. Flip and cook another 1 to 2 minutes, until pearly and opaque throughout. Set the scallops over the relish and serve immediately."
     ],
     "variation": "Use thawed, well-drained frozen corn when fresh corn is out of season. Pat the kernels dry so they brown in the pan."
+  },
+  {
+    "id": "smothered-garden-string-beans",
+    "title": "Smothered Garden String Beans & Gold Potatoes",
+    "category": "Mains",
+    "collection": "soul",
+    "time": 65,
+    "printPhotoWidth": 198,
+    "tags": "soul food sunday string beans green beans baby gold potatoes smoked beef sausage bacon onion red bell pepper garlic cherry tomatoes fresh thyme gravy one pot",
+    "description": "Tender string beans and baby gold potatoes simmer in a savory thyme gravy with browned smoked beef sausage. Cherry tomatoes burst into the sauce, and crisp bacon goes on at the table.",
+    "ingredients": [
+      [
+        1.25,
+        "lb fresh string beans, trimmed and cut into 2-inch pieces"
+      ],
+      [
+        1,
+        "lb baby gold potatoes, halved"
+      ],
+      [
+        2.5,
+        "oz thick-cut bacon, chopped"
+      ],
+      [
+        8,
+        "oz fully cooked smoked beef sausage, sliced into coins"
+      ],
+      [
+        1,
+        "medium yellow onion, diced",
+        "medium yellow onions, diced"
+      ],
+      [
+        1,
+        "red bell pepper, diced",
+        "red bell peppers, diced"
+      ],
+      [
+        3,
+        "clove garlic, minced",
+        "cloves garlic, minced"
+      ],
+      [
+        1,
+        "tbsp tomato paste"
+      ],
+      [
+        2,
+        "tbsp all-purpose flour"
+      ],
+      [
+        2.75,
+        "cup low-sodium chicken stock",
+        "cups low-sodium chicken stock"
+      ],
+      [
+        1,
+        "cup cherry tomatoes, halved",
+        "cups cherry tomatoes, halved"
+      ],
+      [
+        2,
+        "tsp fresh thyme leaves, divided"
+      ],
+      [
+        1,
+        "tsp apple cider vinegar"
+      ],
+      [
+        null,
+        "olive oil, as needed"
+      ],
+      [
+        null,
+        "fine salt and ground black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Rinse and trim the beans. Halve the potatoes and cherry tomatoes. Dice the onion and pepper, mince the garlic, and prep the bacon and sausage separately.",
+      "Crisp the bacon in a Dutch oven over medium heat, 6–8 minutes. Transfer to a plate. Brown the sausage coins on both sides in the drippings, about 4 minutes, then lift them out.",
+      "Leave enough drippings to coat the pot, adding olive oil if needed. Soften the onion and pepper, 5–6 minutes. Stir in the garlic and tomato paste for 1 minute.",
+      "Stir the flour into the vegetables for 1 minute. Pour in the stock gradually, stirring and scraping the pot. Add the string beans and most of the thyme. Cover and gently simmer for 12 minutes.",
+      "Return the sausage and stir in the potatoes. Cover and simmer 18–22 minutes, until the potatoes are fork-tender and the beans yield easily. Add the cherry tomatoes for the last 5 minutes.",
+      "Uncover and simmer briefly if the gravy needs thickening. Stir in the vinegar, taste, then season. Spoon into bowls and finish with the crisp bacon and remaining thyme."
+    ],
+    "variation": "Fresh yellow wax beans work here too. Halve any small potatoes and quarter larger ones so they cook evenly.",
+    "credit": "Inspired by a smothered string bean dish shared by Cameron Oshodi."
   }
 ];
