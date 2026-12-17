@@ -3813,7 +3813,7 @@ window.PHGRecipeCatalog = [
   },
   {
     "id": "smothered-garden-string-beans",
-    "title": "Smothered String Beans Meet Golden Potatoes and Rainbow Carrots",
+    "title": "Smothered String Beans Meet Rainbow Carrots and Gold Potatoes",
     "category": "Mains",
     "collection": "soul",
     "time": 65,
@@ -3897,6 +3897,6 @@ window.PHGRecipeCatalog = [
     ],
     "variation": "Fresh yellow wax beans work here too. Halve any small potatoes and quarter larger ones so they cook evenly.",
     "credit": "Inspired by a smothered string bean dish shared by Cameron Oshodi.",
-    "assetRevision": "golden-potatoes-title"
+    "assetRevision": "rainbow-carrots-and-gold-potatoes"
   }
 ];
