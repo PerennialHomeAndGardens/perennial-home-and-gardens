@@ -30,10 +30,11 @@
   const ascii = value => String(value).replace(/[⅛¼⅓⅜½⅝⅔¾⅞]/g, char =>
     ' ' + ({'⅛':'1/8','¼':'1/4','⅓':'1/3','⅜':'3/8','½':'1/2','⅝':'5/8','⅔':'2/3','¾':'3/4','⅞':'7/8'})[char]).replace(/\s+/g,' ').trim();
   window.downloadPHGRecipe = async ({recipe, servings, ingredients, steps}) => {
+    const assetVersion = recipe.assetRevision ? '?v=' + encodeURIComponent(recipe.assetRevision) : '';
     const [PDF, dish, prep, logo] = await Promise.all([
       loadPDF(),
-      graphic('/app-assets/recipe-images/' + recipe.id + '.webp'),
-      graphic('/app-assets/recipe-ingredients/' + recipe.id + '.webp'),
+      graphic('/app-assets/recipe-images/' + recipe.id + '.webp' + assetVersion),
+      graphic('/app-assets/recipe-ingredients/' + recipe.id + '.webp' + assetVersion),
       graphic('/app-assets/header-logo.webp', 'image/png'),
     ]);
     const doc = new PDF({unit:'pt',format:'letter',compress:true});

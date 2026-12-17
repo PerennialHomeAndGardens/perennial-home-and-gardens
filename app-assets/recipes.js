@@ -61,6 +61,7 @@
   }
 
   const timing = recipe => recipe.timeLabel || recipe.time + ' min';
+  const assetVersion = recipe => recipe.assetRevision ? '?v=' + encodeURIComponent(recipe.assetRevision) : '';
 
   function recipeLink(recipe) {
     const anchor = link(recipe.title, '#' + recipe.id);
@@ -70,7 +71,7 @@
 
   function recipePhoto(recipe, alt = '') {
     const photo = element('img');
-    photo.src = '/app-assets/recipe-images/' + recipe.id + '.webp';
+    photo.src = '/app-assets/recipe-images/' + recipe.id + '.webp' + assetVersion(recipe);
     photo.alt = alt;
     photo.width = 480;
     photo.height = 320;
@@ -328,7 +329,7 @@
   function ingredientPhoto(recipe) {
     const figure = element('figure', '', 'rk-ingredient-photo');
     const photo = element('img');
-    photo.src = '/app-assets/recipe-ingredients/' + recipe.id + '.webp';
+    photo.src = '/app-assets/recipe-ingredients/' + recipe.id + '.webp' + assetVersion(recipe);
     photo.alt = 'Overhead view of the prepared ingredients for ' + recipe.title;
     photo.width = 480;
     photo.height = 320;
@@ -837,12 +838,12 @@
       "Golden seared scallops served over scallion and corn relish.",
     ],
     'smothered-garden-string-beans': [
-      "Trimmed string beans, halved baby gold potatoes and cherry tomatoes, chopped aromatics, bacon and smoked beef sausage ready to cook.",
+      "A generous pile of long fresh string beans beside rainbow carrot rounds, halved gold potatoes, sliced garlic, chopped vegetables, bacon and smoked beef sausage.",
       "Smoked beef sausage coins browning in an enamel Dutch oven beside crisp bacon.",
       "Diced onion and red bell pepper softening with garlic and tomato paste in a Dutch oven.",
       "String beans and thyme beginning to simmer in light brown gravy in a Dutch oven.",
-      "Golden potatoes, sausage, green beans and halved cherry tomatoes simmering gently in gravy.",
-      "A bowl of tender string beans, golden potatoes, smoked sausage and cherry tomatoes topped with crisp bacon.",
+      "Golden potatoes, rainbow carrot slices, smoked sausage and plenty of string beans simmering in a Dutch oven.",
+      "A bowl of smothered string beans, gold potatoes, rainbow carrots and smoked sausage finished with crisp bacon.",
     ],
   };
 
@@ -874,7 +875,7 @@
         player.pause();
         return;
       }
-      if (!player.hasAttribute('src')) player.src = '/recipes/media/' + recipe.id + '.mp4';
+      if (!player.hasAttribute('src')) player.src = '/recipes/media/' + recipe.id + '.mp4' + assetVersion(recipe);
     });
     return {tutorial, player};
   }
@@ -976,7 +977,7 @@
       directions.textContent = steps[step];
       if (stepPhoto) {
         stepPhoto.alt = photos[step];
-        stepPhoto.src = '/app-assets/recipe-steps/' + recipe.id + '-' + (step + 1) + '.webp';
+        stepPhoto.src = '/app-assets/recipe-steps/' + recipe.id + '-' + (step + 1) + '.webp' + assetVersion(recipe);
       }
       const durations = new Map();
       for (const match of directions.textContent.matchAll(/(?:(?:\d+)\s*[–-]\s*)?(\d+)\s*(seconds?|minutes?|hours?)\b/gi)) {
@@ -1064,7 +1065,7 @@
       favorite.setAttribute('aria-pressed', String(saved));
     };
     updateRecipeFavorite(readBook());
-    const pdf = link('Download Recipe PDF · 4 servings', '/recipes/pdfs/' + recipe.id + '.pdf', 'hp-btn hp-secondary');
+    const pdf = link('Download Recipe PDF · 4 servings', '/recipes/pdfs/' + recipe.id + '.pdf' + assetVersion(recipe), 'hp-btn hp-secondary');
     pdf.download = recipe.id + '.pdf';
     const pdfMessage = element('p');
     pdfMessage.setAttribute('role','status');
