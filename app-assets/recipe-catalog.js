@@ -307,54 +307,73 @@ window.PHGRecipeCatalog = [
   },
   {
     "id": "jalapeno-mac",
-    "title": "Baked jalapeño cheddar mac and cheese",
+    "title": "Charred Sweet Corn & Jalapeño Mac and Cheese",
     "category": "Mains",
-    "time": 45,
-    "tags": "jalapeno peppers macaroni cheese pasta mac and cheese baked casserole",
-    "description": "Creamy elbow macaroni with jalapeño folded through and a lightly browned cheddar top.",
+    "time": 65,
+    "tags": "sweet corn jalapeno pepper cheddar monterey jack macaroni mac and cheese baked casserole soul food sunday",
+    "description": "Skillet-charred sweet corn and a finely diced jalapeño are folded into cheddar and Monterey Jack macaroni. It bakes into a dish that holds together when scooped, with a top that browns in spots.",
     "ingredients": [
       [
-        8.0,
+        8,
         "oz elbow macaroni"
       ],
       [
-        1.0,
-        "jalapeño, divided",
-        "jalapeños, divided"
+        1.5,
+        "cup fresh sweet corn kernels, patted dry",
+        "cups fresh sweet corn kernels, patted dry"
       ],
       [
-        2.0,
-        "tbsp butter"
+        1,
+        "medium jalapeño, finely diced",
+        "medium jalapeños, finely diced"
       ],
       [
-        2.0,
+        1,
+        "tbsp neutral oil, plus more for the baking dish"
+      ],
+      [
+        2,
+        "tbsp unsalted butter"
+      ],
+      [
+        2,
         "tbsp all-purpose flour"
       ],
       [
-        2.0,
+        2,
         "cup whole milk",
         "cups whole milk"
       ],
       [
-        3.0,
-        "cup freshly grated sharp cheddar, divided",
-        "cups freshly grated sharp cheddar, divided"
+        6,
+        "oz sharp cheddar, freshly grated"
+      ],
+      [
+        4,
+        "oz Monterey Jack, freshly grated"
       ],
       [
         0.5,
-        "tsp fine salt"
+        "tsp dry mustard"
+      ],
+      [
+        null,
+        "fine salt and black pepper, to taste"
       ]
     ],
     "steps": [
-      "Heat the oven to 400°F. Lightly butter a shallow 2-quart ovenproof dish for 4 servings. Boil the macaroni until about 1 minute shy of al dente, then drain.",
-      "Slice a few thin jalapeño rings for the top and finely dice the rest. Melt the butter over medium heat and cook the diced jalapeño until softened, about 2 minutes. Stir in the flour and cook for 1 minute.",
-      "Gradually whisk in the milk and simmer gently until it coats the back of a spoon. Take the pan off the heat and stir in the salt and two-thirds of the cheddar until melted. Fold in the drained macaroni.",
-      "Spoon the macaroni into the baking dish. Scatter the remaining cheddar evenly over the top and nestle the jalapeño rings into it.",
-      "Bake uncovered for 15 to 20 minutes, until the edges bubble and the cheese is lightly browned in spots. Rest for 5 minutes before scooping."
+      "Heat oven to 375°F. Oil a shallow 2-quart ovenproof dish for 4 servings. Boil elbows 2 minutes shy of the package time, then drain. Finely dice the jalapeño.",
+      "Char the corn in the oil over medium-high heat, 4–6 minutes. Add the diced jalapeño for the last minute, then set aside.",
+      "Melt the butter over medium heat. Whisk in the flour for 1 minute. Gradually whisk in the milk and mustard. Simmer until the sauce coats a spoon. Off the heat, stir in three-quarters of the grated cheeses. Season to taste.",
+      "Fold the pasta and corn into the sauce. Spoon into the baking dish and top with the reserved cheese. Tent with foil and bake 20 minutes. Uncover and bake 12–15 minutes more, until the edges bubble and the cheese browns in spots.",
+      "Rest uncovered for 10 minutes so the macaroni sets. Scoop while the cheese is still warm and stretchy."
     ],
     "featured": true,
     "collection": "soul",
-    "variation": "Make a broccoli mac casserole. Fold small, steamed, well-drained broccoli florets into the sauce before baking."
+    "variation": "For gentler heat, remove the seeds and pale ribs before chopping the jalapeño. Thawed, well-dried frozen corn also works.",
+    "credit": "Inspired by the Famous Dave’s recipe published by the Los Angeles Times.",
+    "printPhotoWidth": 195,
+    "assetRevision": "sweet-corn-baked-cheese"
   },
   {
     "id": "broccoli-pasta",

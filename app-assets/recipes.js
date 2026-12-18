@@ -484,11 +484,11 @@
 
   const stepPhotography = {
     'jalapeno-mac': [
-      'Partially cooked elbow macaroni draining next to a buttered baking dish.',
-      'Diced jalapeño softening in butter, with thin pepper rings reserved for topping.',
-      'Cooked macaroni being folded into a smooth cheddar sauce.',
-      'Unbaked macaroni topped with shredded cheddar and sliced jalapeño.',
-      'Baked jalapeño cheddar macaroni with bubbly browned cheese.',
+      "Elbow macaroni, sweet corn, chopped jalapeño, grated cheddar and Monterey Jack, milk, butter and flour ready to use.",
+      "Sweet corn kernels charred in a skillet with diced green jalapeño.",
+      "Smooth golden cheddar and Monterey Jack sauce coating a wooden spoon.",
+      "Oven-baked sweet corn macaroni with a cheddar and Jack topping browned in patches.",
+      "A firm serving of baked sweet corn macaroni with a golden top and darker toasted cheese patches.",
     ],
     'sunday-chive-potato-salad': [
       'Diced potatoes steam-drying after draining.',
