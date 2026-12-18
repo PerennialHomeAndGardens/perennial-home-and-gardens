@@ -71,7 +71,7 @@
 
   function recipePhoto(recipe, alt = '') {
     const photo = element('img');
-    photo.src = '/app-assets/recipe-images/' + recipe.id + '.webp' + assetVersion(recipe);
+    photo.src = recipe.photo || '/app-assets/recipe-images/' + recipe.id + '.webp' + assetVersion(recipe);
     photo.alt = alt;
     photo.width = 480;
     photo.height = 320;
@@ -129,7 +129,13 @@
     'rosemary-chicken-and-dumplings',
     'apple-cider-sage-turkey-gravy',
   ];
-  renderCollection('rk-featured', featuredRecipes.map(id => index.get(id)), featuredRecipes.length);
+  const featuredCards = featuredRecipes.map(id => {
+    const recipe = index.get(id);
+    return id === 'jalapeno-mac'
+      ? { ...recipe, photo: '/app-assets/recipe-images/jalapeno-mac-featured.webp' }
+      : recipe;
+  });
+  renderCollection('rk-featured', featuredCards, featuredCards.length);
   const dessertHighlights = ['peach-cobbler-thyme', 'pink-lemonade-blueberry-tartlets', 'berry-cups', 'apple-crisp'];
   const collectionHighlights = {
     drinks: ['orange-rosemary-dark-chocolate-cocoa'],
