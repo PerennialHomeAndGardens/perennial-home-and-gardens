@@ -373,7 +373,7 @@ window.PHGRecipeCatalog = [
     "variation": "For gentler heat, remove the seeds and pale ribs before chopping the jalapeño. Thawed, well-dried frozen corn also works.",
     "credit": "Inspired by the Famous Dave’s recipe published by the Los Angeles Times.",
     "printPhotoWidth": 195,
-    "assetRevision": "sweet-corn-spooned"
+    "assetRevision": "sweet-corn-photo-set"
   },
   {
     "id": "broccoli-pasta",
