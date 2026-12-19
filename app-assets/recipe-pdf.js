@@ -6,129 +6,73 @@
       const script = document.createElement('script');
       script.src = '/app-assets/vendor/jspdf.umd.min.js?v=4.2.1';
       script.onload = () => window.jspdf?.jsPDF ? resolve(window.jspdf.jsPDF) : reject(Error('PDF library did not load'));
-      script.onerror = () => {
-        script.remove();
-        reject(Error('PDF library could not be loaded'));
-      };
+      script.onerror = () => { script.remove(); reject(Error('PDF library could not be loaded')); };
       document.head.append(script);
     }).catch(error => { ready = undefined; throw error; });
     return ready;
   }
-
-  function graphic(imagePath, mime = 'image/jpeg') {
-    const image = new Image();
-    image.src = imagePath;
-    return image.decode().then(() => {
-      const canvas = document.createElement('canvas');
-      canvas.width = image.naturalWidth;
-      canvas.height = image.naturalHeight;
-      canvas.getContext('2d').drawImage(image, 0, 0);
-      return canvas.toDataURL(mime, 0.86);
-    });
+  async function graphic(path, mime = 'image/jpeg') {
+    const image = new Image(); image.src = path; await image.decode();
+    const canvas = document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+    canvas.getContext('2d').drawImage(image,0,0);return canvas.toDataURL(mime,0.86);
   }
-
-  const ascii = value => String(value).replace(/[⅛¼⅓⅜½⅝⅔¾⅞]/g, char =>
-    ' ' + ({'⅛':'1/8','¼':'1/4','⅓':'1/3','⅜':'3/8','½':'1/2','⅝':'5/8','⅔':'2/3','¾':'3/4','⅞':'7/8'})[char]).replace(/\s+/g,' ').trim();
-  window.downloadPHGRecipe = async ({recipe, servings, ingredients, steps}) => {
-    const assetVersion = recipe.assetRevision ? '?v=' + encodeURIComponent(recipe.assetRevision) : '';
-    const [PDF, dish, prep, logo] = await Promise.all([
-      loadPDF(),
-      graphic('/app-assets/recipe-images/' + recipe.id + '.webp' + assetVersion),
-      graphic('/app-assets/recipe-ingredients/' + recipe.id + '.webp' + assetVersion),
-      graphic('/app-assets/header-logo.webp', 'image/png'),
+  const ascii = value => String(value).replace(/[⅛¼⅓⅜½⅝⅔¾⅞]/g,c=>' '+({'⅛':'1/8','¼':'1/4','⅓':'1/3','⅜':'3/8','½':'1/2','⅝':'5/8','⅔':'2/3','¾':'3/4','⅞':'7/8'})[c]).replace(/[–—‑]/g,'-').replace(/\s+/g,' ').trim();
+  const home='https://perennialhomeandgardens.com/', recipes=home+'recipes/';
+  window.downloadPHGRecipe = async ({recipe,servings,ingredients,steps}) => {
+    const version=recipe.assetRevision?'?v='+encodeURIComponent(recipe.assetRevision):'';
+    const [PDF,hero,prep,logo,...photos]=await Promise.all([
+      loadPDF(),graphic('/app-assets/recipe-images/'+recipe.id+'.webp'+version),
+      graphic('/app-assets/recipe-ingredients/'+recipe.id+'.webp'+version),
+      graphic('/app-assets/recipe-pdf-logo.png','image/png'),
+      ...steps.map((_,i)=>graphic('/app-assets/recipe-steps/'+recipe.id+'-'+(i+1)+'.webp'+version))
     ]);
-    const doc = new PDF({unit:'pt',format:'letter',compress:true});
-    const width = 612, margin = 40, content = width - margin * 2;
-    const site = 'https://perennialhomeandgardens.com/recipes/#' + recipe.id;
-    let y = 50;
-    doc.setProperties({title:recipe.title + ' — ' + servings + ' servings',author:'Perennial Home & Gardens'});
-    function pageFooter() {
-      doc.setFont('helvetica','normal').setFontSize(9).setTextColor('#244435');
-      doc.textWithLink('perennialhomeandgardens.com', margin, 757, {url:site});
-      doc.text(String(doc.getCurrentPageInfo().pageNumber), width-margin, 757, {align:'right'});
+    const doc=new PDF({unit:'pt',format:'letter',compress:true});
+    doc.setProperties({title:recipe.title+' - '+servings+' servings',author:'Perennial Home & Gardens'});
+    const green='#29432b',ink='#292b27',gold='#a48e56';
+    function wrap(value,width,size=9.5,bold=false) {
+      doc.setFont('helvetica',bold?'bold':'normal').setFontSize(size);
+      return doc.splitTextToSize(ascii(value),width);
     }
-    function ensure(height) {
-      if (y + height <= 724) return;
-      pageFooter();
-      doc.addPage();
-      y = 48;
+    function text(value,x,y,width,size=9.5,bold=false) {
+      const lines=wrap(value,width,size,bold);doc.setTextColor(ink);doc.text(lines,x,y+size,{lineHeightFactor:1.25});return lines.length*size*1.25;
     }
-    function lines(value, size = 11, bold = false) {
-      const leading = size * 1.38;
-      doc.setFont('helvetica',bold?'bold':'normal').setFontSize(size).setTextColor('#244435');
-      const wrapped = doc.splitTextToSize(ascii(value), content);
-      for (const row of wrapped) {
-        ensure(leading);
-        doc.setFont('helvetica',bold?'bold':'normal').setFontSize(size).setTextColor('#244435');
-        doc.text(row, margin, y);
-        y += leading;
-      }
+    function header() {
+      doc.addImage(logo,'PNG',34,20,107,60.2);doc.link(34,20,107,60.2,{url:home});
+      doc.setFont('helvetica','bold').setFontSize(11).setTextColor(green).text('GARDEN TO TABLE',578,43,{align:'right'});
+      doc.setFont('helvetica','normal').setFontSize(8).text('PERENNIAL HOME & GARDENS',578,58,{align:'right'});
+      doc.setDrawColor(gold).setLineWidth(.65).line(34,93,578,93);
     }
-    doc.setFillColor('#244435');
-    doc.roundedRect(margin, 28, content, 64, 9, 9, 'F');
-    doc.addImage(logo,'PNG',margin+12,34,84,51);
-    doc.link(margin+12,34,84,51,{url:site});
-    doc.setFont('helvetica','bold').setFontSize(11).setTextColor('#ffffff');
-    doc.text('GARDEN TO TABLE', width-margin-14, 65, {align:'right'});
-    y=116;
-    lines(recipe.title, 25, true);
-    lines(servings + ' servings', 13, true);
-    y+=8;
-    const imageWidth = (content-12)/2, imageHeight = imageWidth*2/3;
-    doc.addImage(dish,'JPEG',margin,y,imageWidth,imageHeight);
-    doc.addImage(prep,'JPEG',margin+imageWidth+12,y,imageWidth,imageHeight);
-    y += imageHeight + 15;
-    lines('Ingredient photo shows the original 4-serving reference.',9);
-    y+=10;
-    const directionRows = steps.map((step,index) => (index+1) + '. ' + step);
-    const ingredientRows = ingredients.map(ingredient => '• ' + ingredient);
-    const leftWidth = 188, gutter = 23, rightWidth = content-leftWidth-gutter;
-    function columnRows(values, columnWidth) {
-      doc.setFont('helvetica','normal').setFontSize(10);
-      return values.map(value=>doc.splitTextToSize(ascii(value),columnWidth));
+    function footer() {
+      doc.setDrawColor(gold).setLineWidth(.5).line(34,762,578,762);
+      doc.setFont('helvetica','normal').setFontSize(8).setTextColor(green);
+      doc.textWithLink('PerennialHomeAndGardens.com/recipes',34,775,{url:recipes});
+      doc.text('FOREVER RECIPE COLLECTION',578,775,{align:'right'});
     }
-    const leftRows = columnRows(ingredientRows,leftWidth);
-    const rightRows = columnRows(directionRows,rightWidth);
-    const extra = recipe.variation ? columnRows([recipe.variation],rightWidth)[0] : [];
-    const heightOf = (rows,gap) => rows.reduce((sum,row)=>sum+row.length*13+gap,0);
-    const needed = Math.max(heightOf(leftRows,3), heightOf(rightRows,6) + (extra.length ? 19+extra.length*13 : 0));
-    if (y+25+needed<=724) {
-      const right = margin+leftWidth+gutter;
-      doc.setFont('helvetica','bold').setFontSize(16).setTextColor('#244435');
-      doc.text('Ingredients',margin,y);
-      doc.text('Directions',right,y);
-      function drawColumn(rows,x,start,gap) {
-        doc.setFont('helvetica','normal').setFontSize(10);
-        for(const group of rows) {
-          for (const line of group) { doc.text(line,x,start);start+=13; }
-          start+=gap;
-        }
-        return start;
-      }
-      drawColumn(leftRows,margin,y+25,3);
-      const bottom=drawColumn(rightRows,right,y+25,6);
-      if (extra.length) {
-        doc.setFont('helvetica','bold').setFontSize(11);
-        doc.text('Make it your own',right,bottom);
-        drawColumn([extra],right,bottom+16,0);
-      }
-    } else {
-      lines('Ingredients',16,true);
-      for (const row of ingredientRows) lines(row);
-      y+=14;
-      ensure(54);
-      lines('Directions',16,true);
-      for (const row of directionRows) {
-        lines(row);
-        y+=7;
-      }
-      if (recipe.variation) {
-        ensure(48);
-        lines('Make it your own',14,true);
-        lines(recipe.variation);
-      }
+    header();
+    let y=108;doc.setFont('times','bold').setFontSize(21).setTextColor(green);
+    const titles=doc.splitTextToSize(ascii(recipe.title),544);doc.text(titles,34,y+21,{lineHeightFactor:1.17});y+=titles.length*24.57+10;
+    y+=text(servings+' SERVINGS | '+recipe.time+' MINUTES',34,y,544,9);y+=12;
+    const rows=steps.map((s,i)=>{const lines=wrap((i+1)+'. '+s,240);return {lines,height:Math.max(48,lines.length*11.875)};});
+    const need=rows.reduce((sum,r)=>sum+r.height+8,0)+30;
+    const heroWidth=Math.max(225,Math.min(322,(740-y-need)*1.5));
+    doc.addImage(hero,'JPEG',34,y,heroWidth,heroWidth*2/3);doc.addImage(prep,'JPEG',374,y,204,136);
+    let right=y+148;right+=text('Ingredients',374,right,204,13,true)+9;
+    for(const row of ingredients) right+=text('• '+row,374,right,204,9.5)+3.3;
+    if(servings!==4) right+=text('Photos show the original 4-serving reference.',374,right+6,204,8)+12;
+    if(recipe.variation) {right+=8;right+=text('Make it your own',374,right,204,10.5,true)+5;right+=text(recipe.variation,374,right,204,8.5);}
+    if(recipe.credit) right+=text(recipe.credit,374,right+12,204,8)+12;
+    let start=y+heroWidth*2/3+15;
+    if(right>746) throw Error('This serving size needs more ingredient space. Try the 4-serving printable PDF.');
+    if(start+need>746) {
+      text('Start Cooking continues on the next page.',34,start+5,322,10,true);footer();doc.addPage();header();
+      start=111;start+=text(recipe.title,34,start,544,15,true)+10;
     }
-    pageFooter();
-    doc.save(recipe.id + '-' + servings + '-servings.pdf');
+    text('Start Cooking',34,start,322,13,true);let stepY=start+27;
+    for(let i=0;i<rows.length;i++) {
+      if(stepY+rows[i].height>747) {footer();doc.addPage();header();stepY=114;text('Start Cooking - continued',34,stepY,544,13,true);stepY+=28;}
+      doc.addImage(photos[i],'JPEG',34,stepY,72,48);
+      doc.setFont('helvetica','normal').setFontSize(9.5).setTextColor(ink).text(rows[i].lines,116,stepY+9.5,{lineHeightFactor:1.25});stepY+=rows[i].height+8;
+    }
+    footer();doc.save(recipe.id+'-'+servings+'-servings.pdf');
   };
 })();

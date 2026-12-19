@@ -39,7 +39,8 @@ window.PHGRecipeCatalog = [
       "Add the cucumbers and mint. Toss and let sit for 5 minutes before serving."
     ],
     "featured": true,
-    "variation": "Make a pita salad. Add cherry tomatoes and tuck the salad into warm pita with a spoonful of plain yogurt."
+    "variation": "Make a pita salad. Add cherry tomatoes and tuck the salad into warm pita with a spoonful of plain yogurt.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "rosemary-potatoes",
@@ -76,7 +77,8 @@ window.PHGRecipeCatalog = [
       "Roast for 25 to 30 minutes, until the cut sides are golden and a fork slides through the centers."
     ],
     "featured": true,
-    "variation": "Make a breakfast hash. Dice the roasted potatoes and crisp them in a skillet with bell peppers and onions."
+    "variation": "Make a breakfast hash. Dice the roasted potatoes and crisp them in a skillet with bell peppers and onions.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "skillet-squash",
@@ -119,7 +121,8 @@ window.PHGRecipeCatalog = [
       "Take the skillet off the heat. Toss with basil and lemon and season to taste."
     ],
     "featured": true,
-    "variation": "Make a pasta toss. Fold the squash into cooked short pasta with Parmesan and a splash of pasta water."
+    "variation": "Make a pasta toss. Fold the squash into cooked short pasta with Parmesan and a splash of pasta water.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "acorn-squash",
@@ -157,7 +160,8 @@ window.PHGRecipeCatalog = [
       "Brush the tender wedges with maple syrup and roast 5 to 8 minutes more. Finish with crumbled bacon."
     ],
     "featured": true,
-    "variation": "Make a warm harvest salad. Scoop the squash off its skin and toss with arugula, toasted pecans, and a little cider vinegar."
+    "variation": "Make a warm harvest salad. Scoop the squash off its skin and toss with arugula, toasted pecans, and a little cider vinegar.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "tomato-bruschetta",
@@ -201,7 +205,8 @@ window.PHGRecipeCatalog = [
       "Rub the warm toast lightly with the cut garlic clove. Spoon on the tomatoes just before serving."
     ],
     "featured": true,
-    "variation": "Make caprese toast. Add thin mozzarella slices to the toast before spooning on the tomatoes and basil."
+    "variation": "Make caprese toast. Add thin mozzarella slices to the toast before spooning on the tomatoes and basil.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "zucchini-fritters",
@@ -250,7 +255,8 @@ window.PHGRecipeCatalog = [
       "Heat a thin layer of oil in a skillet over medium heat. Flatten spoonfuls of batter and cook in batches for 3 to 4 minutes per side, until browned and cooked through."
     ],
     "featured": true,
-    "variation": "Make fritter sliders. Serve the baked-through fritters on small rolls with lettuce and yogurt mixed with lemon."
+    "variation": "Make fritter sliders. Serve the baked-through fritters on small rolls with lettuce and yogurt mixed with lemon.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "apple-crisp",
@@ -303,7 +309,8 @@ window.PHGRecipeCatalog = [
       "Bake for 35 to 40 minutes, until the topping is browned and the fruit is bubbling. Rest for 10 minutes before serving."
     ],
     "featured": true,
-    "variation": "Make individual crisps in ovenproof ramekins. Check them early and bake until the apples are tender and bubbling."
+    "variation": "Make individual crisps in ovenproof ramekins. Check them early and bake until the apples are tender and bubbling.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "jalapeno-mac",
@@ -373,7 +380,7 @@ window.PHGRecipeCatalog = [
     "variation": "For gentler heat, remove the seeds and pale ribs before chopping the jalapeño. Thawed, well-dried frozen corn also works.",
     "credit": "Inspired by the Famous Dave’s recipe published by the Los Angeles Times.",
     "printPhotoWidth": 195,
-    "assetRevision": "creamy-elbows-corn-jalapeno-v2"
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "broccoli-pasta",
@@ -421,7 +428,8 @@ window.PHGRecipeCatalog = [
       "Toss the pasta and broccoli with lemon zest, juice, and Parmesan. Add cooking water a splash at a time until glossy, then season."
     ],
     "featured": true,
-    "variation": "Make a creamy lemon pasta. Off the heat, fold in ricotta and a splash of warm pasta water to loosen it."
+    "variation": "Make a creamy lemon pasta. Off the heat, fold in ricotta and a splash of warm pasta water to loosen it.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "basil-pesto",
@@ -471,7 +479,8 @@ window.PHGRecipeCatalog = [
       "Stir in lemon juice and season to taste. Serve with pasta or spoon over roasted vegetables."
     ],
     "featured": true,
-    "variation": "Make a pesto dressing. Whisk a spoonful with extra olive oil and lemon juice for a green salad."
+    "variation": "Make a pesto dressing. Whisk a spoonful with extra olive oil and lemon juice for a green salad.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "radish-toast",
@@ -510,7 +519,8 @@ window.PHGRecipeCatalog = [
       "Scatter chives and a little flaky salt over the top."
     ],
     "featured": false,
-    "variation": "Make radish tartines. Swap butter for whipped goat cheese and top with the radishes and chives."
+    "variation": "Make radish tartines. Swap butter for whipped goat cheese and top with the radishes and chives.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "green-beans",
@@ -548,7 +558,8 @@ window.PHGRecipeCatalog = [
       "Finish off the heat with lemon and seasoning."
     ],
     "featured": false,
-    "variation": "Make a chilled bean salad. Cool the cooked beans promptly in the refrigerator and dress with lemon and toasted almonds before serving."
+    "variation": "Make a chilled bean salad. Cool the cooked beans promptly in the refrigerator and dress with lemon and toasted almonds before serving.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "corn-salsa",
@@ -593,7 +604,8 @@ window.PHGRecipeCatalog = [
       "Let it sit for 5 minutes, then taste and serve."
     ],
     "featured": false,
-    "variation": "Make a taco filling. Toss the salsa with warm black beans and spoon into soft corn tortillas."
+    "variation": "Make a taco filling. Toss the salsa with warm black beans and spoon into soft corn tortillas.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "roasted-carrots",
@@ -630,7 +642,8 @@ window.PHGRecipeCatalog = [
       "Drizzle with honey, toss with thyme, and serve warm."
     ],
     "featured": false,
-    "variation": "Make a carrot side spread. Blend the roasted carrots with a spoonful of yogurt and enough water to loosen it."
+    "variation": "Make a carrot side spread. Blend the roasted carrots with a spoonful of yogurt and enough water to loosen it.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "pepper-chickpeas",
@@ -678,7 +691,8 @@ window.PHGRecipeCatalog = [
       "Spoon over warm rice and scatter with parsley."
     ],
     "featured": false,
-    "variation": "Make pita pockets. Stuff the roasted peppers and chickpeas into warmed pitas with shredded lettuce and lemon yogurt."
+    "variation": "Make pita pockets. Stuff the roasted peppers and chickpeas into warmed pitas with shredded lettuce and lemon yogurt.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "kale-white-beans",
@@ -727,7 +741,8 @@ window.PHGRecipeCatalog = [
       "Add beans and broth and simmer for 8 to 10 minutes until the kale is tender. Finish with lemon and seasoning."
     ],
     "featured": false,
-    "variation": "Make a bean and greens soup. Add vegetable broth and simmer briefly, then serve with toasted bread."
+    "variation": "Make a bean and greens soup. Add vegetable broth and simmer briefly, then serve with toasted bread.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "pea-spread",
@@ -765,7 +780,8 @@ window.PHGRecipeCatalog = [
       "Serve warm or chilled on toast or alongside crackers."
     ],
     "featured": false,
-    "variation": "Make an herbed pea crostini. Spread over small toasted baguette slices and top with a dab of ricotta."
+    "variation": "Make an herbed pea crostini. Spread over small toasted baguette slices and top with a dab of ricotta.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "beet-salad",
@@ -807,7 +823,8 @@ window.PHGRecipeCatalog = [
       "Toss beets and oranges with oil, vinegar, and salt. Finish with parsley."
     ],
     "featured": false,
-    "variation": "Make a beet and orange grain bowl. Pile it over warm farro and add toasted walnuts."
+    "variation": "Make a beet and orange grain bowl. Pile it over warm farro and add toasted walnuts.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "cabbage-slaw",
@@ -855,7 +872,8 @@ window.PHGRecipeCatalog = [
       "Toss with cabbage, apple, and carrot. Let soften for 5 minutes before serving."
     ],
     "featured": false,
-    "variation": "Make a crunchy sandwich topping. Drain off excess dressing before adding a spoonful to a roast chicken sandwich."
+    "variation": "Make a crunchy sandwich topping. Drain off excess dressing before adding a spoonful to a roast chicken sandwich.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "berry-cups",
@@ -895,7 +913,8 @@ window.PHGRecipeCatalog = [
       "Add granola just before serving to keep it crisp."
     ],
     "featured": false,
-    "variation": "Make frozen yogurt bites. Spoon small clusters onto parchment, freeze until firm, and serve straight from the freezer."
+    "variation": "Make frozen yogurt bites. Spoon small clusters onto parchment, freeze until firm, and serve straight from the freezer.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "winter-butternut-soup",
@@ -948,7 +967,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "variation": "Make a spiced squash soup. Stir a pinch of ground cumin into the soup and finish with plain yogurt."
+    "variation": "Make a spiced squash soup. Stir a pinch of ground cumin into the soup and finish with plain yogurt.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "winter-sausage-kale-soup",
@@ -1006,7 +1026,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "variation": "Make a creamy white bean stew. Stir drained cannellini beans into the hot soup and simmer uncovered to thicken."
+    "variation": "Make a creamy white bean stew. Stir drained cannellini beans into the hot soup and simmer uncovered to thicken.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "winter-chicken-rice-soup",
@@ -1068,7 +1089,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "variation": "Make lemon chicken noodle soup. Cook egg noodles separately and add them to the broth in place of rice."
+    "variation": "Make lemon chicken noodle soup. Cook egg noodles separately and add them to the broth in place of rice.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "winter-mushroom-barley-soup",
@@ -1130,7 +1152,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "variation": "Make a mushroom-barley bowl. Spoon the thickened leftovers over sautéed greens and reheat to 165°F."
+    "variation": "Make a mushroom-barley bowl. Spoon the thickened leftovers over sautéed greens and reheat to 165°F.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "winter-carrot-ginger-soup",
@@ -1186,7 +1209,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "variation": "Make a curry-style soup. Warm a little mild curry powder with the ginger before adding the carrots."
+    "variation": "Make a curry-style soup. Warm a little mild curry powder with the ginger before adding the carrots.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "winter-turkey-chili",
@@ -1260,7 +1284,8 @@ window.PHGRecipeCatalog = [
     "featured": false,
     "collection": "winter",
     "timeLabel": "3–6 hr + prep",
-    "variation": "Make baked sweet potato boats. Split roasted sweet potatoes, top with hot chili, and finish with scallions."
+    "variation": "Make baked sweet potato boats. Split roasted sweet potatoes, top with hot chili, and finish with scallions.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "winter-beef-stew",
@@ -1327,7 +1352,8 @@ window.PHGRecipeCatalog = [
     "featured": false,
     "collection": "winter",
     "timeLabel": "4–8 hr + prep",
-    "variation": "Make beef and roots over noodles. Shred the tender meat and spoon the gravy and vegetables over egg noodles."
+    "variation": "Make beef and roots over noodles. Shred the tender meat and spoon the gravy and vegetables over egg noodles.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "winter-rosemary-chicken-stew",
@@ -1386,7 +1412,8 @@ window.PHGRecipeCatalog = [
     "featured": false,
     "collection": "winter",
     "timeLabel": "3–6 hr + prep",
-    "variation": "Make rosemary chicken toast. Spoon the thick stew over toasted sourdough and finish with fresh lemon."
+    "variation": "Make rosemary chicken toast. Spoon the thick stew over toasted sourdough and finish with fresh lemon.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "winter-sweet-potato-stew",
@@ -1456,7 +1483,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "variation": "Make a stuffed squash dinner. Fill roasted acorn squash halves with the hot stew and top with chopped parsley."
+    "variation": "Make a stuffed squash dinner. Fill roasted acorn squash halves with the hot stew and top with chopped parsley.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "winter-lentil-parsnip-stew",
@@ -1522,7 +1550,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "winter",
-    "variation": "Make a lentil cottage pie. Top the stew with mashed potatoes and bake until the center reaches 165°F."
+    "variation": "Make a lentil cottage pie. Top the stew with mashed potatoes and bake until the center reaches 165°F.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "elephant-kale-yellow-squash",
@@ -1579,7 +1608,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "soul",
-    "variation": "Make a greens omelet. Chop the cooked vegetables, drain excess liquid, and fold them into an omelet before serving."
+    "variation": "Make a greens omelet. Chop the cooked vegetables, drain excess liquid, and fold them into an omelet before serving.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "white-garden-lasagna",
@@ -1664,7 +1694,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "italian",
-    "variation": "Make vegetable lasagna rolls. Spread the ricotta and vegetables on cooked noodles, roll them up, and bake in the white sauce to 165°F."
+    "variation": "Make vegetable lasagna rolls. Spread the ricotta and vegetables on cooked noodles, roll them up, and bake in the white sauce to 165°F.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "turkey-sausage-lasagna",
@@ -1742,7 +1773,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "italian",
-    "variation": "Make a baked rigatoni. Toss cooked rigatoni with the ragù, dot with ricotta, top with mozzarella, and bake to 165°F."
+    "variation": "Make a baked rigatoni. Toss cooked rigatoni with the ragù, dot with ricotta, top with mozzarella, and bake to 165°F.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "garden-spatchcock-chicken",
@@ -1804,7 +1836,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "soul",
-    "variation": "Make a roast chicken grain bowl. Carve the chicken and serve with the roasted roots and pan juices over brown rice."
+    "variation": "Make a roast chicken grain bowl. Carve the chicken and serve with the roasted roots and pan juices over brown rice.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "chicken-pan-gravy",
@@ -1847,7 +1880,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "gravy",
-    "variation": "Make a lemon pan sauce. Thin the finished gravy with a little warm chicken broth and finish with a squeeze of lemon."
+    "variation": "Make a lemon pan sauce. Thin the finished gravy with a little warm chicken broth and finish with a squeeze of lemon.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "mushroom-thyme-gravy",
@@ -1899,7 +1933,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "gravy",
-    "variation": "Make a mushroom pasta sauce. Thin the gravy with hot pasta water and toss it with cooked noodles."
+    "variation": "Make a mushroom pasta sauce. Thin the gravy with hot pasta water and toss it with cooked noodles.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "garden-spaghetti-meatballs",
@@ -1975,7 +2010,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "italian",
-    "variation": "Make meatball subs. Tuck the cooked meatballs and sauce into sturdy toasted rolls and melt mozzarella over the top."
+    "variation": "Make meatball subs. Tuck the cooked meatballs and sauce into sturdy toasted rolls and melt mozzarella over the top.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "garden-eggplant-parmesan",
@@ -2046,7 +2082,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": false,
     "collection": "italian",
-    "variation": "Make eggplant Parmesan sandwiches. Layer crisp baked rounds, fresh tomato sauce, and melted mozzarella in toasted rolls."
+    "variation": "Make eggplant Parmesan sandwiches. Layer crisp baked rounds, fresh tomato sauce, and melted mozzarella in toasted rolls.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "ricotta-garden-bruschetta",
@@ -2104,7 +2141,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": true,
     "collection": "italian",
-    "variation": "Make a warm ricotta dip. Spread the whipped ricotta on a platter, spoon over the warm tomatoes and basil, and serve the garlic toast alongside."
+    "variation": "Make a warm ricotta dip. Spread the whipped ricotta on a platter, spoon over the warm tomatoes and basil, and serve the garlic toast alongside.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "pepperoni-garden-patch-pizza",
@@ -2177,7 +2215,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": true,
     "collection": "italian",
-    "variation": "Make garden calzones. Divide the dough into four rounds. Use half the fillings, pinch the seams shut, and bake at 425°F until golden. Serve marinara alongside."
+    "variation": "Make garden calzones. Divide the dough into four rounds. Use half the fillings, pinch the seams shut, and bake at 425°F until golden. Serve marinara alongside.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "fresh-basil-marinara",
@@ -2226,7 +2265,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": true,
     "collection": "italian",
-    "variation": "Turn it into pizza sauce. Simmer a portion longer until spreadable, then cool before putting it on the dough."
+    "variation": "Turn it into pizza sauce. Simmer a portion longer until spreadable, then cool before putting it on the dough.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "maple-yams-rainbow-carrots",
@@ -2276,7 +2316,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": true,
     "collection": "soul",
-    "variation": "Make a warm grain bowl. Cut leftover wedges and carrots into bite-size pieces and serve over farro with a little cider vinegar."
+    "variation": "Make a warm grain bowl. Cut leftover wedges and carrots into bite-size pieces and serve over farro with a little cider vinegar.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "sunday-chive-potato-salad",
@@ -2339,7 +2380,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": true,
     "collection": "soul",
-    "variation": "Make a deli-style sandwich filling. Roughly mash a portion, then pile it onto toast with crisp lettuce."
+    "variation": "Make a deli-style sandwich filling. Roughly mash a portion, then pile it onto toast with crisp lettuce.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "thyme-smothered-pork-chops",
@@ -2397,7 +2439,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": true,
     "collection": "soul",
-    "variation": "Make an open-faced pork sandwich. Slice the cooked pork off the bone, lay it on thick toast, and spoon the hot onion gravy over it."
+    "variation": "Make an open-faced pork sandwich. Slice the cooked pork off the bone, lay it on thick toast, and spoon the hot onion gravy over it.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "black-pepper-chive-white-gravy",
@@ -2440,7 +2483,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": true,
     "collection": "gravy",
-    "variation": "Make breakfast sausage gravy. Brown crumbled pork sausage to 160°F, then fold it in and serve over split biscuits."
+    "variation": "Make breakfast sausage gravy. Brown crumbled pork sausage to 160°F, then fold it in and serve over split biscuits.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "beef-onion-thyme-gravy",
@@ -2488,7 +2532,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": true,
     "collection": "gravy",
-    "variation": "Make a roast-beef sandwich dip. Keep the onions and loosen the finished gravy with warm beef stock."
+    "variation": "Make a roast-beef sandwich dip. Keep the onions and loosen the finished gravy with warm beef stock.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "apple-cider-sage-turkey-gravy",
@@ -2532,7 +2577,8 @@ window.PHGRecipeCatalog = [
     ],
     "featured": true,
     "collection": "gravy",
-    "variation": "Turn it into a turkey pot pie filling. Toss a portion with cooked turkey, peas, and carrots and bake until the center reaches 165°F."
+    "variation": "Turn it into a turkey pot pie filling. Toss a portion with cooked turkey, peas, and carrots and bake until the center reaches 165°F.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "strawberry-basil-lemonade",
@@ -2584,7 +2630,8 @@ window.PHGRecipeCatalog = [
       "Pour over ice. Taste and add cold water if you like it milder."
     ],
     "variation": "Make lemonade ice pops. Strain, pour into molds, and freeze until firm.",
-    "featured": false
+    "featured": false,
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "peach-thyme-iced-tea",
@@ -2641,7 +2688,8 @@ window.PHGRecipeCatalog = [
       "Combine the tea and cold water. Add the syrup to taste and pour over ice."
     ],
     "variation": "Make a peach Arnold Palmer. Replace half the cold water in the last step with lemonade and adjust the syrup to taste.",
-    "featured": false
+    "featured": false,
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "watermelon-mint-agua-fresca",
@@ -2683,7 +2731,8 @@ window.PHGRecipeCatalog = [
       "Pour over ice and stir again just before serving."
     ],
     "variation": "Make a watermelon slush. Freeze part of the strained drink in an ice cube tray and blend the cubes with the rest.",
-    "featured": false
+    "featured": false,
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "cucumber-lime-cooler",
@@ -2728,7 +2777,8 @@ window.PHGRecipeCatalog = [
       "Divide over ice and top with sparkling water just before serving. Stir gently."
     ],
     "variation": "Make a frozen cucumber granita. Freeze the strained base in a shallow dish and scrape with a fork every 30 minutes until flaky.",
-    "featured": false
+    "featured": false,
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "cranberry-rosemary-fizz",
@@ -2780,7 +2830,8 @@ window.PHGRecipeCatalog = [
       "Divide over ice and top with sparkling water."
     ],
     "variation": "Make a warm cranberry punch. Use still water in place of sparkling water, warm gently, and serve in mugs.",
-    "featured": false
+    "featured": false,
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "spinach-artichoke-dip",
@@ -2844,7 +2895,8 @@ window.PHGRecipeCatalog = [
       "Spread in a small baking dish and top with the rest of the Parmesan. Bake for 18–22 minutes until bubbling and golden at the edges. Serve with toasted baguette slices."
     ],
     "variation": "Make spinach-artichoke toast. Spread the dip thinly on baguette slices and bake until hot and the edges are crisp.",
-    "featured": false
+    "featured": false,
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "rosemary-garlic-knots",
@@ -2891,7 +2943,8 @@ window.PHGRecipeCatalog = [
       "Melt butter over low heat and stir in garlic and rosemary for about 1 minute. Brush over the hot knots and finish with Parmesan and a pinch of flaky salt."
     ],
     "variation": "Make pizza breadsticks. Leave the ropes straight and serve the baked sticks with the fresh basil marinara.",
-    "featured": false
+    "featured": false,
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "smoked-turkey-collards",
@@ -2950,7 +3003,8 @@ window.PHGRecipeCatalog = [
       "Finish with cider vinegar and black pepper. Taste before adding salt."
     ],
     "variation": "Make turkey and greens soup. Add broth and drained white beans to a portion and bring to a simmer.",
-    "featured": false
+    "featured": false,
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "chive-skillet-cornbread",
@@ -3013,7 +3067,8 @@ window.PHGRecipeCatalog = [
       "Carefully swirl the skillet butter in the hot skillet. Add the batter and bake for 18–23 minutes until the center springs back and a toothpick comes out clean. Cool 10 minutes before slicing."
     ],
     "variation": "Make crisp soup croutons. Cube leftover cornbread and toast at 375°F until crisp at the edges.",
-    "featured": false
+    "featured": false,
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "rosemary-chicken-and-dumplings",
@@ -3101,7 +3156,8 @@ window.PHGRecipeCatalog = [
       "Drop heaping spoonfuls onto the gently simmering stew. Cover and cook 14–17 minutes without lifting the lid before 14 minutes. The dumplings should be fluffy and cooked through, and the chicken should reach 165°F."
     ],
     "variation": "Make a chicken pot pie. Skip the dumplings, spoon the hot stew into a baking dish, cover with pastry, and bake until golden and the filling reaches 165°F.",
-    "featured": false
+    "featured": false,
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "peach-cobbler-thyme",
@@ -3165,7 +3221,8 @@ window.PHGRecipeCatalog = [
       "Bake for 32 to 38 minutes, until the biscuits are golden and the filling bubbles in the gaps. Rest for 10 minutes before serving."
     ],
     "featured": false,
-    "variation": "To bring the thyme forward, rub the chopped leaves into the filling sugar before tossing it with the peaches."
+    "variation": "To bring the thyme forward, rub the chopped leaves into the filling sugar before tossing it with the peaches.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "strawberry-rhubarb-crumble",
@@ -3228,7 +3285,8 @@ window.PHGRecipeCatalog = [
       "Bake for 35 to 45 minutes, until the topping is golden and the filling is bubbling in the center. Rest for 15 minutes before serving."
     ],
     "featured": false,
-    "variation": "Use lemon zest in place of orange for a sharper citrus note."
+    "variation": "Use lemon zest in place of orange for a sharper citrus note.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "pink-lemonade-blueberry-tartlets",
@@ -3281,7 +3339,8 @@ window.PHGRecipeCatalog = [
       "Stir together honey and lemon juice. Top the tartlets with the fresh berries and lightly brush with the glaze just before serving."
     ],
     "featured": false,
-    "variation": "Use standard blueberries if that’s what you’ve harvested. Keep the berries fresh and add them just before serving so their color and shape stand out."
+    "variation": "Use standard blueberries if that’s what you’ve harvested. Keep the berries fresh and add them just before serving so their color and shape stand out.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "pear-ginger-galette",
@@ -3337,7 +3396,8 @@ window.PHGRecipeCatalog = [
       "Bake for 30 to 38 minutes, until the crust is golden brown and the pears are tender. Cool for 15 minutes before slicing."
     ],
     "featured": false,
-    "variation": "Make two small galettes from the same dough. Start checking earlier and bake until the crusts are deeply golden."
+    "variation": "Make two small galettes from the same dough. Start checking earlier and bake until the crusts are deeply golden.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "sweet-potato-kale-maple-dijon-salad",
@@ -3402,7 +3462,8 @@ window.PHGRecipeCatalog = [
       "Fold the warm sweet potatoes and shallot into the kale. Toss with the remaining dressing, season with salt and pepper, and scatter the pepitas on top."
     ],
     "featured": false,
-    "variation": "Add cooked farro or chickpeas to turn the salad into a larger lunch."
+    "variation": "Add cooked farro or chickpeas to turn the salad into a larger lunch.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "grilled-zucchini-white-bean-salad",
@@ -3459,7 +3520,8 @@ window.PHGRecipeCatalog = [
       "Cut the warm zucchini into bite-size pieces and gently fold into the beans. Taste and adjust the salt and pepper. Serve warm or at room temperature."
     ],
     "featured": false,
-    "variation": "Use Great Northern beans in place of cannellini, or add a handful of chopped garden basil with the parsley."
+    "variation": "Use Great Northern beans in place of cannellini, or add a handful of chopped garden basil with the parsley.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "orange-rosemary-dark-chocolate-cocoa",
@@ -3520,7 +3582,8 @@ window.PHGRecipeCatalog = [
       "Whisk cocoa powder, brown sugar, and salt with a splash of the infused milk to make a paste. Whisk it into the rest of the milk and warm gently. Take off the heat and stir in the chopped dark chocolate until smooth. Taste and adjust sweetness.",
       "For a decorated mug, dip half the rim in melted chocolate, sprinkle with candied orange, and let set. Pour in the cocoa. Add whipped cream if using. Hook a long orange-peel spiral over the outside of the rim, with a little rosemary tucked into it if you like. Lift off the garnish before sipping."
     ],
-    "variation": "For a stronger orange note, add another strip of peel to the milk. Keep the rosemary steep at 3 minutes for a light herbal aroma."
+    "variation": "For a stronger orange note, add another strip of peel to the milk. Keep the rosemary steep at 3 minutes for a light herbal aroma.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "shrimp-grits-bites-tomato-okra",
@@ -3591,7 +3654,8 @@ window.PHGRecipeCatalog = [
       "Heat oven to 425°F. Cut grits into 1 1/2-inch squares, brush with oil, and bake 20 to 25 minutes, flipping once. Sear okra in a little oil, then add shallot and tomatoes. Simmer until spoonable, about 8 minutes. Stir in basil.",
       "Pat thawed shrimp dry. With grits and dip ready, sear shrimp in the remaining oil over medium-high heat in one layer. Turn when edges turn opaque, about 1 to 2 minutes. Cook the second side just until pearly and opaque throughout. Finish with lemon, pin one shrimp to each square, and serve with the dip."
     ],
-    "variation": "Thaw frozen shrimp in the refrigerator. Serve the bites just after cooking, while the shrimp are juicy and the grit cakes are crisp."
+    "variation": "Thaw frozen shrimp in the refrigerator. Serve the bites just after cooking, while the shrimp are juicy and the grit cakes are crisp.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "garden-stuffed-flounder-packets",
@@ -3660,7 +3724,8 @@ window.PHGRecipeCatalog = [
       "Shave squash and carrot into thin ribbons and slice the pepper thinly. Lay a fillet on oiled parchment over foil. Spread a thin layer of filling, leaving a 1/2-inch border. Lay the other fillet on top. Arrange vegetables around the fish and drizzle with remaining oil. Season and crimp the foil closed.",
       "Set on a rimmed sheet and bake 18 to 25 minutes, checking at 18. Bake until the center of the stuffing reaches 165°F. Open away from your face to release steam. Finish with lemon and cut into small portions to share."
     ],
-    "variation": "Pair similar-size fillets. If you have an odd fillet, fold it over a small spoonful of filling and wrap it separately."
+    "variation": "Pair similar-size fillets. If you have an odd fillet, fold it over a small spoonful of filling and wrap it separately.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "maryland-jumbo-lump-crab-cakes-garden-parsley",
@@ -3720,7 +3785,8 @@ window.PHGRecipeCatalog = [
       "Shape into four cakes for four servings. Press just enough to hold together. Chill on a parchment-lined sheet for 25 minutes. Heat oven to 425°F and lightly brush the cakes with oil.",
       "Bake 12 to 16 minutes, until golden and the centers reach 160°F. Lift with a thin spatula and serve with lemon. For appetizers, make smaller cakes and check for doneness earlier."
     ],
-    "variation": "Use lump blue crab if jumbo lump is unavailable. Fold the mixture gently either way."
+    "variation": "Use lump blue crab if jumbo lump is unavailable. Fold the mixture gently either way.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "pepper-jack-tuna-cucumber-cups",
@@ -3776,7 +3842,8 @@ window.PHGRecipeCatalog = [
       "Flake the drained tuna. Fold in chopped egg, celery, onion, mayonnaise, and lemon juice. Season with black pepper.",
       "Spoon tuna salad into the cucumber wells. Tuck a thin pepper Jack triangle into each cup. Serve chilled. If making ahead, chill the filling separately and assemble just before serving."
     ],
-    "variation": "For fresh tuna, cook a small steak to 145°F, then chill and flake it. Use about 4 ounces of cooked tuna per can called for."
+    "variation": "For fresh tuna, cook a small steak to 145°F, then chill and flake it. Use about 4 ounces of cooked tuna per can called for.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "seared-scallops-charred-scallion-corn-relish",
@@ -3828,7 +3895,8 @@ window.PHGRecipeCatalog = [
       "Remove any small side muscles from the scallops and pat very dry. Wipe out the pan. Heat the rest of the oil over medium-high heat. Season the scallops and set them in the pan with space between them.",
       "Sear undisturbed about 2 minutes, until golden underneath. Flip and cook another 1 to 2 minutes, until pearly and opaque throughout. Set the scallops over the relish and serve immediately."
     ],
-    "variation": "Use thawed, well-drained frozen corn when fresh corn is out of season. Pat the kernels dry so they brown in the pan."
+    "variation": "Use thawed, well-drained frozen corn when fresh corn is out of season. Pat the kernels dry so they brown in the pan.",
+    "assetRevision": "forever-20261218"
   },
   {
     "id": "smothered-garden-string-beans",
@@ -3916,6 +3984,6 @@ window.PHGRecipeCatalog = [
     ],
     "variation": "Fresh yellow wax beans work here too. Halve any small potatoes and quarter larger ones so they cook evenly.",
     "credit": "Inspired by a smothered string bean dish shared by Cameron Oshodi.",
-    "assetRevision": "rainbow-carrots-and-gold-potatoes"
+    "assetRevision": "forever-20261218"
   }
 ];
