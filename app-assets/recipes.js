@@ -132,7 +132,7 @@
   const featuredCards = featuredRecipes.map(id => {
     const recipe = index.get(id);
     return id === 'jalapeno-mac'
-      ? { ...recipe, photo: '/app-assets/recipe-images/jalapeno-mac-featured.webp' }
+      ? { ...recipe, photo: '/app-assets/recipe-images/jalapeno-mac-featured.webp?v=creamy-elbows-corn-jalapeno-v2' }
       : recipe;
   });
   renderCollection('rk-featured', featuredCards, featuredCards.length);
