@@ -60,7 +60,7 @@
     return node;
   }
 
-  const timing = recipe => recipe.timeLabel || recipe.time + ' min';
+  const timing = recipe => (recipe.timeLabel || recipe.time + ' min') + (recipe.category === 'Drinks' ? (recipe.alcoholic ? ' · Alcoholic · Non-alcoholic option' : ' · Non-alcoholic') : '');
   const assetVersion = recipe => recipe.assetRevision ? '?v=' + encodeURIComponent(recipe.assetRevision) : '';
 
   function recipeLink(recipe) {
@@ -118,8 +118,8 @@
   }
 
   const featuredRecipes = [
+    'goose-creek-tomato-pie',
     'smothered-garden-string-beans',
-    'orange-rosemary-dark-chocolate-cocoa',
     'peach-cobbler-thyme',
     'white-garden-lasagna',
     'maple-yams-rainbow-carrots',
@@ -138,9 +138,9 @@
   renderCollection('rk-featured', featuredCards, featuredCards.length);
   const dessertHighlights = ['peach-cobbler-thyme', 'pink-lemonade-blueberry-tartlets', 'berry-cups', 'apple-crisp'];
   const collectionHighlights = {
-    drinks: ['orange-rosemary-dark-chocolate-cocoa'],
+    drinks: ['backyard-agua-fresca', 'harvest-mary', 'twilight-lavender', 'rosemary-paloma', 'orange-rosemary-dark-chocolate-cocoa'],
     italian: ['garden-spaghetti-meatballs', 'white-garden-lasagna', 'garden-eggplant-parmesan', 'fresh-basil-marinara', 'turkey-sausage-lasagna'],
-    soul: ['smothered-garden-string-beans', 'garden-spatchcock-chicken', 'jalapeno-mac', 'maple-yams-rainbow-carrots', 'chive-skillet-cornbread'],
+    soul: ['goose-creek-tomato-pie','smothered-garden-string-beans', 'garden-spatchcock-chicken', 'jalapeno-mac', 'maple-yams-rainbow-carrots', 'chive-skillet-cornbread'],
   };
 
   function prioritize(recipes, highlights) {
@@ -149,7 +149,7 @@
       ...recipes.filter(recipe => !highlights.includes(recipe.id))];
   }
 
-  for (const id of ['drinks', 'winter', 'gravy', 'italian', 'soul', 'seafood']) {
+  for (const id of ['asian', 'drinks', 'winter', 'gravy', 'italian', 'soul', 'seafood']) {
     const picks = collectionHighlights[id] || [];
     const recipes = prioritize(catalog.filter(recipe => recipe.collection === id), picks);
     renderCollection('rk-' + id, recipes, 5);
@@ -347,6 +347,9 @@
   function scaledSteps(recipe, servings) {
     const steps = [...recipe.steps];
     if (servings === 4) return steps;
+    if (recipe.id === 'goose-creek-tomato-pie') {
+      steps[1] = 'Heat oven to 400°F. ' + ({2:'Roll to 9 inches for a 6-inch pie plate.',6:'Divide dough 2 to 1. Roll to 12 and 9 inches for 9-inch and 6-inch plates respectively. Divide filling in the same ratio.',8:'Divide dough and filling equally between two pies. Roll each crust to 12 inches for a 9-inch plate.'})[servings] + ' Fit, crimp and chill 15 minutes. Check smaller pies early at each bake.';
+    }
     if (recipe.id === 'jalapeno-mac') {
       const dish = {2:'a shallow 1-quart dish',6:'a shallow 3-quart dish',8:'two shallow 2-quart dishes'}[servings];
       steps[0] = steps[0].replace('a shallow 2-quart ovenproof dish for 4 servings', dish + ' for ' + servings + ' servings');
@@ -489,6 +492,86 @@
   }
 
   const stepPhotography = {
+
+    "goose-creek-tomato-pie": [
+        "Gullah Geechee Goose Creek Tomato & Benne Crust Pie · 1 · Mix flour, benne, pepper, thyme and half the fine salt",
+        "Gullah Geechee Goose Creek Tomato & Benne Crust Pie · 2 · Heat oven to 400°F",
+        "Gullah Geechee Goose Creek Tomato & Benne Crust Pie · 3 · Line with parchment and fill with pie weights",
+        "Gullah Geechee Goose Creek Tomato & Benne Crust Pie · 4 · Meanwhile, cut tomatoes into 1/2-inch slices",
+        "Gullah Geechee Goose Creek Tomato & Benne Crust Pie · 5 · Cook onion in the remaining butter over medium-low heat, stirring often, until soft and golden, 20 to 25 minutes",
+        "Gullah Geechee Goose Creek Tomato & Benne Crust Pie · 6 · Mix cheddar, mayonnaise, cream cheese, chives and half the basil",
+        "Gullah Geechee Goose Creek Tomato & Benne Crust Pie · 7 · Top with reserved slices"
+    ],
+    "chinese-garden-shrimp": [
+        "Chinese Garden Vegetables and Shrimp in Garlic Butter Glaze · 1 · Separate gai lan leaves",
+        "Chinese Garden Vegetables and Shrimp in Garlic Butter Glaze · 2 · Blanch stems and carrots in boiling water for 45 seconds",
+        "Chinese Garden Vegetables and Shrimp in Garlic Butter Glaze · 3 · Whisk broth, oyster sauce, soy, sugar and measured white pepper",
+        "Chinese Garden Vegetables and Shrimp in Garlic Butter Glaze · 4 · Pat shrimp dry and season lightly with salt and white pepper",
+        "Chinese Garden Vegetables and Shrimp in Garlic Butter Glaze · 5 · Stir-fry onion 2 minutes",
+        "Chinese Garden Vegetables and Shrimp in Garlic Butter Glaze · 6 · Pour in broth mixture and bring to a simmer",
+        "Chinese Garden Vegetables and Shrimp in Garlic Butter Glaze · 7 · Fold shrimp back in just long enough to coat"
+    ],
+    "harvest-mary": [
+        "Vine-Ripened Harvest Mary · 1 · Whisk tomato and lemon juices with both sauces, horseradish, celery salt and pepper",
+        "Vine-Ripened Harvest Mary · 2 · Add vodka or cucumber juice",
+        "Vine-Ripened Harvest Mary · 3 · Strain over fresh ice"
+    ],
+    "greenhouse-gazpacho": [
+        "The Greenhouse Gazpacho · 1 · Lightly crush cucumber, peppers and cilantro with lime, agave and salt",
+        "The Greenhouse Gazpacho · 2 · Working in small batches, shake with tequila, gin or water and ice for 15 seconds",
+        "The Greenhouse Gazpacho · 3 · Pour through a shaker strainer and a fine sieve over fresh ice"
+    ],
+    "root-zing": [
+        "Root & Zing Margarita · 1 · Rub lime along half of each rim and dip in seasoning",
+        "Root & Zing Margarita · 2 · Shake carrot, lime, ginger, agave and tequila or orange juice with ice in batches for 12 seconds",
+        "Root & Zing Margarita · 3 · Strain over ice, keeping the seasoned rims dry"
+    ],
+    "velvet-soil": [
+        "Velvet Soil Mule · 1 · Press basil gently into lime juice and syrup",
+        "Velvet Soil Mule · 2 · Stir in beet juice and vodka or water",
+        "Velvet Soil Mule · 3 · Top with chilled ginger beer and stir once"
+    ],
+    "crisp-stalk": [
+        "Crisp Stalk Fizz · 1 · Stir celery juice, lemon and syrup together",
+        "Crisp Stalk Fizz · 2 · Shake with gin or cucumber juice and ice in batches until cold",
+        "Crisp Stalk Fizz · 3 · Pour in club soda and tuck a celery top into each glass"
+    ],
+    "porch-swing": [
+        "Porch Swing Mint Smash · 1 · Press lemon wedges into syrup to release their juice",
+        "Porch Swing Mint Smash · 2 · Stir in bourbon, rum or tea",
+        "Porch Swing Mint Smash · 3 · Stir until frosty, mound more crushed ice on top and add mint sprigs"
+    ],
+    "rosemary-paloma": [
+        "Sun-Baked Rosemary Paloma · 1 · For the syrup, simmer 1/4 cup each sugar and water with two rosemary sprigs for 5 minutes",
+        "Sun-Baked Rosemary Paloma · 2 · Stir grapefruit, lime, syrup and tequila or extra grapefruit juice together",
+        "Sun-Baked Rosemary Paloma · 3 · Top with sparkling water and garnish with rosemary"
+    ],
+    "dewdrop-cooler": [
+        "Dewdrop Cucumber Cooler · 1 · Reserve a cucumber slice per glass",
+        "Dewdrop Cucumber Cooler · 2 · Shake in batches with gin, vodka or tea and ice until cold",
+        "Dewdrop Cucumber Cooler · 3 · Fine-strain over fresh ice and slide cucumber against the glass"
+    ],
+    "bramble-thyme": [
+        "Bramble & Thyme Bourbon · 1 · Stir equal parts honey and warm water until dissolved",
+        "Bramble & Thyme Bourbon · 2 · Crush berries and remaining thyme with syrup and lemon",
+        "Bramble & Thyme Bourbon · 3 · Fine-strain over ice"
+    ],
+    "backyard-agua-fresca": [
+        "Backyard Agua Fresca · 1 · Blend fruit and cold water until smooth",
+        "Backyard Agua Fresca · 2 · Pulse in herbs, lime and honey",
+        "Backyard Agua Fresca · 3 · Taste, add more honey if needed and pour over ice"
+    ],
+    "twilight-lavender": [
+        "Twilight Lavender Lemonade · 1 · Heat one quarter of the water with sugar, stirring until dissolved",
+        "Twilight Lavender Lemonade · 2 · Add lavender, cover and steep 15 minutes",
+        "Twilight Lavender Lemonade · 3 · Stir in lemon juice and remaining cold water"
+    ],
+    "heirloom-spritz": [
+        "Heirloom Garden Spritz · 1 · Combine tomatoes, vinegar, sugar and oregano in a clean jar",
+        "Heirloom Garden Spritz · 2 · Strain and press gently",
+        "Heirloom Garden Spritz · 3 · Divide sparkling water among glasses"
+    ]
+,
     'jalapeno-mac': [
       "Elbow macaroni, sweet corn, chopped jalapeño, grated cheddar and Monterey Jack, milk, butter and flour ready to use.",
       "Sweet corn kernels charred in a skillet with diced green jalapeño.",

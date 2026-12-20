@@ -51,7 +51,7 @@
     header();
     let y=108;doc.setFont('times','bold').setFontSize(21).setTextColor(green);
     const titles=doc.splitTextToSize(ascii(recipe.title),544);doc.text(titles,34,y+21,{lineHeightFactor:1.17});y+=titles.length*24.57+10;
-    y+=text(servings+' SERVINGS | '+recipe.time+' MINUTES',34,y,544,9);y+=12;
+    y+=text(servings+' SERVINGS | '+(recipe.timeLabel || recipe.time+' MINUTES')+(recipe.category==='Drinks' ? (recipe.alcoholic?' | Alcoholic with non-alcoholic option':' | Non-alcoholic'):''),34,y,544,9);y+=12;
     const rows=steps.map((s,i)=>{const lines=wrap((i+1)+'. '+s,240);return {lines,height:Math.max(48,lines.length*11.875)};});
     const need=rows.reduce((sum,r)=>sum+r.height+8,0)+30;
     const heroWidth=Math.max(225,Math.min(322,(740-y-need)*1.5));

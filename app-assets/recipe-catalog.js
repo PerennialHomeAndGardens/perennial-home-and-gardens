@@ -3985,5 +3985,796 @@ window.PHGRecipeCatalog = [
     "variation": "Fresh yellow wax beans work here too. Halve any small potatoes and quarter larger ones so they cook evenly.",
     "credit": "Inspired by a smothered string bean dish shared by Cameron Oshodi.",
     "assetRevision": "forever-20261218"
+  },
+  {
+    "id": "goose-creek-tomato-pie",
+    "title": "Gullah Geechee Goose Creek Tomato & Benne Crust Pie",
+    "time": 165,
+    "description": "A Gullah Geechee-inspired PHG original with sweet Vidalia onion, a peppery sesame crust and ripe tomatoes.",
+    "ingredients": [
+      [
+        1.25,
+        "cups all-purpose flour"
+      ],
+      [
+        2.0,
+        "tbsp toasted benne (sesame) seeds"
+      ],
+      [
+        0.5,
+        "tsp fine salt, divided"
+      ],
+      [
+        0.25,
+        "tsp black pepper"
+      ],
+      [
+        1.0,
+        "tsp fresh thyme leaves"
+      ],
+      [
+        8.0,
+        "tbsp cold unsalted butter, diced"
+      ],
+      [
+        3.0,
+        "tbsp ice water, plus more as needed"
+      ],
+      [
+        1.5,
+        "lb ripe Goose Creek tomatoes"
+      ],
+      [
+        1.0,
+        "Vidalia onion, thinly sliced"
+      ],
+      [
+        1.0,
+        "tbsp butter for the onion"
+      ],
+      [
+        1.0,
+        "cup grated extra-sharp white cheddar"
+      ],
+      [
+        0.25,
+        "cup Duke’s mayonnaise"
+      ],
+      [
+        2.0,
+        "oz softened cream cheese"
+      ],
+      [
+        2.0,
+        "tbsp snipped chives"
+      ],
+      [
+        2.0,
+        "tbsp torn basil, divided"
+      ],
+      [
+        null,
+        "Flaky salt to finish"
+      ]
+    ],
+    "steps": [
+      "Mix flour, benne, pepper, thyme and half the fine salt. Cut in cold butter until pea-sized. Toss with ice water, adding drops until the dough holds when squeezed. Pat into a disk, wrap and chill 30 minutes.",
+      "Heat oven to 400°F. Roll on a floured surface to a 12-inch circle. Fit into a 9-inch pie plate, fold under the edge and crimp. Chill 15 minutes.",
+      "Line with parchment and fill with pie weights. Bake 18 minutes. Lift out paper and weights and bake 6 to 8 minutes more until dry. Reduce oven to 375°F.",
+      "Meanwhile, cut tomatoes into 1/2-inch slices. Sprinkle with remaining fine salt and drain on a rack for 20 minutes. Blot both sides and save the prettiest slices for the top.",
+      "Cook onion in the remaining butter over medium-low heat, stirring often, until soft and golden, 20 to 25 minutes. Let cool.",
+      "Mix cheddar, mayonnaise, cream cheese, chives and half the basil. Layer onion and tomatoes in the crust. Spread the cheese mixture over them.",
+      "Top with reserved slices. Bake 30 to 40 minutes until bubbling and golden. Shield the rim if it browns early. Rest 25 minutes before slicing. Finish with flaky salt and remaining basil."
+    ],
+    "variation": "Use firm, ripe heirlooms if Goose Creek tomatoes are scarce.",
+    "collection": "soul",
+    "category": "Mains",
+    "alcoholic": false,
+    "tags": [
+      "soul",
+      "garden",
+      "A Gullah Geechee-inspired PHG original with sweet Vidalia onion, a peppery sesame crust and ripe tomatoes."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "chinese-garden-shrimp",
+    "title": "Chinese Garden Vegetables and Shrimp in Garlic Butter Glaze",
+    "time": 25,
+    "description": "Thin garlic shavings perfume a glossy sauce that clings to crisp gai lan and tender shrimp. Allow 15 minutes for prep and 10 to cook.",
+    "ingredients": [
+      [
+        1.0,
+        "lb jumbo shrimp (16/20), peeled, deveined, tails removed"
+      ],
+      [
+        null,
+        "Salt and white pepper to season"
+      ],
+      [
+        1.0,
+        "bunch gai lan (Chinese broccoli)"
+      ],
+      [
+        2.0,
+        "medium carrots"
+      ],
+      [
+        0.75,
+        "cup low-sodium chicken or vegetable broth"
+      ],
+      [
+        1.0,
+        "tbsp oyster sauce"
+      ],
+      [
+        1.0,
+        "tsp light soy sauce"
+      ],
+      [
+        0.5,
+        "tsp sugar"
+      ],
+      [
+        0.25,
+        "tsp ground white pepper"
+      ],
+      [
+        2.0,
+        "tsp cornstarch"
+      ],
+      [
+        1.0,
+        "tbsp cold water"
+      ],
+      [
+        1.0,
+        "tbsp neutral oil"
+      ],
+      [
+        2.0,
+        "tbsp unsalted butter, divided"
+      ],
+      [
+        1.0,
+        "medium onion in 1/2-inch wedges"
+      ],
+      [
+        6.0,
+        "large garlic cloves, shaved thin"
+      ],
+      [
+        1.0,
+        "sliced scallion, optional"
+      ]
+    ],
+    "steps": [
+      "Separate gai lan leaves. Peel thick stems and cut diagonally into 2-inch pieces. Slice carrots on the diagonal into 1/8-inch planks.",
+      "Blanch stems and carrots in boiling water for 45 seconds. Add leaves for 15 seconds. Rinse cold, drain and pat dry.",
+      "Whisk broth, oyster sauce, soy, sugar and measured white pepper. In a separate cup stir cornstarch with cold water.",
+      "Pat shrimp dry and season lightly with salt and white pepper. Heat oil and half the butter in a wide skillet over medium-high. Sear in one layer about 90 seconds per side until pearly and opaque. Transfer to a clean plate.",
+      "Stir-fry onion 2 minutes. Reduce heat to medium. Add remaining butter and garlic. Stir for 20 to 30 seconds, keeping garlic pale.",
+      "Pour in broth mixture and bring to a simmer. Stir slurry again and drizzle in while stirring until glossy, about 30 seconds. Toss in drained vegetables until hot.",
+      "Fold shrimp back in just long enough to coat. Scatter scallion over the skillet and serve immediately."
+    ],
+    "variation": "Serve over steamed jasmine rice to catch the garlic butter glaze.",
+    "collection": "asian",
+    "category": "Asian Menu",
+    "alcoholic": false,
+    "tags": [
+      "asian",
+      "garden",
+      "Thin garlic shavings perfume a glossy sauce that clings to crisp gai lan and tender shrimp. Allow 15 minutes for prep and 10 to cook."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "harvest-mary",
+    "title": "Vine-Ripened Harvest Mary",
+    "time": 5,
+    "description": "Horseradish gives ripe tomato juice a sharp finish.",
+    "ingredients": [
+      [
+        8.0,
+        "fl oz vodka OR the same amount of cucumber juice (non-alcoholic)"
+      ],
+      [
+        16.0,
+        "fl oz tomato juice"
+      ],
+      [
+        2.0,
+        "fl oz lemon juice"
+      ],
+      [
+        12.0,
+        "dashes Worcestershire sauce"
+      ],
+      [
+        8.0,
+        "dashes hot sauce"
+      ],
+      [
+        1.0,
+        "tsp horseradish"
+      ],
+      [
+        null,
+        "Celery salt and pepper to taste"
+      ],
+      [
+        4.0,
+        "celery stalks"
+      ],
+      [
+        4.0,
+        "lemon wedges"
+      ],
+      [
+        8.0,
+        "green olives"
+      ],
+      [
+        null,
+        "Ice"
+      ]
+    ],
+    "steps": [
+      "Whisk tomato and lemon juices with both sauces, horseradish, celery salt and pepper.",
+      "Add vodka or cucumber juice. Pour gently between two pitchers with ice a few times to chill without foaming.",
+      "Strain over fresh ice. Garnish each glass with celery, lemon and olives."
+    ],
+    "variation": "",
+    "collection": "drinks",
+    "category": "Drinks",
+    "alcoholic": true,
+    "tags": [
+      "drinks",
+      "alcoholic",
+      "Horseradish gives ripe tomato juice a sharp finish."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "greenhouse-gazpacho",
+    "title": "The Greenhouse Gazpacho",
+    "time": 5,
+    "description": "Cucumber and sweet green pepper soften the jalapeño heat.",
+    "ingredients": [
+      [
+        8.0,
+        "fl oz blanco tequila or gin OR the same amount of cold water (non-alcoholic)"
+      ],
+      [
+        12.0,
+        "cucumber slices"
+      ],
+      [
+        8.0,
+        "green bell pepper strips"
+      ],
+      [
+        4.0,
+        "thin jalapeño slices"
+      ],
+      [
+        24.0,
+        "cilantro leaves"
+      ],
+      [
+        3.0,
+        "fl oz lime juice"
+      ],
+      [
+        2.0,
+        "fl oz agave syrup"
+      ],
+      [
+        null,
+        "Pinch of salt"
+      ],
+      [
+        null,
+        "Ice"
+      ]
+    ],
+    "steps": [
+      "Lightly crush cucumber, peppers and cilantro with lime, agave and salt.",
+      "Working in small batches, shake with tequila, gin or water and ice for 15 seconds.",
+      "Pour through a shaker strainer and a fine sieve over fresh ice."
+    ],
+    "variation": "",
+    "collection": "drinks",
+    "category": "Drinks",
+    "alcoholic": true,
+    "tags": [
+      "drinks",
+      "alcoholic",
+      "Cucumber and sweet green pepper soften the jalapeño heat."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "root-zing",
+    "title": "Root & Zing Margarita",
+    "time": 5,
+    "description": "Fresh ginger cuts through the sweetness of carrot juice.",
+    "ingredients": [
+      [
+        8.0,
+        "fl oz blanco tequila OR the same amount of orange juice (non-alcoholic)"
+      ],
+      [
+        8.0,
+        "fl oz carrot juice"
+      ],
+      [
+        3.0,
+        "fl oz lime juice"
+      ],
+      [
+        1.0,
+        "fl oz ginger juice"
+      ],
+      [
+        2.0,
+        "fl oz agave syrup"
+      ],
+      [
+        null,
+        "Lime wedge and chili-lime seasoning"
+      ],
+      [
+        null,
+        "Ice"
+      ]
+    ],
+    "steps": [
+      "Rub lime along half of each rim and dip in seasoning.",
+      "Shake carrot, lime, ginger, agave and tequila or orange juice with ice in batches for 12 seconds.",
+      "Strain over ice, keeping the seasoned rims dry."
+    ],
+    "variation": "",
+    "collection": "drinks",
+    "category": "Drinks",
+    "alcoholic": true,
+    "tags": [
+      "drinks",
+      "alcoholic",
+      "Fresh ginger cuts through the sweetness of carrot juice."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "velvet-soil",
+    "title": "Velvet Soil Mule",
+    "time": 5,
+    "description": "Earthy beet, sweet basil and a lively ginger finish.",
+    "ingredients": [
+      [
+        8.0,
+        "fl oz vodka OR the same amount of cold water (non-alcoholic)"
+      ],
+      [
+        6.0,
+        "fl oz beet juice"
+      ],
+      [
+        2.0,
+        "fl oz lime juice"
+      ],
+      [
+        16.0,
+        "basil leaves"
+      ],
+      [
+        1.0,
+        "fl oz simple syrup"
+      ],
+      [
+        12.0,
+        "fl oz 0.0% ginger beer"
+      ],
+      [
+        null,
+        "Ice"
+      ]
+    ],
+    "steps": [
+      "Press basil gently into lime juice and syrup.",
+      "Stir in beet juice and vodka or water. Divide over ice.",
+      "Top with chilled ginger beer and stir once."
+    ],
+    "variation": "",
+    "collection": "drinks",
+    "category": "Drinks",
+    "alcoholic": true,
+    "tags": [
+      "drinks",
+      "alcoholic",
+      "Earthy beet, sweet basil and a lively ginger finish."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "crisp-stalk",
+    "title": "Crisp Stalk Fizz",
+    "time": 5,
+    "description": "A bright, lightly savory celery and lemon highball.",
+    "ingredients": [
+      [
+        8.0,
+        "fl oz gin OR the same amount of cucumber juice (non-alcoholic)"
+      ],
+      [
+        8.0,
+        "fl oz celery juice"
+      ],
+      [
+        3.0,
+        "fl oz lemon juice"
+      ],
+      [
+        2.0,
+        "fl oz simple syrup"
+      ],
+      [
+        8.0,
+        "fl oz club soda"
+      ],
+      [
+        null,
+        "Leafy celery tops"
+      ],
+      [
+        null,
+        "Ice"
+      ]
+    ],
+    "steps": [
+      "Stir celery juice, lemon and syrup together.",
+      "Shake with gin or cucumber juice and ice in batches until cold. Strain over ice.",
+      "Pour in club soda and tuck a celery top into each glass."
+    ],
+    "variation": "",
+    "collection": "drinks",
+    "category": "Drinks",
+    "alcoholic": true,
+    "tags": [
+      "drinks",
+      "alcoholic",
+      "A bright, lightly savory celery and lemon highball."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "porch-swing",
+    "title": "Porch Swing Mint Smash",
+    "time": 5,
+    "description": "Fresh mint and crushed ice for a warm afternoon.",
+    "ingredients": [
+      [
+        8.0,
+        "fl oz bourbon or white rum OR the same amount of chilled black tea (non-alcoholic)"
+      ],
+      [
+        40.0,
+        "mint leaves"
+      ],
+      [
+        8.0,
+        "lemon wedges"
+      ],
+      [
+        3.0,
+        "fl oz simple syrup"
+      ],
+      [
+        null,
+        "Mint sprigs"
+      ],
+      [
+        null,
+        "Ice"
+      ]
+    ],
+    "steps": [
+      "Press lemon wedges into syrup to release their juice. Gently bruise mint leaves in the mixture.",
+      "Stir in bourbon, rum or tea. Strain into glasses filled with crushed ice.",
+      "Stir until frosty, mound more crushed ice on top and add mint sprigs."
+    ],
+    "variation": "",
+    "collection": "drinks",
+    "category": "Drinks",
+    "alcoholic": true,
+    "tags": [
+      "drinks",
+      "alcoholic",
+      "Fresh mint and crushed ice for a warm afternoon."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "rosemary-paloma",
+    "title": "Sun-Baked Rosemary Paloma",
+    "time": 30,
+    "description": "Rosemary syrup brings a woodsy aroma to tart grapefruit.",
+    "ingredients": [
+      [
+        8.0,
+        "fl oz blanco tequila OR the same amount of pink grapefruit juice (non-alcoholic)"
+      ],
+      [
+        10.0,
+        "fl oz grapefruit juice"
+      ],
+      [
+        2.0,
+        "fl oz lime juice"
+      ],
+      [
+        2.0,
+        "fl oz rosemary syrup"
+      ],
+      [
+        8.0,
+        "fl oz sparkling water"
+      ],
+      [
+        null,
+        "Rosemary sprigs"
+      ],
+      [
+        null,
+        "Ice"
+      ]
+    ],
+    "steps": [
+      "For the syrup, simmer 1/4 cup each sugar and water with two rosemary sprigs for 5 minutes. Cool, strain and measure the amount listed. Make extra batches as needed.",
+      "Stir grapefruit, lime, syrup and tequila or extra grapefruit juice together. Divide over ice.",
+      "Top with sparkling water and garnish with rosemary."
+    ],
+    "variation": "",
+    "collection": "drinks",
+    "category": "Drinks",
+    "alcoholic": true,
+    "tags": [
+      "drinks",
+      "alcoholic",
+      "Rosemary syrup brings a woodsy aroma to tart grapefruit."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "dewdrop-cooler",
+    "title": "Dewdrop Cucumber Cooler",
+    "time": 5,
+    "description": "Cool cucumber and fragrant basil meet fresh lemon.",
+    "ingredients": [
+      [
+        8.0,
+        "fl oz gin or vodka OR the same amount of chilled green tea (non-alcoholic)"
+      ],
+      [
+        16.0,
+        "cucumber slices"
+      ],
+      [
+        24.0,
+        "basil leaves"
+      ],
+      [
+        3.0,
+        "fl oz lemon juice"
+      ],
+      [
+        3.0,
+        "fl oz simple syrup"
+      ],
+      [
+        null,
+        "Ice"
+      ]
+    ],
+    "steps": [
+      "Reserve a cucumber slice per glass. Lightly muddle remaining cucumber with basil, lemon and syrup.",
+      "Shake in batches with gin, vodka or tea and ice until cold.",
+      "Fine-strain over fresh ice and slide cucumber against the glass."
+    ],
+    "variation": "",
+    "collection": "drinks",
+    "category": "Drinks",
+    "alcoholic": true,
+    "tags": [
+      "drinks",
+      "alcoholic",
+      "Cool cucumber and fragrant basil meet fresh lemon."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "bramble-thyme",
+    "title": "Bramble & Thyme Bourbon",
+    "time": 15,
+    "description": "Blueberries give this thyme and honey drink a deep purple hue.",
+    "ingredients": [
+      [
+        8.0,
+        "fl oz bourbon OR the same amount of chilled black tea (non-alcoholic)"
+      ],
+      [
+        1.0,
+        "cup blueberries"
+      ],
+      [
+        16.0,
+        "thyme sprigs"
+      ],
+      [
+        3.0,
+        "fl oz lemon juice"
+      ],
+      [
+        2.0,
+        "fl oz honey syrup"
+      ],
+      [
+        null,
+        "Ice"
+      ]
+    ],
+    "steps": [
+      "Stir equal parts honey and warm water until dissolved. Cool and measure the syrup. Save one thyme sprig per glass.",
+      "Crush berries and remaining thyme with syrup and lemon. Shake with bourbon or tea and ice in batches.",
+      "Fine-strain over ice. Garnish with reserved thyme."
+    ],
+    "variation": "",
+    "collection": "drinks",
+    "category": "Drinks",
+    "alcoholic": true,
+    "tags": [
+      "drinks",
+      "alcoholic",
+      "Blueberries give this thyme and honey drink a deep purple hue."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "backyard-agua-fresca",
+    "title": "Backyard Agua Fresca",
+    "time": 10,
+    "description": "Serve this light fruit cooler in small glasses over plenty of ice.",
+    "ingredients": [
+      [
+        2.0,
+        "cups diced watermelon or cucumber"
+      ],
+      [
+        0.5,
+        "cup mint or basil leaves"
+      ],
+      [
+        1.0,
+        "cup cold water"
+      ],
+      [
+        2.0,
+        "tbsp lime juice"
+      ],
+      [
+        1.0,
+        "tbsp honey, plus more to taste"
+      ],
+      [
+        null,
+        "Ice"
+      ]
+    ],
+    "steps": [
+      "Blend fruit and cold water until smooth.",
+      "Pulse in herbs, lime and honey. Strain through a fine sieve.",
+      "Taste, add more honey if needed and pour over ice."
+    ],
+    "variation": "",
+    "collection": "drinks",
+    "category": "Drinks",
+    "alcoholic": false,
+    "tags": [
+      "drinks",
+      "non-alcoholic",
+      "Serve this light fruit cooler in small glasses over plenty of ice."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "twilight-lavender",
+    "title": "Twilight Lavender Lemonade",
+    "time": 60,
+    "description": "A short steep gives the lemonade a gentle floral scent.",
+    "ingredients": [
+      [
+        1.0,
+        "cup fresh lemon juice"
+      ],
+      [
+        0.75,
+        "cup sugar"
+      ],
+      [
+        1.0,
+        "tbsp dried culinary lavender"
+      ],
+      [
+        4.0,
+        "cups water, divided"
+      ],
+      [
+        null,
+        "Ice"
+      ]
+    ],
+    "steps": [
+      "Heat one quarter of the water with sugar, stirring until dissolved. Remove from heat.",
+      "Add lavender, cover and steep 15 minutes. Strain and cool.",
+      "Stir in lemon juice and remaining cold water. Chill until cold and serve over ice."
+    ],
+    "variation": "",
+    "collection": "drinks",
+    "category": "Drinks",
+    "alcoholic": false,
+    "tags": [
+      "drinks",
+      "non-alcoholic",
+      "A short steep gives the lemonade a gentle floral scent."
+    ],
+    "assetRevision": "garden84"
+  },
+  {
+    "id": "heirloom-spritz",
+    "title": "Heirloom Garden Spritz",
+    "time": 10,
+    "description": "Start the tomato and oregano shrub a day or two ahead.",
+    "ingredients": [
+      [
+        1.0,
+        "cup chopped heirloom tomatoes"
+      ],
+      [
+        0.5,
+        "cup apple cider vinegar"
+      ],
+      [
+        0.5,
+        "cup sugar"
+      ],
+      [
+        3.0,
+        "oregano sprigs"
+      ],
+      [
+        16.0,
+        "fl oz sparkling water"
+      ],
+      [
+        null,
+        "Ice, salt and cracked pepper"
+      ]
+    ],
+    "steps": [
+      "Combine tomatoes, vinegar, sugar and oregano in a clean jar. Stir, cover and refrigerate 24 to 48 hours.",
+      "Strain and press gently. Measure 1 1/2 fl oz shrub per glass over ice. Refrigerate any extra.",
+      "Divide sparkling water among glasses. Stir and finish with a pinch of salt and pepper."
+    ],
+    "variation": "Use a mix of red and yellow tomatoes.",
+    "collection": "drinks",
+    "category": "Drinks",
+    "alcoholic": false,
+    "tags": [
+      "drinks",
+      "non-alcoholic",
+      "Start the tomato and oregano shrub a day or two ahead."
+    ],
+    "assetRevision": "garden84",
+    "timeLabel": "10 min + 24–48 hr chilling"
   }
 ];
