@@ -4776,5 +4776,734 @@ window.PHGRecipeCatalog = [
     ],
     "assetRevision": "garden84",
     "timeLabel": "10 min + 24–48 hr chilling"
+  },
+  {
+    "id": "thai-basil-pork-garden-beans-eggplant",
+    "title": "Thai Basil Pork with Garden Green Beans & Eggplant",
+    "time": 30,
+    "cuisine": "Thai-inspired",
+    "description": "Caramelized pork seasons a generous skillet of fresh beans, tender eggplant and basil. Serve with rice prepared separately.",
+    "ingredients": [
+      [
+        1,
+        "lb ground pork"
+      ],
+      [
+        0.75,
+        "lb slender Asian eggplant, in 1/2-inch half-moons"
+      ],
+      [
+        0.5,
+        "lb green beans, trimmed and cut in half"
+      ],
+      [
+        4,
+        "scallions, sliced"
+      ],
+      [
+        4,
+        "garlic cloves, thinly sliced"
+      ],
+      [
+        1,
+        "small chili, finely sliced (optional)"
+      ],
+      [
+        2,
+        "tbsp neutral oil, divided"
+      ],
+      [
+        2,
+        "tbsp reduced-sodium soy sauce"
+      ],
+      [
+        1,
+        "tbsp fish sauce"
+      ],
+      [
+        2,
+        "tbsp water, plus more if needed"
+      ],
+      [
+        1,
+        "tsp brown sugar"
+      ],
+      [
+        1,
+        "tbsp lime juice"
+      ],
+      [
+        1,
+        "cup loosely packed Thai basil leaves"
+      ]
+    ],
+    "steps": [
+      "Trim and cut the vegetables. Mix soy sauce, fish sauce, water and sugar in a cup; keep lime juice and basil for the finish.",
+      "Heat 1 tbsp oil in a wide skillet over medium-high. Brown the pork for 6-8 minutes, breaking it up and letting it develop crisp edges. Cook ground pork to 160°F. Transfer to a clean bowl.",
+      "Add the remaining oil, eggplant and beans. Stir-fry 3 minutes. Add 2 tbsp water, cover and cook 4-6 minutes, until the eggplant is soft and the beans tender-crisp. Add water by the tablespoon if the pan dries.",
+      "Uncover. Add scallion whites, garlic and chili; stir 30 seconds. Return pork and add the sauce. Toss 1-2 minutes until hot and lightly glazed.",
+      "Remove from heat. Fold in basil, scallion greens and lime juice. Serve promptly with steamed rice."
+    ],
+    "variation": "Use Italian basil if Thai basil is unavailable. Taste before adding salt: fish sauce and soy sauce already season the pan.",
+    "sourceNotes": [
+      "Garden variation developed from the user's brief; method comparison: https://carmeninthegarden.com/sizzling-scallion-pork-and-veggie-stir-fry/"
+    ],
+    "category": "Asian Menu",
+    "collection": "asian",
+    "tags": "thai-inspired asian garden vegetables",
+    "assetRevision": "asian-nine-20261220"
+  },
+  {
+    "id": "chinese-beef-harvest-vegetables",
+    "title": "Chinese Beef & Harvest Vegetable Stir-Fry",
+    "time": 35,
+    "cuisine": "Chinese-inspired",
+    "description": "Thin beef strips and a colorful harvest of bok choy, snap peas, carrots, peppers and zucchini in a light ginger-garlic glaze.",
+    "ingredients": [
+      [
+        1,
+        "lb flank steak or sirloin, sliced across the grain 1/8 inch thick"
+      ],
+      [
+        2,
+        "tsp cornstarch, divided"
+      ],
+      [
+        3,
+        "tbsp reduced-sodium soy sauce, divided"
+      ],
+      [
+        2,
+        "tbsp water for the marinade"
+      ],
+      [
+        2,
+        "tbsp neutral oil, divided"
+      ],
+      [
+        2,
+        "small heads baby bok choy, stems and leaves separated"
+      ],
+      [
+        1,
+        "cup sugar snap peas, trimmed"
+      ],
+      [
+        1,
+        "medium carrot, in thin matchsticks"
+      ],
+      [
+        1,
+        "bell pepper, thinly sliced"
+      ],
+      [
+        1,
+        "small zucchini, in thin half-moons"
+      ],
+      [
+        3,
+        "scallions, sliced"
+      ],
+      [
+        3,
+        "garlic cloves, minced"
+      ],
+      [
+        1,
+        "tbsp grated ginger"
+      ],
+      [
+        1,
+        "tbsp oyster sauce"
+      ],
+      [
+        0.3333333333333333,
+        "cup reduced-sodium broth"
+      ],
+      [
+        1,
+        "tsp toasted sesame oil"
+      ]
+    ],
+    "steps": [
+      "Toss beef with 1 tsp cornstarch, 1 tbsp soy sauce and 2 tbsp water. Let stand 10 minutes while cutting the vegetables. Mix remaining cornstarch and soy sauce with oyster sauce and broth.",
+      "Heat 1 tbsp oil in a wide skillet over medium-high. Sear beef in two batches, about 1-2 minutes per side, until browned. Transfer to a bowl; it finishes cooking later.",
+      "Heat remaining oil. Stir-fry carrots, pepper and bok choy stems for 3 minutes. Add snap peas and zucchini; cook 2-3 minutes more, until nearly tender. Add a splash of water if needed.",
+      "Add garlic, ginger, scallion whites and bok choy leaves. Stir 30-60 seconds. Stir the sauce again, pour it in and simmer until glossy.",
+      "Return beef and juices. Toss until hot and cooked through; whole-cut beef should reach 145°F with a 3-minute rest before eating. Finish with sesame oil and scallion greens. Serve with rice."
+    ],
+    "variation": "Cut firm vegetables smaller than tender ones. For 6-8 servings, use two pans or several batches so the vegetables sear rather than steam.",
+    "sourceNotes": [
+      "User-supplied garden stir-fry concept; reference: https://www.hy-vee.com/discover/recipes/asian-beef-and-vegetable-stir-fry"
+    ],
+    "category": "Asian Menu",
+    "collection": "asian",
+    "tags": "chinese-inspired asian garden vegetables",
+    "assetRevision": "asian-nine-20261220"
+  },
+  {
+    "id": "vietnamese-lemongrass-pork-lettuce-wraps",
+    "title": "Vietnamese Lemongrass Pork & Herb Lettuce Wraps",
+    "time": 40,
+    "cuisine": "Vietnamese-inspired",
+    "description": "Warm lemongrass pork, cool lettuce, cucumber and fresh herbs, with a quick refrigerator carrot-radish pickle and lime dip.",
+    "ingredients": [
+      [
+        1,
+        "lb pork tenderloin, in 1/4-inch slices"
+      ],
+      [
+        2,
+        "tbsp finely minced tender lemongrass centers"
+      ],
+      [
+        3,
+        "garlic cloves, minced"
+      ],
+      [
+        1,
+        "small shallot, minced"
+      ],
+      [
+        2,
+        "tbsp fish sauce, divided"
+      ],
+      [
+        2,
+        "tsp brown sugar, divided"
+      ],
+      [
+        1,
+        "tbsp neutral oil"
+      ],
+      [
+        1,
+        "head butter lettuce or romaine, leaves washed and dried"
+      ],
+      [
+        1,
+        "cucumber, cut into thin spears"
+      ],
+      [
+        1,
+        "medium carrot, shredded"
+      ],
+      [
+        4,
+        "radishes, thinly sliced"
+      ],
+      [
+        3,
+        "tbsp rice vinegar"
+      ],
+      [
+        4,
+        "tbsp water, divided"
+      ],
+      [
+        2,
+        "tbsp lime juice"
+      ],
+      [
+        1,
+        "cup mixed mint, cilantro and Thai basil leaves"
+      ],
+      [
+        null,
+        "sliced chili, optional"
+      ]
+    ],
+    "steps": [
+      "Mix lemongrass, two-thirds of the garlic, shallot, 1 tbsp fish sauce, 1 tsp sugar and oil. Toss with pork; refrigerate 15 minutes while preparing the vegetables.",
+      "Toss carrot and radish with vinegar, 2 tbsp water and 1/2 tsp sugar in a clean bowl. Refrigerate until serving. This is a quick pickle for immediate use, not shelf-stable canning.",
+      "For the dip, stir remaining fish sauce, garlic, water and sugar with lime juice and optional chili. Keep separate from raw pork.",
+      "Heat a grill pan or skillet over medium-high. Lift pork from marinade, letting excess drip off. Sear in a single layer in batches for about 2-3 minutes per side, until browned and at least 145°F. Discard used marinade. Rest pork 3 minutes.",
+      "Arrange lettuce, cucumber, herbs and drained pickles on a platter. Fill leaves with warm pork and vegetables; spoon on dip and eat immediately."
+    ],
+    "variation": "Use washed romaine leaves for a sturdier wrap. Refrigerate leftover pork and vegetables separately within 2 hours.",
+    "sourceNotes": [
+      "Original quantities and instructions developed from the user's Vietnamese lemongrass-wrap concept."
+    ],
+    "category": "Asian Menu",
+    "collection": "asian",
+    "tags": "vietnamese-inspired asian garden vegetables",
+    "assetRevision": "asian-nine-20261220"
+  },
+  {
+    "id": "ginger-scallion-chicken-garden-greens",
+    "title": "Cantonese-Style Ginger-Scallion Chicken with Garden Greens",
+    "time": 30,
+    "cuisine": "Cantonese-inspired",
+    "description": "Ginger and generous scallions bring chicken, Chinese broccoli and snow peas together in a light savory dressing.",
+    "ingredients": [
+      [
+        1,
+        "lb boneless skinless chicken thighs, cut into 3/4-inch pieces"
+      ],
+      [
+        1,
+        "bunch gai lan or Swiss chard, about 10 oz"
+      ],
+      [
+        1,
+        "cup snow peas, trimmed"
+      ],
+      [
+        6,
+        "scallions, thinly sliced, whites and greens separated"
+      ],
+      [
+        2,
+        "tbsp grated fresh ginger"
+      ],
+      [
+        2,
+        "garlic cloves, minced"
+      ],
+      [
+        2,
+        "tbsp neutral oil, divided"
+      ],
+      [
+        2,
+        "tbsp reduced-sodium soy sauce"
+      ],
+      [
+        3,
+        "tbsp water"
+      ],
+      [
+        1,
+        "tsp rice vinegar"
+      ],
+      [
+        1,
+        "tsp toasted sesame oil"
+      ],
+      [
+        0.5,
+        "tsp sugar"
+      ],
+      [
+        null,
+        "white or black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Separate leaves from stems. Peel thick gai lan stems and slice stems 1/4 inch thick; cut leaves into bite-sized pieces. Mix soy sauce, water, vinegar, sesame oil and sugar.",
+      "Bring a saucepan of water to a boil. Add stems and cook 2-3 minutes until nearly tender. Add leaves and snow peas for 30-60 seconds. Drain well.",
+      "Heat 1 tbsp oil in a wide skillet over medium-high. Cook chicken in a single layer, turning occasionally, about 7-9 minutes until browned and 165°F in the thickest pieces. Transfer to a clean plate.",
+      "Reduce heat to medium. Add remaining oil, ginger, garlic and scallion whites. Stir 30-60 seconds, keeping garlic pale. Pour in the dressing and simmer briefly.",
+      "Return chicken and drained vegetables. Toss just until hot. Finish with scallion greens and pepper. Serve with steamed rice."
+    ],
+    "variation": "Swiss chard works well: slice its stems thinly and blanch them before adding the leaves. This is a garden stir-fry variation, rather than traditional whole poached chicken.",
+    "sourceNotes": [
+      "Original garden variation from the user's brief. The supplied beef-video citation does not substantiate a chicken recipe and was not reused."
+    ],
+    "category": "Asian Menu",
+    "collection": "asian",
+    "tags": "cantonese-inspired asian garden vegetables",
+    "assetRevision": "asian-nine-20261220"
+  },
+  {
+    "id": "sichuan-green-beans-minced-pork",
+    "title": "Sichuan-Style Dry-Fried Green Beans with Minced Pork",
+    "time": 35,
+    "cuisine": "Sichuan-inspired",
+    "description": "Green beans take center stage, seared until lightly blistered, then tossed with a small amount of pork, ginger and garlic.",
+    "ingredients": [
+      [
+        1,
+        "lb green beans, trimmed and thoroughly dried"
+      ],
+      [
+        0.5,
+        "lb ground pork"
+      ],
+      [
+        2,
+        "tbsp neutral oil, divided"
+      ],
+      [
+        3,
+        "garlic cloves, minced"
+      ],
+      [
+        1,
+        "tbsp minced ginger"
+      ],
+      [
+        3,
+        "scallions, thinly sliced"
+      ],
+      [
+        1,
+        "tsp chili bean paste (doubanjiang), plus more to taste"
+      ],
+      [
+        1,
+        "tbsp reduced-sodium soy sauce"
+      ],
+      [
+        1,
+        "tsp rice vinegar"
+      ],
+      [
+        0.5,
+        "tsp sugar"
+      ],
+      [
+        2,
+        "tbsp water, only if beans need extra cooking"
+      ]
+    ],
+    "steps": [
+      "Trim beans and dry thoroughly to reduce splattering. Mix soy sauce, vinegar and sugar in a cup. Keep water separate.",
+      "Heat 1 tbsp oil in a wide skillet over medium-high. Sear beans, turning every minute or two, for 10-15 minutes until blistered and tender. Lower heat if they scorch. If still firm, add measured water, cover 2 minutes, then uncover and evaporate it. Transfer beans to a bowl.",
+      "Add remaining oil and pork. Cook 5-7 minutes, breaking into small pieces, until lightly browned and 160°F throughout.",
+      "Stir in garlic, ginger, scallion whites and chili bean paste for 30 seconds. Return beans and add the mixed sauce.",
+      "Toss 1-2 minutes until hot and nearly dry. Finish with scallion greens. Taste before adding any salt and serve with rice."
+    ],
+    "variation": "Doubanjiang varies in salt and heat; begin with 1 tsp. This skillet version uses a little oil and a longer bean-cooking time than a deep-fried restaurant preparation.",
+    "sourceNotes": [
+      "Method comparison: https://thewoksoflife.com/sichuan-dry-fried-green-beans/; the supplied Thai curry citation was not relevant."
+    ],
+    "category": "Asian Menu",
+    "collection": "asian",
+    "tags": "sichuan-inspired asian garden vegetables",
+    "assetRevision": "asian-nine-20261220"
+  },
+  {
+    "id": "japanese-ginger-soy-pork-cabbage",
+    "title": "Japanese Ginger-Soy Pork & Cabbage Skillet (Niku Yasai Itame)",
+    "time": 25,
+    "cuisine": "Japanese-inspired",
+    "description": "Pork and crisp garden cabbage, carrot, pepper and sprouts in a ginger-soy glaze. Cook rice separately.",
+    "ingredients": [
+      [
+        1,
+        "lb thinly sliced pork belly or loin, cut into 2-inch strips"
+      ],
+      [
+        3,
+        "cups green cabbage, in bite-sized squares"
+      ],
+      [
+        1,
+        "medium carrot, in thin matchsticks"
+      ],
+      [
+        1,
+        "green bell pepper, thinly sliced"
+      ],
+      [
+        1.5,
+        "cups fresh bean sprouts (or sliced cremini mushrooms)"
+      ],
+      [
+        1,
+        "tbsp finely julienned or grated ginger"
+      ],
+      [
+        2,
+        "garlic cloves, minced"
+      ],
+      [
+        1,
+        "tbsp toasted sesame oil"
+      ],
+      [
+        null,
+        "black pepper, to taste"
+      ],
+      [
+        2,
+        "tbsp Japanese soy sauce"
+      ],
+      [
+        1,
+        "tbsp mirin"
+      ],
+      [
+        1,
+        "tbsp sake or chicken broth"
+      ],
+      [
+        1,
+        "tsp oyster sauce"
+      ],
+      [
+        0.5,
+        "tsp sugar"
+      ]
+    ],
+    "steps": [
+      "Stir together soy sauce, mirin, sake or broth, oyster sauce and sugar in a small cup. Cut all vegetables before heating the pan.",
+      "Heat sesame oil in a wide skillet over medium-high; do not let it smoke. Sear pork in batches with black pepper for about 3-4 minutes until golden. Transfer to a plate; it finishes cooking in the pan.",
+      "In the same skillet, stir-fry carrot and green pepper 1-2 minutes. Add cabbage, ginger and garlic and toss 2 minutes. If using mushrooms instead of sprouts, add them with the carrot and allow time to soften.",
+      "Add sprouts, pork and accumulated juices. Pour in the glaze and toss 3-4 minutes, until sprouts are thoroughly steaming hot and pork is cooked through. Pork from whole cuts should reach 145°F and rest 3 minutes before eating. Serve with steamed rice."
+    ],
+    "variation": "For a mushroom version, use the same volume of sliced cremini mushrooms instead of sprouts. Salt only after tasting the soy-based glaze.",
+    "sourceNotes": [
+      "User-supplied ingredient quantities retained. Method comparison: https://www.justonecookbook.com/stir-fry-vegetables/. Heat and finishing time clarified for sesame oil and raw sprouts."
+    ],
+    "category": "Asian Menu",
+    "collection": "asian",
+    "tags": "japanese-inspired asian garden vegetables",
+    "assetRevision": "asian-nine-20261220"
+  },
+  {
+    "id": "chicken-keema-garden-peas-spinach",
+    "title": "Indian Spiced Chicken Keema with Garden Peas, Tomatoes & Spinach",
+    "time": 35,
+    "cuisine": "Indian-inspired",
+    "description": "Ground chicken, garden tomatoes, peas, finely diced carrot and spinach with warm spices and fresh cilantro.",
+    "ingredients": [
+      [
+        1,
+        "lb ground chicken or turkey"
+      ],
+      [
+        1,
+        "medium yellow onion, finely diced"
+      ],
+      [
+        2,
+        "ripe garden tomatoes, diced"
+      ],
+      [
+        1,
+        "cup fresh or frozen green peas"
+      ],
+      [
+        1,
+        "medium carrot or Yukon gold potato, in 1/4-inch dice"
+      ],
+      [
+        2,
+        "cups chopped baby spinach"
+      ],
+      [
+        3,
+        "garlic cloves, minced"
+      ],
+      [
+        1,
+        "tbsp grated ginger"
+      ],
+      [
+        1,
+        "green chili, finely chopped"
+      ],
+      [
+        2,
+        "tbsp oil or ghee"
+      ],
+      [
+        0.5,
+        "cup chopped cilantro leaves"
+      ],
+      [
+        1,
+        "tsp cumin seeds"
+      ],
+      [
+        1.5,
+        "tsp ground coriander"
+      ],
+      [
+        1,
+        "tsp garam masala"
+      ],
+      [
+        0.5,
+        "tsp turmeric"
+      ],
+      [
+        0.5,
+        "tsp chili powder or paprika"
+      ],
+      [
+        0.75,
+        "tsp salt"
+      ],
+      [
+        0.5,
+        "cup water or broth, plus more if needed"
+      ]
+    ],
+    "steps": [
+      "Heat oil or ghee in a deep skillet over medium-high. Add cumin seeds for 30 seconds. Add onion and sauté 5-6 minutes until golden.",
+      "Stir in garlic, ginger and chili for 1 minute. Add ground chicken and salt. Cook 5-6 minutes, breaking up the meat.",
+      "Stir in coriander, turmeric and chili powder for 30 seconds. Add tomatoes, diced carrot or potato and water. Cover and simmer over medium-low about 10 minutes, until the diced vegetables are tender; add a splash of water if drying out.",
+      "For fresh peas, add during the final 5-8 minutes of the covered simmer and cook until tender. For frozen peas, stir in now. Add spinach and garam masala and cook 2-3 minutes, until hot and wilted. Verify ground poultry reaches 165°F.",
+      "Taste, scatter with cilantro and serve with naan or basmati rice. If the potato needs longer, keep simmering before adding the spinach."
+    ],
+    "variation": "Use paprika for mild flavor. Keep the carrot or potato pieces small so they finish during the short simmer.",
+    "sourceNotes": [
+      "User-supplied recipe; method comparison: https://rumkisgoldenspoon.com/chicken-keema-masala-curry-with-mixed-vegetables/. Fresh-pea timing and poultry temperature clarified."
+    ],
+    "category": "Asian Menu",
+    "collection": "asian",
+    "tags": "indian-inspired asian garden vegetables",
+    "assetRevision": "asian-nine-20261220"
+  },
+  {
+    "id": "filipino-chicken-garden-guisado",
+    "title": "Filipino Chicken & Garden Vegetable Guisado",
+    "time": 35,
+    "cuisine": "Filipino-inspired",
+    "description": "A garlic-onion-tomato sauté with chicken, green beans, chayote, carrots and cabbage; serve over rice.",
+    "ingredients": [
+      [
+        1,
+        "lb boneless skinless chicken thighs, cut into bite-sized strips"
+      ],
+      [
+        1.5,
+        "cups green beans or snow peas, trimmed and halved"
+      ],
+      [
+        1,
+        "medium chayote or zucchini, in thin matchsticks"
+      ],
+      [
+        1,
+        "large carrot, in 1/8-inch diagonal slices"
+      ],
+      [
+        2,
+        "cups shredded Napa or green cabbage"
+      ],
+      [
+        2,
+        "ripe garden tomatoes, diced"
+      ],
+      [
+        1,
+        "medium onion, thinly sliced"
+      ],
+      [
+        4,
+        "garlic cloves, minced"
+      ],
+      [
+        2,
+        "tbsp vegetable oil"
+      ],
+      [
+        2,
+        "tbsp fish sauce (patis) or soy sauce"
+      ],
+      [
+        0.75,
+        "cup chicken broth"
+      ],
+      [
+        null,
+        "freshly cracked black pepper, to taste"
+      ]
+    ],
+    "steps": [
+      "Prepare the vegetables. Peel the chayote and remove the seed before cutting; zucchini may be left unpeeled.",
+      "Heat oil in a large skillet or Dutch oven over medium-high. Sauté garlic and onion for 2 minutes without burning the garlic. Add tomatoes and cook 2-3 minutes until softened.",
+      "Add chicken, fish sauce or soy sauce and pepper. Stir-fry about 5 minutes, until chicken is lightly browned; it will finish cooking in the broth.",
+      "Add broth and bring to a simmer. Add carrots and chayote and simmer 5-7 minutes, until almost tender. If using zucchini, add it with the green beans instead.",
+      "Add green beans and cabbage. Simmer 3-5 minutes until vegetables are tender-crisp and chicken reaches 165°F. If using snow peas, add them only in the final 1-2 minutes. Serve hot over white rice."
+    ],
+    "variation": "The fish-sauce version has a different flavor from the soy-sauce option. Taste before adding salt. Cut chayote very thinly and use tenderness, not time alone, as the guide.",
+    "sourceNotes": [
+      "User-supplied recipe; timing clarified for chayote versus zucchini and green beans versus snow peas."
+    ],
+    "category": "Asian Menu",
+    "collection": "asian",
+    "tags": "filipino-inspired asian garden vegetables",
+    "assetRevision": "asian-nine-20261220"
+  },
+  {
+    "id": "baingan-bharta-garden-dip",
+    "yieldLabel": "ABOUT 2 CUPS | 6-8 SNACK SERVINGS",
+    "title": "Charred Eggplant & Tomato Dip (Baingan Bharta Dip)",
+    "time": 65,
+    "cuisine": "Indian-inspired",
+    "description": "A smoky vegan dip with roasted eggplant, garden tomatoes, ginger and cilantro. Makes about 2 cups: 4 generous portions or 6-8 snack servings.",
+    "ingredients": [
+      [
+        1,
+        "large globe eggplant (or 2-3 long Asian eggplants)"
+      ],
+      [
+        2,
+        "tbsp olive oil, plus a little for brushing and finishing"
+      ],
+      [
+        1,
+        "medium red or yellow onion, finely diced"
+      ],
+      [
+        2,
+        "medium ripe garden tomatoes, finely chopped"
+      ],
+      [
+        3,
+        "garlic cloves, minced"
+      ],
+      [
+        1,
+        "tbsp grated ginger"
+      ],
+      [
+        1,
+        "small green chili, minced (optional)"
+      ],
+      [
+        1,
+        "tsp cumin seeds"
+      ],
+      [
+        1,
+        "tsp ground coriander"
+      ],
+      [
+        0.5,
+        "tsp garam masala"
+      ],
+      [
+        0.5,
+        "tsp smoked paprika"
+      ],
+      [
+        0.25,
+        "tsp turmeric"
+      ],
+      [
+        0.75,
+        "tsp kosher salt, or to taste"
+      ],
+      [
+        1,
+        "tbsp lemon juice"
+      ],
+      [
+        0.3333333333333333,
+        "cup chopped cilantro leaves"
+      ]
+    ],
+    "steps": [
+      "Pierce eggplant several times and brush lightly with oil. Put on a foil-lined rimmed baking sheet. Broil on high, 6-8 inches from the element, turning every 5 minutes, until blistered and collapsed, usually 20-35 minutes depending on size. If the skin chars before the center softens, finish at 450°F. For oven-only roasting at 450°F, allow about 40-60 minutes for a large globe eggplant, turning halfway. The center must be completely soft.",
+      "Cool about 5 minutes until safe to handle. Split, scoop out the flesh, discard the charred skin and mash with a fork. Drain off pooled watery liquid.",
+      "While the eggplant cooks, heat 2 tbsp oil in a skillet over medium. Add cumin seeds for 30 seconds, then onion and sauté 5-6 minutes until softened and golden.",
+      "Stir in garlic, ginger and optional chili for 1 minute. Add tomatoes, coriander, smoked paprika, turmeric and salt. Cook 5-6 minutes, mashing, until thick and jammy.",
+      "Fold in the mashed eggplant. Simmer 4-5 minutes over medium-low, stirring, until any excess moisture evaporates and the mixture is scoopable.",
+      "Remove from heat. Stir in garam masala, lemon juice and cilantro. Spoon into a shallow bowl, drizzle lightly with oil and serve warm with naan, pita or crisp vegetables. Refrigerate within 2 hours."
+    ],
+    "variation": "Olive oil is used for the vegan version. The base batch is about 2 cups; naan and accompaniments are not included in the recipe quantities.",
+    "sourceNotes": [
+      "User-supplied recipe. Roasting times clarified: a large whole eggplant may need 40-60 minutes in a 450°F oven; a 15-20-minute broil is not guaranteed."
+    ],
+    "category": "Asian Menu",
+    "collection": "asian",
+    "tags": "indian-inspired asian garden vegetables",
+    "assetRevision": "asian-nine-20261220"
   }
 ];

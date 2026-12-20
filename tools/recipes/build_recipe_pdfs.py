@@ -26,7 +26,7 @@ G=HexColor('#29432b'); GOLD=HexColor('#a48e56'); INK=HexColor('#292b27'); CREAM=
 for name,filename in [('Body','Lato-Regular.ttf'),('BodyBold','Lato-Bold.ttf'),('Display','PlayfairDisplay-Bold.ttf')]:
  pdfmetrics.registerFont(TTFont(name,str(Path(__file__).resolve().parent/'fonts'/filename)))
 pdfmetrics.registerFontFamily('Body',normal='Body',bold='BodyBold',italic='Body',boldItalic='BodyBold')
-COLLECTIONS={'drinks':'Garden Drinks','winter':'Winter Soups & Stews','gravy':'How to Make Gravy','italian':"Little Italy's Garden",'soul':'Soul Food Sunday','seafood':'Sensational Seafood'}
+COLLECTIONS={'asian':'Asian Menu','drinks':'Garden Drinks','winter':'Winter Soups & Stews','gravy':'How to Make Gravy','italian':"Little Italy's Garden",'soul':'Soul Food Sunday','seafood':'Sensational Seafood'}
 FOLDERS=[*COLLECTIONS.values(),'Desserts','Salads','Sides','Starters','Mains','Sauces']
 FOLDER_PATH={n:f'{i+1:02d} {n}' for i,n in enumerate(FOLDERS)}
 def section(r): return COLLECTIONS.get(r.get('collection'),r['category'])
@@ -77,7 +77,7 @@ def recipe_pdf(r):
  dest=folder/(r['id']+'.pdf')
  c=canvas.Canvas(str(dest),pagesize=(612,792));c.setTitle(r['title']);c.setAuthor('Perennial Home & Gardens')
  header(c);y=title(c,r['title']);y+=10
- y+=text(c,f"4 SERVINGS   |   {r['time']} MINUTES   |   {section(r).upper()}",34,y,544,9);top=y+12
+ y+=text(c,f"{r.get('yieldLabel', '4 SERVINGS')}   |   {r['time']} MINUTES   |   {section(r).upper()}",34,y,544,9);top=y+12
  rows=[]
  for i,s in enumerate(r['steps'],1):
   p=para(f'<b>{i}.</b> '+escape(clean(s)),240,9.5);_,h=p.wrap(240,2000);rows.append((p,max(48,h)))
@@ -120,3 +120,4 @@ if __name__=='__main__':
    if not path.is_file():raise SystemExit('Missing recipe image: '+str(path))
   print(recipe_pdf(r))
  print('Created '+str(len(MAN))+' illustrated recipe PDF(s).')
+

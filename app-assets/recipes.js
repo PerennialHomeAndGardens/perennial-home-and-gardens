@@ -347,6 +347,14 @@
   function scaledSteps(recipe, servings) {
     const steps = [...recipe.steps];
     if (servings === 4) return steps;
+    if (recipe.assetRevision === 'asian-nine-20261220') {
+      const factor = servings / 4;
+      return steps.map(step => step.replace(/(\d+(?:\/\d+)?) (tbsp|tsp|cup)\b/g, (_, quantity, unit) => {
+        const parts = quantity.split('/').map(Number);
+        const value = parts.length === 2 ? parts[0] / parts[1] : parts[0];
+        return amountText(value * factor) + ' ' + unit;
+      })) .map((step, i) => i === 0 ? step + ' For this serving size, use a pan large enough to avoid crowding; cook in batches as needed. Cooking times do not multiply with servings.' : step);
+    }
     if (recipe.id === 'goose-creek-tomato-pie') {
       steps[1] = 'Heat oven to 400°F. ' + ({2:'Roll to 9 inches for a 6-inch pie plate.',6:'Divide dough 2 to 1. Roll to 12 and 9 inches for 9-inch and 6-inch plates respectively. Divide filling in the same ratio.',8:'Divide dough and filling equally between two pies. Roll each crust to 12 inches for a 9-inch plate.'})[servings] + ' Fit, crimp and chill 15 minutes. Check smaller pies early at each bake.';
     }
@@ -492,6 +500,15 @@
   }
 
   const stepPhotography = {
+    "thai-basil-pork-garden-beans-eggplant": ["Thai Basil Pork with Garden Green Beans & Eggplant - Step 1: Trim and cut the vegetables", "Thai Basil Pork with Garden Green Beans & Eggplant - Step 2: Heat 1 tbsp oil in a wide skillet over medium-high", "Thai Basil Pork with Garden Green Beans & Eggplant - Step 3: Add the remaining oil, eggplant and beans", "Thai Basil Pork with Garden Green Beans & Eggplant - Step 4: Uncover", "Thai Basil Pork with Garden Green Beans & Eggplant - Step 5: Remove from heat"],
+    "chinese-beef-harvest-vegetables": ["Chinese Beef & Harvest Vegetable Stir-Fry - Step 1: Toss beef with 1 tsp cornstarch, 1 tbsp soy sauce and 2 tbsp water", "Chinese Beef & Harvest Vegetable Stir-Fry - Step 2: Heat 1 tbsp oil in a wide skillet over medium-high", "Chinese Beef & Harvest Vegetable Stir-Fry - Step 3: Heat remaining oil", "Chinese Beef & Harvest Vegetable Stir-Fry - Step 4: Add garlic, ginger, scallion whites and bok choy leaves", "Chinese Beef & Harvest Vegetable Stir-Fry - Step 5: Return beef and juices"],
+    "vietnamese-lemongrass-pork-lettuce-wraps": ["Vietnamese Lemongrass Pork & Herb Lettuce Wraps - Step 1: Mix lemongrass, two-thirds of the garlic, shallot, 1 tbsp fish sauce, 1 tsp sugar and oil", "Vietnamese Lemongrass Pork & Herb Lettuce Wraps - Step 2: Toss carrot and radish with vinegar, 2 tbsp water and 1/2 tsp sugar in a clean bowl", "Vietnamese Lemongrass Pork & Herb Lettuce Wraps - Step 3: For the dip, stir remaining fish sauce, garlic, water and sugar with lime juice and optional chili", "Vietnamese Lemongrass Pork & Herb Lettuce Wraps - Step 4: Heat a grill pan or skillet over medium-high", "Vietnamese Lemongrass Pork & Herb Lettuce Wraps - Step 5: Arrange lettuce, cucumber, herbs and drained pickles on a platter"],
+    "ginger-scallion-chicken-garden-greens": ["Cantonese-Style Ginger-Scallion Chicken with Garden Greens - Step 1: Separate leaves from stems", "Cantonese-Style Ginger-Scallion Chicken with Garden Greens - Step 2: Bring a saucepan of water to a boil", "Cantonese-Style Ginger-Scallion Chicken with Garden Greens - Step 3: Heat 1 tbsp oil in a wide skillet over medium-high", "Cantonese-Style Ginger-Scallion Chicken with Garden Greens - Step 4: Reduce heat to medium", "Cantonese-Style Ginger-Scallion Chicken with Garden Greens - Step 5: Return chicken and drained vegetables"],
+    "sichuan-green-beans-minced-pork": ["Sichuan-Style Dry-Fried Green Beans with Minced Pork - Step 1: Trim beans and dry thoroughly to reduce splattering", "Sichuan-Style Dry-Fried Green Beans with Minced Pork - Step 2: Heat 1 tbsp oil in a wide skillet over medium-high", "Sichuan-Style Dry-Fried Green Beans with Minced Pork - Step 3: Add remaining oil and pork", "Sichuan-Style Dry-Fried Green Beans with Minced Pork - Step 4: Stir in garlic, ginger, scallion whites and chili bean paste for 30 seconds", "Sichuan-Style Dry-Fried Green Beans with Minced Pork - Step 5: Toss 1-2 minutes until hot and nearly dry"],
+    "japanese-ginger-soy-pork-cabbage": ["Japanese Ginger-Soy Pork & Cabbage Skillet (Niku Yasai Itame) - Step 1: Stir together soy sauce, mirin, sake or broth, oyster sauce and sugar in a small cup", "Japanese Ginger-Soy Pork & Cabbage Skillet (Niku Yasai Itame) - Step 2: Heat sesame oil in a wide skillet over medium-high; do not let it smoke", "Japanese Ginger-Soy Pork & Cabbage Skillet (Niku Yasai Itame) - Step 3: In the same skillet, stir-fry carrot and green pepper 1-2 minutes", "Japanese Ginger-Soy Pork & Cabbage Skillet (Niku Yasai Itame) - Step 4: Add sprouts, pork and accumulated juices"],
+    "chicken-keema-garden-peas-spinach": ["Indian Spiced Chicken Keema with Garden Peas, Tomatoes & Spinach - Step 1: Heat oil or ghee in a deep skillet over medium-high", "Indian Spiced Chicken Keema with Garden Peas, Tomatoes & Spinach - Step 2: Stir in garlic, ginger and chili for 1 minute", "Indian Spiced Chicken Keema with Garden Peas, Tomatoes & Spinach - Step 3: Stir in coriander, turmeric and chili powder for 30 seconds", "Indian Spiced Chicken Keema with Garden Peas, Tomatoes & Spinach - Step 4: For fresh peas, add during the final 5-8 minutes of the covered simmer and cook until tender", "Indian Spiced Chicken Keema with Garden Peas, Tomatoes & Spinach - Step 5: Taste, scatter with cilantro and serve with naan or basmati rice"],
+    "filipino-chicken-garden-guisado": ["Filipino Chicken & Garden Vegetable Guisado - Step 1: Prepare the vegetables", "Filipino Chicken & Garden Vegetable Guisado - Step 2: Heat oil in a large skillet or Dutch oven over medium-high", "Filipino Chicken & Garden Vegetable Guisado - Step 3: Add chicken, fish sauce or soy sauce and pepper", "Filipino Chicken & Garden Vegetable Guisado - Step 4: Add broth and bring to a simmer", "Filipino Chicken & Garden Vegetable Guisado - Step 5: Add green beans and cabbage"],
+    "baingan-bharta-garden-dip": ["Charred Eggplant & Tomato Dip (Baingan Bharta Dip) - Step 1: Pierce eggplant several times and brush lightly with oil", "Charred Eggplant & Tomato Dip (Baingan Bharta Dip) - Step 2: Cool about 5 minutes until safe to handle", "Charred Eggplant & Tomato Dip (Baingan Bharta Dip) - Step 3: While the eggplant cooks, heat 2 tbsp oil in a skillet over medium", "Charred Eggplant & Tomato Dip (Baingan Bharta Dip) - Step 4: Stir in garlic, ginger and optional chili for 1 minute", "Charred Eggplant & Tomato Dip (Baingan Bharta Dip) - Step 5: Fold in the mashed eggplant", "Charred Eggplant & Tomato Dip (Baingan Bharta Dip) - Step 6: Remove from heat"],
 
     "goose-creek-tomato-pie": [
         "Gullah Geechee Goose Creek Tomato & Benne Crust Pie · 1 · Mix flour, benne, pepper, thyme and half the fine salt",
@@ -1511,3 +1528,4 @@
   });
   drawBook();
 })();
+
