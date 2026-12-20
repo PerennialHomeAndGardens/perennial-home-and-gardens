@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-20",
+  "notice": "Storage years are planning estimates under good conditions, not expiration dates or germination guarantees. Packet treatments, variety, moisture and heat can shorten useful life. Test before sowing.",
+  "sources": {
+    "storage": "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates",
+    "basics": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/saving-vegetable-seeds",
+    "division": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/dividing-perennials",
+    "garlic": "https://www.extension.umd.edu/resource/growing-garlic-home-garden",
+    "strawberry": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-strawberries-in-the-home-garden",
+    "apple": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-apples"
+  },
+  "profiles": [
+    {
+      "id": "tomato",
+      "name": "Tomato",
+      "aliases": [
+        "tomato",
+        "tomatoes"
+      ],
+      "years": 4,
+      "food": "Pick at the variety’s ripe color and eating stage.",
+      "seed": "Choose fully ripe fruit from healthy plants. Separate, clean and dry seed using a crop-specific wet-processing method.",
+      "propagation": "Save suitable open-pollinated varieties; isolation matters. Hybrids may produce different offspring.",
+      "sources": [
+        "https://seedsavers.org/grow-tomato/",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "pepper",
+      "name": "Pepper",
+      "aliases": [
+        "pepper",
+        "peppers",
+        "jalapeno",
+        "jalapeño"
+      ],
+      "years": 2,
+      "food": "Green peppers may be picked before full color.",
+      "seed": "For seed, leave selected fruit to reach full ripe color; green eating-stage fruit is too early.",
+      "propagation": "Prevent unwanted crossing when maintaining a named variety.",
+      "sources": [
+        "https://seedsavers.org/grow-pepper/",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "bean",
+      "name": "Bean",
+      "aliases": [
+        "bean",
+        "beans",
+        "green bean",
+        "string bean"
+      ],
+      "years": 3,
+      "food": "Pick tender pods for fresh eating.",
+      "seed": "Reserve healthy plants and allow pods to become dry and brittle before shelling. Finish drying out of rain.",
+      "propagation": "Do not confuse snap-pod harvest with dry seed maturity.",
+      "sources": [
+        "https://seedsavers.org/grow-bean/",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "pea",
+      "name": "Garden pea",
+      "aliases": [
+        "garden pea",
+        "peas",
+        "pea"
+      ],
+      "years": 3,
+      "food": "Pick for the variety’s edible pod or filled tender peas.",
+      "seed": "Allow selected pods to dry on healthy plants, then shell and dry the seeds.",
+      "propagation": "Garden peas here are edible peas, not ornamental sweet peas.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/saving-vegetable-seeds",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber",
+      "aliases": [
+        "cucumber",
+        "cucumbers"
+      ],
+      "years": 5,
+      "food": "Pick firm fruit at the variety’s eating size.",
+      "seed": "Seed fruit must remain much longer, becoming oversized and yellow/brown and soft. Use crop-specific wet processing.",
+      "propagation": "Isolate varieties if you need seed that remains true to type.",
+      "sources": [
+        "https://seedsavers.org/grow-cucumber/",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "squash",
+      "name": "Squash & pumpkin",
+      "aliases": [
+        "squash",
+        "zucchini",
+        "pumpkin"
+      ],
+      "years": 4,
+      "food": "Summer squash is eaten immature; winter squash is picked with mature rind.",
+      "seed": "Use fully mature fruit; allow a post-harvest seed-ripening period before extracting seed.",
+      "propagation": "Identify the species and crossing risks before saving a named variety.",
+      "sources": [
+        "https://seedsavers.org/grow-squash/",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "lettuce",
+      "name": "Lettuce",
+      "aliases": [
+        "lettuce"
+      ],
+      "years": 5,
+      "food": "Pick leaves or heads before quality declines with bolting.",
+      "seed": "Leave selected plants to flower. Collect dry, fluffy seed heads as they ripen, before they scatter.",
+      "propagation": "A plant kept for seed will occupy space after its salad harvest ends.",
+      "sources": [
+        "https://seedsavers.org/grow-lettuce/",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "carrot",
+      "name": "Carrot",
+      "aliases": [
+        "carrot",
+        "carrots"
+      ],
+      "years": 3,
+      "food": "Harvest the root at the variety’s useful size.",
+      "seed": "Usually a biennial: selected roots need a cold period and another season to flower and produce seed.",
+      "propagation": "Keep separate seed parents and plan isolation, including nearby wild carrot.",
+      "sources": [
+        "https://seedsavers.org/grow-carrots/",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "beet",
+      "name": "Beet",
+      "aliases": [
+        "beet",
+        "beets",
+        "beetroot"
+      ],
+      "years": 4,
+      "food": "Use roots and leaves at their suitable eating stage.",
+      "seed": "A biennial seed crop normally needs overwintering and a second growing season.",
+      "propagation": "Plan the seed crop separately from roots harvested for food.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/saving-vegetable-seeds",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "onion",
+      "name": "Onion",
+      "aliases": [
+        "onion",
+        "onions"
+      ],
+      "years": 1,
+      "food": "Harvest bulbs when mature for the variety and intended use.",
+      "seed": "Usually produces flowers and seed after a cold period and a second season.",
+      "propagation": "Bulb harvest and seed harvest are different goals. Use fresh seed or test older lots.",
+      "sources": [
+        "https://seedsavers.org/grow-onion/",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "aliases": [
+        "garlic"
+      ],
+      "years": null,
+      "food": "Lift mature bulbs as lower foliage browns, before wrappers deteriorate.",
+      "seed": "Usually replanted from cloves; bulbils are different from true seed.",
+      "propagation": "Reserve healthy planting stock, cure correctly, and plant cloves at the locally suitable autumn window.",
+      "sources": [
+        "https://www.extension.umd.edu/resource/growing-garlic-home-garden"
+      ]
+    },
+    {
+      "id": "strawberry",
+      "name": "Strawberry",
+      "aliases": [
+        "strawberry",
+        "strawberries"
+      ],
+      "years": null,
+      "food": "Pick fully colored ripe berries.",
+      "seed": "Seedlings may differ from a named cultivar.",
+      "propagation": "Root suitable runners/daughter plants for clonal propagation. Runner management differs between June-bearing and day-neutral systems.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-strawberries-in-the-home-garden"
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "aliases": [
+        "apple",
+        "apples"
+      ],
+      "years": null,
+      "food": "Harvest by cultivar maturity, flavor and readiness, not one universal month.",
+      "seed": "An apple seed does not preserve the named variety.",
+      "propagation": "Named cultivars are generally propagated by grafting onto suitable rootstock, not by planting fruit seeds.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-apples"
+      ]
+    },
+    {
+      "id": "perennial",
+      "name": "Clump-forming perennial",
+      "aliases": [
+        "hosta",
+        "daylily",
+        "phlox",
+        "coreopsis"
+      ],
+      "years": null,
+      "food": "Enjoy the plant’s ornamental season; this is not an edible-plant identification.",
+      "seed": "Seed offspring may differ from the parent cultivar.",
+      "propagation": "Divide only species that tolerate division, at their suitable stage. Avoid heat/drought; choose a cool period and water divisions.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/dividing-perennials"
+      ]
+    },
+    {
+      "id": "asparagus",
+      "name": "Asparagus",
+      "aliases": [
+        "asparagus"
+      ],
+      "years": 3,
+      "food": "Use a crop-specific harvest guide; eating maturity is not automatically seed maturity.",
+      "seed": "Check a crop-specific seed-saving guide before collecting.",
+      "propagation": "Seed-parent selection, flowering and isolation requirements vary by species.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/saving-vegetable-seeds",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "broccoli",
+      "name": "Broccoli",
+      "aliases": [
+        "broccoli"
+      ],
+      "years": 5,
+      "food": "Use a crop-specific harvest guide; eating maturity is not automatically seed maturity.",
+      "seed": "Check a crop-specific seed-saving guide before collecting.",
+      "propagation": "Seed-parent selection, flowering and isolation requirements vary by species.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/saving-vegetable-seeds",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "cabbage",
+      "name": "Cabbage",
+      "aliases": [
+        "cabbage"
+      ],
+      "years": 5,
+      "food": "Use a crop-specific harvest guide; eating maturity is not automatically seed maturity.",
+      "seed": "Check a crop-specific seed-saving guide before collecting.",
+      "propagation": "Seed-parent selection, flowering and isolation requirements vary by species.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/saving-vegetable-seeds",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "cauliflower",
+      "name": "Cauliflower",
+      "aliases": [
+        "cauliflower"
+      ],
+      "years": 5,
+      "food": "Use a crop-specific harvest guide; eating maturity is not automatically seed maturity.",
+      "seed": "Check a crop-specific seed-saving guide before collecting.",
+      "propagation": "Seed-parent selection, flowering and isolation requirements vary by species.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/saving-vegetable-seeds",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "corn",
+      "name": "Corn",
+      "aliases": [
+        "corn"
+      ],
+      "years": 2,
+      "food": "Use a crop-specific harvest guide; eating maturity is not automatically seed maturity.",
+      "seed": "Check a crop-specific seed-saving guide before collecting.",
+      "propagation": "Seed-parent selection, flowering and isolation requirements vary by species.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/saving-vegetable-seeds",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "radish",
+      "name": "Radish",
+      "aliases": [
+        "radish"
+      ],
+      "years": 5,
+      "food": "Use a crop-specific harvest guide; eating maturity is not automatically seed maturity.",
+      "seed": "Check a crop-specific seed-saving guide before collecting.",
+      "propagation": "Seed-parent selection, flowering and isolation requirements vary by species.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/saving-vegetable-seeds",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "spinach",
+      "name": "Spinach",
+      "aliases": [
+        "spinach"
+      ],
+      "years": 5,
+      "food": "Use a crop-specific harvest guide; eating maturity is not automatically seed maturity.",
+      "seed": "Check a crop-specific seed-saving guide before collecting.",
+      "propagation": "Seed-parent selection, flowering and isolation requirements vary by species.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/saving-vegetable-seeds",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "watermelon",
+      "name": "Watermelon",
+      "aliases": [
+        "watermelon"
+      ],
+      "years": 4,
+      "food": "Use a crop-specific harvest guide; eating maturity is not automatically seed maturity.",
+      "seed": "Check a crop-specific seed-saving guide before collecting.",
+      "propagation": "Seed-parent selection, flowering and isolation requirements vary by species.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/saving-vegetable-seeds",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "muskmelon",
+      "name": "Muskmelon",
+      "aliases": [
+        "muskmelon"
+      ],
+      "years": 5,
+      "food": "Use a crop-specific harvest guide; eating maturity is not automatically seed maturity.",
+      "seed": "Check a crop-specific seed-saving guide before collecting.",
+      "propagation": "Seed-parent selection, flowering and isolation requirements vary by species.",
+      "sources": [
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/saving-vegetable-seeds",
+        "https://yardandgarden.extension.iastate.edu/how-to/how-store-seeds-and-test-germination-rates"
+      ]
+    },
+    {
+      "id": "mint",
+      "name": "Mint",
+      "aliases": [
+        "mint"
+      ],
+      "years": null,
+      "food": "Pick correctly identified culinary leaves for use; identify the species before eating.",
+      "seed": "If saving seed, allow flowers and seed heads to reach the species’ mature stage. No storage-life number is assigned here.",
+      "propagation": "Divide suitable established clumps; keep spreading roots contained.",
+      "sources": [
+        "https://extension.umd.edu/resource/care-herbs-and-starting-herbs-seed"
+      ]
+    },
+    {
+      "id": "chives",
+      "name": "Chives",
+      "aliases": [
+        "chives"
+      ],
+      "years": null,
+      "food": "Pick correctly identified culinary leaves for use; identify the species before eating.",
+      "seed": "If saving seed, allow flowers and seed heads to reach the species’ mature stage. No storage-life number is assigned here.",
+      "propagation": "Divide established clumps at a suitable cool-season stage.",
+      "sources": [
+        "https://extension.umd.edu/resource/care-herbs-and-starting-herbs-seed"
+      ]
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender",
+      "aliases": [
+        "lavender"
+      ],
+      "years": null,
+      "food": "Pick correctly identified culinary leaves for use; identify the species before eating.",
+      "seed": "If saving seed, allow flowers and seed heads to reach the species’ mature stage. No storage-life number is assigned here.",
+      "propagation": "Use suitable non-woody stem cuttings for clonal propagation; avoid treating a woody plant like a divisible clump.",
+      "sources": [
+        "https://extension.umd.edu/resource/care-herbs-and-starting-herbs-seed"
+      ]
+    },
+    {
+      "id": "basil",
+      "name": "Basil",
+      "aliases": [
+        "basil"
+      ],
+      "years": null,
+      "food": "Pick correctly identified culinary leaves for use; identify the species before eating.",
+      "seed": "If saving seed, allow flowers and seed heads to reach the species’ mature stage. No storage-life number is assigned here.",
+      "propagation": "Grow from seed using the packet’s instructions; select healthy plants if allowing flowers to set seed.",
+      "sources": [
+        "https://extension.umd.edu/resource/care-herbs-and-starting-herbs-seed"
+      ]
+    },
+    {
+      "id": "native-flower",
+      "name": "Native flower seed",
+      "aliases": [
+        "coneflower",
+        "columbine",
+        "milkweed"
+      ],
+      "years": null,
+      "food": "This is ornamental propagation guidance, not an edible-plant identification.",
+      "seed": "Let suitable seed heads mature after flowering; collect identified seed at the proper stage. Dormancy treatment varies by species.",
+      "propagation": "Check species-specific cold/moist, scarification or other requirements before sowing. Do not assume all native seed needs the same treatment.",
+      "sources": [
+        "https://extension.umd.edu/resource/collecting-sowing-native-plant-seed"
+      ]
+    }
+  ]
+}

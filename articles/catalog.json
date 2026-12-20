@@ -288,5 +288,49 @@
     "summary": "A basket of rosemary, mint, lavender and other herbs is several different harvests sharing one container. Learn to sort them by identity and intended use, choose an appropriate drying method, and store small batches with clear labels and less waste.",
     "words": 3260,
     "image": "/articles/images/story-8.webp"
+  },
+  {
+    "id": 29,
+    "title": "Your Winter Garden Reset: Small Jobs, Stronger Spring",
+    "slug": "winter-garden-reset",
+    "url": "/articles/winter-garden-reset.html",
+    "category": "Seasonal Gardening",
+    "summary": "Turn a quiet season into a clear plan: review the garden, check your seeds and prepare only what your next growing season needs.",
+    "image": "/articles/images/winter-garden-reset.svg",
+    "words": 1237,
+    "minutes": 7
+  },
+  {
+    "id": 30,
+    "title": "Your Spring Garden Reset: Plant with a Plan",
+    "slug": "spring-garden-reset",
+    "url": "/articles/spring-garden-reset.html",
+    "category": "Seasonal Gardening",
+    "summary": "Read the soil, protect new growth and build a sequence of small plantings that your household can care for.",
+    "image": "/articles/images/spring-garden-reset.svg",
+    "words": 1021,
+    "minutes": 6
+  },
+  {
+    "id": 31,
+    "title": "Your Summer Garden Reset: Harvest, Notice, Keep Growing",
+    "slug": "summer-garden-reset",
+    "url": "/articles/summer-garden-reset.html",
+    "category": "Seasonal Gardening",
+    "summary": "Build a calm summer rhythm around moisture, timely harvests and the plants you want to carry into another season.",
+    "image": "/articles/images/summer-garden-reset.svg",
+    "words": 1047,
+    "minutes": 6
+  },
+  {
+    "id": 32,
+    "title": "Your Fall Garden Reset: Save the Harvest, Grow the Next Season",
+    "slug": "fall-garden-reset",
+    "url": "/articles/fall-garden-reset.html",
+    "category": "Seasonal Gardening",
+    "summary": "Finish one season without closing the garden’s story: protect soil, collect suitable seed and give new roots time to establish.",
+    "image": "/articles/images/fall-garden-reset.svg",
+    "words": 1074,
+    "minutes": 6
   }
 ]

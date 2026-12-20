@@ -1,6 +1,7 @@
 /* Perennial garden backup v1. Local files only; no accounts or server transfers. */
 (()=>{'use strict';
 const exact={
+ phgPlantLifecycleV1:'Plant lifecycle reminders',phgSeasonChecklistV1:'Seasonal guide checklists',
  phgMyGardenProfileV1:'Garden profile', 'phg-growing-zone':'Growing zone', 'phg-cal-prefs':'Calendar preferences', phgMappedCalendarV1:'Mapped calendar and checkmarks',
  phgGardenPlans:'Named garden plans', phgGardenMapDraft:'Working Garden Map',
  'phg-home-garden-v2-layout':'Home Garden Studio layout', 'phg-home-garden-v2-custom-reset':'Home Garden Studio restore point',
@@ -11,7 +12,7 @@ const exact={
  phgGardenLibraryProfileV1:'Library profile',phgGardenLibraryPlantNotesV1:'Plant notes',phgGardenLibraryCollectionsV1:'Plant collections',
  phgGardenBooksV1:'Book notes & reading list','phg-reader:v1':'Reading preferences'};
 const arrayKeys=new Set(['phgGardenPlans','phgGardenHealthReports','phg-companion-saved','phg-harvest-saved','phgGardenLibrarySavedResources','phgGardenLibraryRecentSearches']);
-const lists={phgSeedSystemV1:['seeds','trays','successions'],phgGardenJournalV1:['entries'],phgHarvestRecordsV1:['records'],phgGardenInventoryV1:['inventory','shopping','purchases'],phgGardenLibraryShelfV1:['plants','terms','resources']};
+const lists={phgPlantLifecycleV1:['tasks'],phgSeedSystemV1:['seeds','trays','successions'],phgGardenJournalV1:['entries'],phgHarvestRecordsV1:['records'],phgGardenInventoryV1:['inventory','shopping','purchases'],phgGardenLibraryShelfV1:['plants','terms','resources']};
 const allowed=k=>Object.hasOwn(exact,k)||/^phg-cal-\d{1,2}[ab]-(mixed|veg|per|edible)-\d{1,2}$/.test(k)||/^phg-reader:v1:(journal|place):\/(articles|books)\/[a-z0-9-]+\.html$/.test(k);
 const label=k=>exact[k]|| (k.startsWith('phg-cal-')?'Calendar checked tasks':k.includes(':journal:')?'Article journal':'Saved reading place');
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -86,6 +87,7 @@ function validateValue(k,v){
   for(const o of v.trays){str(o,'id',true);str(o,'seedId',true);str(o,'name',true);date(o,'sow',true);date(o,'transplant');num(o,'germDays',true);str(o,'stage');}
   for(const o of v.successions){str(o,'id',true);str(o,'seedId',true);num(o,'count',true);for(const r of o.rounds){record(r);num(r,'n',true);date(r,'sow',true);date(r,'harvest');str(r,'status',true);}}
  }
+ if(k==='phgPlantLifecycleV1')for(const o of v.tasks){str(o,'id',true);str(o,'title',true);str(o,'kind',true);date(o,'date',true);str(o,'notes');if(typeof o.done!=='boolean')fail('invalid completion flag');}
  if(k==='phgGardenJournalV1')for(const o of v.entries){str(o,'id',true);date(o,'date',true);for(const f of ['notes','target','type','location','time','followDate'])str(o,f);if('tags'in o&&(!Array.isArray(o.tags)||o.tags.some(x=>typeof x!=='string')))fail('invalid journal tags');}
  if(k==='phgHarvestRecordsV1')for(const o of v.records){str(o,'id',true);str(o,'crop',true);date(o,'date',true);for(const f of ['weight','count','days'])num(o,f);for(const f of ['variety','location','notes','weightUnit','countUnit','quality','use','storage'])str(o,f);}
  if(k==='phgGardenInventoryV1'){
@@ -185,3 +187,4 @@ launch.onclick=()=>{
 // A small, stable contract for our own regression tests and future tool integrations.
 window.PHGGardenBackup=Object.freeze({snapshot,parse,restore,allowed});
 })();
+

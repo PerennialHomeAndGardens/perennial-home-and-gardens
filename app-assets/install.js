@@ -110,3 +110,10 @@
   }, true);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
 })();
+
+
+/* Shared plant context; no account, location request or data transfer. */
+(()=>{if(window.__phgLifecycleLoader)return;window.__phgLifecycleLoader=true;
+if(!/^\/(articles|recipes|tools|home-garden)(\/|$)/.test(location.pathname))return;
+const load=()=>{if(!document.querySelector('link[href*="seasonal-garden.css"]')){const c=document.createElement('link');c.rel='stylesheet';c.href='/app-assets/seasonal-garden.css?v=20261220-seasons';document.head.append(c)}if(!document.querySelector('script[src*="plant-lifecycle.js"]')){const j=document.createElement('script');j.src='/app-assets/plant-lifecycle.js?v=20261220-seasons';document.body.append(j)}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();})();
