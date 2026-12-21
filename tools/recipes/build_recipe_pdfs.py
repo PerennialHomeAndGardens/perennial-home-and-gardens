@@ -77,7 +77,7 @@ def recipe_pdf(r):
  dest=folder/(r['id']+'.pdf')
  c=canvas.Canvas(str(dest),pagesize=(612,792));c.setTitle(r['title']);c.setAuthor('Perennial Home & Gardens')
  header(c);y=title(c,r['title']);y+=10
- y+=text(c,f"{r.get('yieldLabel', '4 SERVINGS')}   |   {r['time']} MINUTES   |   {section(r).upper()}",34,y,544,9);top=y+12
+ y+=text(c,f"{r.get('yieldLabel', '4 SERVINGS')}   |   {r.get('timeLabel') or str(r['time']) + ' MINUTES'}   |   {section(r).upper()}",34,y,544,9);top=y+12
  rows=[]
  for i,s in enumerate(r['steps'],1):
   p=para(f'<b>{i}.</b> '+escape(clean(s)),240,9.5);_,h=p.wrap(240,2000);rows.append((p,max(48,h)))
@@ -120,4 +120,5 @@ if __name__=='__main__':
    if not path.is_file():raise SystemExit('Missing recipe image: '+str(path))
   print(recipe_pdf(r))
  print('Created '+str(len(MAN))+' illustrated recipe PDF(s).')
+
 

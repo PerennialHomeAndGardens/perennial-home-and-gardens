@@ -4075,12 +4075,17 @@ window.PHGRecipeCatalog = [
       "garden",
       "A Gullah Geechee-inspired PHG original with sweet Vidalia onion, a peppery sesame crust and ripe tomatoes."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://ncfieldfamily.org/food/sheri-castles-tomato-pie-recipe-is-a-summertime-staple/"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "chinese-garden-shrimp",
     "title": "Chinese Garden Vegetables and Shrimp in Garlic Butter Glaze",
-    "time": 25,
+    "time": 30,
     "description": "Thin garlic shavings perfume a glossy sauce that clings to crisp gai lan and tender shrimp. Allow 15 minutes for prep and 10 to cook.",
     "ingredients": [
       [
@@ -4149,10 +4154,10 @@ window.PHGRecipeCatalog = [
       ]
     ],
     "steps": [
-      "Separate gai lan leaves. Peel thick stems and cut diagonally into 2-inch pieces. Slice carrots on the diagonal into 1/8-inch planks.",
-      "Blanch stems and carrots in boiling water for 45 seconds. Add leaves for 15 seconds. Rinse cold, drain and pat dry.",
+      "Separate gai lan leaves from stems. Peel thick stems, split lengthwise if wider than 1/2 inch, then cut into 2-inch lengths. Slice carrots on the diagonal into 1/8-inch planks.",
+      "Blanch stems and carrots in boiling water for 2-3 minutes, until nearly tender when pierced. Add leaves for 30-60 seconds. Rinse briefly with cold water, drain and pat dry.",
       "Whisk broth, oyster sauce, soy, sugar and measured white pepper. In a separate cup stir cornstarch with cold water.",
-      "Pat shrimp dry and season lightly with salt and white pepper. Heat oil and half the butter in a wide skillet over medium-high. Sear in one layer about 90 seconds per side until pearly and opaque. Transfer to a clean plate.",
+      "Pat shrimp dry and season lightly with salt and white pepper. Heat oil and half the butter in a wide skillet over medium-high. Sear in one layer, in batches if needed, about 90 seconds per side, until the flesh is pearly and opaque throughout. Transfer to a clean plate.",
       "Stir-fry onion 2 minutes. Reduce heat to medium. Add remaining butter and garlic. Stir for 20 to 30 seconds, keeping garlic pale.",
       "Pour in broth mixture and bring to a simmer. Stir slurry again and drizzle in while stirring until glossy, about 30 seconds. Toss in drained vegetables until hot.",
       "Fold shrimp back in just long enough to coat. Scatter scallion over the skillet and serve immediately."
@@ -4166,7 +4171,12 @@ window.PHGRecipeCatalog = [
       "garden",
       "Thin garlic shavings perfume a glossy sauce that clings to crisp gai lan and tender shrimp. Allow 15 minutes for prep and 10 to cook."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://thewoksoflife.com/shrimp-and-broccoli/"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "harvest-mary",
@@ -4224,7 +4234,7 @@ window.PHGRecipeCatalog = [
       "Add vodka or cucumber juice. Pour gently between two pitchers with ice a few times to chill without foaming.",
       "Strain over fresh ice. Garnish each glass with celery, lemon and olives."
     ],
-    "variation": "",
+    "variation": "The batch makes 4 drinks. Choose either the spirit or its listed alcohol-free replacement, not both. Start with less sweetener if using a sweet juice; taste before adding the rest.",
     "collection": "drinks",
     "category": "Drinks",
     "alcoholic": true,
@@ -4233,7 +4243,12 @@ window.PHGRecipeCatalog = [
       "alcoholic",
       "Horseradish gives ripe tomato juice a sharp finish."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://hangarone.com/drink/classicbloodymary/"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "greenhouse-gazpacho",
@@ -4283,7 +4298,7 @@ window.PHGRecipeCatalog = [
       "Working in small batches, shake with tequila, gin or water and ice for 15 seconds.",
       "Pour through a shaker strainer and a fine sieve over fresh ice."
     ],
-    "variation": "",
+    "variation": "The batch makes 4 drinks. Choose either the spirit or its listed alcohol-free replacement, not both. Start with less sweetener if using a sweet juice; taste before adding the rest.",
     "collection": "drinks",
     "category": "Drinks",
     "alcoholic": true,
@@ -4292,7 +4307,13 @@ window.PHGRecipeCatalog = [
       "alcoholic",
       "Cucumber and sweet green pepper soften the jalapeño heat."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.cointreau.com/us/en/cocktails/cucumber-jalapeno-margarita",
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.diffordsguide.com/cocktails/recipe/3282/gin-basil-smash"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "root-zing",
@@ -4334,7 +4355,7 @@ window.PHGRecipeCatalog = [
       "Shake carrot, lime, ginger, agave and tequila or orange juice with ice in batches for 12 seconds.",
       "Strain over ice, keeping the seasoned rims dry."
     ],
-    "variation": "",
+    "variation": "The batch makes 4 drinks. Choose either the spirit or its listed alcohol-free replacement, not both. Start with less sweetener if using a sweet juice; taste before adding the rest.",
     "collection": "drinks",
     "category": "Drinks",
     "alcoholic": true,
@@ -4343,7 +4364,12 @@ window.PHGRecipeCatalog = [
       "alcoholic",
       "Fresh ginger cuts through the sweetness of carrot juice."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.patrontequila.com/en-gb/cocktails/patron-silver/honey-ginger-margarita.html"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "velvet-soil",
@@ -4385,7 +4411,7 @@ window.PHGRecipeCatalog = [
       "Stir in beet juice and vodka or water. Divide over ice.",
       "Top with chilled ginger beer and stir once."
     ],
-    "variation": "",
+    "variation": "The batch makes 4 drinks. Choose either the spirit or its listed alcohol-free replacement, not both. Start with less sweetener if using a sweet juice; taste before adding the rest. Use prepared 1:1 simple syrup: dissolve equal volumes of sugar and hot water, cool, then measure the amount listed.",
     "collection": "drinks",
     "category": "Drinks",
     "alcoholic": true,
@@ -4394,7 +4420,12 @@ window.PHGRecipeCatalog = [
       "alcoholic",
       "Earthy beet, sweet basil and a lively ginger finish."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.liquor.com/recipes/mule/"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "crisp-stalk",
@@ -4436,7 +4467,7 @@ window.PHGRecipeCatalog = [
       "Shake with gin or cucumber juice and ice in batches until cold. Strain over ice.",
       "Pour in club soda and tuck a celery top into each glass."
     ],
-    "variation": "",
+    "variation": "The batch makes 4 drinks. Choose either the spirit or its listed alcohol-free replacement, not both. Start with less sweetener if using a sweet juice; taste before adding the rest. Use prepared 1:1 simple syrup: dissolve equal volumes of sugar and hot water, cool, then measure the amount listed.",
     "collection": "drinks",
     "category": "Drinks",
     "alcoholic": true,
@@ -4445,7 +4476,12 @@ window.PHGRecipeCatalog = [
       "alcoholic",
       "A bright, lightly savory celery and lemon highball."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.liquor.com/recipes/tom-collins-2/"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "porch-swing",
@@ -4483,7 +4519,7 @@ window.PHGRecipeCatalog = [
       "Stir in bourbon, rum or tea. Strain into glasses filled with crushed ice.",
       "Stir until frosty, mound more crushed ice on top and add mint sprigs."
     ],
-    "variation": "",
+    "variation": "The batch makes 4 drinks. Choose either the spirit or its listed alcohol-free replacement, not both. Start with less sweetener if using a sweet juice; taste before adding the rest. Use prepared 1:1 simple syrup: dissolve equal volumes of sugar and hot water, cool, then measure the amount listed.",
     "collection": "drinks",
     "category": "Drinks",
     "alcoholic": true,
@@ -4492,7 +4528,12 @@ window.PHGRecipeCatalog = [
       "alcoholic",
       "Fresh mint and crushed ice for a warm afternoon."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.liquor.com/recipes/whiskey-smash/"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "rosemary-paloma",
@@ -4534,7 +4575,7 @@ window.PHGRecipeCatalog = [
       "Stir grapefruit, lime, syrup and tequila or extra grapefruit juice together. Divide over ice.",
       "Top with sparkling water and garnish with rosemary."
     ],
-    "variation": "",
+    "variation": "The batch makes 4 drinks. Choose either the spirit or its listed alcohol-free replacement, not both. Start with less sweetener if using a sweet juice; taste before adding the rest.",
     "collection": "drinks",
     "category": "Drinks",
     "alcoholic": true,
@@ -4543,7 +4584,13 @@ window.PHGRecipeCatalog = [
       "alcoholic",
       "Rosemary syrup brings a woodsy aroma to tart grapefruit."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "timeLabel": "About 30 min, including cooling the syrup",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.liquor.com/recipes/paloma/"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "dewdrop-cooler",
@@ -4581,7 +4628,7 @@ window.PHGRecipeCatalog = [
       "Shake in batches with gin, vodka or tea and ice until cold.",
       "Fine-strain over fresh ice and slide cucumber against the glass."
     ],
-    "variation": "",
+    "variation": "The batch makes 4 drinks. Choose either the spirit or its listed alcohol-free replacement, not both. Start with less sweetener if using a sweet juice; taste before adding the rest. Use prepared 1:1 simple syrup: dissolve equal volumes of sugar and hot water, cool, then measure the amount listed.",
     "collection": "drinks",
     "category": "Drinks",
     "alcoholic": true,
@@ -4590,7 +4637,12 @@ window.PHGRecipeCatalog = [
       "alcoholic",
       "Cool cucumber and fragrant basil meet fresh lemon."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.diffordsguide.com/cocktails/recipe/3282/gin-basil-smash"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "bramble-thyme",
@@ -4628,7 +4680,7 @@ window.PHGRecipeCatalog = [
       "Crush berries and remaining thyme with syrup and lemon. Shake with bourbon or tea and ice in batches.",
       "Fine-strain over ice. Garnish with reserved thyme."
     ],
-    "variation": "",
+    "variation": "The batch makes 4 drinks. Choose either the spirit or its listed alcohol-free replacement, not both. Start with less sweetener if using a sweet juice; taste before adding the rest. Use 1:1 honey syrup: stir equal volumes of honey and warm water until smooth, cool, then measure the listed amount. Make only enough for the batch or refrigerate extra.",
     "collection": "drinks",
     "category": "Drinks",
     "alcoholic": true,
@@ -4637,7 +4689,13 @@ window.PHGRecipeCatalog = [
       "alcoholic",
       "Blueberries give this thyme and honey drink a deep purple hue."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://blueberry.org/recipes/blueberry-bourbon-fizz/",
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.patrontequila.com/en-gb/cocktails/patron-silver/honey-ginger-margarita.html"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "backyard-agua-fresca",
@@ -4675,7 +4733,7 @@ window.PHGRecipeCatalog = [
       "Pulse in herbs, lime and honey. Strain through a fine sieve.",
       "Taste, add more honey if needed and pour over ice."
     ],
-    "variation": "",
+    "variation": "Makes four small glasses, about 3 cups before ice, depending on straining. For taller drinks, add cold water to taste. Refrigerate promptly and use within 3 days.",
     "collection": "drinks",
     "category": "Drinks",
     "alcoholic": false,
@@ -4684,7 +4742,13 @@ window.PHGRecipeCatalog = [
       "non-alcoholic",
       "Serve this light fruit cooler in small glasses over plenty of ice."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "yieldLabel": "4 SMALL GLASSES; ABOUT 3 CUPS BEFORE ICE",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.isabeleats.com/mexican-watermelon-water-agua-de-sandia/"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "twilight-lavender",
@@ -4727,12 +4791,17 @@ window.PHGRecipeCatalog = [
       "non-alcoholic",
       "A short steep gives the lemonade a gentle floral scent."
     ],
-    "assetRevision": "garden84"
+    "assetRevision": "recipe-qa-20261220",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://health.clevelandclinic.org/recipe-lavender-lemonade"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "heirloom-spritz",
     "title": "Heirloom Garden Spritz",
-    "time": 10,
+    "time": 1450,
     "description": "Start the tomato and oregano shrub a day or two ahead.",
     "ingredients": [
       [
@@ -4761,11 +4830,11 @@ window.PHGRecipeCatalog = [
       ]
     ],
     "steps": [
-      "Combine tomatoes, vinegar, sugar and oregano in a clean jar. Stir, cover and refrigerate 24 to 48 hours.",
-      "Strain and press gently. Measure 1 1/2 fl oz shrub per glass over ice. Refrigerate any extra.",
+      "Combine tomatoes, vinegar, sugar and oregano in a clean nonreactive jar. Stir, cover and refrigerate at 40°F or below for 24-48 hours, stirring once or twice to dissolve the sugar. This is a refrigerated drink concentrate, not a shelf-stable preserve.",
+      "Strain and press gently. Start with 1 fl oz shrub per glass over ice, then add more to taste, up to 1 1/2 fl oz. Keep any extra concentrate covered in the refrigerator and use within 3 days.",
       "Divide sparkling water among glasses. Stir and finish with a pinch of salt and pepper."
     ],
-    "variation": "Use a mix of red and yellow tomatoes.",
+    "variation": "Use a mix of red and yellow tomatoes. The amount of strained concentrate varies; start with less for a milder drink.",
     "collection": "drinks",
     "category": "Drinks",
     "alcoholic": false,
@@ -4774,8 +4843,13 @@ window.PHGRecipeCatalog = [
       "non-alcoholic",
       "Start the tomato and oregano shrub a day or two ahead."
     ],
-    "assetRevision": "garden84",
-    "timeLabel": "10 min + 24–48 hr chilling"
+    "assetRevision": "recipe-qa-20261220",
+    "timeLabel": "10 min active + 24-48 hr refrigerated infusion",
+    "sourceNotes": [
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://farmhouse.rogersgardens.com/tomato-shrub/"
+    ],
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "thai-basil-pork-garden-beans-eggplant",
@@ -4851,7 +4925,10 @@ window.PHGRecipeCatalog = [
     "category": "Asian Menu",
     "collection": "asian",
     "tags": "thai-inspired asian garden vegetables",
-    "assetRevision": "asian-nine-20261220"
+    "assetRevision": "recipe-qa-20261220",
+    "instructionQuantityScaling": "linear",
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "chinese-beef-harvest-vegetables",
@@ -4865,7 +4942,7 @@ window.PHGRecipeCatalog = [
         "lb flank steak or sirloin, sliced across the grain 1/8 inch thick"
       ],
       [
-        2,
+        3,
         "tsp cornstarch, divided"
       ],
       [
@@ -4927,19 +5004,23 @@ window.PHGRecipeCatalog = [
     ],
     "steps": [
       "Toss beef with 1 tsp cornstarch, 1 tbsp soy sauce and 2 tbsp water. Let stand 10 minutes while cutting the vegetables. Mix remaining cornstarch and soy sauce with oyster sauce and broth.",
-      "Heat 1 tbsp oil in a wide skillet over medium-high. Sear beef in two batches, about 1-2 minutes per side, until browned. Transfer to a bowl; it finishes cooking later.",
+      "Heat 1 tbsp oil in a wide skillet over medium-high. Sear beef in two batches, about 30-60 seconds per side, just until browned. Transfer to a bowl; it finishes cooking later. Avoid cooking these thin strips for several minutes on each side.",
       "Heat remaining oil. Stir-fry carrots, pepper and bok choy stems for 3 minutes. Add snap peas and zucchini; cook 2-3 minutes more, until nearly tender. Add a splash of water if needed.",
       "Add garlic, ginger, scallion whites and bok choy leaves. Stir 30-60 seconds. Stir the sauce again, pour it in and simmer until glossy.",
       "Return beef and juices. Toss until hot and cooked through; whole-cut beef should reach 145°F with a 3-minute rest before eating. Finish with sesame oil and scallion greens. Serve with rice."
     ],
     "variation": "Cut firm vegetables smaller than tender ones. For 6-8 servings, use two pans or several batches so the vegetables sear rather than steam.",
     "sourceNotes": [
-      "User-supplied garden stir-fry concept; reference: https://www.hy-vee.com/discover/recipes/asian-beef-and-vegetable-stir-fry"
+      "User-supplied garden stir-fry concept; reference: https://www.hy-vee.com/discover/recipes/asian-beef-and-vegetable-stir-fry",
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://thewoksoflife.com/beef-vegetable-stir-fry/"
     ],
     "category": "Asian Menu",
     "collection": "asian",
     "tags": "chinese-inspired asian garden vegetables",
-    "assetRevision": "asian-nine-20261220"
+    "assetRevision": "recipe-qa-20261220",
+    "instructionQuantityScaling": "linear",
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "vietnamese-lemongrass-pork-lettuce-wraps",
@@ -5022,12 +5103,16 @@ window.PHGRecipeCatalog = [
     ],
     "variation": "Use washed romaine leaves for a sturdier wrap. Refrigerate leftover pork and vegetables separately within 2 hours.",
     "sourceNotes": [
-      "Original quantities and instructions developed from the user's Vietnamese lemongrass-wrap concept."
+      "Original quantities and instructions developed from the user's Vietnamese lemongrass-wrap concept.",
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.recipetineats.com/vietnamese-lemongrass-pork-steaks/"
     ],
     "category": "Asian Menu",
     "collection": "asian",
     "tags": "vietnamese-inspired asian garden vegetables",
-    "assetRevision": "asian-nine-20261220"
+    "assetRevision": "recipe-qa-20261220",
+    "instructionQuantityScaling": "linear",
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "ginger-scallion-chicken-garden-greens",
@@ -5092,18 +5177,22 @@ window.PHGRecipeCatalog = [
     "steps": [
       "Separate leaves from stems. Peel thick gai lan stems and slice stems 1/4 inch thick; cut leaves into bite-sized pieces. Mix soy sauce, water, vinegar, sesame oil and sugar.",
       "Bring a saucepan of water to a boil. Add stems and cook 2-3 minutes until nearly tender. Add leaves and snow peas for 30-60 seconds. Drain well.",
-      "Heat 1 tbsp oil in a wide skillet over medium-high. Cook chicken in a single layer, turning occasionally, about 7-9 minutes until browned and 165°F in the thickest pieces. Transfer to a clean plate.",
+      "Heat 1 tbsp oil in a wide skillet over medium-high. Cook chicken in a single layer, in batches if needed, turning occasionally, about 7-9 minutes until browned and 165°F in the thickest pieces. Transfer to a clean plate.",
       "Reduce heat to medium. Add remaining oil, ginger, garlic and scallion whites. Stir 30-60 seconds, keeping garlic pale. Pour in the dressing and simmer briefly.",
       "Return chicken and drained vegetables. Toss just until hot. Finish with scallion greens and pepper. Serve with steamed rice."
     ],
     "variation": "Swiss chard works well: slice its stems thinly and blanch them before adding the leaves. This is a garden stir-fry variation, rather than traditional whole poached chicken.",
     "sourceNotes": [
-      "Original garden variation from the user's brief. The supplied beef-video citation does not substantiate a chicken recipe and was not reused."
+      "Original garden variation from the user's brief. The supplied beef-video citation does not substantiate a chicken recipe and was not reused.",
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://thewoksoflife.com/ginger-chicken/"
     ],
     "category": "Asian Menu",
     "collection": "asian",
     "tags": "cantonese-inspired asian garden vegetables",
-    "assetRevision": "asian-nine-20261220"
+    "assetRevision": "recipe-qa-20261220",
+    "instructionQuantityScaling": "linear",
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "sichuan-green-beans-minced-pork",
@@ -5171,7 +5260,10 @@ window.PHGRecipeCatalog = [
     "category": "Asian Menu",
     "collection": "asian",
     "tags": "sichuan-inspired asian garden vegetables",
-    "assetRevision": "asian-nine-20261220"
+    "assetRevision": "recipe-qa-20261220",
+    "instructionQuantityScaling": "linear",
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "japanese-ginger-soy-pork-cabbage",
@@ -5239,7 +5331,7 @@ window.PHGRecipeCatalog = [
     ],
     "steps": [
       "Stir together soy sauce, mirin, sake or broth, oyster sauce and sugar in a small cup. Cut all vegetables before heating the pan.",
-      "Heat sesame oil in a wide skillet over medium-high; do not let it smoke. Sear pork in batches with black pepper for about 3-4 minutes until golden. Transfer to a plate; it finishes cooking in the pan.",
+      "Heat sesame oil in a wide skillet over medium-high; do not let it smoke. Sear pork in batches with black pepper for about 3-4 minutes until golden. Transfer to a plate; it finishes cooking in the pan. If pork belly releases excess fat, spoon it off, leaving a light coating for the vegetables.",
       "In the same skillet, stir-fry carrot and green pepper 1-2 minutes. Add cabbage, ginger and garlic and toss 2 minutes. If using mushrooms instead of sprouts, add them with the carrot and allow time to soften.",
       "Add sprouts, pork and accumulated juices. Pour in the glaze and toss 3-4 minutes, until sprouts are thoroughly steaming hot and pork is cooked through. Pork from whole cuts should reach 145°F and rest 3 minutes before eating. Serve with steamed rice."
     ],
@@ -5250,7 +5342,10 @@ window.PHGRecipeCatalog = [
     "category": "Asian Menu",
     "collection": "asian",
     "tags": "japanese-inspired asian garden vegetables",
-    "assetRevision": "asian-nine-20261220"
+    "assetRevision": "recipe-qa-20261220",
+    "instructionQuantityScaling": "linear",
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "chicken-keema-garden-peas-spinach",
@@ -5335,8 +5430,8 @@ window.PHGRecipeCatalog = [
     "steps": [
       "Heat oil or ghee in a deep skillet over medium-high. Add cumin seeds for 30 seconds. Add onion and sauté 5-6 minutes until golden.",
       "Stir in garlic, ginger and chili for 1 minute. Add ground chicken and salt. Cook 5-6 minutes, breaking up the meat.",
-      "Stir in coriander, turmeric and chili powder for 30 seconds. Add tomatoes, diced carrot or potato and water. Cover and simmer over medium-low about 10 minutes, until the diced vegetables are tender; add a splash of water if drying out.",
-      "For fresh peas, add during the final 5-8 minutes of the covered simmer and cook until tender. For frozen peas, stir in now. Add spinach and garam masala and cook 2-3 minutes, until hot and wilted. Verify ground poultry reaches 165°F.",
+      "Stir in coriander, turmeric and chili powder for 30 seconds. Add tomatoes, diced carrot or potato and water. Cover and simmer over medium-low about 10 minutes, until the diced vegetables are tender. If using fresh peas, add them after the first 2-5 minutes so they simmer for 5-8 minutes, until tender. Add a splash of water if drying out.",
+      "If using frozen peas, stir them in now. Add spinach and garam masala and cook 2-3 minutes, until the peas are hot and the spinach wilted. Verify ground poultry reaches 165°F.",
       "Taste, scatter with cilantro and serve with naan or basmati rice. If the potato needs longer, keep simmering before adding the spinach."
     ],
     "variation": "Use paprika for mild flavor. Keep the carrot or potato pieces small so they finish during the short simmer.",
@@ -5346,7 +5441,10 @@ window.PHGRecipeCatalog = [
     "category": "Asian Menu",
     "collection": "asian",
     "tags": "indian-inspired asian garden vegetables",
-    "assetRevision": "asian-nine-20261220"
+    "assetRevision": "recipe-qa-20261220",
+    "instructionQuantityScaling": "linear",
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "filipino-chicken-garden-guisado",
@@ -5413,18 +5511,22 @@ window.PHGRecipeCatalog = [
     ],
     "variation": "The fish-sauce version has a different flavor from the soy-sauce option. Taste before adding salt. Cut chayote very thinly and use tenderness, not time alone, as the guide.",
     "sourceNotes": [
-      "User-supplied recipe; timing clarified for chayote versus zucchini and green beans versus snow peas."
+      "User-supplied recipe; timing clarified for chayote versus zucchini and green beans versus snow peas.",
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.kawalingpinoy.com/ginisang-sayote-with-chicken/"
     ],
     "category": "Asian Menu",
     "collection": "asian",
     "tags": "filipino-inspired asian garden vegetables",
-    "assetRevision": "asian-nine-20261220"
+    "assetRevision": "recipe-qa-20261220",
+    "instructionQuantityScaling": "linear",
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   },
   {
     "id": "baingan-bharta-garden-dip",
     "yieldLabel": "ABOUT 2 CUPS | 6-8 SNACK SERVINGS",
     "title": "Charred Eggplant & Tomato Dip (Baingan Bharta Dip)",
-    "time": 65,
+    "time": 80,
     "cuisine": "Indian-inspired",
     "description": "A smoky vegan dip with roasted eggplant, garden tomatoes, ginger and cilantro. Makes about 2 cups: 4 generous portions or 6-8 snack servings.",
     "ingredients": [
@@ -5499,11 +5601,17 @@ window.PHGRecipeCatalog = [
     ],
     "variation": "Olive oil is used for the vegan version. The base batch is about 2 cups; naan and accompaniments are not included in the recipe quantities.",
     "sourceNotes": [
-      "User-supplied recipe. Roasting times clarified: a large whole eggplant may need 40-60 minutes in a 450°F oven; a 15-20-minute broil is not guaranteed."
+      "User-supplied recipe. Roasting times clarified: a large whole eggplant may need 40-60 minutes in a 450°F oven; a 15-20-minute broil is not guaranteed.",
+      "Recipe QA, 2026-12-20: compared ingredient proportions and technique, not kitchen tested. Comparator: https://www.indianhealthyrecipes.com/baingan-bharta/"
     ],
     "category": "Asian Menu",
     "collection": "asian",
     "tags": "indian-inspired asian garden vegetables",
-    "assetRevision": "asian-nine-20261220"
+    "assetRevision": "recipe-qa-20261220",
+    "timeLabel": "About 65-80 min; oven-only roasting may take longer",
+    "instructionQuantityScaling": "linear",
+    "reviewedOn": "2026-12-20",
+    "reviewMethod": "Ingredient-and-method comparison; no physical kitchen test."
   }
 ];
+

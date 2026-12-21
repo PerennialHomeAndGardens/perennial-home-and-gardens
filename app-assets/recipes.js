@@ -347,7 +347,7 @@
   function scaledSteps(recipe, servings) {
     const steps = [...recipe.steps];
     if (servings === 4) return steps;
-    if (recipe.assetRevision === 'asian-nine-20261220') {
+    if (recipe.instructionQuantityScaling === 'linear' || recipe.assetRevision === 'asian-nine-20261220') {
       const factor = servings / 4;
       return steps.map(step => step.replace(/(\d+(?:\/\d+)?) (tbsp|tsp|cup)\b/g, (_, quantity, unit) => {
         const parts = quantity.split('/').map(Number);
@@ -1251,7 +1251,7 @@
       reader.append(variation);
     }
     if (recipe.credit) reader.append(element('small', recipe.credit));
-    if (recipe.timeLabel) reader.append(element('p', 'Use thawed meat and a slow cooker sized for the batch. Follow the cooker’s fill guidelines.'));
+    if (recipe.timeLabel && /slow cooker/i.test([recipe.title, ...recipe.steps].join(' '))) reader.append(element('p', 'Use thawed meat and a slow cooker sized for the batch. Follow the cooker’s fill guidelines.'));
 
     reader.hidden = false;
     requestAnimationFrame(() => {
@@ -1528,4 +1528,5 @@
   });
   drawBook();
 })();
+
 
