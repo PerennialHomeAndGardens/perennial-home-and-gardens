@@ -30,10 +30,13 @@
     "file": "guide-groundhog.webp",
     "title": "File:Groundhog - Marmota monax, Leesylvania State Park, Woodbridge, Virginia cropped.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:Groundhog_-_Marmota_monax%2C_Leesylvania_State_Park%2C_Woodbridge%2C_Virginia_cropped.jpg",
-    "author": "Remove \"cropped\" from file name and see original file",
+    "author": "Judy Gallagher (photograph); Abyssal (crop)",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "description": "Size of this preview: 960 \u00d7 459 pixels . Other resolutions: 330 \u00d7 158 pixels | 1,280 \u00d7 612 pixels | "
+    "description": "Size of this preview: 960 \u00d7 459 pixels . Other resolutions: 330 \u00d7 158 pixels | 1,280 \u00d7 612 pixels | ",
+    "originalSource": "https://commons.wikimedia.org/wiki/File:Groundhog_-_Marmota_monax,_Leesylvania_State_Park,_Woodbridge,_Virginia.jpg",
+    "originalLicense": "CC BY 2.0",
+    "originalLicenseUrl": "https://creativecommons.org/licenses/by/2.0/"
   },
   "squirrel": {
     "file": "guide-squirrel.webp",
@@ -165,7 +168,7 @@
     "file": "guide-mite.webp",
     "title": "File:Tetranychus urticae.JPG",
     "url": "https://commons.wikimedia.org/wiki/File:Tetranychus_urticae.JPG",
-    "author": "No machine-readable author provided. 10no design assumed (based on copyright claims).",
+    "author": "10no design (Commons attribution)",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "description": "Size of this preview: 960 \u00d7 640 pixels . Other resolutions: 330 \u00d7 220 pixels | 1,280 \u00d7 853 pixels | "
