@@ -1,0 +1,1071 @@
+{
+  "updated": "2026-12-21",
+  "publishedCountAtCreation": 36,
+  "plannedCount": 144,
+  "priority": "Current season first, preparation for the next season, then evergreen gaps. Check catalog for overlap before selecting.",
+  "initialPinterestTest": {
+    "articles": 3,
+    "pinVariationsPerArticle": 3,
+    "reviewWindow": "Initial 90-day learning period; no performance guarantee"
+  },
+  "categories": [
+    {
+      "id": "seasonal-gardening",
+      "name": "Seasonal Gardening"
+    },
+    {
+      "id": "vegetables-harvests",
+      "name": "Vegetables & Harvests"
+    },
+    {
+      "id": "fruit-perennial-food",
+      "name": "Fruit & Perennial Food"
+    },
+    {
+      "id": "seeds-propagation",
+      "name": "Seeds & Propagation"
+    },
+    {
+      "id": "soil-compost-mulch",
+      "name": "Soil, Compost & Mulch"
+    },
+    {
+      "id": "pests-wildlife",
+      "name": "Pests & Wildlife"
+    },
+    {
+      "id": "flowers-herbs-pollinators",
+      "name": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "id": "water-weather",
+      "name": "Water & Weather"
+    },
+    {
+      "id": "containers-houseplants",
+      "name": "Containers & Houseplants"
+    },
+    {
+      "id": "chickens-homesteading",
+      "name": "Chickens & Homesteading"
+    },
+    {
+      "id": "garden-design-structures",
+      "name": "Garden Design & Structures"
+    },
+    {
+      "id": "garden-to-table",
+      "name": "Garden to Table"
+    }
+  ],
+  "queue": [
+    {
+      "title": "Compost That Finishes: Build a Pile You Can Actually Manage",
+      "editorialGroup": "Soil, compost, and mulch",
+      "status": "planned",
+      "categoryId": "soil-compost-mulch",
+      "category": "Soil, Compost & Mulch"
+    },
+    {
+      "title": "Why Your Compost Smells\u2014and What to Change First",
+      "editorialGroup": "Soil, compost, and mulch",
+      "status": "planned",
+      "categoryId": "soil-compost-mulch",
+      "category": "Soil, Compost & Mulch"
+    },
+    {
+      "title": "Leaves Are a Garden Resource: Make Leaf Mold Step by Step",
+      "editorialGroup": "Soil, compost, and mulch",
+      "status": "planned",
+      "categoryId": "soil-compost-mulch",
+      "category": "Soil, Compost & Mulch"
+    },
+    {
+      "title": "Read a Soil Test Without Getting Lost in the Numbers",
+      "editorialGroup": "Soil, compost, and mulch",
+      "status": "planned",
+      "categoryId": "soil-compost-mulch",
+      "category": "Soil, Compost & Mulch"
+    },
+    {
+      "title": "Clay Soil Without the Myths: Improve Structure Over Time",
+      "editorialGroup": "Soil, compost, and mulch",
+      "status": "planned",
+      "categoryId": "soil-compost-mulch",
+      "category": "Soil, Compost & Mulch"
+    },
+    {
+      "title": "Sandy Soil That Holds Enough Water for Your Plants",
+      "editorialGroup": "Soil, compost, and mulch",
+      "status": "planned",
+      "categoryId": "soil-compost-mulch",
+      "category": "Soil, Compost & Mulch"
+    },
+    {
+      "title": "Bagged Compost or Bulk Delivery? Compare the Real Cost",
+      "editorialGroup": "Soil, compost, and mulch",
+      "status": "planned",
+      "categoryId": "soil-compost-mulch",
+      "category": "Soil, Compost & Mulch"
+    },
+    {
+      "title": "Mulch Depth: Protect Roots Without Burying the Plant",
+      "editorialGroup": "Soil, compost, and mulch",
+      "status": "planned",
+      "categoryId": "soil-compost-mulch",
+      "category": "Soil, Compost & Mulch"
+    },
+    {
+      "title": "Worm Composting in a Small Home: A Practical First Bin",
+      "editorialGroup": "Soil, compost, and mulch",
+      "status": "planned",
+      "categoryId": "soil-compost-mulch",
+      "category": "Soil, Compost & Mulch"
+    },
+    {
+      "title": "Can This Go in the Compost? A Food-Garden Decision Guide",
+      "editorialGroup": "Soil, compost, and mulch",
+      "status": "planned",
+      "categoryId": "soil-compost-mulch",
+      "category": "Soil, Compost & Mulch"
+    },
+    {
+      "title": "Raised-Bed Soil After Year One: What to Test Before Refilling",
+      "editorialGroup": "Soil, compost, and mulch",
+      "status": "planned",
+      "categoryId": "soil-compost-mulch",
+      "category": "Soil, Compost & Mulch"
+    },
+    {
+      "title": "Cover Crops for a Small Garden: Choose by the Job",
+      "editorialGroup": "Soil, compost, and mulch",
+      "status": "planned",
+      "categoryId": "soil-compost-mulch",
+      "category": "Soil, Compost & Mulch"
+    },
+    {
+      "title": "Are These Seeds Still Good? Test Before You Throw Them Away",
+      "editorialGroup": "Seeds and propagation",
+      "status": "planned",
+      "categoryId": "seeds-propagation",
+      "category": "Seeds & Propagation"
+    },
+    {
+      "title": "Seed Storage That Makes Next Spring Easier",
+      "editorialGroup": "Seeds and propagation",
+      "status": "planned",
+      "categoryId": "seeds-propagation",
+      "category": "Seeds & Propagation"
+    },
+    {
+      "title": "Harvesting Food or Saving Seed? Know the Difference",
+      "editorialGroup": "Seeds and propagation",
+      "status": "planned",
+      "categoryId": "seeds-propagation",
+      "category": "Seeds & Propagation"
+    },
+    {
+      "title": "Save Tomato Seeds: Fermentation, Drying, and Labels",
+      "editorialGroup": "Seeds and propagation",
+      "status": "planned",
+      "categoryId": "seeds-propagation",
+      "category": "Seeds & Propagation"
+    },
+    {
+      "title": "Save Bean and Pea Seeds Without Harvesting Too Soon",
+      "editorialGroup": "Seeds and propagation",
+      "status": "planned",
+      "categoryId": "seeds-propagation",
+      "category": "Seeds & Propagation"
+    },
+    {
+      "title": "When Lettuce Bolts: A Seed-Saving Opportunity",
+      "editorialGroup": "Seeds and propagation",
+      "status": "planned",
+      "categoryId": "seeds-propagation",
+      "category": "Seeds & Propagation"
+    },
+    {
+      "title": "Seed Starting Under Lights: Set Up One Reliable Shelf",
+      "editorialGroup": "Seeds and propagation",
+      "status": "planned",
+      "categoryId": "seeds-propagation",
+      "category": "Seeds & Propagation"
+    },
+    {
+      "title": "Leggy Seedlings: Fix the Conditions Before Starting Again",
+      "editorialGroup": "Seeds and propagation",
+      "status": "planned",
+      "categoryId": "seeds-propagation",
+      "category": "Seeds & Propagation"
+    },
+    {
+      "title": "Hardening Off Without Losing a Tray Overnight",
+      "editorialGroup": "Seeds and propagation",
+      "status": "planned",
+      "categoryId": "seeds-propagation",
+      "category": "Seeds & Propagation"
+    },
+    {
+      "title": "Thin Seedlings Without Feeling You Wasted the Seeds",
+      "editorialGroup": "Seeds and propagation",
+      "status": "planned",
+      "categoryId": "seeds-propagation",
+      "category": "Seeds & Propagation"
+    },
+    {
+      "title": "Divide Perennials at the Right Time for the Plant",
+      "editorialGroup": "Seeds and propagation",
+      "status": "planned",
+      "categoryId": "seeds-propagation",
+      "category": "Seeds & Propagation"
+    },
+    {
+      "title": "Take Softwood Cuttings: A Small Propagation Experiment",
+      "editorialGroup": "Seeds and propagation",
+      "status": "planned",
+      "categoryId": "seeds-propagation",
+      "category": "Seeds & Propagation"
+    },
+    {
+      "title": "Tomatoes with Flowers but No Fruit: Follow the Clues",
+      "editorialGroup": "Vegetables and harvests",
+      "status": "planned",
+      "categoryId": "vegetables-harvests",
+      "category": "Vegetables & Harvests"
+    },
+    {
+      "title": "Tomato Watering That Fits Pots, Beds, and the Weather",
+      "editorialGroup": "Vegetables and harvests",
+      "status": "planned",
+      "categoryId": "vegetables-harvests",
+      "category": "Vegetables & Harvests"
+    },
+    {
+      "title": "Peppers That Stay Small: What to Check Before Feeding",
+      "editorialGroup": "Vegetables and harvests",
+      "status": "planned",
+      "categoryId": "vegetables-harvests",
+      "category": "Vegetables & Harvests"
+    },
+    {
+      "title": "Grow Green Beans for More Than One Big Picking",
+      "editorialGroup": "Vegetables and harvests",
+      "status": "planned",
+      "categoryId": "vegetables-harvests",
+      "category": "Vegetables & Harvests"
+    },
+    {
+      "title": "Carrots That Grow Straight: Start with the Seedbed",
+      "editorialGroup": "Vegetables and harvests",
+      "status": "planned",
+      "categoryId": "vegetables-harvests",
+      "category": "Vegetables & Harvests"
+    },
+    {
+      "title": "Garlic from Planting to Curing: A Full-Year Plan",
+      "editorialGroup": "Vegetables and harvests",
+      "status": "planned",
+      "categoryId": "vegetables-harvests",
+      "category": "Vegetables & Harvests"
+    },
+    {
+      "title": "Onions from Sets, Seeds, or Starts: Choose Your Route",
+      "editorialGroup": "Vegetables and harvests",
+      "status": "planned",
+      "categoryId": "vegetables-harvests",
+      "category": "Vegetables & Harvests"
+    },
+    {
+      "title": "Potatoes in Containers: Space, Water, and Harvest Timing",
+      "editorialGroup": "Vegetables and harvests",
+      "status": "planned",
+      "categoryId": "vegetables-harvests",
+      "category": "Vegetables & Harvests"
+    },
+    {
+      "title": "Succession Planting Without an Overwhelming Calendar",
+      "editorialGroup": "Vegetables and harvests",
+      "status": "planned",
+      "categoryId": "vegetables-harvests",
+      "category": "Vegetables & Harvests"
+    },
+    {
+      "title": "Grow Salad Greens Through Changing Weather",
+      "editorialGroup": "Vegetables and harvests",
+      "status": "planned",
+      "categoryId": "vegetables-harvests",
+      "category": "Vegetables & Harvests"
+    },
+    {
+      "title": "Eggplant from Flower to Harvest: Recognize Ready Fruit",
+      "editorialGroup": "Vegetables and harvests",
+      "status": "planned",
+      "categoryId": "vegetables-harvests",
+      "category": "Vegetables & Harvests"
+    },
+    {
+      "title": "Okra Without the Tough Pods: Pick on a Useful Rhythm",
+      "editorialGroup": "Vegetables and harvests",
+      "status": "planned",
+      "categoryId": "vegetables-harvests",
+      "category": "Vegetables & Harvests"
+    },
+    {
+      "title": "Plant a Fruit Tree with Its Mature Size in Mind",
+      "editorialGroup": "Fruit and long-lived food plants",
+      "status": "planned",
+      "categoryId": "fruit-perennial-food",
+      "category": "Fruit & Perennial Food"
+    },
+    {
+      "title": "Fruit-Tree Pollination: Why One Tree May Not Be Enough",
+      "editorialGroup": "Fruit and long-lived food plants",
+      "status": "planned",
+      "categoryId": "fruit-perennial-food",
+      "category": "Fruit & Perennial Food"
+    },
+    {
+      "title": "Prune Young Fruit Trees for a Structure You Can Maintain",
+      "editorialGroup": "Fruit and long-lived food plants",
+      "status": "planned",
+      "categoryId": "fruit-perennial-food",
+      "category": "Fruit & Perennial Food"
+    },
+    {
+      "title": "Thin Fruit Before Branches Bend and Fruit Stays Small",
+      "editorialGroup": "Fruit and long-lived food plants",
+      "status": "planned",
+      "categoryId": "fruit-perennial-food",
+      "category": "Fruit & Perennial Food"
+    },
+    {
+      "title": "Blueberries in Pots: Water, Acidity, and Winter Care",
+      "editorialGroup": "Fruit and long-lived food plants",
+      "status": "planned",
+      "categoryId": "fruit-perennial-food",
+      "category": "Fruit & Perennial Food"
+    },
+    {
+      "title": "Strawberries: Match the Planting Plan to the Bearing Type",
+      "editorialGroup": "Fruit and long-lived food plants",
+      "status": "planned",
+      "categoryId": "fruit-perennial-food",
+      "category": "Fruit & Perennial Food"
+    },
+    {
+      "title": "Raspberries: Know Which Canes Will Carry the Fruit",
+      "editorialGroup": "Fruit and long-lived food plants",
+      "status": "planned",
+      "categoryId": "fruit-perennial-food",
+      "category": "Fruit & Perennial Food"
+    },
+    {
+      "title": "Blackberries Without a Tangle: A Simple Trellis Plan",
+      "editorialGroup": "Fruit and long-lived food plants",
+      "status": "planned",
+      "categoryId": "fruit-perennial-food",
+      "category": "Fruit & Perennial Food"
+    },
+    {
+      "title": "Grow Figs with a Realistic Winter Strategy",
+      "editorialGroup": "Fruit and long-lived food plants",
+      "status": "planned",
+      "categoryId": "fruit-perennial-food",
+      "category": "Fruit & Perennial Food"
+    },
+    {
+      "title": "Rhubarb: Build a Patch for Future Harvests",
+      "editorialGroup": "Fruit and long-lived food plants",
+      "status": "planned",
+      "categoryId": "fruit-perennial-food",
+      "category": "Fruit & Perennial Food"
+    },
+    {
+      "title": "Grape Pruning Begins with Knowing the Fruitful Wood",
+      "editorialGroup": "Fruit and long-lived food plants",
+      "status": "planned",
+      "categoryId": "fruit-perennial-food",
+      "category": "Fruit & Perennial Food"
+    },
+    {
+      "title": "Protect a Small Fruit Harvest Without Loose Wildlife Netting",
+      "editorialGroup": "Fruit and long-lived food plants",
+      "status": "planned",
+      "categoryId": "fruit-perennial-food",
+      "category": "Fruit & Perennial Food"
+    },
+    {
+      "title": "Groundhogs Under the Gate: Trace and Repair the Entry Route",
+      "editorialGroup": "Pests, wildlife, and plant problems",
+      "status": "planned",
+      "categoryId": "pests-wildlife",
+      "category": "Pests & Wildlife"
+    },
+    {
+      "title": "Mole or Vole? Read the Runways Before Treating the Yard",
+      "editorialGroup": "Pests, wildlife, and plant problems",
+      "status": "planned",
+      "categoryId": "pests-wildlife",
+      "category": "Pests & Wildlife"
+    },
+    {
+      "title": "Deer Fencing: Plan the Whole Barrier, Including the Gate",
+      "editorialGroup": "Pests, wildlife, and plant problems",
+      "status": "planned",
+      "categoryId": "pests-wildlife",
+      "category": "Pests & Wildlife"
+    },
+    {
+      "title": "Rabbit Damage in Winter: Protect Young Bark Before Snow",
+      "editorialGroup": "Pests, wildlife, and plant problems",
+      "status": "planned",
+      "categoryId": "pests-wildlife",
+      "category": "Pests & Wildlife"
+    },
+    {
+      "title": "Aphids and Their Predators: When Watching Is the Best First Step",
+      "editorialGroup": "Pests, wildlife, and plant problems",
+      "status": "planned",
+      "categoryId": "pests-wildlife",
+      "category": "Pests & Wildlife"
+    },
+    {
+      "title": "Squash Vine Borer or Dry Soil? Diagnose a Wilting Plant",
+      "editorialGroup": "Pests, wildlife, and plant problems",
+      "status": "planned",
+      "categoryId": "pests-wildlife",
+      "category": "Pests & Wildlife"
+    },
+    {
+      "title": "Squash Bugs: Catch the Problem While It Is Still Small",
+      "editorialGroup": "Pests, wildlife, and plant problems",
+      "status": "planned",
+      "categoryId": "pests-wildlife",
+      "category": "Pests & Wildlife"
+    },
+    {
+      "title": "Japanese Beetles: Protect a Plant Without Trapping More Nearby",
+      "editorialGroup": "Pests, wildlife, and plant problems",
+      "status": "planned",
+      "categoryId": "pests-wildlife",
+      "category": "Pests & Wildlife"
+    },
+    {
+      "title": "Slugs in Seedling Beds: Find the Damp Hiding Places",
+      "editorialGroup": "Pests, wildlife, and plant problems",
+      "status": "planned",
+      "categoryId": "pests-wildlife",
+      "category": "Pests & Wildlife"
+    },
+    {
+      "title": "Yellow Leaves Are a Symptom: A Garden Diagnosis Checklist",
+      "editorialGroup": "Pests, wildlife, and plant problems",
+      "status": "planned",
+      "categoryId": "pests-wildlife",
+      "category": "Pests & Wildlife"
+    },
+    {
+      "title": "Powdery Mildew: Plant Spacing, Identification, and Next Steps",
+      "editorialGroup": "Pests, wildlife, and plant problems",
+      "status": "planned",
+      "categoryId": "pests-wildlife",
+      "category": "Pests & Wildlife"
+    },
+    {
+      "title": "Beneficial Insect Babies: Learn the Helpers You Might Mistake for Pests",
+      "editorialGroup": "Pests, wildlife, and plant problems",
+      "status": "planned",
+      "categoryId": "pests-wildlife",
+      "category": "Pests & Wildlife"
+    },
+    {
+      "title": "Chives from Garden Edge to Kitchen Scissors",
+      "editorialGroup": "Flowers, herbs, and habitat",
+      "status": "planned",
+      "categoryId": "flowers-herbs-pollinators",
+      "category": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "title": "Thyme in the Right Place: Drainage, Trimming, and Harvest",
+      "editorialGroup": "Flowers, herbs, and habitat",
+      "status": "planned",
+      "categoryId": "flowers-herbs-pollinators",
+      "category": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "title": "Basil Before It Bolts: Harvest for Steady Useful Growth",
+      "editorialGroup": "Flowers, herbs, and habitat",
+      "status": "planned",
+      "categoryId": "flowers-herbs-pollinators",
+      "category": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "title": "Sage Through the Seasons: Keep a Useful Woody Herb",
+      "editorialGroup": "Flowers, herbs, and habitat",
+      "status": "planned",
+      "categoryId": "flowers-herbs-pollinators",
+      "category": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "title": "Oregano Without the Takeover: Choose a Manageable Spot",
+      "editorialGroup": "Flowers, herbs, and habitat",
+      "status": "planned",
+      "categoryId": "flowers-herbs-pollinators",
+      "category": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "title": "Peonies with Strong Stems: Planting Depth and Support",
+      "editorialGroup": "Flowers, herbs, and habitat",
+      "status": "planned",
+      "categoryId": "flowers-herbs-pollinators",
+      "category": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "title": "Yarrow for Flowers and Habitat: Right Plant, Right Place",
+      "editorialGroup": "Flowers, herbs, and habitat",
+      "status": "planned",
+      "categoryId": "flowers-herbs-pollinators",
+      "category": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "title": "Echinacea from New Plant to Established Clump",
+      "editorialGroup": "Flowers, herbs, and habitat",
+      "status": "planned",
+      "categoryId": "flowers-herbs-pollinators",
+      "category": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "title": "Liatris for a Small Cutting Garden and Summer Pollinators",
+      "editorialGroup": "Flowers, herbs, and habitat",
+      "status": "planned",
+      "categoryId": "flowers-herbs-pollinators",
+      "category": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "title": "Flowers for Fresh Bouquets from a Modest Perennial Patch",
+      "editorialGroup": "Flowers, herbs, and habitat",
+      "status": "planned",
+      "categoryId": "flowers-herbs-pollinators",
+      "category": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "title": "A Garden That Feeds Pollinators Beyond One Flowering Week",
+      "editorialGroup": "Flowers, herbs, and habitat",
+      "status": "planned",
+      "categoryId": "flowers-herbs-pollinators",
+      "category": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "title": "Native Plant or Cultivar? Ask Better Questions at the Nursery",
+      "editorialGroup": "Flowers, herbs, and habitat",
+      "status": "planned",
+      "categoryId": "flowers-herbs-pollinators",
+      "category": "Flowers, Herbs & Pollinators"
+    },
+    {
+      "title": "How to Tell Whether Your Garden Actually Needs Water",
+      "editorialGroup": "Water and weather",
+      "status": "planned",
+      "categoryId": "water-weather",
+      "category": "Water & Weather"
+    },
+    {
+      "title": "Set Up a Simple Drip Zone and Check Its Coverage",
+      "editorialGroup": "Water and weather",
+      "status": "planned",
+      "categoryId": "water-weather",
+      "category": "Water & Weather"
+    },
+    {
+      "title": "Water Containers Without Leaving Roots in a Saucer",
+      "editorialGroup": "Water and weather",
+      "status": "planned",
+      "categoryId": "water-weather",
+      "category": "Water & Weather"
+    },
+    {
+      "title": "Rain Gauges and Garden Notes: Stop Guessing at Rainfall",
+      "editorialGroup": "Water and weather",
+      "status": "planned",
+      "categoryId": "water-weather",
+      "category": "Water & Weather"
+    },
+    {
+      "title": "A Rain Barrel Plan with Overflow and Mosquito Prevention",
+      "editorialGroup": "Water and weather",
+      "status": "planned",
+      "categoryId": "water-weather",
+      "category": "Water & Weather"
+    },
+    {
+      "title": "Garden Heat Waves: Protect Roots Before Plants Wilt",
+      "editorialGroup": "Water and weather",
+      "status": "planned",
+      "categoryId": "water-weather",
+      "category": "Water & Weather"
+    },
+    {
+      "title": "Frost Cloth: What It Can Do and Where It Falls Short",
+      "editorialGroup": "Water and weather",
+      "status": "planned",
+      "categoryId": "water-weather",
+      "category": "Water & Weather"
+    },
+    {
+      "title": "After a Storm: Inspect Plants, Structures, and Drainage",
+      "editorialGroup": "Water and weather",
+      "status": "planned",
+      "categoryId": "water-weather",
+      "category": "Water & Weather"
+    },
+    {
+      "title": "Wind in a Small Garden: Support Plants Without a Wall of Shade",
+      "editorialGroup": "Water and weather",
+      "status": "planned",
+      "categoryId": "water-weather",
+      "category": "Water & Weather"
+    },
+    {
+      "title": "Shade Cloth: Choose a Purpose Before Choosing a Percentage",
+      "editorialGroup": "Water and weather",
+      "status": "planned",
+      "categoryId": "water-weather",
+      "category": "Water & Weather"
+    },
+    {
+      "title": "Mulch and Irrigation: Make Them Work Together",
+      "editorialGroup": "Water and weather",
+      "status": "planned",
+      "categoryId": "water-weather",
+      "category": "Water & Weather"
+    },
+    {
+      "title": "Drought Priorities: Decide Which Plants Need Water First",
+      "editorialGroup": "Water and weather",
+      "status": "planned",
+      "categoryId": "water-weather",
+      "category": "Water & Weather"
+    },
+    {
+      "title": "The First Balcony Garden: Light, Load, Water, and Permission",
+      "editorialGroup": "Containers and small spaces",
+      "status": "planned",
+      "categoryId": "containers-houseplants",
+      "category": "Containers & Houseplants"
+    },
+    {
+      "title": "Match the Pot to the Mature Plant, Not the Nursery Size",
+      "editorialGroup": "Containers and small spaces",
+      "status": "planned",
+      "categoryId": "containers-houseplants",
+      "category": "Containers & Houseplants"
+    },
+    {
+      "title": "Drainage Holes and Decorative Pots: A Simple Root-Safety Check",
+      "editorialGroup": "Containers and small spaces",
+      "status": "planned",
+      "categoryId": "containers-houseplants",
+      "category": "Containers & Houseplants"
+    },
+    {
+      "title": "Grow Bags: What Changes About Watering and Placement",
+      "editorialGroup": "Containers and small spaces",
+      "status": "planned",
+      "categoryId": "containers-houseplants",
+      "category": "Containers & Houseplants"
+    },
+    {
+      "title": "A Patio Kitchen Garden You Can Reach Every Day",
+      "editorialGroup": "Containers and small spaces",
+      "status": "planned",
+      "categoryId": "containers-houseplants",
+      "category": "Containers & Houseplants"
+    },
+    {
+      "title": "Vertical Gardening Without Shading Out the Lower Plants",
+      "editorialGroup": "Containers and small spaces",
+      "status": "planned",
+      "categoryId": "containers-houseplants",
+      "category": "Containers & Houseplants"
+    },
+    {
+      "title": "One Sunny Windowsill: Choose a Realistic Growing Project",
+      "editorialGroup": "Containers and small spaces",
+      "status": "planned",
+      "categoryId": "containers-houseplants",
+      "category": "Containers & Houseplants"
+    },
+    {
+      "title": "Repot a Root-Bound Plant Without Guessing at Pot Size",
+      "editorialGroup": "Containers and small spaces",
+      "status": "planned",
+      "categoryId": "containers-houseplants",
+      "category": "Containers & Houseplants"
+    },
+    {
+      "title": "Container Citrus: Light and Winter Space Come First",
+      "editorialGroup": "Containers and small spaces",
+      "status": "planned",
+      "categoryId": "containers-houseplants",
+      "category": "Containers & Houseplants"
+    },
+    {
+      "title": "Houseplant Watering by Observation Instead of Weekday",
+      "editorialGroup": "Containers and small spaces",
+      "status": "planned",
+      "categoryId": "containers-houseplants",
+      "category": "Containers & Houseplants"
+    },
+    {
+      "title": "A Small Space for Garden Tools That Stays Organized",
+      "editorialGroup": "Containers and small spaces",
+      "status": "planned",
+      "categoryId": "containers-houseplants",
+      "category": "Containers & Houseplants"
+    },
+    {
+      "title": "Reuse a Container Safely: Material History and Cleanliness",
+      "editorialGroup": "Containers and small spaces",
+      "status": "planned",
+      "categoryId": "containers-houseplants",
+      "category": "Containers & Houseplants"
+    },
+    {
+      "title": "Daily Chicken Care: A Checklist Someone Else Can Follow",
+      "editorialGroup": "Chickens and backyard homestead routines",
+      "status": "planned",
+      "categoryId": "chickens-homesteading",
+      "category": "Chickens & Homesteading"
+    },
+    {
+      "title": "Predator-Resistant Coops: Inspect Corners, Latches, and Openings",
+      "editorialGroup": "Chickens and backyard homestead routines",
+      "status": "planned",
+      "categoryId": "chickens-homesteading",
+      "category": "Chickens & Homesteading"
+    },
+    {
+      "title": "Hens or Chicks? Choose the Start That Fits Your Experience",
+      "editorialGroup": "Chickens and backyard homestead routines",
+      "status": "planned",
+      "categoryId": "chickens-homesteading",
+      "category": "Chickens & Homesteading"
+    },
+    {
+      "title": "Chicken Keeping Rules: How to Check Your Own Address",
+      "editorialGroup": "Chickens and backyard homestead routines",
+      "status": "planned",
+      "categoryId": "chickens-homesteading",
+      "category": "Chickens & Homesteading"
+    },
+    {
+      "title": "A Winter Water Plan for a Small Backyard Flock",
+      "editorialGroup": "Chickens and backyard homestead routines",
+      "status": "planned",
+      "categoryId": "chickens-homesteading",
+      "category": "Chickens & Homesteading"
+    },
+    {
+      "title": "Summer Shade and Fresh Water for Backyard Hens",
+      "editorialGroup": "Chickens and backyard homestead routines",
+      "status": "planned",
+      "categoryId": "chickens-homesteading",
+      "category": "Chickens & Homesteading"
+    },
+    {
+      "title": "Coop Bedding and Moisture: Build a Manageable Cleaning Routine",
+      "editorialGroup": "Chickens and backyard homestead routines",
+      "status": "planned",
+      "categoryId": "chickens-homesteading",
+      "category": "Chickens & Homesteading"
+    },
+    {
+      "title": "Egg Collection and Storage: Follow Current Food-Safety Guidance",
+      "editorialGroup": "Chickens and backyard homestead routines",
+      "status": "planned",
+      "categoryId": "chickens-homesteading",
+      "category": "Chickens & Homesteading"
+    },
+    {
+      "title": "Garden Scraps for Chickens: Extras Are Not a Complete Diet",
+      "editorialGroup": "Chickens and backyard homestead routines",
+      "status": "planned",
+      "categoryId": "chickens-homesteading",
+      "category": "Chickens & Homesteading"
+    },
+    {
+      "title": "Plan Care for Older Hens Before You Buy Young Ones",
+      "editorialGroup": "Chickens and backyard homestead routines",
+      "status": "planned",
+      "categoryId": "chickens-homesteading",
+      "category": "Chickens & Homesteading"
+    },
+    {
+      "title": "Chicken Manure and the Food Garden: Keep Safety in the System",
+      "editorialGroup": "Chickens and backyard homestead routines",
+      "status": "planned",
+      "categoryId": "chickens-homesteading",
+      "category": "Chickens & Homesteading"
+    },
+    {
+      "title": "Your Backup Flock Carer: Rehearse Before Leaving Home",
+      "editorialGroup": "Chickens and backyard homestead routines",
+      "status": "planned",
+      "categoryId": "chickens-homesteading",
+      "category": "Chickens & Homesteading"
+    },
+    {
+      "title": "A Seven-and-a-Half-Acre Vision Starts with One Manageable Garden Zone",
+      "editorialGroup": "Garden design and durable infrastructure",
+      "status": "planned",
+      "categoryId": "garden-design-structures",
+      "category": "Garden Design & Structures"
+    },
+    {
+      "title": "Garden Paths That Still Work After Heavy Rain",
+      "editorialGroup": "Garden design and durable infrastructure",
+      "status": "planned",
+      "categoryId": "garden-design-structures",
+      "category": "Garden Design & Structures"
+    },
+    {
+      "title": "Build a Trellis Around the Crop and the Wind",
+      "editorialGroup": "Garden design and durable infrastructure",
+      "status": "planned",
+      "categoryId": "garden-design-structures",
+      "category": "Garden Design & Structures"
+    },
+    {
+      "title": "Gates You Can Use with a Wheelbarrow and Full Hands",
+      "editorialGroup": "Garden design and durable infrastructure",
+      "status": "planned",
+      "categoryId": "garden-design-structures",
+      "category": "Garden Design & Structures"
+    },
+    {
+      "title": "Accessible Garden Reach: Design the Work Before the Bed",
+      "editorialGroup": "Garden design and durable infrastructure",
+      "status": "planned",
+      "categoryId": "garden-design-structures",
+      "category": "Garden Design & Structures"
+    },
+    {
+      "title": "A Potting Bench That Fits the Jobs You Actually Do",
+      "editorialGroup": "Garden design and durable infrastructure",
+      "status": "planned",
+      "categoryId": "garden-design-structures",
+      "category": "Garden Design & Structures"
+    },
+    {
+      "title": "Plan Hose Access Before Planting the Border",
+      "editorialGroup": "Garden design and durable infrastructure",
+      "status": "planned",
+      "categoryId": "garden-design-structures",
+      "category": "Garden Design & Structures"
+    },
+    {
+      "title": "Tool Storage That Keeps Sharp Edges and Dry Handles Safe",
+      "editorialGroup": "Garden design and durable infrastructure",
+      "status": "planned",
+      "categoryId": "garden-design-structures",
+      "category": "Garden Design & Structures"
+    },
+    {
+      "title": "Garden Lighting That Supports Paths and Respects Wildlife",
+      "editorialGroup": "Garden design and durable infrastructure",
+      "status": "planned",
+      "categoryId": "garden-design-structures",
+      "category": "Garden Design & Structures"
+    },
+    {
+      "title": "Choose a Shed Location with Access and Drainage in Mind",
+      "editorialGroup": "Garden design and durable infrastructure",
+      "status": "planned",
+      "categoryId": "garden-design-structures",
+      "category": "Garden Design & Structures"
+    },
+    {
+      "title": "Plan a Garden in Phases Without Buying Everything at Once",
+      "editorialGroup": "Garden design and durable infrastructure",
+      "status": "planned",
+      "categoryId": "garden-design-structures",
+      "category": "Garden Design & Structures"
+    },
+    {
+      "title": "The Garden Budget Review: Spend Where Maintenance Gets Easier",
+      "editorialGroup": "Garden design and durable infrastructure",
+      "status": "planned",
+      "categoryId": "garden-design-structures",
+      "category": "Garden Design & Structures"
+    },
+    {
+      "title": "Late-Winter Fruit-Tree Checks Before the Buds Open",
+      "editorialGroup": "Seasonal tasks and garden records",
+      "status": "planned",
+      "categoryId": "seasonal-gardening",
+      "category": "Seasonal Gardening"
+    },
+    {
+      "title": "A February Seed-Starting Plan Based on Your Last Frost",
+      "editorialGroup": "Seasonal tasks and garden records",
+      "status": "planned",
+      "categoryId": "seasonal-gardening",
+      "category": "Seasonal Gardening"
+    },
+    {
+      "title": "Your First Spring Walk: What to Observe Before You Dig",
+      "editorialGroup": "Seasonal tasks and garden records",
+      "status": "planned",
+      "categoryId": "seasonal-gardening",
+      "category": "Seasonal Gardening"
+    },
+    {
+      "title": "Spring Plant Shopping: Avoid Buying More Than You Can Plant",
+      "editorialGroup": "Seasonal tasks and garden records",
+      "status": "planned",
+      "categoryId": "seasonal-gardening",
+      "category": "Seasonal Gardening"
+    },
+    {
+      "title": "An Early-Summer Garden Audit Before the Heat Arrives",
+      "editorialGroup": "Seasonal tasks and garden records",
+      "status": "planned",
+      "categoryId": "seasonal-gardening",
+      "category": "Seasonal Gardening"
+    },
+    {
+      "title": "Midsummer Replanting: Find the Beds with Another Useful Season",
+      "editorialGroup": "Seasonal tasks and garden records",
+      "status": "planned",
+      "categoryId": "seasonal-gardening",
+      "category": "Seasonal Gardening"
+    },
+    {
+      "title": "A Fall Garden Review That Changes Next Year\u2019s Plan",
+      "editorialGroup": "Seasonal tasks and garden records",
+      "status": "planned",
+      "categoryId": "seasonal-gardening",
+      "category": "Seasonal Gardening"
+    },
+    {
+      "title": "Garlic and Bulbs: Make a Fall Planting Map You Can Find Again",
+      "editorialGroup": "Seasonal tasks and garden records",
+      "status": "planned",
+      "categoryId": "seasonal-gardening",
+      "category": "Seasonal Gardening"
+    },
+    {
+      "title": "Winterize Irrigation Before the First Hard Freeze",
+      "editorialGroup": "Seasonal tasks and garden records",
+      "status": "planned",
+      "categoryId": "seasonal-gardening",
+      "category": "Seasonal Gardening"
+    },
+    {
+      "title": "Garden Photos as Records: Take the Views That Teach You Something",
+      "editorialGroup": "Seasonal tasks and garden records",
+      "status": "planned",
+      "categoryId": "seasonal-gardening",
+      "category": "Seasonal Gardening"
+    },
+    {
+      "title": "Build a Harvest Log That Takes Two Minutes",
+      "editorialGroup": "Seasonal tasks and garden records",
+      "status": "planned",
+      "categoryId": "seasonal-gardening",
+      "category": "Seasonal Gardening"
+    },
+    {
+      "title": "The Annual Garden Reset: Keep What Worked and Drop One Burden",
+      "editorialGroup": "Seasonal tasks and garden records",
+      "status": "planned",
+      "categoryId": "seasonal-gardening",
+      "category": "Seasonal Gardening"
+    },
+    {
+      "title": "Harvest Greens So Dinner Begins with a Better Bunch",
+      "editorialGroup": "Garden-to-table and family learning",
+      "status": "planned",
+      "categoryId": "garden-to-table",
+      "category": "Garden to Table"
+    },
+    {
+      "title": "Wash Garden Produce with a Simple Food-Safety Routine",
+      "editorialGroup": "Garden-to-table and family learning",
+      "status": "planned",
+      "categoryId": "garden-to-table",
+      "category": "Garden to Table"
+    },
+    {
+      "title": "Freeze Herbs for Cooking: Small Portions, Clear Labels",
+      "editorialGroup": "Garden-to-table and family learning",
+      "status": "planned",
+      "categoryId": "garden-to-table",
+      "category": "Garden to Table"
+    },
+    {
+      "title": "Dry Herbs with Airflow, Cleanliness, and a Storage Check",
+      "editorialGroup": "Garden-to-table and family learning",
+      "status": "planned",
+      "categoryId": "garden-to-table",
+      "category": "Garden to Table"
+    },
+    {
+      "title": "A Week of Garden Harvests: Plan Meals Around What Is Ready",
+      "editorialGroup": "Garden-to-table and family learning",
+      "status": "planned",
+      "categoryId": "garden-to-table",
+      "category": "Garden to Table"
+    },
+    {
+      "title": "Flowers in Food: Identify Edible Species Before Decorating",
+      "editorialGroup": "Garden-to-table and family learning",
+      "status": "planned",
+      "categoryId": "garden-to-table",
+      "category": "Garden to Table"
+    },
+    {
+      "title": "A First Garden Lesson for Children: Observe, Predict, Try",
+      "editorialGroup": "Garden-to-table and family learning",
+      "status": "planned",
+      "categoryId": "garden-to-table",
+      "category": "Garden to Table"
+    },
+    {
+      "title": "Grow a Family Taste-Test Bed with One Crop and Several Varieties",
+      "editorialGroup": "Garden-to-table and family learning",
+      "status": "planned",
+      "categoryId": "garden-to-table",
+      "category": "Garden to Table"
+    },
+    {
+      "title": "Garden Journaling for People Who Do Not Like Journaling",
+      "editorialGroup": "Garden-to-table and family learning",
+      "status": "planned",
+      "categoryId": "garden-to-table",
+      "category": "Garden to Table"
+    },
+    {
+      "title": "Share Extra Produce with Useful Labels and Freshness in Mind",
+      "editorialGroup": "Garden-to-table and family learning",
+      "status": "planned",
+      "categoryId": "garden-to-table",
+      "category": "Garden to Table"
+    },
+    {
+      "title": "A Harvest Basket Is Not a Seed-Saving Basket: Plan Both",
+      "editorialGroup": "Garden-to-table and family learning",
+      "status": "planned",
+      "categoryId": "garden-to-table",
+      "category": "Garden to Table"
+    },
+    {
+      "title": "What a Garden Taught Us This Year: Write an Honest Field Note",
+      "editorialGroup": "Garden-to-table and family learning",
+      "status": "planned",
+      "categoryId": "garden-to-table",
+      "category": "Garden to Table"
+    }
+  ]
+}

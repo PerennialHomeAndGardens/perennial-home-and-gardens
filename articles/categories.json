@@ -1,0 +1,62 @@
+[
+  {
+    "id": "seasonal-gardening",
+    "name": "Seasonal Gardening",
+    "count": 5
+  },
+  {
+    "id": "vegetables-harvests",
+    "name": "Vegetables & Harvests",
+    "count": 10
+  },
+  {
+    "id": "fruit-perennial-food",
+    "name": "Fruit & Perennial Food",
+    "count": 1
+  },
+  {
+    "id": "seeds-propagation",
+    "name": "Seeds & Propagation",
+    "count": 4
+  },
+  {
+    "id": "soil-compost-mulch",
+    "name": "Soil, Compost & Mulch",
+    "count": 7
+  },
+  {
+    "id": "pests-wildlife",
+    "name": "Pests & Wildlife",
+    "count": 3
+  },
+  {
+    "id": "flowers-herbs-pollinators",
+    "name": "Flowers, Herbs & Pollinators",
+    "count": 8
+  },
+  {
+    "id": "water-weather",
+    "name": "Water & Weather",
+    "count": 4
+  },
+  {
+    "id": "containers-houseplants",
+    "name": "Containers & Houseplants",
+    "count": 4
+  },
+  {
+    "id": "chickens-homesteading",
+    "name": "Chickens & Homesteading",
+    "count": 1
+  },
+  {
+    "id": "garden-design-structures",
+    "name": "Garden Design & Structures",
+    "count": 18
+  },
+  {
+    "id": "garden-to-table",
+    "name": "Garden to Table",
+    "count": 8
+  }
+]

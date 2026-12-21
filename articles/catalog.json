@@ -4,330 +4,475 @@
     "title": "The First 30 Days of a Raised-Bed Garden",
     "slug": "the-first-30-days-of-a-raised-bed-garden",
     "url": "/articles/the-first-30-days-of-a-raised-bed-garden.html",
-    "category": "Grow Food",
+    "category": "Vegetables & Harvests",
     "summary": "Use your first month to build a garden routine, not just a wooden box. Match the bed to your space, plant a small crop plan, and learn what healthy progress looks like.",
     "words": 3170,
     "image": "/articles/images/the-first-30-days-of-a-raised-bed-garden-cover.webp",
     "imageAlt": "A small newly established cedar raised vegetable bed with leafy greens, young vegetables, clear mulched paths and watering can in an inviting realistic home garden",
-    "imageThumb": "/articles/images/the-first-30-days-of-a-raised-bed-garden-cover-480.webp"
+    "imageThumb": "/articles/images/the-first-30-days-of-a-raised-bed-garden-cover-480.webp",
+    "categoryId": "vegetables-harvests",
+    "categories": [
+      "vegetables-harvests",
+      "soil-compost-mulch",
+      "garden-design-structures"
+    ]
   },
   {
     "id": 1,
     "title": "Cucumbers That Keep Producing",
     "slug": "cucumbers-that-keep-producing",
     "url": "/articles/cucumbers-that-keep-producing.html",
-    "category": "Grow Food",
+    "category": "Vegetables & Harvests",
     "summary": "Steady cucumber harvests come from matching the variety, roots, flowers and harvest routine. Learn how to support a vine, read common problems and pick fruit while it is still useful in the kitchen.",
     "words": 3007,
     "image": "/articles/images/cucumbers-that-keep-producing-cover.webp",
     "imageAlt": "A thriving trellised cucumber vine in a home vegetable garden, several young green cucumbers hanging naturally among broad cucumber leaves and yellow blossoms",
-    "imageThumb": "/articles/images/cucumbers-that-keep-producing-cover-480.webp"
+    "imageThumb": "/articles/images/cucumbers-that-keep-producing-cover-480.webp",
+    "categoryId": "vegetables-harvests",
+    "categories": [
+      "vegetables-harvests"
+    ]
   },
   {
     "id": 2,
     "title": "Sweet Potatoes: Slips to Storage",
     "slug": "sweet-potatoes-slips-to-storage",
     "url": "/articles/sweet-potatoes-slips-to-storage.html",
-    "category": "Grow Food",
+    "category": "Vegetables & Harvests",
     "summary": "Sweet potatoes need a warm start, enough room and gentle handling at harvest. Follow the crop from young slips to cured storage roots, with a plan that fits a home garden.",
     "words": 3170,
     "image": "/articles/images/sweet-potatoes-slips-to-storage-cover.webp",
     "imageAlt": "Fresh orange-fleshed sweet potatoes with copper skin, a few heart-shaped sweet potato leaves and a harvest basket beside their garden bed",
-    "imageThumb": "/articles/images/sweet-potatoes-slips-to-storage-cover-480.webp"
+    "imageThumb": "/articles/images/sweet-potatoes-slips-to-storage-cover-480.webp",
+    "categoryId": "vegetables-harvests",
+    "categories": [
+      "vegetables-harvests",
+      "garden-to-table"
+    ]
   },
   {
     "id": 3,
     "title": "Asparagus Is a Long Game",
     "slug": "asparagus-is-a-long-game",
     "url": "/articles/asparagus-is-a-long-game.html",
-    "category": "Grow Food",
+    "category": "Fruit & Perennial Food",
     "summary": "An asparagus bed is a long-term planting, so the early choices matter. Learn how to prepare the site, establish crowns, protect fern growth and build a harvest routine that leaves the plants strong.",
     "words": 3314,
     "image": "/articles/images/asparagus-is-a-long-game-cover.webp",
     "imageAlt": "An established mature asparagus bed with a few upright green spring spears and neat garden paths, morning light",
-    "imageThumb": "/articles/images/asparagus-is-a-long-game-cover-480.webp"
+    "imageThumb": "/articles/images/asparagus-is-a-long-game-cover-480.webp",
+    "categoryId": "fruit-perennial-food",
+    "categories": [
+      "fruit-perennial-food",
+      "vegetables-harvests"
+    ]
   },
   {
     "id": 4,
     "title": "A Small Family Garden That Feeds You",
     "slug": "a-small-family-garden-that-feeds-you",
     "url": "/articles/a-small-family-garden-that-feeds-you.html",
-    "category": "Grow Food",
+    "category": "Vegetables & Harvests",
     "summary": "A useful family garden begins with the food you enjoy, the time you have and the space you can care for. Build a small plan that reaches the kitchen instead of becoming a crowded list of crops.",
     "words": 3174,
     "image": "/articles/images/a-small-family-garden-that-feeds-you-cover.webp",
     "imageAlt": "A modest productive family kitchen garden, two small vegetable beds, tomato trellis, herbs near a path and a small basket of ordinary seasonal produce",
-    "imageThumb": "/articles/images/a-small-family-garden-that-feeds-you-cover-480.webp"
+    "imageThumb": "/articles/images/a-small-family-garden-that-feeds-you-cover-480.webp",
+    "categoryId": "vegetables-harvests",
+    "categories": [
+      "vegetables-harvests",
+      "garden-design-structures",
+      "garden-to-table"
+    ]
   },
   {
     "id": 5,
     "title": "Lavender for Cutting, Drying & Fragrance",
     "slug": "lavender-for-cutting-drying-fragrance",
     "url": "/articles/lavender-for-cutting-drying-fragrance.html",
-    "category": "Flowers & Herbs",
+    "category": "Flowers, Herbs & Pollinators",
     "summary": "A useful lavender harvest begins long before the scissors come out. Match the plant to your space, choose stems for a clear purpose, and dry small batches with good airflow. You can keep more color and scent by watching the flowers rather than following one fixed calendar date.",
     "words": 3044,
     "image": "/articles/images/lavender-for-cutting-drying-fragrance-cover.webp",
     "imageAlt": "A beautiful mature lavender planting beside a gravel path, botanically accurate gray-green narrow leaves and slender purple flower spikes, soft summer light",
-    "imageThumb": "/articles/images/lavender-for-cutting-drying-fragrance-cover-480.webp"
+    "imageThumb": "/articles/images/lavender-for-cutting-drying-fragrance-cover-480.webp",
+    "categoryId": "flowers-herbs-pollinators",
+    "categories": [
+      "flowers-herbs-pollinators"
+    ]
   },
   {
     "id": 6,
     "title": "Best Flowers for Dried Bouquets",
     "slug": "best-flowers-for-dried-bouquets",
     "url": "/articles/best-flowers-for-dried-bouquets.html",
-    "category": "Flowers & Herbs",
+    "category": "Flowers, Herbs & Pollinators",
     "summary": "The best dried bouquet is planned for shape, texture and the space where it will live. Learn which kinds of flowers tend to hold their form, how to harvest small test batches, and how to combine lasting stems without buying or growing more than you can use.",
     "words": 3078,
     "image": "/articles/images/best-flowers-for-dried-bouquets-cover.webp",
     "imageAlt": "A restrained elegant dried garden bouquet with strawflowers, yarrow, statice and airy grasses in a simple cream ceramic vase on a rustic table",
-    "imageThumb": "/articles/images/best-flowers-for-dried-bouquets-cover-480.webp"
+    "imageThumb": "/articles/images/best-flowers-for-dried-bouquets-cover-480.webp",
+    "categoryId": "flowers-herbs-pollinators",
+    "categories": [
+      "flowers-herbs-pollinators",
+      "garden-design-structures"
+    ]
   },
   {
     "id": 7,
     "title": "Rosemary from Starter to Kitchen Staple",
     "slug": "rosemary-from-starter-to-kitchen-staple",
     "url": "/articles/rosemary-from-starter-to-kitchen-staple.html",
-    "category": "Flowers & Herbs",
+    "category": "Flowers, Herbs & Pollinators",
     "summary": "Rosemary becomes useful when it is easy to reach, healthy enough to spare a few sprigs and clearly identified for kitchen use. Learn to choose a starter, manage water and light, take modest harvests and plan for winter without treating this woody herb like a soft annual.",
     "words": 3066,
     "image": "/articles/images/rosemary-from-starter-to-kitchen-staple-cover.webp",
     "imageAlt": "A healthy potted rosemary shrub beside a sunny kitchen garden",
-    "imageThumb": "/articles/images/rosemary-from-starter-to-kitchen-staple-cover-480.webp"
+    "imageThumb": "/articles/images/rosemary-from-starter-to-kitchen-staple-cover-480.webp",
+    "categoryId": "flowers-herbs-pollinators",
+    "categories": [
+      "flowers-herbs-pollinators",
+      "containers-houseplants",
+      "garden-to-table"
+    ]
   },
   {
     "id": 8,
     "title": "Mint Without Regret",
     "slug": "mint-without-regret",
     "url": "/articles/mint-without-regret.html",
-    "category": "Flowers & Herbs",
+    "category": "Flowers, Herbs & Pollinators",
     "summary": "Mint can be generous, fragrant and easy to reach for a drink or meal. It can also spread far beyond the place you meant to give it. Learn to set a clear boundary, keep a container healthy, harvest useful stems and notice escapes before a small herb becomes a large garden job.",
     "words": 3183,
     "image": "/articles/images/mint-without-regret-cover.webp",
     "imageAlt": "A lush healthy mint plant with accurate serrated paired leaves growing in a freestanding terracotta pot on a garden patio, no mint growing loose in surrounding beds",
-    "imageThumb": "/articles/images/mint-without-regret-cover-480.webp"
+    "imageThumb": "/articles/images/mint-without-regret-cover-480.webp",
+    "categoryId": "flowers-herbs-pollinators",
+    "categories": [
+      "flowers-herbs-pollinators",
+      "containers-houseplants"
+    ]
   },
   {
     "id": 9,
     "title": "Comfrey in the Productive Garden",
     "slug": "comfrey-in-the-productive-garden",
     "url": "/articles/comfrey-in-the-productive-garden.html",
-    "category": "Flowers & Herbs",
+    "category": "Flowers, Herbs & Pollinators",
     "summary": "Comfrey can make a large, lasting patch of leaves and flowers. That does not make it a magic fertilizer or the right plant for every garden. Learn to judge its role, plan a durable location, use plant material thoughtfully and separate reliable evidence from claims that need a closer look.",
     "words": 3247,
     "image": "/articles/images/comfrey-in-the-productive-garden-cover.webp",
     "imageAlt": "A modest contained established patch of true comfrey with broad rough green leaves and drooping purple bell-shaped flowers at the edge of a productive garden, no food or medicinal products",
-    "imageThumb": "/articles/images/comfrey-in-the-productive-garden-cover-480.webp"
+    "imageThumb": "/articles/images/comfrey-in-the-productive-garden-cover-480.webp",
+    "categoryId": "flowers-herbs-pollinators",
+    "categories": [
+      "flowers-herbs-pollinators",
+      "soil-compost-mulch"
+    ]
   },
   {
     "id": 10,
     "title": "Design an Edible Garden That Belongs",
     "slug": "design-an-edible-garden-that-belongs",
     "url": "/articles/design-an-edible-garden-that-belongs.html",
-    "category": "Design & DIY",
+    "category": "Garden Design & Structures",
     "summary": "Blend food, flowers, structure and paths into a garden that fits your home and your daily life.",
     "words": 3031,
     "image": "/articles/images/design-an-edible-garden-that-belongs-cover.webp",
     "imageAlt": "An inviting well designed modest edible garden integrated into a home landscape, vegetables, culinary herbs, flowers, clear paths and understated timber structure",
-    "imageThumb": "/articles/images/design-an-edible-garden-that-belongs-cover-480.webp"
+    "imageThumb": "/articles/images/design-an-edible-garden-that-belongs-cover-480.webp",
+    "categoryId": "garden-design-structures",
+    "categories": [
+      "garden-design-structures",
+      "vegetables-harvests"
+    ]
   },
   {
     "id": 11,
     "title": "Raised Bed Sizes That Make Gardening Easier",
     "slug": "raised-bed-sizes-that-make-gardening-easier",
     "url": "/articles/raised-bed-sizes-that-make-gardening-easier.html",
-    "category": "Design & DIY",
+    "category": "Garden Design & Structures",
     "summary": "Choose widths, heights, lengths and paths that fit real bodies, real crops and real care routines.",
     "words": 3087,
     "image": "/articles/images/raised-bed-sizes-that-make-gardening-easier-cover.webp",
     "imageAlt": "Two human-scale raised vegetable beds with generous accessible gravel paths, realistic attractive home garden, no numbers or measurement labels",
-    "imageThumb": "/articles/images/raised-bed-sizes-that-make-gardening-easier-cover-480.webp"
+    "imageThumb": "/articles/images/raised-bed-sizes-that-make-gardening-easier-cover-480.webp",
+    "categoryId": "garden-design-structures",
+    "categories": [
+      "garden-design-structures",
+      "soil-compost-mulch"
+    ]
   },
   {
     "id": 12,
     "title": "Empty Lawn to Productive Garden",
     "slug": "empty-lawn-to-productive-garden",
     "url": "/articles/empty-lawn-to-productive-garden.html",
-    "category": "Design & DIY",
+    "category": "Garden Design & Structures",
     "summary": "Plan a manageable lawn-to-garden change before buying plants, lifting sod or ordering soil.",
     "words": 3008,
     "image": "/articles/images/empty-lawn-to-productive-garden-cover.webp",
     "imageAlt": "A modest section of lawn beside a newly completed small productive vegetable garden with clear natural edging and tidy paths, believable first-season scale",
-    "imageThumb": "/articles/images/empty-lawn-to-productive-garden-cover-480.webp"
+    "imageThumb": "/articles/images/empty-lawn-to-productive-garden-cover-480.webp",
+    "categoryId": "garden-design-structures",
+    "categories": [
+      "garden-design-structures",
+      "soil-compost-mulch"
+    ]
   },
   {
     "id": 13,
     "title": "Build a Pollinator Strip",
     "slug": "build-a-pollinator-strip",
     "url": "/articles/build-a-pollinator-strip.html",
-    "category": "Design & DIY",
+    "category": "Flowers, Herbs & Pollinators",
     "summary": "Create a manageable band of plants that offers flowers across the season and fits the needs of your local place.",
     "words": 3085,
     "image": "/articles/images/build-a-pollinator-strip-cover.webp",
     "imageAlt": "A manageable native pollinator flower strip beside a kitchen garden, coneflowers, black-eyed Susans and native-looking asters with a few naturally placed bees, realistic planting",
-    "imageThumb": "/articles/images/build-a-pollinator-strip-cover-480.webp"
+    "imageThumb": "/articles/images/build-a-pollinator-strip-cover-480.webp",
+    "categoryId": "flowers-herbs-pollinators",
+    "categories": [
+      "flowers-herbs-pollinators",
+      "garden-design-structures",
+      "pests-wildlife"
+    ]
   },
   {
     "id": 14,
     "title": "Drip Irrigation vs Hand Watering",
     "slug": "drip-irrigation-vs-hand-watering",
     "url": "/articles/drip-irrigation-vs-hand-watering.html",
-    "category": "Design & DIY",
+    "category": "Water & Weather",
     "summary": "Compare effort, control and maintenance so water reaches the roots without turning your garden into a guessing game.",
     "words": 3038,
     "image": "/articles/images/drip-irrigation-vs-hand-watering-cover.webp",
     "imageAlt": "An attractive vegetable raised bed with a practical black drip line on the soil and a watering can resting beside the path, natural garden comparison without split-screen labels",
-    "imageThumb": "/articles/images/drip-irrigation-vs-hand-watering-cover-480.webp"
+    "imageThumb": "/articles/images/drip-irrigation-vs-hand-watering-cover-480.webp",
+    "categoryId": "water-weather",
+    "categories": [
+      "water-weather",
+      "garden-design-structures"
+    ]
   },
   {
     "id": 15,
     "title": "Choosing a Backyard Greenhouse",
     "slug": "choosing-a-backyard-greenhouse",
     "url": "/articles/choosing-a-backyard-greenhouse.html",
-    "category": "Garden Systems",
+    "category": "Garden Design & Structures",
     "summary": "A good backyard greenhouse fits a clear growing goal, a safe site, and a care routine you can keep. Learn how to compare small structures before spending money, and build a plan for light, air, water, access, and the seasons you actually want to use.",
     "words": 3123,
     "image": "/articles/images/choosing-a-backyard-greenhouse-cover.webp",
     "imageAlt": "A modest attractive backyard greenhouse with open roof vent, tidy potting bench, seedling trays and an accessible gravel path, realistic domestic scale",
-    "imageThumb": "/articles/images/choosing-a-backyard-greenhouse-cover-480.webp"
+    "imageThumb": "/articles/images/choosing-a-backyard-greenhouse-cover-480.webp",
+    "categoryId": "garden-design-structures",
+    "categories": [
+      "garden-design-structures"
+    ]
   },
   {
     "id": 16,
     "title": "Is a High Tunnel Worth It?",
     "slug": "is-a-high-tunnel-worth-it",
     "url": "/articles/is-a-high-tunnel-worth-it.html",
-    "category": "Garden Systems",
+    "category": "Garden Design & Structures",
     "summary": "A high tunnel can protect crops and widen your growing season, but it also creates work. Use a crop plan, a simple trial, a labor calendar, and an honest budget to decide whether this kind of protected space fits your garden.",
     "words": 3207,
     "image": "/articles/images/is-a-high-tunnel-worth-it-cover.webp",
     "imageAlt": "A realistic small farm high tunnel with translucent plastic cover and roll-up side ventilation, straight vegetable rows and a clear central aisle",
-    "imageThumb": "/articles/images/is-a-high-tunnel-worth-it-cover-480.webp"
+    "imageThumb": "/articles/images/is-a-high-tunnel-worth-it-cover-480.webp",
+    "categoryId": "garden-design-structures",
+    "categories": [
+      "garden-design-structures",
+      "vegetables-harvests"
+    ]
   },
   {
     "id": 17,
     "title": "Before Buying a Serious Greenhouse",
     "slug": "before-buying-a-serious-greenhouse",
     "url": "/articles/before-buying-a-serious-greenhouse.html",
-    "category": "Garden Systems",
+    "category": "Garden Design & Structures",
     "summary": "A larger greenhouse purchase deserves a written plan, clear specifications, and answers you can compare. Learn how to check a quote, ask useful supplier questions, prepare a site, and avoid discovering missing parts of the project after delivery.",
     "words": 3125,
     "image": "/articles/images/before-buying-a-serious-greenhouse-cover.webp",
     "imageAlt": "A substantial professionally installed garden greenhouse with realistic frame, vent panels, clear service access and level prepared base in a private garden",
-    "imageThumb": "/articles/images/before-buying-a-serious-greenhouse-cover-480.webp"
+    "imageThumb": "/articles/images/before-buying-a-serious-greenhouse-cover-480.webp",
+    "categoryId": "garden-design-structures",
+    "categories": [
+      "garden-design-structures"
+    ]
   },
   {
     "id": 18,
     "title": "Modular Metal Beds vs Wood",
     "slug": "modular-metal-beds-vs-wood",
     "url": "/articles/modular-metal-beds-vs-wood.html",
-    "category": "Garden Systems",
+    "category": "Garden Design & Structures",
     "summary": "Choose a bed by how it fits your body, soil, site and budget. Both wood and metal can work. The right choice is the one you can build safely, fill well and care for over time.",
     "words": 3221,
     "image": "/articles/images/modular-metal-beds-vs-wood-cover.webp",
     "imageAlt": "Two separate realistic raised vegetable beds in one garden, one corrugated galvanized metal with a safe rolled top edge and one plain untreated cedar timber, shared paths and similar crops",
-    "imageThumb": "/articles/images/modular-metal-beds-vs-wood-cover-480.webp"
+    "imageThumb": "/articles/images/modular-metal-beds-vs-wood-cover-480.webp",
+    "categoryId": "garden-design-structures",
+    "categories": [
+      "garden-design-structures",
+      "soil-compost-mulch"
+    ]
   },
   {
     "id": 19,
     "title": "Garden Infrastructure Worth Buying Once",
     "slug": "garden-infrastructure-worth-buying-once",
     "url": "/articles/garden-infrastructure-worth-buying-once.html",
-    "category": "Garden Systems",
+    "category": "Garden Design & Structures",
     "summary": "The most useful garden investment is often the ordinary system you use every week: a safe path, a reliable water connection, a reachable work surface, or a tool you can repair. Learn how to choose durable support without buying more than your garden needs.",
     "words": 3132,
     "image": "/articles/images/garden-infrastructure-worth-buying-once-cover.webp",
     "imageAlt": "A thoughtful home garden work area with durable gravel path, simple hose reel, dry tool storage and a sturdy potting bench, calm organized everyday garden scene",
-    "imageThumb": "/articles/images/garden-infrastructure-worth-buying-once-cover-480.webp"
+    "imageThumb": "/articles/images/garden-infrastructure-worth-buying-once-cover-480.webp",
+    "categoryId": "garden-design-structures",
+    "categories": [
+      "garden-design-structures",
+      "water-weather"
+    ]
   },
   {
     "id": 20,
     "title": "Why sunflowers still belong in the edible garden",
     "slug": "why-sunflowers-still-belong-in-the-edible-garden",
     "url": "/articles/why-sunflowers-still-belong-in-the-edible-garden.html",
-    "category": "Flowers & Herbs",
+    "category": "Flowers, Herbs & Pollinators",
     "summary": "A sunflower can do more than fill a vase. Choose its size and place with care, then use it to support a garden that grows food, welcomes wildlife and feels good to visit.",
     "words": 3389,
-    "image": "/articles/images/story-0.webp"
+    "image": "/articles/images/story-0.webp",
+    "categoryId": "flowers-herbs-pollinators",
+    "categories": [
+      "flowers-herbs-pollinators",
+      "seeds-propagation",
+      "pests-wildlife"
+    ]
   },
   {
     "id": 21,
     "title": "How yellow squash tells you it is happy",
     "slug": "how-yellow-squash-tells-you-it-is-happy",
     "url": "/articles/how-yellow-squash-tells-you-it-is-happy.html",
-    "category": "Grow Food",
+    "category": "Vegetables & Harvests",
     "summary": "Yellow squash gives you useful clues through its leaves, flowers and young fruit. Learn to read those clues together, choose a helpful next step and harvest before a small squash becomes an oversized surprise.",
     "words": 3238,
-    "image": "/articles/images/story-1.webp"
+    "image": "/articles/images/story-1.webp",
+    "categoryId": "vegetables-harvests",
+    "categories": [
+      "vegetables-harvests",
+      "garden-to-table"
+    ]
   },
   {
     "id": 22,
     "title": "From vine to counter: reading a cucumber harvest",
     "slug": "from-vine-to-counter-reading-a-cucumber-harvest",
     "url": "/articles/from-vine-to-counter-reading-a-cucumber-harvest.html",
-    "category": "Grow Food",
+    "category": "Vegetables & Harvests",
     "summary": "A cucumber harvest starts before the fruit reaches your basket. Learn to judge each variety, pick without damaging the vine, keep a useful harvest record and move the crop into the kitchen with less waste.",
     "words": 3169,
-    "image": "/articles/images/story-2.webp"
+    "image": "/articles/images/story-2.webp",
+    "categoryId": "vegetables-harvests",
+    "categories": [
+      "vegetables-harvests",
+      "garden-to-table"
+    ]
   },
   {
     "id": 23,
     "title": "Small statuary that softens a patio garden",
     "slug": "small-statuary-that-softens-a-patio-garden",
     "url": "/articles/small-statuary-that-softens-a-patio-garden.html",
-    "category": "Design & DIY",
+    "category": "Garden Design & Structures",
     "summary": "A small garden figure can make a hard patio feel more personal. Learn to choose its role, test its scale and place it with plants so the space stays calm, useful and easy to care for.",
     "words": 3328,
-    "image": "/articles/images/story-3.webp"
+    "image": "/articles/images/story-3.webp",
+    "categoryId": "garden-design-structures",
+    "categories": [
+      "garden-design-structures"
+    ]
   },
   {
     "id": 24,
     "title": "Houseplants, vessels and calm visual moments",
     "slug": "houseplants-vessels-and-calm-visual-moments",
     "url": "/articles/houseplants-vessels-and-calm-visual-moments.html",
-    "category": "Design & DIY",
+    "category": "Containers & Houseplants",
     "summary": "A well-placed houseplant can make a room feel more considered without filling every surface. Learn to match the plant with real light, choose a practical vessel and arrange a small group that is easy to enjoy and maintain.",
     "words": 3295,
-    "image": "/articles/images/story-4.webp"
+    "image": "/articles/images/story-4.webp",
+    "categoryId": "containers-houseplants",
+    "categories": [
+      "containers-houseplants",
+      "garden-design-structures"
+    ]
   },
   {
     "id": 25,
     "title": "A fall table built from the harvest itself",
     "slug": "a-fall-table-built-from-the-harvest-itself",
     "url": "/articles/a-fall-table-built-from-the-harvest-itself.html",
-    "category": "Home & Garden Design",
+    "category": "Garden to Table",
     "summary": "Turn a few sound pumpkins, squash and garden stems into a fall table that feels warm, useful and your own. Plan the space, protect food quality, and build a display that can change without buying a new collection each year.",
     "words": 3235,
-    "image": "/articles/images/story-5.webp"
+    "image": "/articles/images/story-5.webp",
+    "categoryId": "garden-to-table",
+    "categories": [
+      "garden-to-table",
+      "garden-design-structures",
+      "seasonal-gardening"
+    ]
   },
   {
     "id": 26,
     "title": "What sheet mulching looks like before the magic",
     "slug": "what-sheet-mulching-looks-like-before-the-magic",
     "url": "/articles/what-sheet-mulching-looks-like-before-the-magic.html",
-    "category": "Soil & Garden Planning",
+    "category": "Soil, Compost & Mulch",
     "summary": "Sheet mulching is a slow way to prepare a garden area, not an instant finished bed. Learn how to choose a suitable site, arrange clean layers, watch what happens underneath, and decide when the soil is ready for plants.",
     "words": 3187,
-    "image": "/articles/images/story-6.webp"
+    "image": "/articles/images/story-6.webp",
+    "categoryId": "soil-compost-mulch",
+    "categories": [
+      "soil-compost-mulch",
+      "garden-design-structures"
+    ]
   },
   {
     "id": 27,
     "title": "Why one strong garden piece changes the space",
     "slug": "why-one-strong-garden-piece-changes-the-space",
     "url": "/articles/why-one-strong-garden-piece-changes-the-space.html",
-    "category": "Home & Garden Design",
+    "category": "Garden Design & Structures",
     "summary": "One well-placed garden feature can give a space a clear center without filling it with objects. Learn how to choose its role, test its size, connect it to plants and paths, and keep the garden comfortable to use.",
     "words": 3255,
-    "image": "/articles/images/story-7.webp"
+    "image": "/articles/images/story-7.webp",
+    "categoryId": "garden-design-structures",
+    "categories": [
+      "garden-design-structures"
+    ]
   },
   {
     "id": 28,
     "title": "Sorting, drying and storing a mixed herb harvest",
     "slug": "sorting-drying-and-storing-a-mixed-herb-harvest",
     "url": "/articles/sorting-drying-and-storing-a-mixed-herb-harvest.html",
-    "category": "Flowers & Herbs",
+    "category": "Garden to Table",
     "summary": "A basket of rosemary, mint, lavender and other herbs is several different harvests sharing one container. Learn to sort them by identity and intended use, choose an appropriate drying method, and store small batches with clear labels and less waste.",
     "words": 3260,
-    "image": "/articles/images/story-8.webp"
+    "image": "/articles/images/story-8.webp",
+    "categoryId": "garden-to-table",
+    "categories": [
+      "garden-to-table",
+      "flowers-herbs-pollinators"
+    ]
   },
   {
     "id": 29,
@@ -340,7 +485,13 @@
     "words": 1237,
     "minutes": 7,
     "imageAlt": "A peaceful realistic midwinter kitchen garden with a light dusting of frost on raised beds and paths, evergreen herbs in a pot, a tidy empty trellis and a warm potting shed beyond",
-    "imageThumb": "/articles/images/winter-garden-reset-cover-480.webp"
+    "imageThumb": "/articles/images/winter-garden-reset-cover-480.webp",
+    "categoryId": "seasonal-gardening",
+    "categories": [
+      "seasonal-gardening",
+      "seeds-propagation",
+      "water-weather"
+    ]
   },
   {
     "id": 30,
@@ -353,7 +504,12 @@
     "words": 1021,
     "minutes": 6,
     "imageAlt": "A hopeful early spring kitchen garden with young leafy vegetable starts, flowering fruit tree in the distance and gentle morning light, no ripe summer produce",
-    "imageThumb": "/articles/images/spring-garden-reset-cover-480.webp"
+    "imageThumb": "/articles/images/spring-garden-reset-cover-480.webp",
+    "categoryId": "seasonal-gardening",
+    "categories": [
+      "seasonal-gardening",
+      "seeds-propagation"
+    ]
   },
   {
     "id": 31,
@@ -366,7 +522,13 @@
     "words": 1047,
     "minutes": 6,
     "imageAlt": "A productive realistic midsummer home vegetable garden with ripe tomatoes, cucumber trellis, leafy greens and a modest harvest basket, soft warm light",
-    "imageThumb": "/articles/images/summer-garden-reset-cover-480.webp"
+    "imageThumb": "/articles/images/summer-garden-reset-cover-480.webp",
+    "categoryId": "seasonal-gardening",
+    "categories": [
+      "seasonal-gardening",
+      "vegetables-harvests",
+      "water-weather"
+    ]
   },
   {
     "id": 32,
@@ -379,42 +541,61 @@
     "words": 1074,
     "minutes": 6,
     "imageAlt": "A warm realistic autumn kitchen garden with a modest basket of squash, dry bean pods, fall greens and golden foliage, useful harvest rather than ornate decoration",
-    "imageThumb": "/articles/images/fall-garden-reset-cover-480.webp"
+    "imageThumb": "/articles/images/fall-garden-reset-cover-480.webp",
+    "categoryId": "seasonal-gardening",
+    "categories": [
+      "seasonal-gardening",
+      "seeds-propagation",
+      "garden-to-table"
+    ]
   },
   {
     "id": 33,
     "title": "Backyard Chickens: Before the First Egg",
     "slug": "backyard-chickens-before-the-first-egg",
     "url": "/articles/backyard-chickens-before-the-first-egg.html",
-    "category": "Home & Garden Living",
+    "category": "Chickens & Homesteading",
     "summary": "Plan a healthy small flock, check the rules for your property, and build a daily routine before bringing hens home. Four Maryland county examples show why the right question is about your address, not just your state.",
     "words": 3189,
     "image": "/articles/images/guide-chickens.webp",
     "imageAlt": "Two hens beside a backyard chicken coop",
-    "imageThumb": "/articles/images/guide-chickens.webp"
+    "imageThumb": "/articles/images/guide-chickens.webp",
+    "categoryId": "chickens-homesteading",
+    "categories": [
+      "chickens-homesteading"
+    ]
   },
   {
     "id": 34,
     "title": "What\u2019s Eating Your Garden? Find the Visitor, Fix the Weak Spot",
     "slug": "whats-eating-your-garden",
     "url": "/articles/whats-eating-your-garden.html",
-    "category": "Garden Planning",
+    "category": "Pests & Wildlife",
     "summary": "A visual field guide to nineteen common garden visitors and pest groups, plus a beneficial insect to recognize. Find the damage, check the evidence, and choose a targeted first response instead of treating the whole yard.",
     "words": 4898,
     "image": "/articles/images/guide-groundhog.webp",
     "imageAlt": "A groundhog standing in grass",
-    "imageThumb": "/articles/images/guide-groundhog.webp"
+    "imageThumb": "/articles/images/guide-groundhog.webp",
+    "categoryId": "pests-wildlife",
+    "categories": [
+      "pests-wildlife"
+    ]
   },
   {
     "id": 35,
     "title": "Stop Guessing at Soil: Six Mixes That Make Sense",
     "slug": "soil-mixes-that-make-sense",
     "url": "/articles/soil-mixes-that-make-sense.html",
-    "category": "Garden Planning",
+    "category": "Soil, Compost & Mulch",
     "summary": "Choose a blend for the roots you are growing, measure ingredients by volume, and test a small batch before filling the whole garden. Includes six clear formulas and a batch calculator.",
     "words": 3248,
     "image": "/articles/images/the-first-30-days-of-a-raised-bed-garden-cover.webp",
     "imageAlt": "Materials and preparation for a home raised-bed garden",
-    "imageThumb": "/articles/images/the-first-30-days-of-a-raised-bed-garden-cover.webp"
+    "imageThumb": "/articles/images/the-first-30-days-of-a-raised-bed-garden-cover.webp",
+    "categoryId": "soil-compost-mulch",
+    "categories": [
+      "soil-compost-mulch",
+      "containers-houseplants"
+    ]
   }
 ]
