@@ -1,0 +1,9 @@
+/* Photographic article covers and contextual lesson images. */
+.phg-article-hero .phg-photo-cover{display:block;width:100%;height:auto;max-height:440px;aspect-ratio:2/1;object-fit:cover;object-position:center;border-radius:14px;margin:22px 0 0;background:#e7eadf}
+.phg-article-content .phg-lesson-photo{display:block;width:min(100%,800px);margin:30px auto 34px;padding:0;break-inside:avoid}
+.phg-lesson-photo img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:12px;background:#e7eadf}
+.phg-lesson-photo figcaption{font:400 .88rem/1.5 Georgia,serif;color:#56644e;margin:9px 3px 0;text-align:left}
+.phg-photo-credit{font-size:.78rem;line-height:1.5;color:#6a7165;border-top:1px solid #d8dece;padding-top:14px;margin-top:32px}
+.season-promo-art img{display:block;width:180px;max-width:100%;height:auto!important;aspect-ratio:2/1;object-fit:cover;border-radius:9px;box-shadow:0 4px 14px #24392520}
+@media(max-width:650px){.phg-article-hero .phg-photo-cover{max-height:none;margin-top:18px;border-radius:10px}.phg-article-content .phg-lesson-photo{margin:24px auto 28px}.phg-lesson-photo img{border-radius:9px}}
+@media print{.phg-photo-cover,.phg-lesson-photo{max-width:100%;break-inside:avoid}.phg-photo-credit{font-size:8pt}}
