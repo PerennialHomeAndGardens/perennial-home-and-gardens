@@ -1,0 +1,209 @@
+{
+  "chickens": {
+    "file": "guide-chickens.webp",
+    "title": "File:Seattle Chicken Coop and 2 Hens.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Seattle_Chicken_Coop_and_2_Hens.jpg",
+    "author": "furtwangl from West Seattle",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "A chicken coop in a Seattle backyard."
+  },
+  "deer": {
+    "file": "guide-deer.webp",
+    "title": "File:White-tailed deer.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:White-tailed_deer.jpg",
+    "author": "USDA photo by Scott Bauer",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:White-tailed_deer.jpg",
+    "description": "Size of this preview: 960 \u00d7 729 pixels . Other resolutions: 330 \u00d7 251 pixels | 1,280 \u00d7 972 pixels | "
+  },
+  "rabbit": {
+    "file": "guide-rabbit.webp",
+    "title": "File:Eastern Cottontail (5278273542).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Eastern_Cottontail_%285278273542%29.jpg",
+    "author": "U. S. Fish and Wildlife Service - Northeast Region",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Size of this preview: 960 \u00d7 751 pixels . Other resolutions: 330 \u00d7 258 pixels | 1,280 \u00d7 1,001 pixels "
+  },
+  "groundhog": {
+    "file": "guide-groundhog.webp",
+    "title": "File:Groundhog - Marmota monax, Leesylvania State Park, Woodbridge, Virginia cropped.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Groundhog_-_Marmota_monax%2C_Leesylvania_State_Park%2C_Woodbridge%2C_Virginia_cropped.jpg",
+    "author": "Remove \"cropped\" from file name and see original file",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Size of this preview: 960 \u00d7 459 pixels . Other resolutions: 330 \u00d7 158 pixels | 1,280 \u00d7 612 pixels | "
+  },
+  "squirrel": {
+    "file": "guide-squirrel.webp",
+    "title": "File:Eastern Grey Squirrel.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Eastern_Grey_Squirrel.jpg",
+    "author": "Tom Friedel",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "description": "Size of this preview: 960 \u00d7 796 pixels . Other resolutions: 330 \u00d7 274 pixels | 1,280 \u00d7 1,061 pixels "
+  },
+  "mole": {
+    "file": "guide-mole.webp",
+    "title": "File:Eastern mole.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Eastern_mole.jpg",
+    "author": "Brian Gratwicke from DC, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Size of this preview: 960 \u00d7 640 pixels . Other resolutions: 330 \u00d7 220 pixels | 1,280 \u00d7 853 pixels | "
+  },
+  "vole": {
+    "file": "guide-vole.webp",
+    "title": "File:Eastern meadow vole (Microtus pennsylvanicus) emerging from a runway in the snow in Kennebunk, Maine, USA.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Eastern_meadow_vole_(Microtus_pennsylvanicus)_emerging_from_a_runway_in_the_snow_in_Kennebunk,_Maine,_USA.jpg",
+    "author": "Chuck Homler d/b/a Focus On Wildlife",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Eastern meadow vole (Microtus pennsylvanicus) emerging from a burrow or runway in the snow in Kennebunk, Maine, USA."
+  },
+  "raccoon": {
+    "file": "guide-raccoon.webp",
+    "title": "File:Procyon lotor 7 - am Wasser.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Procyon_lotor_7_-_am_Wasser.jpg",
+    "author": "BS Thurner Hof",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A Raccoon at Cologne Zoo"
+  },
+  "chipmunk": {
+    "file": "guide-chipmunk.webp",
+    "title": "File:Chipmunk 210.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Chipmunk_210.jpg",
+    "author": "Dew26m",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Chipmunk_210.jpg",
+    "description": "Size of this preview: 960 \u00d7 720 pixels . Other resolutions: 330 \u00d7 248 pixels | 1,024 \u00d7 768 pixels . "
+  },
+  "bird": {
+    "file": "guide-bird.webp",
+    "title": "File:American robin (71307).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:American_robin_(71307).jpg",
+    "author": "Rhododendrites",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "American robin in Green-Wood Cemetery, Brooklyn, NY"
+  },
+  "aphid": {
+    "file": "guide-aphid.webp",
+    "title": "File:Aphids 2.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Aphids_2.jpg",
+    "author": "Renjusplace",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Size of this preview: 960 \u00d7 960 pixels . Other resolutions: 250 \u00d7 250 pixels | 500 \u00d7 500 pixels | 1,"
+  },
+  "slug": {
+    "file": "guide-slug.webp",
+    "title": "File:Maryland Great Grey Slug.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Maryland_Great_Grey_Slug.jpg",
+    "author": "Maryland Pride",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Size of this preview: 960 \u00d7 540 pixels . Other resolutions: 330 \u00d7 186 pixels | 1,280 \u00d7 720 pixels | "
+  },
+  "beetle": {
+    "file": "guide-beetle.webp",
+    "title": "File:JapaneseBeetles070917.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:JapaneseBeetles070917.jpg",
+    "author": "Amos Oliver Doyle",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Size of this preview: 817 \u00d7 576 pixels . Other resolution: 330 \u00d7 233 pixels . Original file (817 \u00d7 5"
+  },
+  "cabbageworm": {
+    "file": "guide-cabbageworm.webp",
+    "title": "File:Pieris rapae - larva 01 (HS).JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Pieris_rapae_-_larva_01_%28HS%29.JPG",
+    "author": "Harald S\u00fcpfle",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Size of this preview: 960 \u00d7 720 pixels . Other resolutions: 330 \u00d7 248 pixels | 1,280 \u00d7 960 pixels | "
+  },
+  "squashbug": {
+    "file": "guide-squashbug.webp",
+    "title": "File:Squash bug adult.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Squash_bug_adult.jpg",
+    "author": "Downtowngal",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Size of this preview: 428 \u00d7 540 pixels . Other resolution: 250 \u00d7 315 pixels . Original file (428 \u00d7 5"
+  },
+  "borer": {
+    "file": "guide-borer.webp",
+    "title": "File:Squash Vine Borer - Melittia cucurbitae, Woodbridge, Virginia.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Squash_Vine_Borer_-_Melittia_cucurbitae%2C_Woodbridge%2C_Virginia.jpg",
+    "author": "Judy Gallagher",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Size of this preview: 960 \u00d7 699 pixels . Other resolutions: 330 \u00d7 240 pixels | 1,280 \u00d7 932 pixels | "
+  },
+  "cutworm": {
+    "file": "guide-cutworm.webp",
+    "title": "File:Agrotis ipsilon larva.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Agrotis_ipsilon_larva.jpg",
+    "author": "W.M. Hantsbarger, Bugwood.org",
+    "license": "CC BY 3.0 us",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/",
+    "description": "Size of this preview: 960 \u00d7 729 pixels . Other resolutions: 330 \u00d7 251 pixels | 1,280 \u00d7 972 pixels | "
+  },
+  "hornworm": {
+    "file": "guide-hornworm.webp",
+    "title": "File:Tobacco Hornworm 1.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Tobacco_Hornworm_1.jpg",
+    "author": "Daniel Schwen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Size of this preview: 960 \u00d7 640 pixels . Other resolutions: 330 \u00d7 220 pixels | 1,280 \u00d7 853 pixels | "
+  },
+  "mite": {
+    "file": "guide-mite.webp",
+    "title": "File:Tetranychus urticae.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Tetranychus_urticae.JPG",
+    "author": "No machine-readable author provided. 10no design assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Size of this preview: 960 \u00d7 640 pixels . Other resolutions: 330 \u00d7 220 pixels | 1,280 \u00d7 853 pixels | "
+  },
+  "cucumberbeetle": {
+    "file": "guide-cucumberbeetle.webp",
+    "title": "File:Acalymma vittatum.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Acalymma_vittatum.jpg",
+    "author": "Jacy Lucier",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "Size of this preview: 520 \u00d7 458 pixels . Other resolution: 330 \u00d7 291 pixels . Original file (520 \u00d7 4"
+  },
+  "ladybird": {
+    "file": "guide-ladybird.webp",
+    "title": "File:Coccinella-septempunctata-17-fws.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Coccinella-septempunctata-17-fws.jpg",
+    "author": "Francisco Welter-Schultes",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Size of this preview: 960 \u00d7 732 pixels . Other resolutions: 330 \u00d7 252 pixels | 1,280 \u00d7 976 pixels | "
+  },
+  "coop": {
+    "file": "guide-coop.webp",
+    "title": "File:Seattle Chicken Coop with Enclosed Run.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Seattle_Chicken_Coop_with_Enclosed_Run.jpg",
+    "author": "furtwangl from West Seattle",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Size of this preview: 960 \u00d7 625 pixels . Other resolutions: 330 \u00d7 215 pixels | 1,280 \u00d7 833 pixels | "
+  },
+  "flock": {
+    "file": "guide-flock.webp",
+    "title": "File:Free range chicken flock.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Free_range_chicken_flock.jpg",
+    "author": "woodley wonderworks",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "description": "Size of this preview: 960 \u00d7 475 pixels . Other resolutions: 330 \u00d7 163 pixels | 1,280 \u00d7 633 pixels | "
+  }
+}

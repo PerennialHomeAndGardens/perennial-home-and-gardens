@@ -374,11 +374,47 @@
     "slug": "fall-garden-reset",
     "url": "/articles/fall-garden-reset.html",
     "category": "Seasonal Gardening",
-    "summary": "Finish one season without closing the garden’s story: protect soil, collect suitable seed and give new roots time to establish.",
+    "summary": "Finish one season without closing the garden\u2019s story: protect soil, collect suitable seed and give new roots time to establish.",
     "image": "/articles/images/fall-garden-reset-cover.webp",
     "words": 1074,
     "minutes": 6,
     "imageAlt": "A warm realistic autumn kitchen garden with a modest basket of squash, dry bean pods, fall greens and golden foliage, useful harvest rather than ornate decoration",
     "imageThumb": "/articles/images/fall-garden-reset-cover-480.webp"
+  },
+  {
+    "id": 33,
+    "title": "Backyard Chickens: Before the First Egg",
+    "slug": "backyard-chickens-before-the-first-egg",
+    "url": "/articles/backyard-chickens-before-the-first-egg.html",
+    "category": "Home & Garden Living",
+    "summary": "Plan a healthy small flock, check the rules for your property, and build a daily routine before bringing hens home. Four Maryland county examples show why the right question is about your address, not just your state.",
+    "words": 3189,
+    "image": "/articles/images/guide-chickens.webp",
+    "imageAlt": "Two hens beside a backyard chicken coop",
+    "imageThumb": "/articles/images/guide-chickens.webp"
+  },
+  {
+    "id": 34,
+    "title": "What\u2019s Eating Your Garden? Find the Visitor, Fix the Weak Spot",
+    "slug": "whats-eating-your-garden",
+    "url": "/articles/whats-eating-your-garden.html",
+    "category": "Garden Planning",
+    "summary": "A visual field guide to nineteen common garden visitors and pest groups, plus a beneficial insect to recognize. Find the damage, check the evidence, and choose a targeted first response instead of treating the whole yard.",
+    "words": 4898,
+    "image": "/articles/images/guide-groundhog.webp",
+    "imageAlt": "A groundhog standing in grass",
+    "imageThumb": "/articles/images/guide-groundhog.webp"
+  },
+  {
+    "id": 35,
+    "title": "Stop Guessing at Soil: Six Mixes That Make Sense",
+    "slug": "soil-mixes-that-make-sense",
+    "url": "/articles/soil-mixes-that-make-sense.html",
+    "category": "Garden Planning",
+    "summary": "Choose a blend for the roots you are growing, measure ingredients by volume, and test a small batch before filling the whole garden. Includes six clear formulas and a batch calculator.",
+    "words": 3248,
+    "image": "/articles/images/the-first-30-days-of-a-raised-bed-garden-cover.webp",
+    "imageAlt": "Materials and preparation for a home raised-bed garden",
+    "imageThumb": "/articles/images/the-first-30-days-of-a-raised-bed-garden-cover.webp"
   }
 ]
