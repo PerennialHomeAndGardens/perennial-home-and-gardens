@@ -63,3 +63,20 @@ body a.phg-app-open:hover,body a.phg-app-open:focus-visible{animation:phg-app-sh
   scroll-behavior:auto!important;
 }
 .b21StickyBrand.phg-compact-header #navlinks.open > * { flex-shrink:0; }
+
+/* Shared dropdown accents: Resources first, matching Install App last. */
+body[data-site-slug=perennial-home-and-gardens] .b21StickyBrand.phg-compact-header #navlinks .navCenterFree,
+body[data-site-slug=perennial-home-and-gardens] .b21StickyBrand.phg-compact-header #navlinks button.site-app-button.site-app-menu{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;
+  width:100%!important;box-sizing:border-box!important;min-height:38px!important;max-width:100%!important;
+  padding:10px 12px!important;margin:0!important;border:1px solid #c2d0b7!important;border-radius:11px!important;
+  background:#dfe8d6!important;color:#3b281b!important;-webkit-text-fill-color:#3b281b!important;
+  font:700 14px/1.2 Georgia,serif!important;letter-spacing:normal!important;text-transform:none!important;
+  text-align:left!important;white-space:normal!important;text-shadow:none!important;text-decoration:none!important;
+  box-shadow:none!important;animation:none!important;transform:none!important;cursor:pointer;
+}
+body[data-site-slug=perennial-home-and-gardens] .b21StickyBrand.phg-compact-header #navlinks button.site-app-button.site-app-menu::after{content:none!important;animation:none!important}
+body[data-site-slug=perennial-home-and-gardens] .b21StickyBrand.phg-compact-header #navlinks button.site-app-menu .site-app-icon{width:13px!important;height:13px!important;min-width:13px!important}
+body[data-site-slug=perennial-home-and-gardens] .b21StickyBrand.phg-compact-header #navlinks :is(.navCenterFree,button.site-app-menu):hover{background:#e6edde!important}
+body[data-site-slug=perennial-home-and-gardens] .b21StickyBrand.phg-compact-header #navlinks :is(.navCenterFree,button.site-app-menu):focus-visible{outline:2px solid #536e43!important;outline-offset:2px!important}
+body[data-site-slug=perennial-home-and-gardens] .b21StickyBrand.phg-compact-header #navlinks button.site-app-menu[hidden]{display:none!important}

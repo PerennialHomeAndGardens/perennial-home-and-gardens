@@ -60,7 +60,7 @@
     const b = document.createElement('button'); b.type = 'button'; b.className = 'site-app-button '+kind;
     if (label === 'Install App') {
       b.setAttribute('aria-label',`Install ${brand.name} app`);
-      b.innerHTML = '<svg class="site-app-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M5 15v5h14v-5"/></svg><span>Install App</span>';
+      b.innerHTML = '<svg class="site-app-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5"/></svg><span>Install App</span>';
       b.addEventListener('click', install);
     } else b.textContent = label;
     controls.push(b); return b;

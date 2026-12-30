@@ -6,6 +6,7 @@ ROOT=Path('.')
 assets = ('install.js', 'site-experience.js', 'site-footer.css', 'footer.html')
 version = hashlib.sha256(b''.join((ROOT/'app-assets'/name).read_bytes() for name in assets)).hexdigest()[:12]
 navigation_version = hashlib.sha256((ROOT/'app-assets/app-navigation.js').read_bytes()).hexdigest()[:12]
+navigation_style_version = hashlib.sha256((ROOT/'app-assets/app-navigation.css').read_bytes()).hexdigest()[:12]
 footer = (ROOT/'app-assets/footer.html').read_text().strip()
 old_footer = re.compile(
     r'<footer\b(?=[^>]*(?:class=["\'][^"\']*\b(?:phg-footer|hp-footer)\b|data-phg-site-footer))[^>]*>.*?</footer>',
@@ -20,6 +21,7 @@ for page in ROOT.rglob('*.html'):
  value=page.read_text()
  value=re.sub(r'(<script\b[^>]*\bsrc=["\'][^"\']*app-assets/install\.js)(?:\?[^"\']*)?(["\'])',lambda m:m[1]+'?v='+version+m[2],value,flags=re.I)
  value=re.sub(r'(<script\b[^>]*\bsrc=["\'][^"\']*app-assets/app-navigation\.js)(?:\?[^"\']*)?(["\'])',lambda m:m[1]+'?v='+navigation_version+m[2],value,flags=re.I)
+ value=re.sub(r'(<link\b[^>]*\bhref=["\'][^"\']*app-assets/app-navigation\.css)(?:\?[^"\']*)?(["\'])',lambda m:m[1]+'?v='+navigation_style_version+m[2],value,flags=re.I)
  def remove_icon(match):
   tag=match[0]
   rel=re.search(r'\brel\s*=\s*["\']([^"\']+)',tag,re.I)

@@ -33,6 +33,22 @@ function updateMainMenu() {
     garden.before(link);
   }
 
+
+  // Keep the dropdown order consistent on every page.
+  const left = menu.querySelector('.navSideLeft');
+  const resources = menu.querySelector('.navCenterFree');
+  const articles = menu.querySelector('a[href="/articles/"]');
+  const services = menu.querySelector('a[href="/#services"], a[href="#services"]');
+  const courses = menu.querySelector('a[href="/#courses"], a[href="#courses"]');
+  const collection = menu.querySelector('a[href="/#products"], a[href="#products"]');
+  const structures = menu.querySelector('a[href="/#shop"], a[href="#shop"]');
+  if (resources && left) left.before(resources);
+  if (articles && courses) courses.before(articles);
+  if (services && collection) collection.after(services);
+  if (structures && collection) collection.after(structures);
+  const installButton = menu.querySelector('button.site-app-menu');
+  if (installButton) menu.append(installButton);
+
   const toggle = document.querySelector('.phg-compact-header .cleanMenu');
   if (toggle) {
     let wasOpen = menu.classList.contains('open');
